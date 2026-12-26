@@ -1,0 +1,76 @@
+# Engine EMU for the iPhone. Only by hand:
+#   gh workflow run ios.yml -f testflight=false    builds, starts the game in a simulated iPhone, keeps a picture
+#   gh workflow run ios.yml -f testflight=true     builds, signs with Apple's cloud certificate and uploads to TestFlight
+name: ios
+on:
+  workflow_dispatch:
+    inputs:
+      testflight: { description: Upload to TestFlight, type: boolean, default: false }
+      runner: { description: Mac, type: choice, options: [macos-26, macos-latest, macos-15-intel], default: macos-26 }
+permissions: { contents: read }
+concurrency: { group: ios, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode project
+        run: |
+          X=$(find /Applications -maxdepth 1 -type d -name 'Xcode_2[6-9]*.app' | grep -v -i -E 'beta|release_candidate|_rc' | sort -V | tail -1)
+          test -n "$X" || { echo "::error::no Xcode 26 or newer here"; ls -d /Applications/Xcode*; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: Start it in a simulated iPhone
+        if: ${{ !inputs.testflight }}
+        run: |
+          set -o pipefail
+          xcodebuild -project EngineEMU.xcodeproj -scheme EngineEMU -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/sim.log" 2>&1 || { grep -B3 -A4 -E 'error:|FAILED' "$RUNNER_TEMP/sim.log" | tail -80; exit 1; }
+          grep -E 'warning:' "$RUNNER_TEMP/sim.log" | sort -u | head -20 || true
+          mkdir -p out; ID=com.hugob.engineemu; A="$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/EngineEMU.app"; du -sh "$A"; codesign -f -s - "$A"
+          D=$(xcrun simctl list devices available -j | python3 -c "
+          import json, re, sys
+          d = json.load(sys.stdin)['devices']; c = [(tuple(map(int, re.findall(r'\d+', k.split('iOS-')[1]))), 'Pro Max' in x['name'], x['name'], x['udid']) for k in d if 'iOS-' in k for x in d[k] if 'iPhone' in x['name']]
+          c.sort(); print(c[-1][:3], file=sys.stderr); print([x for x in c if x[0] == c[-1][0] and x[1]][-1][3] if any(x[0] == c[-1][0] and x[1] for x in c) else c[-1][3])")
+          xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1; xcrun simctl install "$D" "$A"
+          SIMCTL_CHILD_ENGINE_PROBE=1 xcrun simctl launch "$D" $ID
+          P="$(xcrun simctl get_app_container "$D" $ID data)/Documents/probe.json"
+          for i in $(seq 1 60); do sleep 3; [ -s "$P" ] && break; done
+          xcrun simctl io "$D" screenshot out/start.png; cat "$P" | tee out/probe.json; echo
+          python3 - out/probe.json <<'PY'
+          import json, sys
+          r = json.load(open(sys.argv[1])); bad = []
+          if r['secure'] is not True: bad.append('not a secure context: no audio worklet')
+          if r['worker'] != 'ok': bad.append('worker: %s' % r['worker'])
+          if not isinstance(r['engines'], int) or r['engines'] < 42: bad.append('engines: %s' % r['engines'])
+          if not str(r['worklet']).startswith('ok'): bad.append('worklet: %s' % r['worklet'])
+          if not isinstance(r['station'], int): bad.append('music: %s' % r['station'])
+          if r['keeps'] != '1': bad.append('settings are not kept: %s' % r['keeps'])
+          if r['buttons'] < 20: bad.append('page not built')
+          if r['errors']: bad.append('errors: %s' % r['errors'])
+          print('\n'.join(bad) or 'ALL RIGHT'); sys.exit(bool(bad))
+          PY
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() && !inputs.testflight }}
+        with: { name: start, path: out, if-no-files-found: ignore, retention-days: 7 }
+      - name: Sign and upload to TestFlight
+        if: ${{ inputs.testflight }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -eo pipefail
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do [ -n "${!v}" ] || { echo "::error::Secret $v is not set"; exit 1; }; done
+          KEY="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"; trap 'rm -f "$KEY"' EXIT; (umask 077; printf '%s' "$ASC_KEY_P8" > "$KEY")
+          AR="$RUNNER_TEMP/app.xcarchive"; EX="$RUNNER_TEMP/ExportOptions.plist"; PB=/usr/libexec/PlistBuddy
+          # archived unsigned (a development signature wants a registered phone); the export signs for the store with Apple's cloud certificate
+          xcodebuild -project EngineEMU.xcodeproj -scheme EngineEMU -configuration Release -destination 'generic/platform=iOS' -archivePath "$AR" archive \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ar.log" 2>&1 || { grep -B3 -A4 -E 'error:|FAILED' "$RUNNER_TEMP/ar.log" | tail -80; exit 1; }
+          $PB -c "Delete :ApplicationProperties:Team" "$AR/Info.plist" 2>/dev/null || true; $PB -c "Add :ApplicationProperties:Team string $APPLE_TEAM_ID" "$AR/Info.plist"
+          cp ci/ExportOptions.plist "$EX"; $PB -c "Add :teamID string $APPLE_TEAM_ID" "$EX"
+          xcodebuild -exportArchive -archivePath "$AR" -exportOptionsPlist "$EX" -exportPath "$RUNNER_TEMP/out" \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tail -40

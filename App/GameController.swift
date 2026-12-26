@@ -1,0 +1,114 @@
+import UIKit
+import WebKit
+
+/// The game over the whole screen. Everything else is in web/.
+final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+    private var web: WKWebView!
+    private let files = WebFiles()
+    private let start = URL(string: "engine://localhost/index.html")!
+    private let night = UIColor(red: 0x0C / 255, green: 0x0E / 255, blue: 0x10 / 255, alpha: 1)
+
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
+    // the pedals lie at the edge: the first swipe there belongs to the game
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
+
+    override func loadView() {
+        let c = WKWebViewConfiguration()
+        c.allowsInlineMediaPlayback = true
+        c.mediaTypesRequiringUserActionForPlayback = []
+        c.setURLSchemeHandler(files, forURLScheme: WebFiles.scheme)
+        c.userContentController.addUserScript(WKUserScript(source: Self.script, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        web = WKWebView(frame: .zero, configuration: c)
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        web.allowsLinkPreview = false
+        web.allowsBackForwardNavigationGestures = false
+        web.isInspectable = true                                       // test builds: Safari on a Mac can look inside
+        web.scrollView.contentInsetAdjustmentBehavior = .never         // the page keeps clear of the island itself
+        web.scrollView.bounces = false
+        web.scrollView.isScrollEnabled = false
+        web.scrollView.pinchGestureRecognizer?.isEnabled = false
+        web.isOpaque = false
+        web.backgroundColor = night
+        web.scrollView.backgroundColor = night
+        view = web
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        web.load(URLRequest(url: start))
+        #if targetEnvironment(simulator)
+        if ProcessInfo.processInfo.environment["ENGINE_PROBE"] != nil { Task { await probe() } }
+        #endif
+    }
+
+    // Which version runs stands at the foot of the settings, in place of the link to the first version (that one is only on the server).
+    private static let script = """
+    window.engineApp = { errors: [] };
+    addEventListener('error', e => engineApp.errors.push(String(e.message) + ' ' + (e.filename || '') + ':' + (e.lineno || '')));
+    addEventListener('unhandledrejection', e => engineApp.errors.push('promise: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)));
+    addEventListener('DOMContentLoaded', async () => { const a = document.querySelector('a[href="v1/"]'); if (!a) return; const s = document.createElement('span'); a.replaceWith(s);
+      try { const q = await (await fetch('app.json')).json(), g = await (await fetch('version.json')).json(), v = String(g.v); s.textContent = `App ${q.app} (${q.build}), game of ${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6, 8)} ${v.slice(8, 10)}:${v.slice(10, 12)}`; } catch (e) { s.textContent = 'App'; } });
+    """
+
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = action.request.url else { return decisionHandler(.cancel) }
+        if url.scheme == "about" || url.scheme == "blob" { return decisionHandler(.allow) }
+        if url.scheme == WebFiles.scheme {
+            if url.pathExtension == "txt" { show(url); return decisionHandler(.cancel) }
+            return decisionHandler(.allow)
+        }
+        if url.scheme == "https" { UIApplication.shared.open(url) }
+        decisionHandler(.cancel)
+    }
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = action.request.url { if url.pathExtension == "txt" { show(url) } else if url.scheme == "https" { UIApplication.shared.open(url) } }
+        return nil
+    }
+    // iOS may drop the page to save memory
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.load(URLRequest(url: start)) }
+
+    // licences: a sheet one can pull away; as a page there would be no way back
+    private func show(_ url: URL) {
+        guard let text = files.text(url.path) else { return }
+        let t = UITextView(), c = UIViewController()
+        t.text = text; t.isEditable = false; t.backgroundColor = night; t.textColor = .white
+        t.font = .preferredFont(forTextStyle: .footnote); t.textContainerInset = UIEdgeInsets(top: 28, left: 16, bottom: 28, right: 16)
+        c.view = t; present(c, animated: true)
+    }
+
+    // dialogs of the page (confirm, alert, prompt) do nothing in a web view unless somebody shows them
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() }); present(a, animated: true)
+    }
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) }); a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) }); present(a, animated: true)
+    }
+    func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
+        let a = UIAlertController(title: nil, message: prompt, preferredStyle: .alert); a.addTextField { $0.text = defaultText }
+        a.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(nil) }); a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(a.textFields?.first?.text) }); present(a, animated: true)
+    }
+
+    #if targetEnvironment(simulator)
+    // the build machine asks: does the game run in here, and can it make sound?
+    private func probe() async {
+        try? await Task.sleep(nanoseconds: 25_000_000_000)
+        let js = """
+        const r = { ready: document.readyState, secure: isSecureContext, size: [innerWidth, innerHeight], title: document.title, buttons: document.querySelectorAll('button').length };
+        try { const w = new Worker(new URL('js/dyno.worker.js', location.href), { type: 'module' }); r.worker = await new Promise(q => { w.onerror = e => q('error ' + e.message); setTimeout(() => q('ok'), 2500); }); w.terminate(); } catch (e) { r.worker = String(e); }
+        try { const m = await (await import('/sim.js')).default(); r.engines = m._fo_init(); } catch (e) { r.engines = String(e); }
+        try { const c = new AudioContext(); await c.audioWorklet.addModule('js/worklet.js'); r.worklet = 'ok ' + c.state; } catch (e) { r.worklet = String(e); }
+        try { const b = await (await fetch('station/index.json')).json(); r.station = Object.keys(b).length; } catch (e) { r.station = String(e); }
+        try { localStorage.setItem('probe', '1'); r.keeps = localStorage.getItem('probe'); localStorage.removeItem('probe'); } catch (e) { r.keeps = String(e); }
+        r.app = await (await fetch('app.json')).json(); r.errors = engineApp.errors; return JSON.stringify(r);
+        """
+        let out: String
+        do { out = try await web.callAsyncJavaScript(js, contentWorld: .page) as? String ?? "nothing" } catch { out = "\(error)" }
+        let to = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("probe.json")
+        try? out.write(to: to, atomically: true, encoding: .utf8)
+    }
+    #endif
+}

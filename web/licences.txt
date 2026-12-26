@@ -1,0 +1,48 @@
+Engine EMU
+
+The engine sound and physics are based on Firing Order by Meenic
+https://github.com/Meenic/firing-order
+
+MIT License
+
+Copyright (c) 2026 Meenic
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The fan car V12, the trumpet V6 and the tin can four began as engine models from Firing Order 1.3.0 (same licence): the
+twelve by tom-hebden and the other two by mamanakis, both contributors to it. All three were set anew here
+against figures and recordings of the real cars.
+
+
+The typeface is Barlow Condensed, under the SIL Open Font License. See fonts/OFL.txt.
+
+The announcers are computer voices, not recordings of people. They were made with Dramabox by Resemble AI (built on
+LTX-2 by Lightricks, LTX-2 Community License Agreement) from written descriptions, and are not the voices of real
+persons. The spare voice was made the same way with VoxCPM2 by OpenBMB (Apache License 2.0). The crowd is made of recordings;
+their authors and licences are in crowd/licences.txt. The music and sounds of the filling stations, the animals, trains and
+towns are recordings and pieces of our own; authors and licences are in station/licences.txt, among them music by
+Kevin MacLeod (incompetech.com), Jason Shaw (audionautix.com), Shane Ivers (silvermansound.com), Josh Woodward
+(joshwoodward.com) and TeknoAXE (teknoaxe.com), Creative Commons: By Attribution 4.0,
+https://creativecommons.org/licenses/by/4.0/. All other sounds are computed while you play.
+
+Live weather, only when you choose it: weather data by Open-Meteo.com, Creative Commons: By Attribution 4.0,
+https://creativecommons.org/licenses/by/4.0/. It is asked for a fixed famous place in each land, never for yours.
+
+The people in the workshops and on the radio in the dyno room are computer voices, made with Dramabox by Resemble AI (built on LTX-2 by Lightricks,
+LTX-2 Community License Agreement) from written descriptions. They are not the voices of real people.

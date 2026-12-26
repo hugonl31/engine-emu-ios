@@ -1,0 +1,58 @@
+{
+  "about": "Numbers are fixed: fo_set 76 and fo_honk use them. price in the career's dollars, sale false: fitted by the maker, never in the shop. fits: car, motorcycle, truck. core/horn.hpp holds the sound, core/check/horn.mjs checks that both agree.",
+  "horns": [
+    { "n": 1, "name": "Twin disc", "note": "What most of Europe drives with. Two notes, straight to the point.", "kind": "disc", "land": "europe", "fits": ["car"], "price": 40, "sale": false, "joke": false },
+    { "n": 2, "name": "Deep twin disc", "note": "The same thing an octave more serious, for the big saloon.", "kind": "disc", "land": "europe", "fits": ["car"], "price": 70, "sale": false, "joke": false },
+    { "n": 3, "name": "Detroit pair", "note": "Two shells, F and A. Every American street since the fifties.", "kind": "shell", "land": "america", "fits": ["car"], "price": 60, "sale": false, "joke": false },
+    { "n": 4, "name": "Flat pair", "note": "Light, tidy, a little nasal.", "kind": "disc", "land": "asia", "fits": ["car"], "price": 35, "sale": false, "joke": false },
+    { "n": 5, "name": "Small single", "note": "One disc under the wing. It does what it can.", "kind": "disc", "land": "europe", "fits": ["car"], "price": 20, "sale": false, "joke": false },
+    { "n": 6, "name": "Motorcycle disc", "note": "One small disc behind the headlamp.", "kind": "disc", "land": "any", "fits": ["motorcycle"], "price": 15, "sale": false, "joke": false },
+    { "n": 7, "name": "Big single", "note": "One large disc under a chrome cover.", "kind": "disc", "land": "america", "fits": ["motorcycle", "car"], "price": 45, "sale": false, "joke": false },
+    { "n": 8, "name": "Italian pair", "note": "Higher and sharper than the neighbours find necessary.", "kind": "disc", "land": "europe", "fits": ["car"], "price": 55, "sale": false, "joke": false },
+    { "n": 9, "name": "Highway air horns", "note": "Two long trumpets on the roof, fed from the brakes.", "kind": "truck", "land": "america", "fits": ["truck"], "price": 420, "sale": false, "joke": false },
+    { "n": 10, "name": "Cab-over air horns", "note": "Two shorter trumpets, brighter, a little impatient.", "kind": "truck", "land": "europe", "fits": ["truck"], "price": 340, "sale": false, "joke": false },
+    { "n": 11, "name": "Electric truck horn", "note": "The low one for town.", "kind": "disc", "land": "any", "fits": ["truck"], "price": 60, "sale": false, "joke": false },
+    { "n": 12, "name": "Bus trumpets", "note": "Three high trumpets, never quite in tune.", "kind": "air", "land": "asia", "fits": ["truck", "car"], "price": 90, "sale": false, "joke": false },
+    { "n": 13, "name": "Undercarriage warning", "note": "Tells the pilot his wheels are still up. The only horn an old fighter has.", "kind": "buzzer", "land": "any", "fits": [], "price": 0, "sale": false, "joke": false },
+    { "n": 14, "name": "Rubber bulb", "note": "Brass, a reed and a rubber ball. Works with a flat battery.", "kind": "bulb", "land": "any", "fits": ["car", "motorcycle", "truck"], "price": 25, "sale": true, "joke": true },
+
+    { "n": 20, "name": "Milano twin trumpets", "note": "Two red trumpets and a small compressor. The sixties called, and called again.", "kind": "air", "land": "europe", "fits": ["car", "motorcycle"], "price": 160, "sale": true, "joke": false },
+    { "n": 21, "name": "Chrome roof trumpets", "note": "Three long ones in chrome. Room for them is your problem.", "kind": "air", "land": "america", "fits": ["car", "truck"], "price": 260, "sale": true, "joke": false },
+    { "n": 22, "name": "Boulevard four", "note": "F, A, C and D, off a fifties luxury car. A chord, not a complaint.", "kind": "shell", "land": "america", "fits": ["car"], "price": 280, "sale": true, "joke": false },
+    { "n": 23, "name": "Grand saloon pair", "note": "Very deep, very calm. Doors open by themselves.", "kind": "shell", "land": "europe", "fits": ["car"], "price": 110, "sale": true, "joke": false },
+    { "n": 24, "name": "Town and road", "note": "The French way: a tap is polite, keep holding and the trumpets come in.", "kind": "air", "land": "europe", "fits": ["car"], "price": 140, "sale": true, "joke": false },
+    { "n": 25, "name": "Motor klaxon", "note": "A motor, a toothed wheel, a diaphragm. Winds up, winds down, clears the lane.", "kind": "klaxon", "land": "america", "fits": ["car", "motorcycle", "truck"], "price": 190, "sale": true, "joke": false },
+    { "n": 26, "name": "Triple chime", "note": "Three railway trumpets and a tank in the boot. The neighbours will look for a crossing.", "kind": "chime", "land": "america", "fits": ["car", "truck"], "price": 690, "sale": true, "joke": false },
+    { "n": 27, "name": "Five-trumpet fanfare", "note": "Plays its own little tune. Once. Then everybody knows you are here.", "kind": "tune", "land": "europe", "fits": ["car", "truck"], "price": 210, "sale": true, "joke": true },
+    { "n": 28, "name": "Monsoon minibus", "note": "Runs up and down as long as you hold it. In the right country it means hello.", "kind": "tune", "land": "asia", "fits": ["car", "motorcycle", "truck"], "price": 130, "sale": true, "joke": true },
+    { "n": 29, "name": "The cow", "note": "Works better on cows than on traffic.", "kind": "cow", "land": "any", "fits": ["car", "motorcycle", "truck"], "price": 75, "sale": true, "joke": true },
+    { "n": 30, "name": "Excuse me", "note": "A tiny polite beep. Best on something enormous.", "kind": "beep", "land": "asia", "fits": ["car", "motorcycle", "truck"], "price": 15, "sale": true, "joke": true },
+    { "n": 31, "name": "Harbour horn", "note": "One note, very low, from a ship that no longer needs it.", "kind": "ship", "land": "any", "fits": ["truck", "car"], "price": 480, "sale": true, "joke": false },
+    { "n": 32, "name": "Compact air horn", "note": "Fist-sized, two notes, much louder than it looks.", "kind": "air", "land": "any", "fits": ["motorcycle", "car"], "price": 65, "sale": true, "joke": false },
+    { "n": 33, "name": "Steam whistle", "note": "Three brass pipes and a lot of air. For people who miss the railway.", "kind": "whistle", "land": "america", "fits": ["car", "truck"], "price": 380, "sale": true, "joke": true }
+  ],
+  "cars": {
+    "0": { "n": 3 }, "1": { "n": 3 }, "2": { "n": 8 }, "3": { "n": 8 }, "4": { "n": 8 },
+    "5": { "n": 0, "text": "No horn. He raises a fist." },
+    "6": { "n": 2 }, "7": { "n": 4 }, "8": { "n": 1 }, "9": { "n": 4 }, "10": { "n": 4 }, "11": { "n": 4 },
+    "12": { "n": 7 }, "13": { "n": 6 },
+    "14": { "n": 0, "text": "No horn on a dirt bike. Shout." },
+    "15": { "n": 9 },
+    "16": { "n": 13, "text": "No horn, only the undercarriage warning." }, "17": { "n": 13, "text": "No horn, only the undercarriage warning." },
+    "18": { "n": 14 }, "19": { "n": 1 }, "20": { "n": 6 }, "21": { "n": 2 }, "22": { "n": 5 },
+    "23": { "n": 0, "text": "No horn. Flash the headlights." },
+    "24": { "n": 3 }, "25": { "n": 4 }, "26": { "n": 2 }, "27": { "n": 20 }, "28": { "n": 24 }, "29": { "n": 8 }, "30": { "n": 5 }, "31": { "n": 1 }, "32": { "n": 2 }, "33": { "n": 2 }, "34": { "n": 4 }, "35": { "n": 4 }, "58": { "n": 24 }, "61": { "n": 5 }
+  },
+  "traffic": {
+    "about": "For whoever honks out there: numbers for fo_honk by country and vehicle; take any, not the same twice in a row.",
+    "europe": { "car": [1, 2, 1, 8], "old": [5, 20], "truck": [10, 10, 11], "motorcycle": [6], "minibus": [1, 11] },
+    "america": { "car": [3, 3, 1, 22], "old": [3, 22, 25], "truck": [9, 9, 10], "motorcycle": [7, 6], "minibus": [3] },
+    "asia": { "car": [4, 4, 1], "old": [5, 4], "truck": [12, 10, 11], "motorcycle": [6], "minibus": [28, 12, 4] }
+  },
+  "names": {
+    "about": "The names web/js/roadhorn.js uses, for its useHorns(names[land]).",
+    "europe": {"car": 1, "car-high": 8, "car-low": 2, "car-double": 1, "small": 5, "small-bright": 4, "old": 5, "old-deep": 7, "truck": 11, "truck-air": 10, "truck-double": 10, "coach": 12, "bike": 6, "bike-high": 5, "minibus": 1, "minibus-tune": 11},
+    "america": {"car": 3, "car-high": 1, "car-low": 22, "car-double": 3, "small": 4, "small-bright": 1, "old": 3, "old-deep": 7, "truck": 9, "truck-air": 9, "truck-double": 10, "coach": 12, "bike": 7, "bike-high": 6, "minibus": 3, "minibus-tune": 3},
+    "asia": {"car": 4, "car-high": 1, "car-low": 2, "car-double": 4, "small": 4, "small-bright": 5, "old": 5, "old-deep": 7, "truck": 11, "truck-air": 10, "truck-double": 12, "coach": 12, "bike": 6, "bike-high": 5, "minibus": 4, "minibus-tune": 28}
+  }
+}

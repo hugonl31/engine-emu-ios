@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Engine EMU</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0C0E10">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Engine EMU">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/bc-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/bc-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-view="strip" class="off">
+<header id="bar">
+  <b>Engine EMU</b>
+  <nav aria-label="Views"><button data-go="garage">Garage</button><button data-go="drive">Dyno</button><button data-go="road">Drive</button><button data-go="strip">Race</button><button data-go="career">Career</button></nav>
+  <div id="stat"><span id="load"></span><button id="lvl" title="Realism"></button><button id="mic" title="Where you listen from"><svg viewBox="0 0 12 18" width="10" height="15" aria-hidden="true"><path d="M6 1a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0v-5A2.5 2.5 0 0 0 6 1ZM1 8a5 5 0 0 0 10 0M6 13v4M3 17h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span></span></button><button id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 5h8M15 5h2M3 10h2M9 10h8M3 15h7M14 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13" cy="5" r="2"/><circle cx="7" cy="10" r="2"/><circle cx="12" cy="15" r="2"/></g></svg></button></div>
+</header>
+<div id="clock" aria-hidden="true"><b></b><span></span></div>
+<main id="deck">
+  <section id="car"><button id="prev" aria-label="Previous engine">‹</button><button id="name"><b></b><span></span></button><button id="next" aria-label="Next engine">›</button><button id="ear" aria-label="Listen from inside or outside"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5h14M4 12.5l2.2-5.2A2 2 0 0 1 8 6h4a2 2 0 0 1 1.8 1.3l2.2 5.2v3H4z"/></svg><span></span></button><button id="more" aria-label="Sound and settings"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h8M15 5h2M3 10h2M9 10h8M3 15h7M14 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13" cy="5" r="2"/><circle cx="7" cy="10" r="2"/><circle cx="12" cy="15" r="2"/></g></svg></button></section>
+  <canvas id="strip" role="img" aria-label="Drag strip with your lane and the rival's lane"></canvas>
+  <canvas id="road" role="img" aria-label="The road, the landscape and your car"></canvas>
+  <button id="land" aria-label="Drive in another land" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c5 5 5 10 0 15M10 2.5c-5 5-5 10 0 15"/></svg><b></b></button>
+  <canvas id="tach" role="img" aria-label="Rev counter, gear and speed"></canvas>
+  <div id="tabs" role="tablist"><button data-tab="stage">Car</button><button data-tab="curve">Power</button><button data-tab="traces">Traces</button><button data-tab="chan">Telemetry</button><button data-tab="cyl">Cylinder</button></div>
+  <canvas id="stage" class="pane" role="img" aria-label="Your car on the dyno"></canvas>
+  <canvas id="mini" role="img" aria-label="Main telemetry"></canvas>
+  <canvas id="chan" class="pane" role="img" aria-label="Telemetry channels"></canvas>
+  <div id="side"><canvas id="traces" class="pane" role="img" aria-label="Traces of the last seconds"></canvas><canvas id="cyl" class="pane" role="img" aria-label="Cylinder pressure"></canvas><canvas id="curve" class="pane" role="img" aria-label="Power and torque curve"></canvas></div>
+  <div id="mid"><p id="prompt" aria-live="polite"></p>
+    <div id="acts"><button id="box"></button><button id="tc" title="Traction control">TC</button><button id="abs" title="Anti-lock brakes">ABS</button><button id="lights" title="Lights on or off" aria-pressed="false">Lights</button><button id="demo">Auto run</button><button id="burn">Burnout</button><button id="fill">Refuel</button><button id="race" title="Distance, rival and fuel"></button><button id="again">Restage</button><button id="fix">Rebuild</button></div></div>
+  <div id="left"><button id="slotA" class="slot"></button><button id="hand" class="slot"></button><button id="up" class="paddle"><i>+</i><span>Shift up</span></button><div id="brake" class="pedal" role="slider" aria-label="Brake" aria-valuemin="0" aria-valuemax="100"><u></u><s style="bottom:82%"></s><span>Brake</span></div></div>
+  <div id="right"><div id="keys"><button id="key" class="slot"></button><button id="horn" class="slot" aria-label="Horn"><svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v4h4l8 5V3L7 8ZM18.5 6.5c1.4 2 1.4 5 0 7M21 4c2.4 3.4 2.4 8.6 0 12"/></svg></button><button id="lamp" class="slot" aria-label="Flash the main beam"><svg viewBox="0 0 26 20" width="25" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3c6 0 9 3 9 7s-3 7-9 7c-1.6-4.6-1.6-9.4 0-14ZM9 4 2 6M8 8.2l-6 1.6M8 12.2l-6 1.6M9 16l-7 2"/></svg></button></div><button id="slotB" class="slot"></button><div id="gas" class="pedal" role="slider" aria-label="Gas" aria-valuemin="0" aria-valuemax="100"><u></u><span>Gas</span></div></div>
+  <section id="slip" hidden></section>
+</main>
+<section id="garage" hidden></section>
+<section id="career" hidden></section>
+<section id="sheet" hidden></section><div id="place" role="status"></div>
+<div id="start"><div><h1>Engine EMU</h1><p>42 engines, simulated live. Engines, tyres, wind and weather are computed while you drive; voices, animals and places are recordings.</p>
+<nav id="ways" aria-label="What do you want to do"><button data-way="garage" class="last" disabled><b>Garage</b><span>Look around, pick a car and its paint</span></button><button data-way="drive" disabled><b>Dyno</b><span>Start the engine, hear it, see what it gives</span></button><button data-way="road" disabled><b>Drive</b><span>Hills, fuel and an open road. No finish</span></button><button data-way="strip" disabled><b>Race</b><span>The quarter mile. Every car, no budget</span></button><button data-way="career" disabled><b>Career</b><span>Little money, an old car, a season ahead</span></button></nav><div id="who"><button id="driver" data-open="driver"><span>Driver</span><b></b></button><div class="pick" id="depth"><button data-ui="0">Simple</button><button data-ui="1">Pro</button></div></div><p class="fine">Turn the ringer on and the volume up. Headphones are best.<br><a href="licences.txt">Credits and licences</a> · <a href="station/licences.txt">Music</a> &nbsp;·&nbsp; <a href="v1/">First version, 24 December</a></p></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

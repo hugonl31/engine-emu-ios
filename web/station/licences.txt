@@ -1,0 +1,1566 @@
+The filling station and the life beside the road: where the sounds and the music come from
+
+Music
+
+Every piece by others was changed by us: cut to about two minutes, one channel, made equally loud, short fades, and played through a computed loudspeaker. Pieces under CC BY-SA are passed on, cut as they are, under the same licence.
+Each licence was read on the page named with the piece, on 25 or 26 December 2026.
+
+The first land (German)
+
+"Muss i denn" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Das Wandern ist des Müllers Lust" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Ein Jäger aus Kurpfalz" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Hopsa, Schwabenliesel" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Horch, was kommt von draußen rein" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Rosenstock, Holderblüh" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Am Brunnen vor dem Tore" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Du, du liegst mir im Herzen" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Die Vogelhochzeit" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Ännchen von Tharau" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Kein schöner Land" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Freut euch des Lebens" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Vetter Michel" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Als die Schneider Jahrestag hatten" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Meanwhile in Bavaria" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+The Alps
+
+"Wo i geh und steh" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Am Sunntag is Kirta" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Der Tiroler Schütz" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Echo über dem See" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_folk.py
+
+"Für Stumpä Sebäli-Fän" by Mosibuebä. Written by Alois Lüönd
+Licensed under CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/), cut
+https://commons.wikimedia.org/wiki/File:Für_Stumpä_Sebäli-Fän.ogg
+
+"Kilchbergsieger Eugen Hasler" by Mosibuebä. Written by Paul Lüönd
+Licensed under CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/), cut
+https://commons.wikimedia.org/wiki/File:Kilchbergsieger_Eugen_Hasler.ogg
+
+"Einzug der Greifler in Bulle" by Mosibuebä. Written by Paul Lüönd
+Licensed under CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/), cut
+https://commons.wikimedia.org/wiki/File:Einzug_der_Greifler_in_Bulle.ogg
+
+"Hannerl Polka" by Blaskapelle Franz Stremnitzer. Written by Hans Kummerer
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://commons.wikimedia.org/wiki/File:Hannerl_Polka.ogg
+
+"Irish Mosi" by Mosibuebä. Written by Alois Lüönd
+Licensed under CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/), cut
+https://commons.wikimedia.org/wiki/File:Irish_Mosi.ogg
+
+"Wann i morgens früh aufsteh" by Agnes Palmisano Trio. Tyrolean folk song after Beethoven; recorded by DrTrumpet
+Licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cut
+https://commons.wikimedia.org/wiki/File:Agnes_Palmisano_Trio_–_Wann_i_morgens_früh_aufsteh_(Tiroler_Volkslied_nach_Beethoven)_Live_2025.ogg
+
+"Lungauer Ländler" by Salzburger Alpinia Bauernkapelle R. Lechler
+Public domain, cut. Recorded about 1908, free in the USA (published before 1926) and in the EU (older than 70 years)
+https://archive.org/details/jumbo-lungauer-landler
+
+"Draunthaler Schuhplattler" by Salzburger Alpinia Bauernkapelle R. Lechler
+Public domain, cut. Recorded about 1908, free in the USA (published before 1926) and in the EU (older than 70 years)
+https://archive.org/details/jumbo-alpinia-lechler
+
+"Hackbrett-Ländler" by Laudacher Bauernkapelle
+Public domain, cut. Recorded about 1912, free in the USA (published before 1926) and in the EU (older than 70 years)
+https://archive.org/details/d-8007-laudacher-bk-hackbrett-landler
+
+Nevada
+
+"Cryin In My Beer" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Bama Country" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"River Valley Breakdown" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Hillbilly Bed" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Tennessee Hayride" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Hillbilly Swing" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Still Pickin" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Fireflies and Stardust" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"The Couch" by Wild Blue Country, United States Air Force Academy Band. Written by Jerome Oddo; from "Free Man, 2011"
+Public domain, cut. Work of the government of the United States
+https://commons.wikimedia.org/wiki/File:The_Couch_-_Wild_Blue_Country_-_United_States_Air_Force_Academy_Band.mp3
+
+"That's Just Me (Crazy Over You)" by Silver Wings, United States Air Force Band. Written by Travis James Humphrey; from "Freedom!, 2000"
+Public domain, cut. Work of the government of the United States
+https://commons.wikimedia.org/wiki/File:That's_Just_Me_(Crazy_Over_You)_-_Silver_Wings_-_United_States_Air_Force_Band.mp3
+
+"Swing Low" by Wild Blue Country, United States Air Force Academy Band. Written by tradition, arranged by Jerome Oddo; from "Country Meets Western, 2005"
+Public domain, cut. Work of the government of the United States
+https://commons.wikimedia.org/wiki/File:Swing_Low_-_Wild_Blue_Country_-_United_States_Air_Force_Academy_Band.mp3
+
+"Goodbye Carolina Rose" by Saint Anyway
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-176008
+
+"Tied To Your Tracks" by Saint Anyway
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-176009
+
+"Trouble And Worry" by Saint Anyway
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-176008
+
+"How To Prove You Love Someone" by Saint Anyway
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-176009
+
+"Muchacha bonita" by Triunfo Norteño
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-123535
+
+"Como le haré" by Triunfo Norteño
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-123535
+
+"Besitos" by Triunfo Norteño
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-123535
+
+"Vueltas y vueltas" by Triunfo Norteño
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-123535
+
+"La Cucaracha" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_border.py
+
+"Polca del camino" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_border.py
+
+Florida
+
+"Causeway" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music.py
+
+"Cuban Sandwich" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Zazie" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Arroz Con Pollo" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"No Frills Salsa" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Newer Wave" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Nowhere Land" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Electro Cabello" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Island Meet and Greet" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Tiki Bar Mixer" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Chee Zee Beach" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+The tropics
+
+"Fair at the River" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_asia.py
+
+"Long Drums on the Village Road" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_piphat.py
+
+"Beside the Ring" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_piphat.py
+
+"Stone Faces" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_piphat.py
+
+"Raga Kiravani" by L. Ramakrishnan
+Public domain, cut
+https://archive.org/details/LR_kIravANI
+
+"Alaipayude" by veenasrinivas. Tune by Oothukkadu Venkata Kavi (18th century); concert in Hyderabad, 2006
+Public domain, cut
+https://archive.org/details/veenasrinivas_alaipayude
+
+"Jalandhar" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Dhaka" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Varnam in Vasantha" by Music@NCBS, Bangalore. Old South Indian concert piece
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/jamendo-150288
+
+"Manavyalakinchara" by Music@NCBS, Bangalore. Tune by Tyagaraja (1767–1847)
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/jamendo-150288
+
+"Deva Deva" by Music@NCBS, Bangalore. Tune by Swathi Thirunal (1813–1846)
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/jamendo-150288
+
+"Trip to India" by Nerevarin
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-392125
+
+Africa
+
+"Zubo Thank-you Song" by Kariyangwe Women’s Forum. Recorded by radio continental drift
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/aporee_34464_39624
+
+"We are Women" by Sikalenge Women’s Forum. Recorded by radio continental drift
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/aporee_34470_39630
+
+"Toxoba Mama" by Cota Youth Choir, Windhoek. Recorded by radio continental drift
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/aporee_34345_39484
+
+"We are so Happy to See You" by Thandanani Women’s Ensemble. Recorded by radio continental drift
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/aporee_21513_25023
+
+"Mwabonwa, Welcome" by Mweezya and Mweeka Women’s Clubs. Recorded by radio continental drift
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/aporee_34450_39604
+
+"Mandingue" by a djembe group at a village feast. Recorded by Vincent Duseigne
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/aporee_32442_37300
+
+"Song of the Manjolo Women" by Manjolo Women’s Forum. Recorded by radio continental drift
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/aporee_34461_39620
+
+"Evening in Keta" by children of Keta, Ghana
+Public domain, cut
+https://archive.org/details/aporee_50326_57406
+
+"Kojupere" by Youssouf Karembe
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/jamendo-120585
+
+"Egupo" by Youssouf Karembe
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/jamendo-120585
+
+"Les enfants au clair de lune" by Youssouf Karembe
+Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cut
+https://archive.org/details/jamendo-120585
+
+"Allada" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Zanzibar" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Kumasi Groove" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Tafi Maradi" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Balani in Bamako" by musicians at a street feast. Recorded by Jean-François Cavro
+Public domain, cut
+https://archive.org/details/aporee_61659_70913
+
+The Moon
+
+"Somebody Loves Me" by Marion Harris
+Public domain, cut. Record of 1924; song by George Gershwin (died 1937), Ballard MacDonald (died 1935) and B. G. DeSylva (died 1950)
+https://archive.org/details/MarionHarris78rpmCollection
+
+"Look for the Silver Lining" by Marion Harris
+Public domain, cut. Record of 1921; song by Jerome Kern (died 1945) and B. G. DeSylva (died 1950)
+https://archive.org/details/MarionHarris78rpmCollection
+
+"Carolina in the Morning" by Marion Harris
+Public domain, cut. Record of 1922; song by Walter Donaldson (died 1947) and Gus Kahn (died 1941)
+https://archive.org/details/MarionHarris78rpmCollection
+
+"Ain't We Got Fun" by Billy Jones
+Public domain, cut. Record of 1921; song by Richard A. Whiting (died 1938), Raymond B. Egan (died 1952) and Gus Kahn (died 1941)
+https://archive.org/details/78_aint-we-got-fun_billy-jones-kahn-egan-whiting_gbia0332266a
+
+"Ukulele Lady" by Paul Whiteman and his Orchestra
+Public domain, cut. Record of 1925; song by Richard A. Whiting (died 1938) and Gus Kahn (died 1941)
+https://archive.org/details/paul-whiteman-ukulele-lady
+
+"My Sweetie Turned Me Down" by the Ponce Sisters
+Public domain, cut. Record of 1925; song by Walter Donaldson (died 1947) and Gus Kahn (died 1941)
+https://archive.org/details/edison-51646_01_10633
+
+"Watchin' the Moon Rise" by the Peerless Quartet
+Public domain, cut. Record of 1924; song by Richard A. Whiting (died 1938), Raymond B. Egan (died 1952) and Gus Kahn (died 1941)
+https://archive.org/details/loc-jukebox-68931-watchin-the-moon-rise
+
+"Moonlight and Roses" by Frederick Bishop
+Public domain, cut. Record of 1925; song by Edwin Lemare (died 1934), Ben Black (died 1950) and Neil Moret (died 1943)
+https://archive.org/details/78_moonlight-and-roses_frederick-bishop-ben-black-neil-moret_gbia3007299a
+
+"Who'll Be the Next One (To Cry over You)" by Vaughn De Leath
+Public domain, cut. Record of 1921; song by Johnny S. Black (died 1936)
+https://archive.org/details/78_wholl-be-the-next-one-to-cry-over-you_vaughn-de-leath-rega-orchestra-johny-s-bl_gbia0396030b
+
+"My Best Girl" by Cliff Edwards
+Public domain, cut. Record of 1924; song by Walter Donaldson (died 1947)
+https://archive.org/details/78_my-best-girl_cliff-edwards-ukelele-ike-donaldson_gbia0277057b
+
+"Golden Dream Girl" by Lee Morse
+Public domain, cut. Record of 1924; song by Lee Morse herself (died 1954)
+https://archive.org/details/78_golden-dream-girl_miss-lee-morse-morse_gbia0359058b
+
+"Yes Sir! That's My Baby" by William Clark
+Public domain, cut. Record of 1925; song by Walter Donaldson (died 1947) and Gus Kahn (died 1941)
+https://archive.org/details/78_yes-sir-thats-my-baby_william-clark-kahn-donaldson_gbia0011450a
+
+"The Midnight Waltz" by Selvin's Orchestra
+Public domain, cut. Record of 1925; song by Walter Donaldson (died 1947) and Gus Kahn (died 1941)
+https://archive.org/details/loc-jukebox-675580-the-midnight-waltz
+
+"The Grass Is Always Greener" by Fletcher Henderson and his Orchestra
+Public domain, cut. Record of 1924; song by Richard A. Whiting (died 1938) and Raymond B. Egan (died 1952)
+https://archive.org/details/78_the-grass-is-always-greener-el-cesped-es-siempre-mas-verde_fletcher-henderson-and_gbia0108185b
+
+"In Your Arms" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Rollin at 5" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"George Street Shuffle" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Earthlight Serenade" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_moon.py
+
+"Crater Jump" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_moon.py
+
+"Tranquil Cafeteria" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music.py
+
+Japan
+
+"Under the Cherry Trees" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Stepping Stones" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Snow over Tsugaru" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Mist at the Pass" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Pull the Cart" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Round and Round the Tower" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Bay Bridge, 23:00" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Green Line, All Stops" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Harbour in the North" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Always Open" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+"Second Floor, Coffee" by Engine EMU
+Written or arranged and played by Engine EMU
+core/station/music_japan.py
+
+The radio in the dyno room
+
+"Lookaround" by Schermann
+Licensed under CC BY 2.0 de (https://creativecommons.org/licenses/by/2.0/de/), cut
+https://archive.org/details/jamendo-137710
+
+"Nothin' But My Lovin'" by Schermann
+Licensed under CC BY 2.0 de (https://creativecommons.org/licenses/by/2.0/de/), cut
+https://archive.org/details/jamendo-137710
+
+"Love Is Gone" by Schermann
+Licensed under CC BY 2.0 de (https://creativecommons.org/licenses/by/2.0/de/), cut
+https://archive.org/details/jamendo-137710
+
+"Rock and Roll" by Golden Lamb
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-110950
+
+"Your Eyes" by Golden Lamb
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-110950
+
+"My V8-Friend" by Geezers Go!
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/GeezersGo-TheSecondRound
+
+"The Second Round" by Geezers Go!
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/GeezersGo-TheSecondRound
+
+"'Till We're Through" by The Busks
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-144668
+
+"Quel est le cap" by code barre
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-177147
+
+"La máquina" by Mugak
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-171217
+
+"Bustin Loose" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Skinny Leonard" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Heading West" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Real Bad Girl" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Hard Sell Hotel" by Shane Ivers
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://www.silvermansound.com/free-music/hard-sell-hotel
+
+"Apple for the Preacher" by Shane Ivers
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://www.silvermansound.com/free-music/apple-for-the-preacher
+
+"Mud Fight" by TeknoAXE
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://teknoaxe.com/Link_Code_3.php?q=1946
+
+"Backwater Route 66" by TeknoAXE
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://teknoaxe.com/Link_Code_3.php?q=1061
+
+"Stickybee" by Josh Woodward
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://www.joshwoodward.com/song/Stickybee
+
+"Cool Rock" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Slow Burn" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Whiskey on the Mississippi" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Guts and Bourbon" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Big Blues" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Ophelieas Blues" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Dirt Road Traveler" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Constant Thinking" by Schermann
+Licensed under CC BY 2.0 de (https://creativecommons.org/licenses/by/2.0/de/), cut
+https://archive.org/details/jamendo-137710
+
+"The Fate" by YUKON
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-153317
+
+"Pow-Wow Hard Boogie" by YUKON
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-153317
+
+"Hey Kansas City" by El hombre tranquilo
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-148702
+
+"Surf Shimmy" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Malt Shop Bop" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Wave Rider" by Shane Ivers
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://www.silvermansound.com/free-music/wave-rider
+
+"Yeah Yeah" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Blues Hammer" by El Patapsco
+Licensed under CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/), cut
+https://archive.org/details/ElPatapscoYamanoteLine
+
+"Gerry from Pikesville" by El Patapsco
+Licensed under CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/), cut
+https://archive.org/details/ElPatapscoYamanoteLine
+
+"The Rattler" by El Patapsco
+Licensed under CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/), cut
+https://archive.org/details/ElPatapscoYamanoteLine
+
+"Bulletproof Bully" by El Patapsco
+Licensed under CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/), cut
+https://archive.org/details/ElPatapscoYamanoteLine
+
+"Bad Luck Blues" by Markus Schmitt
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/TheVintageChroniclesEP
+
+"Cruisin'" by VITNE
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-147053
+
+"To the Sky" by VITNE
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-147053
+
+"Go Bananas" by Monkey Business
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-151965
+
+"Just Leave Me Alone" by Monkey Business
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-151965
+
+"Another Round" by Monkey Business
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-151965
+
+"Call Me by My Number" by Josh Woodward
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://www.joshwoodward.com/song/CallMeByMyNumber
+
+"Gears in Motion" by TeknoAXE
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://teknoaxe.com/Link_Code_3.php?q=1788
+
+"Cheap Hair Metal" by TeknoAXE
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://teknoaxe.com/Link_Code_3.php?q=23
+
+"Later Alligator" by Shane Ivers
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://www.silvermansound.com/free-music/later-alligator
+
+"Dance the Night Away" by Silver Wings, United States Air Force Band. Written by Travis James Humphrey; from "Freedom!, 2000"
+Public domain, cut. Work of the government of the United States
+https://commons.wikimedia.org/wiki/File:Dance_the_Night_Away_-_Silver_Wings_-_United_States_Air_Force_Band.mp3
+
+"Old Lightning" by Markus Schmitt
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/TheVintageChroniclesEP
+
+"My Kind of Beautiful" by and other things
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/MyKindOfBeautiful
+
+"Daydreaming of the South" by Bryan Mathys
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-142876
+
+"Upbeat Forever" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Easy Jam" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"Funky Chunk" by Kevin MacLeod
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://incompetech.com/music/royalty-free/music.html
+
+"90 Seconds of Funk" by Jason Shaw
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://audionautix.com/
+
+"Súbela" by Limbo deluxe
+Licensed under CC BY 2.0 fr (https://creativecommons.org/licenses/by/2.0/fr/), cut
+https://archive.org/details/jamendo-115079
+
+"Gerbilicious" by The Crypts!
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut
+https://archive.org/details/NoLifeAfterCrypts_201504
+
+"Law Abiding Citizen" by Avenger Kills
+Licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), cut
+https://archive.org/details/jamendo-196398
+
+What is said between the songs: the station and the shops do not exist. The voices are computer voices, made with Dramabox by Resemble AI (built on LTX-2 by Lightricks, LTX-2 Community License Agreement) from written descriptions;
+they are not the voices of real people. The music under them: the beginnings of "Bustin Loose", "Big Blues", "Hard Sell Hotel" and parts of "Malt Shop Bop", named above, shortened and turned down.
+
+The band in our own pieces plays with the sound font MuseScore_General, which asks for this notice:
+
+# MuseScore_General.sf2
+---
+
+Current version: 0.2  13th May 2020
+
+This is a scaled-down version of **MuseScore_General-HQ.sf2** that replaces some of the larger instruments to save memory and CPU on older PCs. This SoundFont is currently a work-in-progress. Detailed information on presets and sample sources used can be found in "MuseScore_General_Sample_Sources.csv". All instruments without attribution are still using samples from FluidR3Mono.
+
+FluidR3 (original version) by Frank Wen Copyright (c) 2000-02
+
+Mono conversion (FluidR3Mono) by Michael Cowgill Copyright (c) 2014-17
+
+Adaptation for MuseScore_General.sf2 by S. Christian Collins Copyright (c) 2018-19
+
+Temple Blocks instrument provided by Ethan Winer Copyright (c) 2002
+
+Drumline Cymbals provided by Michael Schorsch Copyright (c) 2016
+
+MuseScore_General.sf2 is shared under the MIT license as described in COPYING, as was FluidR3Mono and FluidR3 before it.
+
+The COPYING and README files from the original FluidR3GM file are now displayed here for reference.
+
+The acknowledgements and copyright notices above must be included in any derivative work.
+
+
+README
+---
+
+Fluid (R3) SoundFont
+
+Copyright (c) 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
+
+I hereby release Fluid under the MIT license, as described in COPYING.
+
+
+Thanks to Toby Smithe for helping to get Fluid included in Ubuntu.
+
+This package, of course, is the original Release 3 of Fluid.  
+
+
+Fluid was constructed in part from samples found in the public domain that I
+edited/cleaned/remixed/programmed and largely from recordings of my own and
+in conjunction with the people below who helped along the way:
+
+Suren M. Seron
+Scott Hanan
+Steve Aupperle
+Chris Gillman
+Alex Taubr
+Chris Prola
+Andrew Klenk
+Winfried Hubbe 
+Dylan
+Tim
+Gort
+Uros Katic 
+Ethan Winer (http://www.ethanwiner.com) 
+
+
+It's obviously been a few years since the project, but its nice to see that
+people are still enjoying my work and getting good use out of it.  As always,
+I'd like to hear some work done with Fluid so email me, or just email me to
+say hello and tell me what is going on in the computer musician world.
+Who knows, maybe I'll kick start this project again? ;)
+
+
+COPYING
+---
+
+Mono version:  Copyright (c) 2014-16 Michael Cowgill 
+Copyright (c) 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+
+Sounds
+
+All cut, cleaned of background noise and made equally loud. CC BY: https://creativecommons.org/licenses/by/3.0/ and /4.0/. CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Freesound recordings: https://freesound.org/s/<number>/, in part by way of the collection FSD50K. radio aporee: the authors chose "public domain" when they published there. Read on 25 December 2026.
+
+flap: Freesound 379038, by 13FPanska_Stewart_Gerron, CC0 1.0
+lift: Freesound 379046, by 13FPanska_Stewart_Gerron, CC0 1.0
+insert: Freesound 379043, "Zasunuti tankovaci hadice do auta.wav" by 13FPanska_Stewart_Gerron, CC0 1.0
+out: Freesound 379045, "Vysunuti tankovaci hadice z auta.wav" by 13FPanska_Stewart_Gerron, CC0 1.0
+hang: Freesound 379048, by 13FPanska_Stewart_Gerron, CC0 1.0
+cap: Freesound 379047, "Zavreni maleho poklopu po natankovani.wav" by 13FPanska_Stewart_Gerron, CC0 1.0
+pumpon: radio aporee, "Huldange, gas station" by Frank Schulte, public domain, archive.org/details/aporee_14418_16785
+pump: radio aporee, "Huldange, gas station" by Frank Schulte, public domain, archive.org/details/aporee_14418_16785
+pumpoff: radio aporee, "Huldange, gas station" by Frank Schulte, public domain, archive.org/details/aporee_14418_16785
+beeps: Freesound 379044, by 13FPanska_Stewart_Gerron, CC0 1.0
+hose: Freesound 434627, "ding.wav" by Dr. Macak, CC0 1.0, slowed and doubled
+gallon: Freesound 434627, "ding.wav" by Dr. Macak, CC0 1.0, slowed
+blip: computed
+arrive: Freesound 429405, "Car Arriving Idling And Pulling Away" by leonelmail, CC0 1.0
+leave: Freesound 429405, "Car Arriving Idling And Pulling Away" by leonelmail, CC0 1.0
+crank: Freesound 425158, "Car engine start up running and turning off.wav" by partykus2, CC0 1.0
+dooropen: Freesound 387983, "Car Door Open and Close 01.wav" by DCPoke, CC0 1.0
+doorshut: Freesound 387983, "Car Door Open and Close 01.wav" by DCPoke, CC0 1.0
+doorshut2: Freesound 411526, "Car door open and close.wav" by happy_boozer, CC0 1.0
+shop: Freesound 192761, "Ryuuzan_shop_door_bell00.wav" by ryuuzan, CC0 1.0
+cow1: Freesound 233145, "Cow - Moo (distant) - 96kHz.wav" by JarredGibb, CC0 1.0
+cow2: Freesound 233145, "Cow - Moo (distant) - 96kHz.wav" by JarredGibb, CC0 1.0
+cow3: Freesound 177253, "Cow moos" by josephsardin, CC0 1.0
+cow4: Freesound 177253, "Cow moos" by josephsardin, CC0 1.0
+sheep: Freesound 362283, "Sheep bleating" by zaem, CC0 1.0
+sheep2: Freesound 362283, "Sheep bleating" by zaem, CC0 1.0
+horse: Freesound 419231, "Horse Whinny, Close, A.wav" by InspectorJ, CC BY 3.0
+goose: Freesound 405500, "goose_1.wav" by penetrermind, CC0 1.0
+helicopter: Freesound 420442, "HeloFlyby.aif" by CussinSailor, CC0 1.0
+jet: Freesound 431473, "F35 Jet Low-Flyby.mp3" by johnnythesalesman, CC BY 3.0
+herd: radio aporee, "Cows with bells passing" by Bojan Marusic, public domain, archive.org/details/aporee_57133_65381
+birds: Freesound 427085, "Forest Birds singing" by Maxyspb, CC0 1.0
+rain: radio aporee, "Rain and thunder in Thailand" by Felix Blume, public domain, archive.org/details/aporee_41798_47650
+roof: computed
+thunder1: Freesound 394070, "thunder2.aif" by sophoclesarvanitis, CC0 1.0
+thunder2: Freesound 240791, "thunder 3" by greenvwbeetle, CC0 1.0
+thunder3: Freesound 432163, "June Thunder 180601_1418 (2).wav" by toiletrolltube, CC0 1.0
+thunder4: radio aporee, "Rain and thunder in Thailand" by Felix Blume, public domain, archive.org/details/aporee_41798_47650
+
+
+Life at the filling station
+
+Parts of these recordings, cleaned of background noise and made equally loud. Read on 25 December 2026. Freesound, in part by way of the collection FSD50K, and the places named.
+
+accordion1: "R17-06-Accordion Tunes.wav" by craigsmith, CC0 1.0, https://freesound.org/people/craigsmith/sounds/486246/
+airhose1: "DEFLATING TYRE" by SamuelGremaud, CC0 1.0, https://freesound.org/people/SamuelGremaud/sounds/457443/
+airhose2: "Portable Compressor.wav" by Benboncan, CC BY 4.0, https://freesound.org/people/Benboncan/sounds/64099/
+airhose3: "Air (or steam) pressure release" by brunoboselli, CC0 1.0, https://freesound.org/people/brunoboselli/sounds/457294/
+alarmbell1: "Bell better mic off axis2.wav" by jameswrowles, CC0 1.0, https://freesound.org/people/jameswrowles/sounds/323238/
+alarmbell2: "firealarm.wav" by consto, CC BY 3.0, https://freesound.org/people/consto/sounds/393524/
+argue1, argue2: "Argument.wav" by Ambientsoundapp, CC0 1.0, https://freesound.org/people/Ambientsoundapp/sounds/537989/
+babycry1: "Asher.aif" by Snapalicious32, CC0 1.0, https://freesound.org/people/Snapalicious32/sounds/143919/
+babycry2: "Baby Cry.wav" by Adam_N, CC0 1.0, https://freesound.org/people/Adam_N/sounds/346663/
+babycry3: "bebe_29_Iz.aif" by stevelalonde, CC BY 3.0, https://freesound.org/people/stevelalonde/sounds/80479/
+babycry4: "01 baby crying winding down.wav" by PickleJones, CC0 1.0, https://freesound.org/people/PickleJones/sounds/151081/
+ball1: "basketball" by vhschool2019, CC0 1.0, https://freesound.org/people/vhschool2019/sounds/461118/
+ball2: "Basketball Bouncing Sound Effect - Basketball Bounce Sound FX - Nova Sound - FreeNovaSound.com.wav" by NovaSoundTechnology, CC BY 4.0, https://freesound.org/people/NovaSoundTechnology/sounds/608798/
+ball3: "Basketball.wav" by ecfike, CC0 1.0, https://freesound.org/people/ecfike/sounds/128696/
+balloonpop1: "Balloon-Burst-02-edit.wav" by Gniffelbaf, CC0 1.0, https://freesound.org/people/Gniffelbaf/sounds/82110/
+balloonpop2: "Balloon-Burst-01.wav" by Gniffelbaf, CC0 1.0, https://freesound.org/people/Gniffelbaf/sounds/82109/
+balloonpop3: "Balloon Pop" by qubodup, CC BY 3.0, https://freesound.org/people/qubodup/sounds/222373/
+balloonpop4: "Balloon_Pop.wav" by LamaMakesMusic, CC0 1.0, https://freesound.org/people/LamaMakesMusic/sounds/403570/
+bambooflute1: "Dizi Flute 03.wav" by CarlosCarty, CC BY 4.0, https://freesound.org/people/CarlosCarty/sounds/427849/
+bikebell1: "bell_010 metallic.wav" by HBSA, CC BY 3.0, https://freesound.org/people/HBSA/sounds/158507/
+bikebell2: "Bike bell" by dersuperanton, CC BY 3.0, https://freesound.org/people/dersuperanton/sounds/434818/
+bikebell3: "Japan_Matsudo_Bicycle_Bell_2.wav" by RutgerMuller, CC0 1.0, https://freesound.org/people/RutgerMuller/sounds/364806/
+bikebell4: "bicycle-bell_03.wav" by newagesoup, CC0 1.0, https://freesound.org/people/newagesoup/sounds/383594/
+bonnet1: "Car_hood-Slam-hollow-metallic.aif" by nmscher, CC0 1.0, https://freesound.org/people/nmscher/sounds/86236/
+bonnet2, bonnet3: "BMW 420D Gran Coupe foley exterior hood open close mono 8040.wav" by Soundholder, CC BY 3.0, https://freesound.org/people/Soundholder/sounds/425500/
+boot1: "open & close trunk of car.wav" by jrssandoval, CC0 1.0, https://freesound.org/people/jrssandoval/sounds/67148/
+boot2: "Shutting car hatchback (2003 Forester)" by jedspear, CC0 1.0, https://freesound.org/people/jedspear/sounds/322923/
+boot3: "Renault Master F3500 dCi135 Foley Trunk Door Close Mono.wav" by Soundholder, CC BY 3.0, https://freesound.org/people/Soundholder/sounds/425847/
+boot4: "auto trunk insert key lock unlock open close recorded from inside.wav" by kyles, CC0 1.0, https://freesound.org/people/kyles/sounds/452551/
+bottleclink1: "Empty Beer Bottles Clinking, Clanking.wav" by Fugeni, CC0 1.0, https://freesound.org/people/Fugeni/sounds/416288/
+bottleclink2: "Glass bottles in the box.WAV" by 13GPanska_Gorbusinova_Anna, CC0 1.0, https://freesound.org/people/13GPanska_Gorbusinova_Anna/sounds/377987/
+bottleclink3: "flasks.mp3" by j1987, CC0 1.0, https://freesound.org/people/j1987/sounds/94987/
+bottleclink4: "Chink_03.wav" by Adam_N, CC0 1.0, https://freesound.org/people/Adam_N/sounds/346697/
+bottledrop1: "Glass Smash, Bottle, C.wav" by InspectorJ, CC BY 3.0, https://freesound.org/people/InspectorJ/sounds/344266/
+bottledrop2: "Glass Smash, Bottle, E.wav" by InspectorJ, CC BY 3.0, https://freesound.org/people/InspectorJ/sounds/344272/
+bray1: "A donkey is braying in his enclosure, in south of France." by felix.blume, CC0 1.0, https://freesound.org/people/felix.blume/sounds/157763/
+bray2: "braying donkey - âne brayant" by beskhu, CC BY 4.0, https://freesound.org/people/beskhu/sounds/186704/
+bray3: "Donkeys braying at the market of Assem Souk" by felix.blume, CC0 1.0, https://freesound.org/people/felix.blume/sounds/246406/
+burp1: "burp.aiff" by kyles, CC0 1.0, https://freesound.org/people/kyles/sounds/51803/
+burp2: "Coke_Burp_03.wav" by RSilveira_88, CC BY 3.0, https://freesound.org/people/RSilveira_88/sounds/216225/
+burp3: "strangebelch2.wav" by plingativator, CC BY 3.0, https://freesound.org/people/plingativator/sounds/101169/
+canopen1: "Opening a can of soda" by michorvath, CC0 1.0, https://freesound.org/people/michorvath/sounds/386887/
+canopen2: "Opening Soda Can" by MrAuralization, CC BY 4.0, https://freesound.org/people/MrAuralization/sounds/179836/
+canopen3: "Soda Can Open.aif" by JasonElrod, CC BY 3.0, https://freesound.org/people/JasonElrod/sounds/85471/
+canopen4: "beer open!!.aiff" by SoundCollectah, CC0 1.0, https://freesound.org/people/SoundCollectah/sounds/109355/
+caralarm1: "sirena.mp3" by sebbas414, CC0 1.0, https://freesound.org/people/sebbas414/sounds/392881/
+caralarm2: "caralarm.wav" by soundingoffagain, CC0 1.0, https://freesound.org/people/soundingoffagain/sounds/150981/
+caralarm3: "Car Alarm.wav" by theplax, CC BY 4.0, https://freesound.org/people/theplax/sounds/685526/
+cashreg1: "Cash Register" by kiddpark, CC BY 3.0, https://freesound.org/people/kiddpark/sounds/201159/
+cashreg2: "Till With Bell.wav" by Benboncan, CC BY 3.0, https://freesound.org/people/Benboncan/sounds/91924/
+cashreg3: "Cash Register Sounds" by bspiller5, CC BY 3.0, https://freesound.org/people/bspiller5/sounds/180252/
+cashreg4: "cash register.wav" by monotraum, CC0 1.0, https://freesound.org/people/monotraum/sounds/387992/
+catfight1, catfight2, catfight4: "MèoQuạu.wav" by SieuAmThanh, CC0 1.0, https://freesound.org/people/SieuAmThanh/sounds/400575/
+catfight3: "catfight.WAV" by stomachache, CC0 1.0, https://freesound.org/people/stomachache/sounds/45199/
+cheer1: "yay.wav" by dr_skitz, CC0 1.0, https://freesound.org/people/dr_skitz/sounds/353923/
+chickenfuss1: "20110503_clucking.03.wav" by dobroide, CC BY 3.0, https://freesound.org/people/dobroide/sounds/120585/
+chickenfuss2: "Polish hen cackling.wav" by eksaa, CC0 1.0, https://freesound.org/people/eksaa/sounds/232495/
+chickenfuss3, chickenfuss4: "Chicken Alarm Call full with Occasional bird sound" by Rudmer_Rotteveel, CC0 1.0, https://freesound.org/people/Rudmer_Rotteveel/sounds/316921/
+clapfew1: "050811 - Rijeka - Peek and Poke - Laetita Sonami 3.wav" by dkustic, CC BY 3.0, https://freesound.org/people/dkustic/sounds/377022/
+coins1: "coins.wav" by BraveFrog, CC0 1.0, https://freesound.org/people/BraveFrog/sounds/347229/
+coins2: "Silver Quarter 2" by greenvwbeetle, CC0 1.0, https://freesound.org/people/greenvwbeetle/sounds/423340/
+coins3: "money1.wav" by florian_reinke, CC0 1.0, https://freesound.org/people/florian_reinke/sounds/63520/
+coins4: "money4.wav" by florian_reinke, CC0 1.0, https://freesound.org/people/florian_reinke/sounds/63523/
+cough1: "Man coughing.wav" by Jack_Freedom5712, CC BY 3.0, https://freesound.org/people/Jack_Freedom5712/sounds/365158/
+cough2: "Coughing.wav" by deleted_user_4401185, CC BY 3.0, https://freesound.org/people/deleted_user_4401185/sounds/346648/
+cough3: "coughing" by Eelke, CC0 1.0, https://freesound.org/people/Eelke/sounds/184871/
+cough4: "Boy Cough 3.mp3" by J.Zazvurek, CC BY 3.0, https://freesound.org/people/J.Zazvurek/sounds/45577/
+crunch1, crunch2: "Chip bag rustled.wav" by bbrocer, CC0 1.0, https://freesound.org/people/bbrocer/sounds/382661/
+crunch3: "Opening Crackers and Crunching One.mp3" by digifishmusic, CC BY 3.0, https://freesound.org/people/digifishmusic/sounds/21762/
+cuffs1, cuffs2: "handcuff.wav" by Erdie, CC BY 4.0, https://freesound.org/people/Erdie/sounds/22414/
+djembe1: "Djembe loop 89 bpm.wav" by Owl, CC BY 4.0, https://freesound.org/people/Owl/sounds/187651/
+dogfight1: "Angry Dogs Barking" by brunoboselli, CC0 1.0, https://freesound.org/people/brunoboselli/sounds/441118/
+dogfight2, dogfight4: "Chihuahuas Fight/Growl" by Mewsel, CC0 1.0, https://freesound.org/people/Mewsel/sounds/208032/
+dogfight3: "Dog snarl.mp3" by strongbot, CC0 1.0, https://freesound.org/people/strongbot/sounds/341090/
+fart1: "Fart1" by Huminaatio, CC BY 3.0, https://freesound.org/people/Huminaatio/sounds/221908/
+fart2: "fartsequences.wav" by NoiseCollector, CC BY 3.0, https://freesound.org/people/NoiseCollector/sounds/63489/
+fart3: "Fart2" by Huminaatio, CC BY 3.0, https://freesound.org/people/Huminaatio/sounds/221907/
+fart4: "WS_30042.wav" by IFartInUrGeneralDirection, CC BY 3.0, https://freesound.org/people/IFartInUrGeneralDirection/sounds/88142/
+fiddle1: "Arkansas Traveler.wav" by ecfike, CC0 1.0, https://freesound.org/people/ecfike/sounds/135127/
+flies1: "bugs_ready.wav" by telezon, CC0 1.0, https://freesound.org/people/telezon/sounds/321870/
+flies2: "Fly.wav" by BeeProductive, CC0 1.0, https://freesound.org/people/BeeProductive/sounds/395593/
+flush1: "flush.mp3" by Atkom, CC0 1.0, https://freesound.org/people/Atkom/sounds/347681/
+flush2: "Toilet Flush" by cocaine, CC0 1.0, https://freesound.org/people/cocaine/sounds/185908/
+gamelan1: "Bali Gamelan - Part 1.wav" by RTB45, CC BY 4.0, https://freesound.org/people/RTB45/sounds/192679/
+gasp1: "gasp01.wav" by FreqMan, CC BY 3.0, https://freesound.org/people/FreqMan/sounds/31356/
+gasp2: "GuyShock02.wav" by Otakua, CC BY 3.0, https://freesound.org/people/Otakua/sounds/219902/
+gasp3, gasp4: "Individual child gasps.wav" by SpliceSound, CC0 1.0, https://freesound.org/people/SpliceSound/sounds/188209/
+giggle1, giggle3, giggle4: "Girl, female, laughing, giggling.wav" by SpliceSound, CC0 1.0, https://freesound.org/people/SpliceSound/sounds/218308/
+giggle2: "minkielaugh8.wav" by Reitanna, CC0 1.0, https://freesound.org/people/Reitanna/sounds/343895/
+glassbreak1: "BreakingVase03.wav" by kingsrow, CC0 1.0, https://freesound.org/people/kingsrow/sounds/194683/
+glassbreak2: "Breaking glass 7" by jorickhoofd, CC BY 3.0, https://freesound.org/people/jorickhoofd/sounds/179231/
+glassbreak3: "Breaking glass 10" by jorickhoofd, CC BY 3.0, https://freesound.org/people/jorickhoofd/sounds/179230/
+glassbreak4: "Breaking_Glass_21.wav" by RSilveira_88, CC BY 3.0, https://freesound.org/people/RSilveira_88/sounds/216280/
+growl1: "growl.wav" by wingz, CC0 1.0, https://freesound.org/people/wingz/sounds/13789/
+growl2: "Miniature Dachshund Various.wav" by Ligidium, CC0 1.0, https://freesound.org/people/Ligidium/sounds/192239/
+growl3: "Dog Shih Tzu Growling 01.wav" by Glitchedtones, CC0 1.0, https://freesound.org/people/Glitchedtones/sounds/372531/
+guitarmex1: "Ranchero De Mendez.wav" by BaDoink, CC0 1.0, https://freesound.org/people/BaDoink/sounds/546587/
+hammer1: "Banging_to_iron.WAV" by 13FPanska_Cerny_Jan, CC0 1.0, https://freesound.org/people/13FPanska_Cerny_Jan/sounds/379007/
+hammer2: "HammerRadiator.wav" by mikaelfernstrom, CC BY 3.0, https://freesound.org/people/mikaelfernstrom/sounds/68697/
+hammer3: "Outside Hammer" by sgrowe, CC0 1.0, https://freesound.org/people/sgrowe/sounds/342542/
+hammer4: "Hammering Nails, Close, A.wav" by InspectorJ, CC BY 3.0, https://freesound.org/people/InspectorJ/sounds/406048/
+harmonica1: "harmonica.wav" by UncleSigmund, CC BY 4.0, https://freesound.org/people/UncleSigmund/sounds/44071/
+heyshout1: "man screaming HEY breaking voice.wav" by klankbeeld, CC BY 4.0, https://freesound.org/people/klankbeeld/sounds/368824/
+heyshout2: "Battle Cry 1" by LiamG_SFX, CC BY 3.0, https://freesound.org/people/LiamG_SFX/sounds/323079/
+hiss1: "catHisses1.wav" by Zabuhailo, CC0 1.0, https://freesound.org/people/Zabuhailo/sounds/146963/
+hiss2: "catHisses.wav" by Zabuhailo, CC0 1.0, https://freesound.org/people/Zabuhailo/sounds/146960/
+hiss3: "Very angry cat" by locontrario23, CC0 1.0, https://freesound.org/people/locontrario23/sounds/395917/
+hosespray1, hosespray2: "water spray in plastic bucket fill from hose with nozzle.wav" by kyles, CC0 1.0, https://freesound.org/people/kyles/sounds/452663/
+hosespray3: "Hose Sounds.mp3" by JazzyBay, CC0 1.0, https://freesound.org/people/JazzyBay/sounds/435052/
+howl1: "basset_hound-howl.mp3" by mpfeiffer, CC0 1.0, https://freesound.org/people/mpfeiffer/sounds/115423/
+howl2: "Dog Extended Howl.wav" by Jace, CC0 1.0, https://freesound.org/people/Jace/sounds/155315/
+howl3: "Igor-13C.aif" by be-steele, CC BY 3.0, https://freesound.org/people/be-steele/sounds/128023/
+howl4: "shaggyhowl.wav" by NoiseCollector, CC BY 3.0, https://freesound.org/people/NoiseCollector/sounds/55155/
+impact1, impact3: "impact drill.wav" by tim.kahn, CC BY 4.0, https://freesound.org/people/tim.kahn/sounds/184895/
+impact2: "Ratcheting Air Wrench Gun" by deleted_user_7146007, CC0 1.0, https://freesound.org/people/deleted_user_7146007/sounds/383887/
+impact4: "Air Impact Wrench" by sevenbsb, CC0 1.0, https://freesound.org/people/sevenbsb/sounds/349398/
+laughf1: "Female_short_laugh_01.wav" by fmaudio, CC BY 3.0, https://freesound.org/people/fmaudio/sounds/152904/
+laughf2: "laugh92.wav" by Reitanna, CC0 1.0, https://freesound.org/people/Reitanna/sounds/351168/
+laughf3: "risa Andrea.wav" by primisteka, CC BY 3.0, https://freesound.org/people/primisteka/sounds/277449/
+laughf4: "dat laugh.wav" by Reitanna, CC0 1.0, https://freesound.org/people/Reitanna/sounds/242650/
+laughkid1: "Jazzgiggle-10-8-05(9mo).mp3" by levinj, CC BY 3.0, https://freesound.org/people/levinj/sounds/8157/
+laughkid2: "something to make me feel better.wav" by djgriffin, CC0 1.0, https://freesound.org/people/djgriffin/sounds/207327/
+laughkid3: "babyboylaughing.wav" by NoiseCollector, CC BY 3.0, https://freesound.org/people/NoiseCollector/sounds/111161/
+laughkid4: "D2_kidslaughing.mp3" by Iamgiorgio, CC0 1.0, https://freesound.org/people/Iamgiorgio/sounds/371342/
+laughm1: "Hahaha" by danielsilveira321, CC0 1.0, https://freesound.org/people/danielsilveira321/sounds/190627/
+laughm2: "Male Laughter.wav" by Eneasz, CC0 1.0, https://freesound.org/people/Eneasz/sounds/119459/
+laughm3: "Male laughing out loud 1" by jorickhoofd, CC BY 3.0, https://freesound.org/people/jorickhoofd/sounds/180297/
+laughm4: "Laughing male.aif" by bwav, CC0 1.0, https://freesound.org/people/bwav/sounds/203719/
+lighter1: "start a fire" by lifehappenedtome, CC0 1.0, https://freesound.org/people/lifehappenedtome/sounds/434537/
+lighter2, lighter3: "Lighter.wav" by Koops, CC BY 3.0, https://freesound.org/people/Koops/sounds/17875/
+macaque1, macaque2: "Macaca radiata" by Seema Merchant, CC BY 4.0, https://www.inaturalist.org/observations/344614153
+mbira1: "Mbira.wav" by strongbot, CC0 1.0, https://freesound.org/people/strongbot/sounds/270350/
+meow1: "Cat Meow (quick)" by ebcrosby, CC BY 3.0, https://freesound.org/people/ebcrosby/sounds/332979/
+meow2: "meows 02.aif" by Fishdog, CC BY 3.0, https://freesound.org/people/Fishdog/sounds/39990/
+meow3: "Cat Meow1.wav" by steffcaffrey, CC0 1.0, https://freesound.org/people/steffcaffrey/sounds/262312/
+meow4: "Cat single meow 2" by ebcrosby, CC BY 3.0, https://freesound.org/people/ebcrosby/sounds/334434/
+pant1: "Pant3.wav" by GB01, CC BY 3.0, https://freesound.org/people/GB01/sounds/152817/
+pant2: "Dog Retreiver fast panting play grunt 15.wav" by AGFX, CC0 1.0, https://freesound.org/people/AGFX/sounds/221496/
+pant3: "pant.wav" by GB01, CC BY 3.0, https://freesound.org/people/GB01/sounds/142642/
+pigsnort1: "Angry Pig Oinking" by josepharaoh99, CC0 1.0, https://freesound.org/people/josepharaoh99/sounds/352698/
+pigsnort2: "pigs inside the pigsty.wav" by DanGasior, CC BY 3.0, https://freesound.org/people/DanGasior/sounds/262947/
+pigsnort3: "wild pig 004.wav" by yottasounds, CC BY 3.0, https://freesound.org/people/yottasounds/sounds/176732/
+pigsnort4: "Pig 7 (B).wav" by confusion_music, CC BY 3.0, https://freesound.org/people/confusion_music/sounds/103421/
+pop1: "Wine Cork Plopp.wav" by Greencouch, CC BY 3.0, https://freesound.org/people/Greencouch/sounds/106265/
+pop2: "Wine.wav" by BeeProductive, CC0 1.0, https://freesound.org/people/BeeProductive/sounds/381399/
+pop3: "Wine Bottle Cork Pop" by MrAuralization, CC BY 4.0, https://freesound.org/people/MrAuralization/sounds/329093/
+pop4: "champagne plopp bottle open plop blop.wav" by EricsSoundschmiede, CC0 1.0, https://freesound.org/people/EricsSoundschmiede/sounds/514085/
+radiochat1, radiochat3: "chicago police scanner 2.wav" by thatjeffcarter, CC BY 4.0, https://freesound.org/people/thatjeffcarter/sounds/114396/
+radiochat2: "Police Radio Chatter.wav" by Guardian2433, CC0 1.0, https://freesound.org/people/Guardian2433/sounds/320351/
+radiochat4: "Scanner.ogg" by egomassive, CC0 1.0, https://freesound.org/people/egomassive/sounds/536801/
+retch1, retch2, retch3: "Retching" by mefrancis13, CC0 1.0, https://freesound.org/people/mefrancis13/sounds/117605/
+retch4: "Puke/Vomiting" by Joao_de_Deus, CC BY 4.0, https://freesound.org/people/Joao_de_Deus/sounds/330533/
+runsteps1, runsteps3: "Footsteps - sneakers on concrete (running)" by AlexMurphy53, CC BY 4.0, https://freesound.org/people/AlexMurphy53/sounds/580432/
+runsteps2, runsteps4: "Footsteps boots run on asphalt" by YannSauvin, CC0 1.0, https://freesound.org/people/YannSauvin/sounds/777606/
+scissors1: "Scissors Snip Multiple Times" by jbeetle, CC0 1.0, https://freesound.org/people/jbeetle/sounds/274778/
+scissors2: "ScissorsCutting.wav" by Sclolex, CC0 1.0, https://freesound.org/people/Sclolex/sounds/236007/
+scissors3: "Scissors.wav" by Nephthys0911, CC0 1.0, https://freesound.org/people/Nephthys0911/sounds/353057/
+shutter1: "camera canon 5d mk2 shutter 1 to 1000s mono.wav" by Soundholder, CC BY 3.0, https://freesound.org/people/Soundholder/sounds/425520/
+shutter2: "shutter-photo.wav" by JanKoehl, CC BY 3.0, https://freesound.org/people/JanKoehl/sounds/72714/
+shutter3: "camera pentax sp1000 shutter 1 to 2s mono.wav" by Soundholder, CC BY 3.0, https://freesound.org/people/Soundholder/sounds/425518/
+shutter4: "Werra.wav" by hmilleo, CC0 1.0, https://freesound.org/people/hmilleo/sounds/409093/
+sigh1: "male sigh.wav" by Reitanna, CC0 1.0, https://freesound.org/people/Reitanna/sounds/215380/
+sigh2: "satisfiedSigh.wav" by garynoden, CC0 1.0, https://freesound.org/people/garynoden/sounds/334061/
+sigh3: "GirlSigh03.wav" by Otakua, CC BY 3.0, https://freesound.org/people/Otakua/sounds/219900/
+sigh4: "sonidos para el final_stems_Suspiro tranquilidad.wav" by nitsuga94, CC0 1.0, https://freesound.org/people/nitsuga94/sounds/363647/
+sizzle1: "bacon-frying.flac" by wjoojoo, CC0 1.0, https://freesound.org/people/wjoojoo/sounds/188234/
+sizzle2: "sizz.mp3" by themfish, CC BY 3.0, https://freesound.org/people/themfish/sounds/33844/
+skate1: "Skate pass on road 1.wav" by ramagochi, CC BY 3.0, https://freesound.org/people/ramagochi/sounds/119946/
+skate2: "All 2.wav" by temawas, CC BY 3.0, https://freesound.org/people/temawas/sounds/256812/
+skate3: "Skate pass on road 2.wav" by ramagochi, CC BY 3.0, https://freesound.org/people/ramagochi/sounds/119947/
+slidedoor1: "Dodge Caravan sliding door.wav" by CGEffex, CC BY 3.0, https://freesound.org/people/CGEffex/sounds/100771/
+slidedoor2, slidedoor4: "Pakettiauto, auton ovi, liukuovi / Sliding door of a van, car, open and close, exterior, Toyota Hiace, a 1990 model" by YleArkisto, CC BY 3.0, https://freesound.org/people/YleArkisto/sounds/332853/
+slidedoor3: "Van sliding door close" by MrAuralization, CC BY 3.0, https://freesound.org/people/MrAuralization/sounds/269516/
+slurp1: "Drink Sip and Swallow" by OwlStorm, CC0 1.0, https://freesound.org/people/OwlStorm/sounds/320139/
+slurp2: "Drinking Water and refreshing sigh.wav" by taylorsyoung@gmail.com, CC0 1.0, https://freesound.org/people/taylorsyoung@gmail.com/sounds/94774/
+slurp3: "Drinking.wav" by bdunis4, CC0 1.0, https://freesound.org/people/bdunis4/sounds/271456/
+sneeze1: "Man sneezing" by jmayoff, CC0 1.0, https://freesound.org/people/jmayoff/sounds/254884/
+sneeze2: "Real Sneeze, Atchoo - 3 Sneezes, recorded in voiceover booth.wav" by markbryant, CC0 1.0, https://freesound.org/people/markbryant/sounds/611187/
+sneeze3: "A man sneezing" by JPBILLINGSLEYJR, CC0 1.0, https://freesound.org/people/JPBILLINGSLEYJR/sounds/505250/
+snore1: "Man Snoring - Freesound.wav" by trentbh, CC0 1.0, https://freesound.org/people/trentbh/sounds/233312/
+snore2: "Snoring.mp3" by hmsschoolwork2, CC0 1.0, https://freesound.org/people/hmsschoolwork2/sounds/376316/
+snore3: "snoring.wav" by njazzz, CC BY 3.0, https://freesound.org/people/njazzz/sounds/149978/
+snore4: "Snoring.aiff" by Brotherprovisional, CC BY 3.0, https://freesound.org/people/Brotherprovisional/sounds/53444/
+spanner1, spanner3: "Metal Object Dropping 03.wav" by Tim_Verberne, CC0 1.0, https://freesound.org/people/Tim_Verberne/sounds/537758/
+spanner2: "Metal blade drop" by draftcraft, CC0 1.0, https://freesound.org/people/draftcraft/sounds/434332/
+spanner4: "Metal being dropped on concrete surface" by FartBiscuit1700, CC BY 3.0, https://freesound.org/people/FartBiscuit1700/sounds/322477/
+splash1: "Splash 1.wav" by FreqMan, CC BY 4.0, https://freesound.org/people/FreqMan/sounds/25819/
+splash2: "Throwing a bucket of water" by eddybennet, CC BY 3.0, https://freesound.org/people/eddybennet/sounds/226381/
+splash3: "Splash 2.wav" by FreqMan, CC BY 4.0, https://freesound.org/people/FreqMan/sounds/25820/
+splash4: "water pour dump from bucket onto street and into drain.flac" by kyles, CC0 1.0, https://freesound.org/people/kyles/sounds/451939/
+squawk1: "Kaka (New Zealand parrot)" by Mings, CC BY 3.0, https://freesound.org/people/Mings/sounds/160381/
+squawk2, squawk4: "parrot.wav" by soundbytez, CC BY 3.0, https://freesound.org/people/soundbytez/sounds/116227/
+squawk3: "little parrot Agapornis Roseicollis.aif" by Tomlija, CC BY 3.0, https://freesound.org/people/Tomlija/sounds/100783/
+squeegee1: "2024-07-20-window-cleaning-squeegee-010.wav" by ilmari_freesound, CC0 1.0, https://freesound.org/people/ilmari_freesound/sounds/746971/
+squeegee2: "Window Wipe" by greenlinker, CC0 1.0, https://freesound.org/people/greenlinker/sounds/757518/
+steelpan1: "steel drums.wav" by ingsey101, CC BY 3.0, https://freesound.org/people/ingsey101/sounds/51830/
+sweep1: "Escoba barriendo / broom sweeping water" by yetcop, CC0 1.0, https://freesound.org/people/yetcop/sounds/252646/
+sweep2: "Broom 02.wav" by lyndseymel, CC0 1.0, https://freesound.org/people/lyndseymel/sounds/241350/
+thud1: "Body fall_03.wav" by Adam_N, CC0 1.0, https://freesound.org/people/Adam_N/sounds/346693/
+thud2: "Body fall_01.wav" by Adam_N, CC0 1.0, https://freesound.org/people/Adam_N/sounds/346695/
+thud3: "big thud2.wav" by Reitanna, CC0 1.0, https://freesound.org/people/Reitanna/sounds/332668/
+thud4: "Large Couch Falling Off Balcony.wav" by deleted_user_4401185, CC BY 3.0, https://freesound.org/people/deleted_user_4401185/sounds/245104/
+trash1, trash3: "Metal cans - clinking.wav" by jodybruchon, CC0 1.0, https://freesound.org/people/jodybruchon/sounds/433890/
+trash2: "trash.wav" by eduardfrigola, CC BY 4.0, https://freesound.org/people/eduardfrigola/sounds/233238/
+trickle1: "Peeing on Carpet.aif" by ftpalad, CC0 1.0, https://freesound.org/people/ftpalad/sounds/119927/
+trickle2: "watering plants.wav" by BiblicalBricksProductions, CC BY 3.0, https://freesound.org/people/BiblicalBricksProductions/sounds/196145/
+trickle3: "Watering Plants" by Ultra-Edward, CC0 1.0, https://freesound.org/people/Ultra-Edward/sounds/839096/
+trolley1, trolley2: "Shopping cart - carriage, medium speed.wav" by SpliceSound, CC0 1.0, https://freesound.org/people/SpliceSound/sounds/218328/
+trumpetmex1: "Mexican Mariachis playing 'las mañanitas' on the square Garibaldi in Mexico City" by felix.blume, CC0 1.0, https://freesound.org/people/felix.blume/sounds/219317/
+tumble1, tumble2: "R16-44-Metal Trash Cans.wav" by craigsmith, CC0 1.0, https://freesound.org/people/craigsmith/sounds/481843/
+ukulele1: "ukulele.wav" by _steef, CC0 1.0, https://freesound.org/people/_steef/sounds/173122/
+vending1: "vendingmachine" by Emma7073, CC0 1.0, https://freesound.org/people/Emma7073/sounds/250195/
+vending2: "Soda Machine.wav" by cmusounddesign, CC BY 4.0, https://freesound.org/people/cmusounddesign/sounds/84710/
+whimper1: "DOGFX_BICHONFRISE_CRY 02.wav" by StephenSaldanha, CC BY 3.0, https://freesound.org/people/StephenSaldanha/sounds/121891/
+whimper2: "stray dog.wav" by rsn267, CC0 1.0, https://freesound.org/people/rsn267/sounds/276085/
+whimper3: "Dachshund Whines.mp3" by 5deMayo, CC0 1.0, https://freesound.org/people/5deMayo/sounds/169142/
+whistle1, whistle2: "whistling.wav" by cemagar, CC BY 3.0, https://freesound.org/people/cemagar/sounds/120358/
+whoop1, whoop2, whoop3: "Police Siren Yelp.mp3" by MultiMax2121, CC0 1.0, https://freesound.org/people/MultiMax2121/sounds/156868/
+yap1: "Small Dog Bark 01" by noctaro, CC BY 3.0, https://freesound.org/people/noctaro/sounds/242414/
+yap2, yap4: "Small Dog barks" by hebrewsheol, CC0 1.0, https://freesound.org/people/hebrewsheol/sounds/317538/
+yap3: "Small Dog Barking" by josepharaoh99, CC0 1.0, https://freesound.org/people/josepharaoh99/sounds/361544/
+yawn1: "B9_yawning.mp3" by Iamgiorgio, CC0 1.0, https://freesound.org/people/Iamgiorgio/sounds/371301/
+yawn2: "Yawning Stream Alert.wav" by Tiren, CC0 1.0, https://freesound.org/people/Tiren/sounds/418699/
+yawn3: "Yawning Man.mp3" by husky70, CC0 1.0, https://freesound.org/people/husky70/sounds/157303/
+yawn4: "Fake yawn male" by daalvinz, CC BY 3.0, https://freesound.org/people/daalvinz/sounds/364217/
+zip1, zip4: "zipper" by Eelke, CC BY 3.0, https://freesound.org/people/Eelke/sounds/176176/
+zip2: "Various Bag Zippers 2 (48KHz).wav" by DeeSpair, CC BY 3.0, https://freesound.org/people/DeeSpair/sounds/177226/
+zip3: "zipper.mp3" by stephanielima, CC0 1.0, https://freesound.org/people/stephanielima/sounds/394323/
+
+
+The voices of the land
+
+Parts of these recordings, cleaned of background noise, some mixed with others, made equally loud. Read on 25 December 2026.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/  CC BY: https://creativecommons.org/licenses/by/3.0/ or /by/4.0/, as named.
+Animals: iNaturalist, observations of research grade (the species is confirmed there by others). Things: Freesound, in part by way of the collection FSD50K.
+
+aburazemi: "Graptopsaltria nigrofuscata" by Timur Kalininsky, CC BY 4.0, https://www.inaturalist.org/observations/342841041
+aburazemi: "Graptopsaltria nigrofuscata" by ITÔ, Hiroki, CC BY 4.0, https://www.inaturalist.org/observations/390760692
+aburazemi: "Graptopsaltria nigrofuscata" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/175675377
+alligator1: "Alligator mississippiensis" by ahaywood.geo, CC BY 4.0, https://www.inaturalist.org/observations/116698446
+alligator2: "Alligator mississippiensis" by ahaywood.geo, CC BY 4.0, https://www.inaturalist.org/observations/116698784
+amagaeru: "Dryophytes leopardus" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/359819574
+amagaeru: "Dryophytes leopardus" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/222311657
+amagaeru: "Dryophytes leopardus" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/228831126
+amagaeru: "Zhangixalus schlegelii" by Oscar Thomas, CC BY 4.0, https://www.inaturalist.org/observations/278574015
+aobazuku1: "Ninox japonica" by Andrew Bazdyrev, CC BY 4.0, https://www.inaturalist.org/observations/170678047
+aobazuku2: "Ninox japonica" by Gen Bon, CC BY 4.0, https://www.inaturalist.org/observations/291198412
+aobazuku3: "Ninox japonica" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/78075690
+aobazuku4: "Ninox japonica" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/164987509
+baboon1: "Papio ursinus ursinus" by Christiaan Viljoen, CC BY 4.0, https://www.inaturalist.org/observations/156843772
+baboon2: "Papio ursinus griseipes" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295460525
+baboon3: "Papio ursinus" by jordaan, CC0 1.0, https://www.inaturalist.org/observations/156843805
+barbet1: "Psilopogon haemacephalus indicus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/190984477
+barbet2: "Psilopogon haemacephalus indicus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/194568786
+barbet3: "Psilopogon haemacephalus indicus" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/169886103
+barkinggecko1: "Ptenopus maculatus" by Nogga_Eugene, CC0 1.0, https://www.inaturalist.org/observations/298964695
+barkinggecko2: "Ptenopus maculatus" by Nogga_Eugene, CC0 1.0, https://www.inaturalist.org/observations/140692702
+barredowl1: "Strix varia" by Andy, CC BY 4.0, https://www.inaturalist.org/observations/78440738
+barredowl2: "Strix varia" by Josiah Londerée, CC BY 4.0, https://www.inaturalist.org/observations/95857091
+barredowl3: "Strix varia" by Engers, CC BY 4.0, https://www.inaturalist.org/observations/342075263
+blackbird1: "Turdus merula" by Norrland, CC0 1.0, https://www.inaturalist.org/observations/166053329
+blackbird2: "Turdus merula" by Paul Braun, CC0 1.0, https://www.inaturalist.org/observations/70494943
+blackbird3, blackbird4: "Turdus merula" by Thibaud, CC BY 4.0, https://www.inaturalist.org/observations/71058007
+blackbird5: "Turdus merula" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/152040379
+blackbird6: "Turdus merula" by Codrin Bucur, CC BY 4.0, https://www.inaturalist.org/observations/110684075
+blackbird7: "Turdus merula" by Damiano Oldoni, CC0 1.0, https://www.inaturalist.org/observations/55192031
+boat1: "Diesel engine boat 4 loop 100307.wav" by LG, CC BY 3.0, https://freesound.org/people/LG/sounds/91533/
+boat2: "ferry_boat_engine_loop.wav" by suonidigenova, CC0 1.0, https://freesound.org/people/suonidigenova/sounds/55050/
+bokmakierie1: "Telophorus zeylonus" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/368900007
+bokmakierie2: "Telophorus zeylonus" by Robert Taylor, CC BY 4.0, https://www.inaturalist.org/observations/333298459
+bokmakierie3: "Telophorus zeylonus" by Adele SL, CC BY 4.0, https://www.inaturalist.org/observations/150385172
+bulbul1: "Rubigula flaviventris" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/190766349
+bulbul2: "Pycnonotus taivanus" by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/80770744
+bulbul3: "Pycnonotus taivanus" by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/80770744
+bulbul4: "Pycnonotus zeylanicus" by Samuel Lee, CC BY 4.0, https://www.inaturalist.org/observations/96843008
+bullfrog1: "Kaloula pulchra" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/270193756
+bullfrog2: "Kaloula pulchra" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/173940401
+bullfrog3: "Kaloula pulchra" by Gijs Romijn, CC BY 4.0, https://www.inaturalist.org/observations/163887728
+bushcricket: "Tettigonia viridissima" by trufniets, CC BY 4.0, https://www.inaturalist.org/observations/176658087
+bushcricket: "Tettigonia viridissima" by Sylvain Eichhorn, CC BY 4.0, https://www.inaturalist.org/observations/175278347
+bushcricket: "Tettigonia viridissima" by Lennart Hudel, CC BY 4.0, https://www.inaturalist.org/observations/238461630
+buzzard1: "Buteo buteo" by Sean Frederick Tuck, CC BY 4.0, https://www.inaturalist.org/observations/186865791
+buzzard2: "Buteo buteo" by Heiko Weber, CC BY 4.0, https://www.inaturalist.org/observations/199107116
+buzzard3: "Buteo buteo" by Mathew Robinson, CC0 1.0, https://www.inaturalist.org/observations/315788503
+buzzard4: "Buteo buteo" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/185170949
+cactuswren1, cactuswren2: "Campylorhynchus brunneicapillus" by Anna Caro, CC BY 4.0, https://www.inaturalist.org/observations/151404856
+cactuswren3: "Campylorhynchus brunneicapillus" by Annie Evankow, CC BY 4.0, https://www.inaturalist.org/observations/107803298
+cactuswren4: "Campylorhynchus brunneicapillus" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/176016816
+cactuswren5: "Campylorhynchus brunneicapillus" by Katie Halter, CC0 1.0, https://www.inaturalist.org/observations/21058794
+canyonwren1: "Catherpes mexicanus" by Tyler Ekholm, CC BY 4.0, https://www.inaturalist.org/observations/162579053
+canyonwren2: "Catherpes mexicanus" by Bob Nieman, CC BY 4.0, https://www.inaturalist.org/observations/125537929
+canyonwren3: "Catherpes mexicanus" by Spencer Hurt, CC BY 4.0, https://www.inaturalist.org/observations/270181158
+canyonwren4: "Catherpes mexicanus" by Cricket Raspet, CC BY 4.0, https://www.inaturalist.org/observations/207779031
+cardinal1: "Cardinalis cardinalis" by Lauren Gillett, CC BY 4.0, https://www.inaturalist.org/observations/51294797
+cardinal2: "Cardinalis cardinalis" by Karen Guin, CC BY 4.0, https://www.inaturalist.org/observations/275743724
+cardinal3: "Cardinalis cardinalis" by Lauren Gillett, CC BY 4.0, https://www.inaturalist.org/observations/51294797
+chaffinch1: "Fringilla coelebs" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/126596464
+chaffinch2: "Fringilla coelebs" by Vladimír Fuka, CC BY 4.0, https://www.inaturalist.org/observations/280853667
+chaffinch3: "Fringilla coelebs" by Kent P. McFarland, CC0 1.0, https://www.inaturalist.org/observations/13639116
+chaffinch4: "Fringilla coelebs" by Kent P. McFarland, CC0 1.0, https://www.inaturalist.org/observations/13639820
+chaffinch5: "Fringilla coelebs coelebs" by Svend Hansen, CC BY 4.0, https://www.inaturalist.org/observations/39743500
+chainsaw1, chainsaw2: "Chainsaw_cutting trees.wav" by Jedo, CC0 1.0, https://freesound.org/people/Jedo/sounds/396464/
+chainsaw3: "080320 Chainsaw start, branches falling and engine cut.wav" by BoilingSand, CC BY 3.0, https://freesound.org/people/BoilingSand/sounds/50667/
+chainsaw4: "Outside Sound" by KeeganRichard, CC0 1.0, https://freesound.org/people/KeeganRichard/sounds/328097/
+chiffchaff1: "Phylloscopus collybita" by Vladimír Fuka, CC BY 4.0, https://www.inaturalist.org/observations/96519305
+chiffchaff2: "Phylloscopus collybita" by Susan Marley, CC BY 4.0, https://www.inaturalist.org/observations/270201007
+chiffchaff3: "Phylloscopus collybita" by Vladimír Fuka, CC BY 4.0, https://www.inaturalist.org/observations/163530176
+chiffchaff4: "Phylloscopus collybita" by Maky.Orel, CC BY 4.0, https://www.inaturalist.org/observations/43425249
+children1, children2, children3: "School yard" by roman_cgr, CC0 1.0, https://freesound.org/people/roman_cgr/sounds/415026/
+children4: "children1.mp3" by yacou, CC0 1.0, https://freesound.org/people/yacou/sounds/190894/
+chough1: "Pyrrhocorax graculus" by Mustapha, CC BY 4.0, https://www.inaturalist.org/observations/364965604
+chough2, chough3: "Pyrrhocorax graculus" by Mustapha, CC BY 4.0, https://www.inaturalist.org/observations/364965604
+chough4: "Pyrrhocorax graculus" by Francesco Cecere, CC0 1.0, https://www.inaturalist.org/observations/62499434
+chuckwill1: "Antrostomus carolinensis" by Josiah Londerée, CC BY 4.0, https://www.inaturalist.org/observations/112744607
+chuckwill2: "Antrostomus carolinensis" by jenniferf4, CC0 1.0, https://www.inaturalist.org/observations/151682056
+chuckwill3: "Antrostomus carolinensis" by CJ Campbell, CC BY 4.0, https://www.inaturalist.org/observations/73442567
+cicadaaf: "Stagea platyptera" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/194868946
+cicadaaf: "Xosopsaltria annulata" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/192202919
+cicadaaf: "Dyticopycna semiclara" by Christiaan Viljoen, CC BY 4.0, https://www.inaturalist.org/observations/102860490
+cicadaas: "Tacua speciosa" by JJ Jackson, CC BY 4.0, https://www.inaturalist.org/observations/171688498
+cicadaas: "Trombonia piceata" by Tero Linjama, CC BY 4.0, https://www.inaturalist.org/observations/147697333
+cicadaas: "Maua quadrituberculata" by T R Shankar Raman, CC BY 4.0, https://www.inaturalist.org/observations/34771161
+cicadas: "Neocicada hieroglyphica" by Eric Knight, CC BY 4.0, https://www.inaturalist.org/observations/308165897
+cicadas: "Neotibicen robinsonianus" by Jeffrey Harris, CC BY 4.0, https://www.inaturalist.org/observations/230897220
+cicadas: "Neotibicen tibicen" by Jonathan Gilmer, CC BY 4.0, https://www.inaturalist.org/observations/304022430
+coaltit1, coaltit2: "Periparus ater" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/202511723
+coaltit3: "Periparus ater" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69805394
+coaltit4: "Periparus ater" by Alexis Tinker-Tsavalas, CC BY 4.0, https://www.inaturalist.org/observations/362270976
+corvusraven1: "Corvus corax" by Wouter Koch, CC0 1.0, https://www.inaturalist.org/observations/6040422
+corvusraven2: "Corvus corax" by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/334325951
+corvusraven3, corvusraven6: "Corvus corax" by siznax, CC0 1.0, https://www.inaturalist.org/observations/15337150
+corvusraven4: "Corvus corax tingitanus" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/265580118
+corvusraven5: "Corvus corax" by Hamilton Bioacoustics Research Project, CC BY 4.0, https://www.inaturalist.org/observations/20043057
+cowbellsA1, cowbellsA2, cowbellsA3: "Cowbell" by stomachache, CC0 1.0, https://freesound.org/people/stomachache/sounds/231275/
+cowbellsB1, cowbellsB2, cowbellsB3: "cowbell.wav" by UncleSigmund, CC0 1.0, https://freesound.org/people/UncleSigmund/sounds/32324/
+cowbellsC1, cowbellsC2, cowbellsD1, cowbellsD2: "Cowbell - Multi 02.wav" by RP1312, CC0 1.0, https://freesound.org/people/RP1312/sounds/350704/
+cowbellsC1, cowbellsC2, cowbellsD1, cowbellsD2: "Cowbell - 02.wav" by RP1312, CC0 1.0, https://freesound.org/people/RP1312/sounds/350706/
+cowbellsC1, cowbellsC2, cowbellsD1, cowbellsD2, goatbellsA1, goatbellsB1: "Cowbell - 01.wav" by RP1312, CC0 1.0, https://freesound.org/people/RP1312/sounds/350707/
+cowbellsC1, cowbellsC2, cowbellsD1, cowbellsD2, goatbellsA1, goatbellsB1: "Cowbell - Single 02.wav" by RP1312, CC0 1.0, https://freesound.org/people/RP1312/sounds/350710/
+cowbellsC1, cowbellsC2, cowbellsD1, cowbellsD2, goatbellsA1, goatbellsB1: "Cowbell - Single 01.wav" by RP1312, CC0 1.0, https://freesound.org/people/RP1312/sounds/350711/
+cowbellsC1, cowbellsC2, cowbellsD1, cowbellsD2, goatbellsA1, goatbellsB1: "Cowbell - Multi 01.wav" by RP1312, CC0 1.0, https://freesound.org/people/RP1312/sounds/350705/
+coyote1: "Canis latrans" by Bob Miller, CC BY 4.0, https://www.inaturalist.org/observations/8527128
+coyote2: "Canis latrans" by Joshua V. Addesi, CC BY 4.0, https://www.inaturalist.org/observations/163240527
+coyote3, coyote6: "Canis latrans" by Jared Shorma, CC BY 4.0, https://www.inaturalist.org/observations/269156221
+coyote4: "Canis latrans" by Christian Pietzsch, CC0 1.0, https://www.inaturalist.org/observations/133414496
+coyote5: "Canis latrans" by Jared Shorma, CC BY 4.0, https://www.inaturalist.org/observations/263701382
+crane1: "Grus grus" by Paolo Zucca, CC BY 4.0, https://www.inaturalist.org/observations/412559670
+crane2: "Grus grus" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/261832242
+creak: "Turn crank_Squeak_Old_Metal_Machine_Loop.wav" by AslakHostaker, CC0 1.0, https://freesound.org/people/AslakHostaker/sounds/395041/
+creak: "Turn crank_Old_Metal_Machine_Loop.wav" by AslakHostaker, CC0 1.0, https://freesound.org/people/AslakHostaker/sounds/395042/
+crow1, crow5: "Corvus corone" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69297392
+crow2: "Corvus corone" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69297392
+crow3: "Corvus corone" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69297392
+crow4: "Corvus corone" by Charlie Farrell, CC0 1.0, https://www.inaturalist.org/observations/44871060
+cuckoo1, cuckoo4: "Cuculus canorus" by talum, CC BY 4.0, https://www.inaturalist.org/observations/114725698
+cuckoo2: "Cuculus canorus canorus" by Josie Rylands, CC0 1.0, https://www.inaturalist.org/observations/214251860
+cuckoo3: "Cuculus canorus" by Paulius Rupšas, CC BY 4.0, https://www.inaturalist.org/observations/217307055
+curlew1: "Numenius arquata" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/74245668
+curlew2: "Numenius arquata" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/73232269
+curlew3: "Numenius arquata arquata" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/169727548
+curlew4: "Numenius arquata" by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/327364884
+desertcicada: "Diceroprocta apache" by Will Pearce, CC BY 4.0, https://www.inaturalist.org/observations/335000294
+desertcicada: "Diceroprocta apache" by David Rankin, CC BY 4.0, https://www.inaturalist.org/observations/322089454
+dogA1, dogA2, dogA3, dogA4: "Barking m dog.wav" by 14FPanskaZummer_Jakub, CC0 1.0, https://freesound.org/people/14FPanskaZummer_Jakub/sounds/418155/
+dogB1, dogB2, dogB3: "01_Barking b dog.wav" by 14FPanskaZummer_Jakub, CC0 1.0, https://freesound.org/people/14FPanskaZummer_Jakub/sounds/418156/
+dogC1, dogC2, dogC3, dogC4: "2011-03-09-dog-in-the-night.flac" by ayamahambho, CC BY 3.0, https://freesound.org/people/ayamahambho/sounds/116400/
+dogD1, dogD2, dogD3: "ladrido2.wav" by txispun, CC0 1.0, https://freesound.org/people/txispun/sounds/72538/
+dogE1, dogE2, dogE3, dogE4: "Barking s dog.wav" by 14FPanskaZummer_Jakub, CC0 1.0, https://freesound.org/people/14FPanskaZummer_Jakub/sounds/418154/
+elephant1: "Loxodonta africana" by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/48825579
+fieldcricket: "Gryllus campestris" by Brenda Black, CC BY 4.0, https://www.inaturalist.org/observations/363115396
+fieldcricket: "Gryllus campestris" by hanachyt, CC0 1.0, https://www.inaturalist.org/observations/279888359
+fieldcricket: "Gryllus campestris" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/123846283
+fieldcricket: "Gryllus campestris" by Antoine MARNAT, CC BY 4.0, https://www.inaturalist.org/observations/277650214
+fieldcricket: "Gryllus campestris" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/129294386
+fieldcricket: "Gryllus campestris" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/363095447
+fishcrow1: "Corvus ossifragus" by CJ Campbell, CC BY 4.0, https://www.inaturalist.org/observations/72716495
+fishcrow2: "Corvus ossifragus" by Reanne ("Bean") Dunn, CC BY 4.0, https://www.inaturalist.org/observations/265998201
+fishcrow3: "Corvus ossifragus" by Kristi Zoebelein, CC0 1.0, https://www.inaturalist.org/observations/202810763
+fisheagle1: "Icthyophaga vocifer" by zolf, CC0 1.0, https://www.inaturalist.org/observations/410443126
+fisheagle2: "Icthyophaga vocifer" by wang cai, CC BY 4.0, https://www.inaturalist.org/observations/135949369
+fisheagle3: "Icthyophaga vocifer" by Ben Costamagna, CC BY 4.0, https://www.inaturalist.org/observations/187914308
+fisheagle4: "Icthyophaga vocifer" by Sunčana Bradley, CC BY 4.0, https://www.inaturalist.org/observations/174246194
+freight, trainfar: "Train Passing, A.wav" by InspectorJ, CC BY 3.0, https://freesound.org/people/InspectorJ/sounds/328114/
+freight, trainfar: "Train Pass By.wav" by DjangoAltona, CC0 1.0, https://freesound.org/people/DjangoAltona/sounds/103025/
+freight: "screeching train.wav" by cognito perceptu, CC0 1.0, https://freesound.org/people/cognito perceptu/sounds/95067/
+frogs: "Polypedates braueri" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/275545571
+frogs: "Polypedates braueri" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/273006433
+frogs: "Polypedates leucomystax" by David Weisenbeck, CC BY 4.0, https://www.inaturalist.org/observations/5638710
+frogs: "Polypedates megacephalus" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/370295724
+fukurou1: "Strix uralensis" by s_schizik, CC BY 4.0, https://www.inaturalist.org/observations/345619978
+fukurou2: "Strix uralensis" by Antti Latikka, CC BY 4.0, https://www.inaturalist.org/observations/134322641
+fukurou3: "Strix uralensis" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/70603370
+geese1: "Anser anser" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69460666
+geese2: "Anser albifrons" by Christian Kahle, CC0 1.0, https://www.inaturalist.org/observations/407091302
+gibbon1: "Hylobates agilis" by T R Shankar Raman, CC BY 4.0, https://www.inaturalist.org/observations/34771158
+gibbon2: "Hylobates lar" by Ashwin Viswanathan, CC BY 4.0, https://www.inaturalist.org/observations/268522943
+gilawoodpecker1: "Melanerpes uropygialis" by Mallory F, CC0 1.0, https://www.inaturalist.org/observations/259081005
+gilawoodpecker2: "Melanerpes uropygialis" by Jill DeVito, PhD, CC0 1.0, https://www.inaturalist.org/observations/198331173
+gilawoodpecker3: "Melanerpes uropygialis" by Jill DeVito, PhD, CC0 1.0, https://www.inaturalist.org/observations/193344417
+gilawoodpecker4: "Melanerpes uropygialis" by Tero Linjama, CC BY 4.0, https://www.inaturalist.org/observations/249327432
+goat1, roosterC1, roosterC2: "Rooster crows" by jsbarrett, CC0 1.0, https://freesound.org/people/jsbarrett/sounds/200334/
+goat2: "Goat Sound 2.wav" by Erokia, CC0 1.0, https://freesound.org/people/Erokia/sounds/188182/
+goat3: "20070619 161243 banjar geiten.wav" by TwistedLemon, CC BY 3.0, https://freesound.org/people/TwistedLemon/sounds/38282/
+goaway1: "Crinifer concolor" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/373844776
+goaway2: "Crinifer concolor" by mr_t_explorer, CC0 1.0, https://www.inaturalist.org/observations/243546654
+goaway3: "Crinifer concolor concolor" by Jennifer Rycenga, CC BY 4.0, https://www.inaturalist.org/observations/27041591
+grackle1: "Quiscalus major westoni" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/71257956
+grackle2: "Quiscalus major" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/71666560
+grackle3: "Quiscalus major westoni" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/186630627
+grackle4: "Quiscalus major" by nebrooks, CC BY 4.0, https://www.inaturalist.org/observations/322108478
+greattit1: "Parus major" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/350050256
+greattit2: "Parus major" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/341157869
+greattit3: "Parus major" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/154425936
+greattit4: "Parus major" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/420364852
+greattit5: "Parus major" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/162511347
+greentreefrog1: "Dryophytes cinereus" by Dakota Parish, CC BY 4.0, https://www.inaturalist.org/observations/90957618
+greentreefrog2: "Dryophytes cinereus" by Jonathan Gilmer, CC BY 4.0, https://www.inaturalist.org/observations/369747926
+guineafowl1: "Numida meleagris" by Leslie W. Powrie CT ZA, CC0 1.0, https://www.inaturalist.org/observations/322580538
+guineafowl2: "Numida meleagris" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/393402594
+guineafowl3: "Numida meleagris" by Prince Molokomme, CC0 1.0, https://www.inaturalist.org/observations/169902863
+guineafowl4: "Numida meleagris" by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/44039124
+hadeda1: "Bostrychia hagedash hagedash" by Shaun Swanepoel, CC BY 4.0, https://www.inaturalist.org/observations/246187043
+hadeda2: "Bostrychia hagedash" by Christiaan Viljoen, CC BY 4.0, https://www.inaturalist.org/observations/55026036
+hadeda3: "Bostrychia hagedash hagedash" by Dave Richardson, CC BY 4.0, https://www.inaturalist.org/observations/80111490
+hadeda4: "Bostrychia hagedash hagedash" by Shaun Swanepoel, CC BY 4.0, https://www.inaturalist.org/observations/339127342
+halyard: "shipyard1" by timsc, CC0 1.0, https://freesound.org/people/timsc/sounds/179900/
+halyard: "shipyard3" by timsc, CC0 1.0, https://freesound.org/people/timsc/sounds/179898/
+herringgull1: "Larus argentatus" by Susan Marley, CC BY 4.0, https://www.inaturalist.org/observations/411444715
+herringgull2: "Larus argentatus" by Codrin Bucur, CC BY 4.0, https://www.inaturalist.org/observations/196066033
+herringgull3: "Larus argentatus" by Steve Lawson, CC BY 4.0, https://www.inaturalist.org/observations/49965847
+herringgull4: "Larus argentatus" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/337691118
+higurashi1, higurashi3: "Tanna japonensis" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/303075754
+higurashi2: "Tanna japonensis" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/54034930
+hippo1: "Hippopotamus amphibius" by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/47189274
+hiyodori1: "Hypsipetes amaurotis" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/194172574
+hiyodori2: "Hypsipetes amaurotis" by Kalvin Chan, CC0 1.0, https://www.inaturalist.org/observations/188787166
+hiyodori3: "Hypsipetes amaurotis" by Mateusz Bronikowski, CC BY 4.0, https://www.inaturalist.org/observations/412335801
+hiyodori4: "Hypsipetes amaurotis" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/244083705
+hiyodori5: "Hypsipetes amaurotis" by Lauren Ware, CC BY 4.0, https://www.inaturalist.org/observations/240841676
+hornbill1: "Lophoceros nasutus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/16352900
+hornbill2: "Lophoceros nasutus" by Ben Costamagna, CC BY 4.0, https://www.inaturalist.org/observations/199219164
+hornbill3: "Lophoceros nasutus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/330939842
+hornbill4: "Lophoceros nasutus" by le0p0ld_d, CC BY 4.0, https://www.inaturalist.org/observations/360806095
+hornedowl1: "Bubo virginianus elachistus" by Bill Levine, CC BY 4.0, https://www.inaturalist.org/observations/186150479
+hornedowl2: "Bubo virginianus" by Bill Levine, CC BY 4.0, https://www.inaturalist.org/observations/94095197
+hornedowl3: "Bubo virginianus" by Scott Loarie, CC0 1.0, https://www.inaturalist.org/observations/132499358
+hornedowl4: "Bubo virginianus" by Ken Kneidel, CC0 1.0, https://www.inaturalist.org/observations/67055570
+hornedowl5: "Bubo virginianus" by Sebastián de Jesús Herrera Buenfil, CC BY 4.0, https://www.inaturalist.org/observations/104913921
+hourbell1, peal1: "ChurchBellKonstanz.wav" by edsward, CC0 1.0, https://freesound.org/people/edsward/sounds/341866/
+hourbell2, peal1: "kirchenglocke-suedfriedhof-leipzig_96k@24bit.wav" by tomgrimmer, CC BY 3.0, https://freesound.org/people/tomgrimmer/sounds/369036/
+hourbell3, peal2: "enkhuizen catholic church.wav" by odilonmarcenaro, CC0 1.0, https://freesound.org/people/odilonmarcenaro/sounds/120833/
+hyena1: "Crocuta crocuta" by Michael Bakker Paiva, CC BY 4.0, https://www.inaturalist.org/observations/191742990
+hyena2, hyena3: "Crocuta crocuta" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295627373
+hyena4: "Crocuta crocuta" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/414855903
+hyena5: "Crocuta crocuta" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/414855897
+insects: "Teleogryllus mitratus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/214385753
+insects: "Teleogryllus mitratus" by Tim Parker, CC BY 4.0, https://www.inaturalist.org/observations/212583489
+insects: "Velarifictorus aspersus" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/360498201
+insects: "Xenogryllus marmoratus" by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/62308223
+jackal1, jackal2: "Lupulella mesomelas" by David Thompson, CC BY 4.0, https://www.inaturalist.org/observations/183889507
+karasu1: "Corvus macrorhynchos" by Daniel J. Layton, CC BY 4.0, https://www.inaturalist.org/observations/263451769
+karasu2: "Corvus macrorhynchos" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/299067680
+karasu3: "Corvus macrorhynchos" by Kalvin Chan, CC0 1.0, https://www.inaturalist.org/observations/188787162
+karasu4: "Corvus macrorhynchos" by jayjt, CC BY 4.0, https://www.inaturalist.org/observations/286234527
+karasu5: "Corvus macrorhynchos" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/402325286
+karasu6: "Corvus macrorhynchos" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/193455704
+katydid: "Pterophylla camellifolia" by Vijay Barve, CC0 1.0, https://www.inaturalist.org/observations/49084479
+katydid: "Cycloptilum bidens" by Kevin Judge, CC BY 4.0, https://www.inaturalist.org/observations/9136363
+katydid: "Neoconocephalus triops" by Steve Collins, CC BY 4.0, https://www.inaturalist.org/observations/132897922
+kelpgull1: "Larus dominicanus" by Nicolas Olejnik, CC BY 4.0, https://www.inaturalist.org/observations/321310293
+kelpgull2: "Larus dominicanus" by Eric Schmidt, CC BY 4.0, https://www.inaturalist.org/observations/300943729
+kelpgull3: "Larus dominicanus" by Andreas De Beer, CC BY 4.0, https://www.inaturalist.org/observations/337203193
+koel1: "Eudynamys scolopaceus" by Heidi Meudt, CC BY 4.0, https://www.inaturalist.org/observations/178905091
+koel2: "Eudynamys scolopaceus" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/197349945
+koel3: "Eudynamys scolopaceus" by jzfu, CC BY 4.0, https://www.inaturalist.org/observations/202353420
+koel4: "Eudynamys scolopaceus" by Caleb Catto, CC BY 4.0, https://www.inaturalist.org/observations/129661357
+laughingdove1: "Spilopelia senegalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/368877722
+laughingdove2: "Spilopelia senegalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/368872796
+laughingdove3: "Spilopelia senegalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/368872796
+laughinggull1: "Leucophaeus atricilla" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/102377487
+laughinggull2: "Leucophaeus atricilla" by Luis Ángel Niño Barreat, CC BY 4.0, https://www.inaturalist.org/observations/381982704
+laughinggull3: "Leucophaeus atricilla" by William Sutton, CC BY 4.0, https://www.inaturalist.org/observations/253329775
+limpkin1, limpkin3: "Aramus guarauna" by whatiseebydawne, CC BY 4.0, https://www.inaturalist.org/observations/69779877
+limpkin2: "Aramus guarauna" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/105528060
+lion1: "Panthera leo melanochaita" by Damien Wallace, CC0 1.0, https://www.inaturalist.org/observations/303066452
+lion2: "Panthera leo melanochaita" by Damien Wallace, CC0 1.0, https://www.inaturalist.org/observations/303066452
+loco: "train-engine_fade_hipass.wav" by drlids, CC0 1.0, https://freesound.org/people/drlids/sounds/330660/
+longtail1: "Bangkok Saphan Taksin Boat 2.WAV" by freesoundjon01, CC0 1.0, https://freesound.org/people/freesoundjon01/sounds/321255/
+longtail2: "Bangkok Saphan Taksin Boat 1.wav" by freesoundjon01, CC0 1.0, https://freesound.org/people/freesoundjon01/sounds/321256/
+magpierobin1: "Copsychus saularis saularis" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/193585829
+magpierobin2: "Copsychus saularis" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/216927849
+magpierobin3: "Copsychus saularis" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/208429029
+marmot1: "Marmota marmota" by krickard0505, CC BY 4.0, https://www.inaturalist.org/observations/388901210
+marmot2: "Marmota marmota" by Johannes S., CC BY 4.0, https://www.inaturalist.org/observations/380772986
+marmot3: "Marmota marmota" by Francesco R, CC BY 4.0, https://www.inaturalist.org/observations/178674633
+marmot4: "Marmota marmota" by frangp, CC BY 4.0, https://www.inaturalist.org/observations/234725423
+meadowlark1: "Sturnella neglecta" by Cecelia Alexander, CC0 1.0, https://www.inaturalist.org/observations/13001545
+meadowlark2: "Sturnella neglecta" by Cecelia Alexander, CC0 1.0, https://www.inaturalist.org/observations/13001545
+meadowlark3: "Sturnella neglecta" by Case, CC0 1.0, https://www.inaturalist.org/observations/269811512
+meadowlark4: "Sturnella neglecta" by Mara Christensen, CC BY 4.0, https://www.inaturalist.org/observations/247408069
+meadowlark5: "Sturnella neglecta" by danpatrick, CC BY 4.0, https://www.inaturalist.org/observations/225109192
+meadowlark6: "Sturnella neglecta" by Mara Christensen, CC BY 4.0, https://www.inaturalist.org/observations/285104780
+minminzemi1: "Hyalessa maculaticollis" by Felicia Seichter, CC BY 4.0, https://www.inaturalist.org/observations/238359783
+minminzemi2: "Hyalessa maculaticollis" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/314446818
+minminzemi3: "Hyalessa maculaticollis" by ITÔ, Hiroki, CC BY 4.0, https://www.inaturalist.org/observations/306366514
+mockingbird1: "Mimus polyglottos" by David Garza, CC BY 4.0, https://www.inaturalist.org/observations/268059596
+mockingbird2: "Mimus polyglottos" by Alan Weakley, CC0 1.0, https://www.inaturalist.org/observations/265543280
+mockingbird3: "Mimus polyglottos" by Donna Bennett, CC BY 4.0, https://www.inaturalist.org/observations/315636305
+mockingbird4: "Mimus polyglottos" by Donna Bennett, CC BY 4.0, https://www.inaturalist.org/observations/315636305
+moped1: "scooter_pass-by4.wav" by buddhabeats, CC BY 3.0, https://freesound.org/people/buddhabeats/sounds/168480/
+moped2: "scooter_pass-by_speed up3.wav" by buddhabeats, CC BY 3.0, https://freesound.org/people/buddhabeats/sounds/168479/
+moped3: "scooter_pass-by2.wav" by buddhabeats, CC BY 3.0, https://freesound.org/people/buddhabeats/sounds/168481/
+mourningdove1: "Zenaida macroura" by Bob Nieman, CC BY 4.0, https://www.inaturalist.org/observations/44335218
+mourningdove2: "Zenaida macroura" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/188202691
+mourningdove3: "Zenaida macroura" by Bobby McCabe, CC BY 4.0, https://www.inaturalist.org/observations/125918963
+mourningdove4: "Zenaida macroura" by Daniel McNair, CC BY 4.0, https://www.inaturalist.org/observations/201207494
+myna1: "Acridotheres tristis tristis" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/190878314
+myna2: "Acridotheres tristis tristis" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/207092347
+myna3: "Acridotheres tristis" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/144000691
+narrowmouth: "Gastrophryne carolinensis" by Claire Herzog, CC BY 4.0, https://www.inaturalist.org/observations/222354511
+narrowmouth: "Gastrophryne carolinensis" by Grant Foster, CC BY 4.0, https://www.inaturalist.org/observations/282362739
+narrowmouth: "Gastrophryne carolinensis" by Noah Frade, CC BY 4.0, https://www.inaturalist.org/observations/48964668
+nightaf: "Gryllus bimaculatus" by Emil Jantke, CC BY 4.0, https://www.inaturalist.org/observations/348553222
+nightaf: "Gryllus bimaculatus" by Liva Erkul, CC BY 4.0, https://www.inaturalist.org/observations/386990204
+nightaf: "Gryllus bimaculatus" by Paul Kirkland and Kay Taylor, CC BY 4.0, https://www.inaturalist.org/observations/186908402
+nightaf: "Gryllus bimaculatus" by anasacuta, CC BY 4.0, https://www.inaturalist.org/observations/175671815
+nighthawk1, nighthawk2, nighthawk5: "Chordeiles minor" by Michelle Lopez, CC0 1.0, https://www.inaturalist.org/observations/214869330
+nighthawk3, nighthawk4: "Chordeiles minor" by Clifton Ladd, C.W.B., CC BY 4.0, https://www.inaturalist.org/observations/135743186
+nightingale1, nightingale2: "Luscinia megarhynchos" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/270979145
+nightingale3: "Luscinia megarhynchos" by Vlasta Loya, CC0 1.0, https://www.inaturalist.org/observations/165348546
+nightingale4: "Luscinia megarhynchos" by Pavel Borodin, CC BY 4.0, https://www.inaturalist.org/observations/276913877
+nightingale5: "Luscinia megarhynchos" by Ollie Davis, CC BY 4.0, https://www.inaturalist.org/observations/160166521
+nightingale6: "Luscinia megarhynchos" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/286251395
+nightjaraf1: "Caprimulgus pectoralis" by Lucia Phillips, CC BY 4.0, https://www.inaturalist.org/observations/227794607
+nightjaraf2: "Caprimulgus pectoralis" by Shaun Swanepoel, CC BY 4.0, https://www.inaturalist.org/observations/127872713
+nightjaraf3: "Caprimulgus pectoralis" by Christiaan Viljoen, CC BY 4.0, https://www.inaturalist.org/observations/98420270
+nightjaras1: "Caprimulgus macrurus" by lunarjade, CC BY 4.0, https://www.inaturalist.org/observations/330867961
+nightjaras2: "Caprimulgus macrurus" by Felix Puff, CC0 1.0, https://www.inaturalist.org/observations/346990149
+nutcracker1: "Nucifraga caryocatactes" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/126310531
+nutcracker2: "Nucifraga caryocatactes" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/137973880
+nutcracker3: "Nucifraga caryocatactes" by Antoine MARNAT, CC BY 4.0, https://www.inaturalist.org/observations/228397647
+nutcracker4: "Nucifraga caryocatactes" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/370337630
+osprey1: "Pandion haliaetus carolinensis" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/38039050
+osprey2: "Pandion haliaetus" by Nonbinary-Naturalist, CC0 1.0, https://www.inaturalist.org/observations/116568982
+osprey3: "Pandion haliaetus" by Jade Fortnash, CC0 1.0, https://www.inaturalist.org/observations/191393214
+oystercatcher1: "Haematopus ostralegus" by Ollie Davis, CC BY 4.0, https://www.inaturalist.org/observations/233885787
+oystercatcher2: "Haematopus ostralegus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/399340474
+oystercatcher3: "Haematopus ostralegus" by bemma, CC BY 4.0, https://www.inaturalist.org/observations/123573323
+peal1, peal2, quarterbell1: "sorana bells_uno_casa.wav" by dADDoiT, CC0 1.0, https://freesound.org/people/dADDoiT/sounds/57070/
+piedcrow1: "Corvus albus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/354186360
+piedcrow2: "Corvus albus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/333825050
+piedcrow3: "Corvus albus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/333824534
+piedcrow4: "Corvus albus" by Elliot Greiner, CC BY 4.0, https://www.inaturalist.org/observations/219975119
+poorwill1, poorwill2, poorwill6: "Phalaenoptilus nuttallii" by Bob Nieman, CC BY 4.0, https://www.inaturalist.org/observations/41880366
+poorwill3, poorwill4: "Phalaenoptilus nuttallii" by Craig Denson, CC BY 4.0, https://www.inaturalist.org/observations/269066236
+poorwill5: "Phalaenoptilus nuttallii" by Millie Basden, CC BY 4.0, https://www.inaturalist.org/observations/355927903
+quail1, quail2: "Callipepla gambelii" by Austin R. Kelly, CC BY 4.0, https://www.inaturalist.org/observations/349760959
+quail3: "Callipepla gambelii" by Zachary Dankowicz, CC BY 4.0, https://www.inaturalist.org/observations/266311268
+quail4: "Callipepla gambelii" by Jill DeVito, PhD, CC0 1.0, https://www.inaturalist.org/observations/202178949
+quail5: "Callipepla gambelii" by Elizabeth, CC0 1.0, https://www.inaturalist.org/observations/162083009
+quail6: "Callipepla gambelii" by Tero Linjama, CC BY 4.0, https://www.inaturalist.org/observations/250139553
+quarterbell2: "Church Bell" by CosmicEmbers, CC BY 3.0, https://freesound.org/people/CosmicEmbers/sounds/160689/
+quarterbell3: "Church Clock Strikes 1.wav" by JarredGibb, CC0 1.0, https://freesound.org/people/JarredGibb/sounds/219047/
+redchested1: "Cuculus solitarius" by Lucia Phillips, CC BY 4.0, https://www.inaturalist.org/observations/417466869
+redchested2: "Cuculus solitarius" by Tommy Andriollo, CC BY 4.0, https://www.inaturalist.org/observations/44980797
+redchested3: "Cuculus solitarius" by bdhimes, CC0 1.0, https://www.inaturalist.org/observations/406362632
+redtail1, redtail2: "Buteo jamaicensis" by ayden, CC BY 4.0, https://www.inaturalist.org/observations/283049585
+redtail3: "Buteo jamaicensis" by Alan S, CC0 1.0, https://www.inaturalist.org/observations/309644816
+redtail4: "Buteo jamaicensis" by Michael A. Thaibinh, CC BY 4.0, https://www.inaturalist.org/observations/285748722
+redwing1: "Agelaius phoeniceus" by Nonbinary-Naturalist, CC0 1.0, https://www.inaturalist.org/observations/358308937
+redwing2: "Agelaius phoeniceus" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/71666239
+redwing3: "Agelaius phoeniceus" by Nonbinary-Naturalist, CC0 1.0, https://www.inaturalist.org/observations/151679312
+reedfrog: "Hyperolius howelli" by Ryan van Huyssteen, CC BY 4.0, https://www.inaturalist.org/observations/200981933
+reedfrog: "Hyperolius microps" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/316926267
+reedfrog: "Hyperolius marmoratus" by Dave U, CC BY 4.0, https://www.inaturalist.org/observations/187139086
+reedfrog: "Hyperolius marginatus" by Marius Burger, CC0 1.0, https://www.inaturalist.org/observations/200883441
+reedfrog: "Hyperolius marmoratus taeniatus" by Kelly Abram, CC0 1.0, https://www.inaturalist.org/observations/352977656
+ringdove1: "Streptopelia capicola" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/359457358
+ringdove2: "Streptopelia capicola" by Phindile Mboyi, CC0 1.0, https://www.inaturalist.org/observations/272885442
+ringdove3: "Streptopelia capicola" by Ian Webb, CC BY 4.0, https://www.inaturalist.org/observations/44459403
+ringdove4: "Streptopelia capicola" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295113107
+ringouzel1, ringouzel2: "Turdus torquatus alpestris" by Jeremy Barker, CC0 1.0, https://www.inaturalist.org/observations/216827264
+ringouzel3: "Turdus torquatus" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/357427333
+ringouzel4: "Turdus torquatus" by Tim Leilich, CC BY 4.0, https://www.inaturalist.org/observations/277465968
+rockwren1, rockwren2: "Salpinctes obsoletus" by Tim Messick, CC BY 4.0, https://www.inaturalist.org/observations/211917425
+rockwren3, rockwren4: "Salpinctes obsoletus" by Dillon Alexander, CC0 1.0, https://www.inaturalist.org/observations/227999597
+rockwren5: "Salpinctes obsoletus" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/176016811
+rockwren6: "Salpinctes obsoletus" by Michael A. Thaibinh, CC BY 4.0, https://www.inaturalist.org/observations/296746859
+roedeer1: "Capreolus capreolus" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/138686549
+roedeer2: "Capreolus capreolus" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/129650772
+roedeer3: "Capreolus capreolus" by Bartosz Czołczyński, CC0 1.0, https://www.inaturalist.org/observations/282113532
+roedeer4: "Capreolus capreolus" by elodie8162, CC0 1.0, https://www.inaturalist.org/observations/136681799
+roosterA1: "Cockcrow - Hahnenschrei - Animal - Tiere" by IchBinChrist, CC0 1.0, https://freesound.org/people/IchBinChrist/sounds/429706/
+roosterB1, roosterB2: "Kukko kiekuu / A cock, rooster crows 4 x in a barnyard" by YleArkisto, CC BY 3.0, https://freesound.org/people/YleArkisto/sounds/249724/
+roosterD1, roosterE1, roosterF1: "161229-Four-Rooster-Calls-Bali.mp3" by Oxlaey, CC0 1.0, https://freesound.org/people/Oxlaey/sounds/371881/
+roosterG1: "Cock Rooster Cockerel Scream Sound.wav" by featherstar, CC0 1.0, https://freesound.org/people/featherstar/sounds/411424/
+roosterH1: "animals-hen-rooster-Blaafarveverket-090721.wav" by ra_gun, CC0 1.0, https://freesound.org/people/ra_gun/sounds/81270/
+shika1, shika2, shika3: "Cervus nippon" by orionid, CC0 1.0, https://www.inaturalist.org/observations/187777952
+skylark1: "Alauda arvensis" by palakpari, CC BY 4.0, https://www.inaturalist.org/observations/214843364
+skylark2: "Alauda arvensis" by Ade., CC BY 4.0, https://www.inaturalist.org/observations/373871065
+skylark3: "Alauda arvensis" by Jeremy Barker, CC0 1.0, https://www.inaturalist.org/observations/288437146
+spadefoot1, spadefoot2: "Spea multiplicata" by Jodhan Fine, CC0 1.0, https://www.inaturalist.org/observations/122597567
+spadefoot3: "Spea multiplicata" by Dillon Alexander, CC0 1.0, https://www.inaturalist.org/observations/228166942
+spotteddove1: "Spilopelia chinensis tigrina" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/194270206
+spotteddove2: "Spilopelia chinensis" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/246548254
+spotteddove3: "Spilopelia chinensis tigrina" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/139342845
+spurfowl1: "Pternistis natalensis" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/258324754
+spurfowl2: "Pternistis natalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/259956864
+spurfowl3: "Pternistis natalensis" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/258324754
+spurfowl4: "Pternistis natalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/259956864
+stag1, stag5: "Cervus elaphus" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/138361274
+stag2: "Cervus elaphus" by pevel65, CC0 1.0, https://www.inaturalist.org/observations/402843933
+stag3: "Cervus elaphus" by Johannes S., CC BY 4.0, https://www.inaturalist.org/observations/316061376
+stag4: "Cervus elaphus" by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/403951557
+stream: "Bubble, murmur of small stream in Sweden, Spring (01)" by dankri2, CC0 1.0, https://freesound.org/people/dankri2/sounds/394304/
+stream: "Babbling Brook" by thedogryan420, CC0 1.0, https://freesound.org/people/thedogryan420/sounds/146008/
+stream: "water_forest_stream_03_l.wav" by teadrinker, CC0 1.0, https://freesound.org/people/teadrinker/sounds/403048/
+surf: "20161230 Kijjaz - Pattaya Beach - Far 02" by kijjaz, CC0 1.0, https://freesound.org/people/kijjaz/sounds/372020/
+surf: "Ambience EXT day beach medium waves splash (estoril portugal).flac" by corkob, CC0 1.0, https://freesound.org/people/corkob/sounds/392647/
+surf: "Beach-15.wav" by SophronsineSoundDesign, CC BY 3.0, https://freesound.org/people/SophronsineSoundDesign/sounds/326022/
+suzumushi: "Meloimorpha japonica" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/56923124
+suzumushi: "Meloimorpha japonica" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/179818658
+suzumushi: "Meloimorpha japonica japonica" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/59041073
+swift1: "Apus apus" by Francesco R, CC BY 4.0, https://www.inaturalist.org/observations/167591704
+swift2: "Apus apus" by cigazze, CC BY 4.0, https://www.inaturalist.org/observations/229353536
+swift3: "Apus apus" by Paul Braun, CC0 1.0, https://www.inaturalist.org/observations/357156424
+tawnyowl1, tawnyowl4: "Strix aluco" by Albert Rainbow, CC BY 4.0, https://www.inaturalist.org/observations/338259278
+tawnyowl2: "Strix aluco" by Albert Rainbow, CC BY 4.0, https://www.inaturalist.org/observations/338259278
+tawnyowl3: "Strix aluco" by Albert Rainbow, CC BY 4.0, https://www.inaturalist.org/observations/338259278
+tawnyowl5: "Strix aluco" by Paras, CC0 1.0, https://www.inaturalist.org/observations/203145769
+temple1, temple3: "1ring" by iluppai, CC0 1.0, https://freesound.org/people/iluppai/sounds/148849/
+temple2: "Gong - percussion 02" by Jagadamba, CC BY 3.0, https://freesound.org/people/Jagadamba/sounds/257189/
+thickknee1: "Burhinus capensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/338288615
+thickknee2: "Burhinus capensis" by Thomas Koffel, CC BY 4.0, https://www.inaturalist.org/observations/184759607
+tobi1: "Milvus migrans lineatus" by Christine Rampon, CC BY 4.0, https://www.inaturalist.org/observations/186639238
+tobi2: "Milvus migrans" by florawhite, CC BY 4.0, https://www.inaturalist.org/observations/201719548
+tobi3: "Milvus migrans lineatus" by Timur Kalininsky, CC BY 4.0, https://www.inaturalist.org/observations/103941919
+tokay1: "Gekko gecko" by Gerard Chartier, CC BY 4.0, https://www.inaturalist.org/observations/204349934
+tokay2: "Gekko gecko" by Gerard Chartier, CC BY 4.0, https://www.inaturalist.org/observations/64921567
+tokay3: "Gekko gecko" by Gerard Chartier, CC BY 4.0, https://www.inaturalist.org/observations/64921563
+trainhorn1: "train.mp3" by IFartInUrGeneralDirection, CC BY 3.0, https://freesound.org/people/IFartInUrGeneralDirection/sounds/72531/
+trainhorn2: "train_horn.aif" by Corsica_S, CC BY 3.0, https://freesound.org/people/Corsica_S/sounds/18529/
+trainhorn3: "Locomotive 1 Distant horn.wav" by patchen, CC BY 3.0, https://freesound.org/people/patchen/sounds/17851/
+treecricket: "Oecanthus rileyi" by Jared Shorma, CC BY 4.0, https://www.inaturalist.org/observations/324209423
+treecricket: "Oecanthus rileyi" by August Frisk, CC0 1.0, https://www.inaturalist.org/observations/131535126
+treecricket: "Oecanthus rileyi" by David Rankin, CC BY 4.0, https://www.inaturalist.org/observations/87671368
+treecricket: "Oecanthus fultoni" by Konshau Duman, CC BY 4.0, https://www.inaturalist.org/observations/397715484
+uguisu1: "Horornis diphone" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/358097987
+uguisu2: "Horornis diphone" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/268648651
+uguisu3: "Horornis diphone" by ITÔ, Hiroki, CC BY 4.0, https://www.inaturalist.org/observations/280170819
+uguisu4: "Horornis diphone" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/155690803
+uguisu5: "Horornis diphone" by ITÔ, Hiroki, CC BY 4.0, https://www.inaturalist.org/observations/350398030
+vendor1: "Bicycle_Bell_from_BikeKitchen_Augsburg_02.wav" by geraldfiebig, CC0 1.0, https://freesound.org/people/geraldfiebig/sounds/323122/
+vendor2: "bicycle-bell_02.wav" by newagesoup, CC0 1.0, https://freesound.org/people/newagesoup/sounds/383595/
+vendor3: "timbre.wav" by melack, CC BY 3.0, https://freesound.org/people/melack/sounds/9218/
+waterfall: "larger_waterfall.WAV" by snarkhart52, CC BY 3.0, https://freesound.org/people/snarkhart52/sounds/349441/
+waterfall: "15Y08M04-DIstantWaterfall02T10.WAV" by n_audioman, CC BY 3.0, https://freesound.org/people/n_audioman/sounds/319269/
+waterfrog1: "Pelophylax" by Laufey Hálldóttir, CC BY 4.0, https://www.inaturalist.org/observations/286089444
+waterfrog2: "Pelophylax" by Patrick Hacker, CC BY 4.0, https://www.inaturalist.org/observations/77956310
+waterfrog3: "Pelophylax" by Patrick Hacker, CC BY 4.0, https://www.inaturalist.org/observations/77956310
+waterfrog4: "Pelophylax ridibundus" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/205355392
+waterfrog5: "Pelophylax ridibundus" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/102294836
+waterpipit1: "Anthus spinoletta" by Stuart Fisher, CC BY 4.0, https://www.inaturalist.org/observations/72644935
+waterpipit2: "Anthus spinoletta" by Pia Stermann, CC0 1.0, https://www.inaturalist.org/observations/223780389
+waterpipit3: "Anthus spinoletta" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/170713952
+whitewing1: "Zenaida asiatica" by Cecelia Alexander, CC0 1.0, https://www.inaturalist.org/observations/12169700
+whitewing2: "Zenaida asiatica" by Tero Linjama, CC BY 4.0, https://www.inaturalist.org/observations/249284198
+whitewing3: "Zenaida asiatica" by Tayyab Mahmood, CC0 1.0, https://www.inaturalist.org/observations/207684300
+whitewing4: "Zenaida asiatica" by William Harmon, CC BY 4.0, https://www.inaturalist.org/observations/363962920
+woodpigeon1: "Columba palumbus" by Jeremy Barker, CC0 1.0, https://www.inaturalist.org/observations/350228513
+woodpigeon2: "Columba palumbus" by Anton D., CC BY 4.0, https://www.inaturalist.org/observations/365153990
+woodpigeon3: "Columba palumbus palumbus" by rowan_m, CC BY 4.0, https://www.inaturalist.org/observations/46116999
+woodpigeon4: "Columba palumbus" by Fu, Xinjie 傅新杰, CC0 1.0, https://www.inaturalist.org/observations/347251623
+yellowhammer1: "Emberiza citrinella" by Patrick Meurin, CC BY 4.0, https://www.inaturalist.org/observations/120350793
+yellowhammer2: "Emberiza citrinella" by Nico, CC0 1.0, https://www.inaturalist.org/observations/175903260
+yellowhammer3: "Emberiza citrinella" by Christian Pietzsch, CC0 1.0, https://www.inaturalist.org/observations/368863866
+yellowhammer4: "Emberiza citrinella" by Jenn Wren, CC BY 4.0, https://www.inaturalist.org/observations/275948675
+yotaka1: "Caprimulgus jotaka" by りなべる, CC BY 4.0, https://www.inaturalist.org/observations/377779926
+yotaka2: "Caprimulgus jotaka" by Andrew Bazdyrev, CC BY 4.0, https://www.inaturalist.org/observations/170395723
+yotaka3: "Caprimulgus jotaka jotaka" by Stuart Fisher, CC BY 4.0, https://www.inaturalist.org/observations/73105699
+zebra1: "Equus quagga" by Christine Stone, CC0 1.0, https://www.inaturalist.org/observations/293825875
+alphorn1, alphorn2, alphorn3, avalanche1, avalanche2, bonsho1, bonsho2, bonsho3, crossbell, footchick, footcuckoo, furin1, furin2, furin3, neon, turbine: computed

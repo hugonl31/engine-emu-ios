@@ -179,7 +179,7 @@ function restage() {
 
 // ---- controls -------------------------------------------------------------------------------------------------
 let aided = null;      // the help of the easy levels at an exit: it holds the pedals for a moment (rule 230)
-const pedals = () => host.send('pedals', { g: aided?.cut ? aided.gas : S.gas, b: Math.max(S.brake, aided?.brake || 0), c: S.clutch });
+let heldAt = 0; const pedals = () => { heldAt = performance.now(); host.send('pedals', { g: aided?.cut ? aided.gas : S.gas, b: Math.max(S.brake, aided?.brake || 0), c: S.clutch }); };      /* a pedal that is held is told again and again (see frame): when the car is loaded anew the simulation lets go of it, the foot does not */
 const helped = a => { if (!a && !aided) return; const was = aided; aided = a?.cut ? a : null; if (aided || was) pedals(); for (const k of a?.act || []) k === 'park' ? !handOn && (handSelf = true, hand(true)) : k === 'keep' || k === 'cruise' ? host.send('cruise', { v: k === 'keep' ? Math.max(50, host.now.kmh) : 0 }) : host.send('shift', { v: k === 'down' ? -1 : 0 }); };
 const TOP = 6;      // the whole box is the way of the pedal (rule 266); only its last few pixels all mean floored
 function pedal(el, key) {
@@ -503,6 +503,7 @@ let man = null, gone = false, wasOut = 0, wasJet = 0; function people(t, dt) {
   { const a = S.mode === 'road' ? station.thin ?? 1 : 1, q = airless !== (S.mode === 'road' && !!station.vac); if (q || a !== thin && (Math.abs(a - thin) > .07 || a === 1)) { if (q) airless = !airless; thin = a || 1; sets(); } }      // in a lock of the Moon the sound comes with the air
   stand.scene({ mode: away() || !S.started ? 'away' : S.mode }); stand.tick(t, dt, S.rv && t.phase === 2 ? t.pos - rivalNow(t).pos : null);
 }
+/* a picture that stumbles must not take pedals and gauges down with it: it is told once and the next one is tried */ const told = new Set(), safely = f => { try { f(); } catch (e) { if (!told.has(e.message)) { told.add(e.message); console.error(e.stack || e); } for (const q of [tour, strip, stage]) for (let i = 0; i < 40; i++) q.s?.x?.restore?.(); } };
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000); last = now; let t = host.frame(); if (S.mode === 'drive' && S.view === 'drive' && t.g) t = { ...t, push: t.g, g: 0 };      /* strapped down on the dyno nothing is felt */ if (t.rpm === undefined || !S.car) return;
   people(t, dt);
@@ -512,10 +513,11 @@ function frame(now) {
     if (S.mode === 'strip' && !(t.phase > 0) && S.grade !== venue.grade) { const first = S.grade === undefined && venue.dry; S.grade = venue.grade; if (!first) setRival(); }
   }
   lampStep(t, S.mode === 'road' ? !!tour.dark : S.mode === 'strip' && venue.dark); tour.lamps = strip.scene.lamps = stage.scene.lamps = tour.scene.lamps = lamps;
-  if (S.mode === 'road') { { const q = $('#lanes'), off = !(tour.three && tour.ride?.showing); if (S.view === 'road' && q.hidden !== off) q.hidden = off; } tour.step(t, dt); tour.sprint = trip; tour.clear = body.classList.contains('racing') && !body.classList.contains('peek'); tour.draw(t); const c = $('#demo'); c.classList.toggle('on', t.cruise > 0); text(c, t.cruise > 0 ? `Cruise ${U.v(t.cruise)}` : 'Cruise'); }
-  radio.step(S.mode === 'drive' && S.started && !document.hidden); curve.run = S.mode === 'drive' ? stage : null; if (S.mode === 'drive') { stage.step(t, dt); if (stage.s.w) stage.draw(t); }
+  if ((S.gas > 0 || S.brake > 0) && performance.now() - heldAt > 250) pedals();
+  if (S.mode === 'road') { { const q = $('#lanes'), off = !(tour.three && tour.ride?.showing); if (S.view === 'road' && q.hidden !== off) q.hidden = off; } tour.step(t, dt); tour.sprint = trip; tour.clear = body.classList.contains('racing') && !body.classList.contains('peek'); safely(() => tour.draw(t)); const c = $('#demo'); c.classList.toggle('on', t.cruise > 0); text(c, t.cruise > 0 ? `Cruise ${U.v(t.cruise)}` : 'Cruise'); }
+  radio.step(S.mode === 'drive' && S.started && !document.hidden); curve.run = S.mode === 'drive' ? stage : null; if (S.mode === 'drive') { stage.step(t, dt); if (stage.s.w) safely(() => stage.draw(t)); }
   hud(t); const big = !S.ui && S.view === 'drive' && tach.s.h > tach.s.w * 1.1 && mini.c?.length > 0; tach.big = big ? 70 : 0; if (mini.row !== big) { mini.row = big; mini.s.stale = true; }
-  tach.draw(t, { boostMul: S.car.tune.boost, light: !!S.rules.light && S.show.light !== 4, style: ['own', 'bar', 'lamp', 'leds', 'off'][S.show.light] }, dt); if (mini.s.w) mini.draw(t); if (chan.s.w) chan.draw(t, dt); if (traces.s.w) traces.draw(t); if (cyl.s.w) cyl.draw(t, host.trace); if (curve.s.w) curve.draw(t); if (strip.s.w && S.mode === 'strip') strip.draw(t, rivalNow(t), dt);
+  tach.draw(t, { boostMul: S.car.tune.boost, light: !!S.rules.light && S.show.light !== 4, style: ['own', 'bar', 'lamp', 'leds', 'off'][S.show.light] }, dt); if (mini.s.w) mini.draw(t); if (chan.s.w) chan.draw(t, dt); if (traces.s.w) traces.draw(t); if (cyl.s.w) cyl.draw(t, host.trace); if (curve.s.w) curve.draw(t); if (strip.s.w && S.mode === 'strip') safely(() => strip.draw(t, rivalNow(t), dt));
   if ((slow += dt) > .5) { slow = 0; $('#load').textContent = `Simulation ${Math.round(host.cpu * 100)}% of a core`; }
 }
 const ways = [...document.querySelectorAll('[data-way]')]; await host.ready; try { await Promise.all(['500', '600', '700'].map(w => document.fonts.load(w + ' 16px "Barlow Condensed"'))); } catch {}

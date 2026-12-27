@@ -499,7 +499,7 @@ export default {
       P.b('M36.8,38.6 L42,38.6 L42.2,56 Q42,59 39.6,59 Q37,59 36.8,56 Z', [168, 172, 174]); P.lb('M36.8,38.6 L42,38.6 L42.2,56 Q42,59 39.6,59 Q37,59 36.8,56 Z', .4, 'black', .7); P.b(rr(38.2, 39.4, 2.8, 17.4, 1.2), 'black'); P.plate(0, 41, 46, 10);
     },
     cab: {
-      side: 'left', dial: [0, -33.8, 8.4],
+      side: 'left', dial: [0, -33.8, 8.4], up: 5,
       bonnet(P) {
         // the narrow bonnet runs away before the driver, a lamp and a wing on each side of its nose
         for (const s of [-1, 1]) { const X = x => 33 + s * x, d = `M${X(9)},-23 C${X(12)},-18.6 ${X(18)},-17 ${X(24)},-17.6 C${X(31)},-18.4 ${X(36)},-23 ${X(38)},-34 L${X(10)},-34 Z`; P.g(d, -30, -17, [[0, 'deep'], [.7, 'body'], [1, 'light']]); P.l(d, .35, 'ink', .6); P.l(`M${X(14)},-20 L${X(20)},-19.6`, 1, 'steel', 1); P.f(el(X(20.4), -16.6, 3.3), 'silver'); P.g(el(X(20.4), -16.6, 3.3), -20, -13, [[0, [70, 76, 80], .9], [.6, 'silver', 0], [1, 'white', .5]]); P.l(el(X(20.4), -16.6, 3.3), .3, 'black', .6); }

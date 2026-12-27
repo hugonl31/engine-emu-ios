@@ -11,7 +11,7 @@ export class Close {
   rnd() { return this.T.rnd(); }
   every(st, k = 1) { const share = clamp(st.share ?? 1, .3, 2), m = 60 * EVERY[clamp(Math.round(st.level ?? 1), 0, 4)] * k / share; return m * (.35 + .65 * -Math.log(1 - .97 * this.rnd())); }
   lane(o) { return o === this.T ? Math.max(o.out, o.out < 0 ? o.out : 0) : o.dir > 0 ? o.at : o.at + o.q.m; }
-  slip(o, l, secs, hurry) { if (o === this.T) { this.force = { at: l < 0 ? SELF : l, hurry }; return; } const T = this.T; if (l < 0 && o.dir > 0 && T.out < -.3 && T.s > o.s - 14 && T.s - o.s < 40 + o.v * 4 && Math.abs(T.v) < 9) l = 0; if (l < 0 && o.slipFor > 0 && o.slip < l) l = o.slip; o.slip = l; o.slipFor = Math.max(o.slipFor || 0, secs); o.hurry = hurry; }
+  slip(o, l, secs, hurry) { if (o === this.T) { this.force = { at: l < 0 ? Math.max(SELF, this.T.room(o)) : l, hurry }; return; } const T = this.T; if (l < 0 && o.dir > 0 && T.out < -.3 && T.s > o.s - 14 && T.s - o.s < 40 + o.v * 4 && Math.abs(T.v) < 9) l = 0; if (l < 0 && o.slipFor > 0 && o.slip < l) l = o.slip; o.slip = l; o.slipFor = Math.max(o.slipFor || 0, secs); o.hurry = hurry; }
   // how long until our tail (his, if o is somebody else) is three metres past the slower one
   tail(gap, half, rel) { return (gap + 2 * half + 3) / Math.max(1, rel); }
   // our turn: is there time to pass, or do we wait for the one who comes? Asked before pulling out

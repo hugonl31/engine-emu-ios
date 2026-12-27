@@ -45,4 +45,5 @@ Live weather, only when you choose it: weather data by Open-Meteo.com, Creative 
 https://creativecommons.org/licenses/by/4.0/. It is asked for a fixed famous place in each land, never for yours.
 
 The people in the workshops and on the radio in the dyno room are computer voices, made with Dramabox by Resemble AI (built on LTX-2 by Lightricks,
-LTX-2 Community License Agreement) from written descriptions. They are not the voices of real people.
+LTX-2 Community License Agreement) from written descriptions. Marta's was made the same way with VoxCPM2 by OpenBMB
+(Apache License 2.0). They are not the voices of real people.

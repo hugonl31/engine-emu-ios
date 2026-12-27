@@ -11,7 +11,7 @@ export const SONGS = {
   other: { upbeat: -5.7, easyjam: -7.4, chunk: -6.1, funk90: -6.8, subela: -9.2, gerbil: -9.1, lawabiding: -8.9 }
 };
 // what is said between the songs (core/station/radio_lines.py: invented station, invented shops, computer voices)
-export const LINES = { tray: -10.7, tune: -10.3, dial: -9.9, tyres: -10.7, socket: -9.9, mounts: -11.1, gearbox: -10.2, paint: -9.8, goose: -9.3, project: -9, parked: -9.7 }, GAP = 1.6, LEVEL = -29;
+export const LINES = { tray: -11.2, tune: -11.2, dial: -10.3, tyres: -10.9, socket: -10.8, mounts: -9.5, gearbox: -10.6, paint: -10, goose: -9.4, project: -9.7, parked: -10 }, GAP = 1.6, LEVEL = -29;
 // where one listens: how much of it arrives and up to which height. Outside; under the bonnet; in the cabin, through glass and carpet; under a helmet (3, only here)
 const PLACE = [[1, 16000], [.3, 500], [.60, 900], [.85, 1700]];
 const LATE = 1;      // a line that comes late from the net is still said from its first word: so much room it has at its end

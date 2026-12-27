@@ -20,19 +20,22 @@ export class Maker {
   at(q) { if (q.reset && q.reset[0] !== this.epoch) { this.epoch = q.reset[0]; this.track.reset(q.reset[1]); this.scene?.drop(); this.scene = null; this.sent = new Map(); } this.q = q; if (q.here && !this.own) this.air(q); }
   // makes a little; returns whether there is more to do
   step(budget = 10, most = 3) {
-    if (this.cars?.length) { const c = this.cars.shift(); let q = null; try { q = build(this.gl, c); } catch (e) { this.say('oops', 'car ' + c.key + ': ' + e.message); } this.say('car', c.key, q); return true; }
-    const q = this.q; if (!q || !this.epoch) return false; const st = this.stamps; st.hour = q.t; st.time = q.time; st.at = q.s; st.lit = q.lit; if (this.puffed !== q) { this.puffed = q; st.breathe(q.s); } const sc = this.scene ||= new Scene(this.gl, this.w, this.track, st, q.s); sc.white = q.white; sc.doy = q.doy; sc.cap = q.cap; const lead = Math.min(400, Math.max(0, q.v) * 1.6);
+    if (this.job) { const j = this.job, r = j.it.next(); if (r.done) { this.job = null; this.say('sky', j.n, r.value); this.gl.empty(); } }
+    /* our own car before everything else; the others and the land by turns */
+    const l = this.cars || [], own = l.findIndex(c => c.big), car = i => { const c = l.splice(i, 1)[0]; let q = null; try { q = build(this.gl, c); } catch (e) { this.say('oops', 'car ' + c.key + ': ' + e.message); } this.say('car', c.key, q); return true; }; if (own >= 0) return car(own); if (l.length && (this.turn = !this.turn)) return car(0);
+    const q = this.q; if (!q || !this.epoch) return l.length ? car(0) : !!this.job; const st = this.stamps; st.hour = q.t; st.time = q.time; st.at = q.s; st.lit = q.lit; if (this.puffed !== q) { this.puffed = q; st.breathe(q.s); } const sc = this.scene ||= new Scene(this.gl, this.w, this.track, st, q.s); sc.white = q.white; sc.doy = q.doy; sc.cap = q.cap; const lead = Math.min(400, Math.max(0, q.v) * 1.6);
     if (this.lit0 && (Math.abs(this.lit0[0] - q.lit[0]) + Math.abs(this.lit0[1] - q.lit[1]) + Math.abs(this.lit0[2] - q.lit[2]) > .22 || Math.abs(this.dark0 - q.dark) > .14)) { sc.relight(); this.lit0 = null; } if (!this.lit0) { this.lit0 = q.lit; this.dark0 = q.dark; }
-    const t0 = performance.now(); let n = 0, m; do { m = sc.want(q.s, 1, lead); if (!m || n > 9) m += sc.work(q.s, 2, budget, lead); if (!m) m += sc.greats(q.s); n += m; } while (m && performance.now() - t0 < budget && n < most); this.tell(sc); return n > 0;
+    const t0 = performance.now(); let n = 0, m; do { m = sc.want(q.s, 1, lead); if (!m || n > 9) m += sc.work(q.s, 2, budget, lead); if (!m) m += sc.greats(q.s); n += m; } while (m && performance.now() - t0 < budget && n < most); this.tell(sc); return n > 0 || l.length > 0 || !!this.job;
   }
   tell(sc) {
-    const T = this.sent ||= new Map(), seen = new Set(), id = m => m?.id || 0; for (const map of ['near', 'wide', 'wood']) for (const [k, q] of sc[map]) { const key = map + k; seen.add(key); let e = T.get(key); if (!e || e.q !== q) { T.set(key, e = { q, map, k, items: new Map() }); this.say('piece', this.epoch, map, k, { s: q.s, len: q.len, x: q.x, y: q.y, z: q.z, land: id(q.land), road: id(q.road), trees: id(q.trees), lamps: q.lamps || [], posts: q.posts || [], signals: (q.signals || []).map(o => ({ s: o.i.s, p: o.p })) }); }
+    const T = this.sent ||= new Map(), seen = new Set(), id = m => m?.id || 0; for (const map of ['near', 'wide', 'wood']) for (const [k, q] of sc[map]) { const key = map + k; seen.add(key); let e = T.get(key); if (!e || e.q !== q) { T.set(key, e = { q, map, k, items: new Map() }); this.say('piece', this.epoch, map, k, { s: q.s, len: q.len, x: q.x, y: q.y, z: q.z, land: id(q.land), road: id(q.road), trees: id(q.trees), casts: id(q.casts), n: q.items.filter(i => !(i.none && !i.done) && i.X > this.q.s - 55).length, lamps: q.lamps || [], posts: q.posts || [], signals: (q.signals || []).map(o => ({ s: o.i.s, p: o.p })) }); }
       if (q.close && !e.close) { e.close = true; this.say('close', this.epoch, k, id(q.close), id(sc.close.tex)); } if (q.fans && !e.fans) { e.fans = true; this.say('fans', this.epoch, k, id(q.fans), id(sc.fanTex)); }
-      q.items.forEach((i, n) => { if (i.done && e.items.get(n) !== (i.m || 0)) { e.items.set(n, i.m || 0); this.say('item', this.epoch, map, k, n, i.m ? { m: id(i.m), t: id(i.card?.t), gable: id(i.gable), papered: i.papered, X: i.X, lit: i.card?.lit } : null); } }); }
-    for (const [k, q] of sc.sights) { const key = 'far' + k, c = q.card; if (!c) continue; seen.add(key); if (T.get(key)?.c !== c) { T.set(key, { c, map: 'far', k }); this.say('great', this.epoch, k, { X: q.X, z: q.z, H: q.H, x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, t: c.t.id, lit: c.lit }); } }
+      q.items.forEach((i, n) => { if (i.done && e.items.get(n) !== (i.m || 0)) { e.items.set(n, i.m || 0); this.say('item', this.epoch, map, k, n, i.m ? { m: id(i.m), cast: id(i.cast), t: id(i.card?.t), gable: id(i.gable), papered: i.papered, X: i.X, lit: i.card?.lit } : i.live ? { live: i.live, X: i.X } : null); } }); }
+    for (const [k, q] of sc.sights) { const key = 'far' + k, c = q.card; if (!c) continue; seen.add(key); if (T.get(key)?.c !== c) { T.set(key, { c, map: 'far', k }); this.say('great', this.epoch, k, { X: q.X, z: q.z, H: q.H, flat: q.flat, x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, t: c.t.id, lit: c.lit }); } }
     for (const [key, e] of T) if (!seen.has(key)) { T.delete(key); this.say('drop', this.epoch, e.map, e.k); } this.gl.empty();
   }
   // a car is wanted (fleet.js): that goes first
   car(q) { (this.cars ||= []).push(q); }
+  skyJob(q) { this.job = { n: q.n, it: this.sky.making(q) }; }
   paintSky(q) { this.say('sky', q.n, this.sky.paint(q)); this.gl.empty(); }
 }

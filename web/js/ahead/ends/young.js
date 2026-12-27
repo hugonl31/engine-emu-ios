@@ -391,7 +391,7 @@ export default {
   },
   // the long-nosed American tractor of 2008 with its sleeper; body from the deck up, frame and wheels under it
   15: {
-    w: 244, h: 361, belt: 200, frame: 128, slabs: [{ x: [PLATE15 - 46, PLATE15 + 40], y: 103, w: 92, t: 15, k: 3 }], cards: [[292, 96.6, 111.6, 280, 352], [560, 118.6, 121.9, 206, 253]], sec: secOf(E15),
+    w: 244, h: 361, belt: 200, frame: 128, guard: { r: 63, x: [52, 121], a: [18, 172] }, slabs: [{ x: [PLATE15 - 46, PLATE15 + 40], y: 103, w: 92, t: 15, k: 3 }], cards: [[292, 96.6, 111.6, 280, 352], [560, 118.6, 121.9, 206, 253], [3, 60.5, 121.9, 9, 77], [1, 0, 58, 71, 101.6]], sec: secOf(E15),
     plan: [[0, .36], [.342, .36], [.345, .985], [.36, 1], [.6, 1], [.607, .87], [.745, .87], [.76, .6], [.97, .5], [1, .5]],
     rear(P) {
       // stacks behind the sleeper, mirrors beside it

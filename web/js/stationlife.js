@@ -65,7 +65,7 @@ class Scene {
   // comes in from outside the picture ('left', 'right'), out of the shop ('door') or from wherever suits
   enter(o, from = this.pick('left', 'right', 'door'), z = this.z) { const [a, b] = this.view, P = this.place; if (from === 'door' && P.door === undefined) from = this.pick('left', 'right'); if (from === 'door') { this.snd('shop', -20, { x: P.door, z: Z.wall }, .6); const R = this.life.room; if (R) { const m = this.put(o, P.door + this.n(-.5, .5), IN.front); m.in = true; return m; } return this.put(o, P.door, Z.wall); } let X = from === 'left' ? max(-75, a - 2) : min(75, b + 2); for (let n = 0; n < 9 && this.life.guests.l.some(g => near(g, X + P.s, z, width(g) / 2 + .3, .5)); n++) X += from === 'left' ? -1 : 1;      // not out of the middle of a car
     const m = this.put(o, X, z); m.dir = from === 'left' ? 1 : -1; m.from = from; return m; }
-  pet(kind, owner, o = {}) { const c = COATS[kind], a = this.put({ animal: kind, col: c ? c[this.r() * c.length | 0] : '#8a6a48', mark: MARKS[kind], k: this.n(.92, 1.08), owner, lead: o.lead ?? !!owner, heel: owner ? this.n(.8, 1.15) : 0, speed: 1.25, ...o }, o.x ?? (owner ? owner.x - owner.dir * .9 : this.x), o.z ?? (owner ? max(10, owner.z - .12) : this.z)); if (owner) a.dir = owner.dir; return a; }
+  pet(kind, owner, o = {}) { const c = COATS[kind], a = this.put({ animal: kind, col: c ? c[this.r() * c.length | 0] : '#8a6a48', mark: MARKS[kind], k: this.n(.92, 1.08), owner, lead: o.lead ?? !!owner, heel: owner ? this.n(.8, 1.15) : 0, speed: 1.25, ...o }, o.x ?? (owner ? owner.x - owner.dir * .9 : this.x), o.z ?? (owner ? max(10, owner.z - .12) : this.z)); a.col ||= c ? c[0] : '#8a6a48'; if (owner) a.dir = owner.dir; return a; }
   prop(kind, x = this.x, z = this.z, o = {}) { return this.put({ thing: kind, ...o }, x, z); }
   // something that stays a while after everybody has gone: a puddle, what a dog leaves, a can
   leave(kind, x, z, secs = 60, o = {}) { const a = new Actor(this, { thing: kind, until: this.life.t + secs, ...o }, x, z); this.life.left.push(a); if (this.life.left.length > 14) this.life.left.shift(); if (kind === 'dirt' && this.life.place?.land !== 'dream') this.snd('flies', -30, a, this.n(4, 9)); return a; }
@@ -122,7 +122,7 @@ export class Life {
   start() { const R = this.rnd; this.next ||= [3, 25 + 40 * R(), 110 + 120 * R(), 300 + 380 * R()]; this.next[0] = 1 + 2 * R(); const P = this.place; this.tables = P.kind === 'rest' ? TABLES.map(x => ({ x, by: null })) : []; if (P.room) { this.room = new Room(this, P.room, P.seed || 1); const S = this.inn = new Scene(this, { id: 'shop', r: -1, room: true }, { x: P.door, z: 24 }); S.also(this.room.begin(S)); } }
   direct(dt) {
     const N = this.next, R = this.rnd, rest = this.place.kind === 'rest' ? .7 : 1, on = r => this.scenes.filter(S => S.play.r === r && !S.play.visit).length; for (let i = 0; i < 4; i++) N[i] -= dt; const crowd = this.outside(); const full = crowd > (rest < 1 ? 11 : 8);
-    const GAP = [[4, 13], [38, 50], [130, 150], [430, 420]], MOST = [this.view[1] - this.view[0] > 17 ? 3 : 2, 2, 1, 1]; for (let r = 3; r >= 0; r--) { if (N[r] > 0 || full && r < 2 && this.scenes.length > 1 || on(r) >= MOST[r] || r === 2 && on(3)) continue; const p = this.pick(r); if (!p) { N[r] = 4; continue; } N[r] = (GAP[r][0] + GAP[r][1] * R()) * rest; this.play(p, p.spot); return; }
+    const GAP = [[4, 13], [38, 50], [130, 150], [430, 420]], MOST = [this.view[1] - this.view[0] > 17 ? 3 : 2, 2, 1, 1]; for (let r = 3; r >= 0; r--) { if (N[r] > 0 || crowd > 16 || full && r < 2 && this.scenes.length > 1 || on(r) >= MOST[r] || r === 2 && on(3)) continue; const p = this.pick(r); if (!p) { N[r] = 4; continue; } N[r] = (GAP[r][0] + GAP[r][1] * R()) * rest; this.play(p, p.spot); return; }
   }
   // The one that has been on least; at the start of a new round those that were on last wait. Kept from day to day by whoever sets this.remember
   get vac() { return this.now.land === 'dream' && !this.now.air; }
@@ -164,6 +164,8 @@ export class Life {
   // those between the two doors of the lock
   locked() { return this.all().filter(a => a.lock && !a.gone && a.z > 24.95).map(a => this.one(a)); }
   one(a) { const P = this.place; return K => { const X = P.s + a.x, m = K.f / (a.z + K.dz); return [a.z, () => draw(K, a, K.PX(X, a.z), K.PY(K.world.height(X) + (a.up || 0), a.z), m)]; }; }
+  // one of them alone, for the view straight ahead (ahead/yard.js)
+  alone(K, a) { const P = this.place; if (!P) return; draw({ ...K, life: this }, a, K.PX(P.s + a.x, a.z), K.PY(K.world.height(P.s + a.x) + (a.up || 0), a.z), K.f / (a.z + K.dz)); }
   pieces(K) {
     const out = [], P = this.place; if (!P) return out; const at = a => { if (a.hidden || a.gone || a.in || a.lock && a.z > 24.95) return; const X = P.s + a.x, m = K.f / (a.z + K.dz), x = K.PX(X, a.z), y = K.PY(K.world.height(X) + (a.up || 0), a.z); if (x < K.box.x - 60 - (a.wide || 0) * m || x > K.right + 60 + (a.wide || 0) * m) return; out.push([a.z - (a.layer || 0), () => draw({ ...K, life: this }, a, x, y, m)]); };
     for (const a of this.left) at(a); for (const a of this.all()) at(a); for (const a of this.all()) if (a.lead && a.owner && !a.hidden && !a.gone && !a.free && !a.in) out.push([a.z + .01, () => leash(K, P, a)]); return out;

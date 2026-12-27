@@ -40,6 +40,7 @@ export function stamp(key, w, lo, hi, m, paint) {
 }
 // lays it on the paper: x, y the point 0, 0 of the drawing in pixels, m pixels a metre, n how much of the night, down: standing on its head, a: opacity
 export function lay(K, key, w, lo, hi, x, y, m, paint, n = K.L.dark, { down = false, a = 1, flip = false } = {}) {
+  if (K.rec) { K.rec('lay', { key, w, lo, hi, X: x, z: 1 / m, h: -y, paint, down, a, flip }); return; }      // the view straight ahead only asks what stands where (ahead/moon.js)
   if (x + w * m / 2 < K.box.x - 2 || x - w * m / 2 > K.right + 2) return; const { c } = K, S = stamp(key, w, lo, hi, m, paint), o = c.globalAlpha;
   if (!S) { c.save(); c.translate(x, y); c.scale(flip ? -m : m, down ? m : -m); c.globalAlpha = o * a; paint(new Brush(c, n > .5 ? 1 : 0, 1 / m)); c.restore(); return; }
   if (down || flip) { c.save(); c.translate(x, y); c.scale(flip ? -1 : 1, down ? -1 : 1); x = y = 0; } const X = x - S.w / 2 * m, Y = y - S.up * m, W = S.w * m, H = S.h * m; c.globalAlpha = o * a; if (n < .995 || a < 1) c.drawImage(S.day, X, Y, W, H); if (n > .005) { c.globalAlpha = o * a * n; c.drawImage(S.night, X, Y, W, H); } c.globalAlpha = o; if (down || flip) c.restore();

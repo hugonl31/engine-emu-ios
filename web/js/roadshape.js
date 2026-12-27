@@ -16,6 +16,8 @@ const FIELDS = ['n', 'm', 'sep', 'hard', 'far', 'rail', 'mid', 'edge'];
 export const blend = (a, b, t) => { if (a === b || t <= 0) return a; if (t >= 1) return b; const o = { id: t < .5 ? a.id : b.id, a: a.id, b: b.id, w: t }; for (const k of FIELDS) o[k] = mix(a[k], b[k], t); return o; };
 export const base = q => OURS + LANE * q.n + q.sep;                       // the lane of the other direction next to the middle
 export const zOf = (q, at, dir) => dir > 0 ? OURS + LANE * at : base(q) + LANE * (-at - 1);
+// where our own car is across the road, metres left of its own lane; out: how many lanes over. On the other half of the road the gap between the halves counts too: a narrow lane is only 2.8 m over, not 3.7
+export const oursAt = (q, out) => out < 0 ? 2.4 * out : LANE * out + q.sep * Math.max(0, Math.min(1, out - q.n + 1));
 export const nearOf = q => OURS - HALF - q.hard, farOf = q => base(q) + LANE * (q.m - 1) + HALF + q.far;
 export const lanesOf = (q, dir) => Math.floor((dir > 0 ? q.n : q.m) + .02);      // lanes one can really use: half a lane is none
 

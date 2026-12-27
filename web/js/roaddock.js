@@ -18,7 +18,7 @@ export class Dock {
     if (i && i !== this.last) { this.last = i; this.turn = this.fast = false; } if (i?.kind === 'rest') mode = 1;
     if (!i) { this.in = false; this.urge = false; this.drift(0, v, dt); this.turn = false; return this.fuel = { state: 'none', litres: 0, near: 0, filling: false, dock: -1, distance: 0, left: 0, station: null }; }
     const d = s - i.s, a = Math.abs(d); if (tap && !this.in) { this.turn = !this.turn; this.urge = false; }
-    if (a > STOP.from) this.in = false; else if (!this.in) {
+    if (a > STOP.from) { if (this.in && v > 0) this.turn = false; this.in = false; } else if (!this.in) {
       if (v > 0 && d < -95) { if (this.turn && v <= STOP.fast || mode && v < 8 && d > -180) this.in = true; else if (this.turn && d > -150) this.fast = true; } else if (v < 0 && d > 95) this.in = true;                      // backwards in through the way out
       if (this.in) this.fast = false;      // it did get in after all
     }

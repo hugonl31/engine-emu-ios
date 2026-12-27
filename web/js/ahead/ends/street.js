@@ -483,7 +483,7 @@ export default {
     },
   },
   23: {
-    w: 199.4, h: 100.6, belt: 74, sec: sec(B23, 2), plan: [[0, .9], [.04, .95], [.12, .995], [.3, 1], [.7, 1], [.88, .995], [.95, .93], [1, .76]], wing: { x: [-117, -58], y: 78, w: 186, t: 10 },
+    w: 199.4, h: 100.6, belt: 74, sec: sec(B23, 2), plan: [[0, .9], [.04, .95], [.12, .995], [.3, 1], [.7, 1], [.88, .995], [.95, .93], [1, .76]], wing: { x: [-117, -58], y: 78, w: 186, t: 10 }, cards: [[18, 32, 48, 44.6, 55.4]],
     rear(P) {
       const D = sym(B23), T = P.o.trim ? 'trim' : 'body', dim = (d, y0, y1, s) => P.g(d, y0, y1, s.map(([q, a]) => [q, a < 0 ? 'white' : 'black', Math.abs(a)])); P.wheel(79, 35.5, 36);
       // floor of the tunnels behind, its two fences and the hollow round the gearbox

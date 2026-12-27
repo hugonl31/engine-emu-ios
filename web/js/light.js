@@ -168,6 +168,7 @@ export class Lamp { constructor() { this.key = []; this.L = null; this.n = 0; th
 // and goes down near the right one. Where the road bends far enough away from it, it still stands behind us. Smooth, and 180 degrees stay 180
 const squeeze = d => { d -= TAU * Math.round(d / TAU); const a = Math.abs(d) / RAD; return Math.sign(d) * RAD * a * (.27 + .73 * ease(a, 88, 180)); };
 export const swing = (sky, view) => ({ ...sky, sun: { ...sky.sun, real: sky.sun.az, az: view + squeeze(sky.sun.az - view) }, moon: { ...sky.moon, az: view + squeeze(sky.moon.az - view) }, planets: sky.planets?.map(p => ({ ...p, az: view + squeeze(p.az - view) })) });
+export const real = sky => ({ ...sky, sun: { ...sky.sun, real: sky.sun.az } });      // the view straight ahead turns with the road: there everything in the sky stands where it really stands, or the sun would wander in every bend
 export const halfOf = sky => -Math.sin(sky.sun.real);               // morning -1 .. evening +1: by the true sun, not by the one moved into the picture
 export function backdrop(c, lamp, b, q) { const L = lamp.get({ ...q, wide: b.w / 2 / b.f, lift: b.h / b.f }); paintSky(c, L, b.x, b.y, b.w, b.h); return L; }
 // ---- a land may bend the light: land.light = { before(q) -> q, after(L, q) } ----

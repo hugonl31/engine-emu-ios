@@ -253,7 +253,7 @@ export const people = { stride, foot, bone, LONG, RUNLONG, STAND, TH, SH, J, B: 
 
 // ---- smoke, sparks and bits ----------------------------------------------------------------------------------------------
 // colour, filled, size at birth and grown, buoyancy m/s2, drag 1/s, how visible
-const SM = [
+export const SM = [
   ['#C2CAD0', 0, .10, 1.05, .35, 1.1, .60],                           // 0 tyre
   ['#C6D1D8', 0, .07, .90, 1.10, 1.6, .55],                           // 1 steam
   ['#6B6258', 1, .10, 1.15, 1.00, 1.2, .80],                          // 2 soot

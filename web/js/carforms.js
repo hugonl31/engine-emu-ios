@@ -1,0 +1,293 @@
+// The shape of the metal as the photograph of the real car shows it, for the garage only (rule 289). On the road, the dyno and in races the drawn lines stay; here stands what a drawing cannot say: where a panel has a sharp edge
+// with a hollow under it, where it only swells softly, a gap the drawing forgot, an opening. Taken from photographs from the side with work/lines/look.mjs; how to do it: work/lines/HOW.md. Everything in the drawing's own centimetres (0 = rear axle, ground).
+//   shade k reach soft in out: path    darkness k (0..1) that falls to the RIGHT of the path as one travels it (tail to nose: below it), gone after reach cm; soft: how wide the edge itself is, in cm (.3 a pressed edge, 4 and more a swell);
+//                                      in, out: over which part of its length it comes and goes (0..1)
+//   light k reach soft in out: path    the same with light
+//   dim, lit, gleam k blur: path       a patch with that outline, darker, brighter or shining white, its edge blur cm wide            own dark light: how much of the light every car gets by itself is left when the photograph says it all
+//   gap: path                          a real seam                hole: path z     an opening one looks into
+export const FORMS = {
+  4: [      // 812 Superfast, every part read off the owner's photograph (work/ref/812.webp, brought to our centimetres by work/lines/warp.py): long roof light, the hip, the hollow door with its sharp upper edge, the bright fold that crosses it, the sill
+    'own .34 .5: 0,0 1,1',
+    'dim .13 .6: o -2,35.1,46.9', 'dim .16 .6: o 272.8,33.2,44.8',
+    'dim .22 .5: 58,83.5! 70,82 90,79.2 110,75.4 130,71.4 150,67 170,62.6 188.5,57.2 198,53.2 206,48 213,40 219,31.5 223,24.6! 212,26.5! 207.5,34.3! 185,35 150,41 130,46.6 100,57.4 85,63.5 70.4,73! z',
+    'shade .36 15 .5 .5 .03: 110,75.4 130,71.4 150,67 170,62.6 188.5,57.2 198,53.2 206,48 213,40 219,31.5 222.6,25.2',
+    'dim .24 1.6: 28,58! 42,57 55,54.6 75,50 95,44.6 115,39.2 125,36 140,32.3 160,28.4 185,25.2 210,23.2 232,21.6! 240,21! 240,13! 28,13! z', 'dim .14 6: 60,34! 180,27! 232,22! 232,18! 150,20! 60,22! z',
+    'lit .50 .7: 58,72.4! 70.4,72.6! 85,63.2 100,57 115,51.3 130,46.2 150,40.6 170,36.6 185,34.8 207.5,34.2! 200,32.4 191,30.1! 200,27.5 215,25 232,23.6! 232,21.8! 210,23.3 185,25.2 160,28.5 140,32.4 122,36.6 114,40.6! 105,46 90,53 70,60.8 53,65.4! 51.4,70! z',
+    'lit .26 2.4: 14,82! 50,86! 62,72.4! 54,65.4! 44,67.8 34,69! z',
+    'lit .16 1.2: 53,65! 70,60.6 90,52.8 105,45.8 113,41! 100,43.4 75,50.2 56,54.8! z',
+    'dim .80 .35: 39,21.2! 50,21.9 60,23.8 72,25.5 85,26.4 95,26.5 110,25.3 130,23.3 150,21.6 184,20 233,18! 233,17.2! 184,18.9 150,20.2 130,21.7 110,23.6 95,24.7 85,24.7 72,23.8 60,22.2 50,20.8 39,20.3! z',
+    'lit .34 .7: 60,21.6! 72,23.4 85,24.2 97,24.2 115,22.6 150,20.4 233,17.5! 233,17! 150,18.9 100,20.3 80,19.7 55,20! z', 'lit .9 .3: 39,19.7! 60,19.2 80,19.2 100,19.9 150,18.4 233,16.6! 233,16! 150,17.7 100,19.2 80,18.5 60,18.5 39,19! z',
+    'dim .62 .7: 39,18.2! 80,18 100,18.6 150,17.2 233,15.6! 233,13! 39,13! z',
+    'gleam .50 .9: -52,102.2! -20,108.4 10,115.2 30,119.5 50,122.7 70,124.8 90,125.4 110,124.2 123,122! 122.6,120.9! 110,122.6 90,123.9 70,123.3 50,120.9 30,117.6 10,113.6 -20,107.2 z',
+    'gleam .38 1.6: -52,95.6! -35,98.2 -10,99.9 8,98.6 22,96 36,90.4! 28,92.4 10,94.7 -10,95.5 -35,93.8 z', 'lit .30 6: -70,86.6! -40,88 0,84 30,84 60,90 100,87.6 150,84.8 180,84 200,84 230,83 240,82 260,84! 262,79 240,72 200,68.6 160,69 130,75 90,81.4 60,84.6 50,72 30,72 0,82 -30,76 z',
+    'gleam .26 1: 78,80.7! 110,77.4 140,74.6 170,71.8 200,70.4 246,70.6! 200,68.8 170,69.8 140,72.6 110,75.9 z',
+    'gleam .34 .5: -88,96.3! -76,92 -60,90.6 -38.6,89.3! -50,88.5 -70,88.7 -78,90.4 z', 'dim .32 1: -76,89.2! -60,87.9 -40,88.6! -46,86.8 -62,86.3 -75,87 z',
+    'dim .42 .35: -79,95.4! -70,93.6 -60,92.9 -54,93! -53.4,91.7! -64,91.5 -74,92.8 z', 'dim .50 .3: -80.4,96.4! -76,97.9 -60,101 -47,103.2! -47,102.6! -62,99.8 -74,97 z', 'lit .30 1: -77,96.4! -60,99.4 -50,98 -55,94.2 -68,94.6 z',
+    'dim .55 .5: -90.4,94.8! -88,95.1 -82,91.8 -77.4,88.4 -74.4,83.4 -73,79.8! -76,84 -80,88.6 -84,90.3 -86.6,88.8! z', 'gleam .32 .4: -90,96.2! -85,94.6 -79,91.4 -75,86.6 -72.6,81! -71.6,81.6! -74,88 -78,92.4 -84,95.4 z',
+    'dim .70 .25: 19.6,109.5! 15,107.8 12.4,105.6 12.5,103.2 16,99.9 22,95.9 30,91.7 36,88.9 40.4,87.3! 40,88.7 35,91.1 28,94.4 20,98.7 15.2,102.8 14.1,105 15.4,106.9 19.6,108.3! z', 'gleam .24 .8: 41,87.8! 34,91.6 26,95.6! 33,94 40,91 46,86! z', 'dim .2 1.6: 13,102.6! 20,96.4 30,91 38,87.4! 30,88.8 20,93.6 12,99.6 z',
+    'dim .36 .35: 137.8,77.9! 140,81.4 144,83.8 152,84.6 166,85! 158,80.8 148,78 z',
+    'gleam .56 .35: 197,88.2! 212,89 230,88.4 250,86.2 255,85.6! 242,84.4 232,84.3 215,85.8 z', 'dim .30 .5: 226,91.8! 240,90.4 250,88! 256,89 264.4,86.2! 270,86.6 258,90 246,91.4 z',
+    'gleam .28 .4: 220,79.8! 235,82 245,84 253,85! 253,84.4! 245,82.9 235,80.8 z', 'gleam .42 .45: 264,86.7! 276,86.3 288,83.6 300,79.9 315,75.6 330,70.8 341,66! 341,65! 330,69.6 315,74.4 300,78.8 288,82.4 276,85.2 z', 'dim .5 .25: 341,65.4! 350,60.2 359.6,52.4! 359,51.9! 350,59.2 341,64.6! z', 'dim .4 .3: 348.6,57.6! 351,59.4 355,56.2 359,52.3 356,51.9 z',
+    'lit .32 .4: 295,64.6! 300,72 306,69.6 318,63.6 330,58.6 345,53.8 358,51.2 362.6,47.4! 352,48 335,51.2 320,54.8 311,56.9 303,60 z', 'gleam .34 .4: 349,52.6! 358.5,51.2! 362.6,47.5! 352,47.9 z',
+    'dim .34 .5: 311,56.7! 330,52 352,47.7 357,45.6! 346,40 343.4,37.8! 335,40.3 328,42.4 319,45! 313,50 z', 'lit .12 .8: 319,44.8! 328,42.2 343,37.6! 350,28 340,24 332,24 330,30 z', 'dim .5 .4: 346,40! 351,42.8 357,45.2 366.6,47.6! 366,46.4! 356,45! z',
+    'dim .84 .3: 321,42! 325.4,36 329.6,29.4 331.7,22.7! 328.8,23.4 326,29 323.4,36 z', 'dim .24 1.4: 320.8,41.4! 326,33 328.6,24! 315,23.4! 314.8,34 z', 'gleam .44 .35: 314.2,22.8! 326,23.2! 322,21.5! 327,20.5 331,20.8 333,21.8! 331.4,20 326,19.8 314.2,20.2! z',
+    'dim .55 .7: 312.6,19.6! 330,19.2 345,18.6 366.6,18! 361.8,15! 312.6,15! z', 'gleam .3 .4: 356,21.6! 362,18.9 367.4,19.6! 365,22.2 361.4,25.2! 361,23.4 359,21.8 z',
+    'gleam .50 .5: -96.4,74! -88,75.6 -82,75.4 -73,71.6! -84,72.2 z', 'gleam .44 .5: -95,53.8! -90,54.5 -84,53 -80.6,51.4! -90,51.6 z', 'dim .30 2.4: -76,71! -71.8,71! -67.2,49.4! -76,49.4! z', 'dim .12 1: -97.4,72.6! -84,71.4 -71.8,71 -67.2,49.4! -98,50! z', 'dim .3 .4: -97.6,51! -80,50.6 -67.4,50.2! -67.4,49! -97.6,49! z',
+    'dim .72 .3: 58.4,80.8! 57.6,77 58.6,73.6 61.6,72.6 67,72.7 70,74 70.4,75.1! 66,77.9 60,80.7 z', 'lit .85 .15: 60.4,80! 60.4,76.9! 70,75! 66,77.8! z', 'gleam .3 .25: 62,72.6! 67,72.4 70.2,73.6 70.8,75.2! 70.2,72.8 67,71.7 z' ],
+  0: [      // Camaro SS (work/ref/0_1, 0_5, 0_6.jpg): a flat side with one faint crease from the gills to the front wing, a flat ring round each arch, the door turns out below; three narrow gills, the round fuel flap
+    'shade .24 9 .8 .12 .12: 40,75.4 100,73.4 170,70.8 247,67.6', 'shade .2 9 .9 .35 .35: -26,83 -13,89.4 0,90.8 14,88.6 26,81.6 36,70',
+    'shade .2 8.5 .9 .3 .35: 250,72 260,81 272,86 285,87.4 298,85.6 309,80.4 318,72', 'light .34 6.5 .9 .3 .25: 47,38.6 60,43 75,44.3 90,43.9 140,40.2 183,37.1 232,33.6',
+    'shade .42 5 .6 .06 .6: 66.5,92.4 58,95.6 47,98.8 34,101.6 18,103.6 0,104.6 -20,104.9 -40,104.6', 'shade .5 2.6 .3 .1 .02: 55.4,43.6 53,51 48.6,61.5 42.6,72.2',
+    'shade .5 2.6 .3 .1 .02: 59.6,43.9 57.2,51.2 52.8,61.6 46.8,72.2', 'shade .5 2.6 .3 .1 .02: 63.8,44.2 61.4,51.4 57,61.7 51,72.2',
+    'shade .34 4.5 .5 .5 .15: 332,50.4 342,51.8 354,52.4', 'light .24 4.4 1.8 .1 .35: 45,20 88,23 160,20.6 236,17.6',
+    'gap: o -30.6,94.4,8.8', 'gap: 317.4,62.1! 320.8,61.8!' ],
+  2: [      // 458 Italia (work/ref/2_1 to 2_4): a flat ring round each arch, one crease from the hip through the door, the front one runs on to the nose; the shoulder is hollow behind the door, a dark hollow rises over a bright sill, a lip each side of the mouth
+    'shade .36 20 .7 .16 .14: 80,63.4 100,64.9 135,67.4 170,68.5 200,67.7 226,64.8', 'light .24 4.5 1.2 .15 .25: 224,65.4 200,68.4 170,69.2 135,68.1 100,65.6 82,64.1',
+    'shade .24 10 1.8 .35 .2: 14,75.8 34,76.4 50,75.6 66,72.8 77,68.6 82.4,64.6', 'shade .22 8 1.4 .5 .2: 14,91.4 40,88.8 62,85 92,78.2',
+    'light .24 4 1.2 .25 .4: 92,78.8 70,83.6 50,87.4 28,90.6 6,91.6 -16,91', 'shade .3 5.5 .6 .25 .4: -33,69.5 -24,76 -12,80.2 0,81.6 12,80.4 24,76.8 33,71.4',
+    'shade .3 6 .7 .2 .25: 233,65.6 242,71 253,75 265,76.2 278,74.6 288,70.4 298,63.8 308,58.4 325,52.6 345,48.8 364,46.8', 'light .55 4.5 .6 .1 .3: 366,22 354,24.8 342,28.4 330,32.4 318,36.2',
+    'shade .3 7 .6 .3 .1: 318,36 330,32.2 342,28.2 354,24.6 366,21.8', 'shade .5 13 .6 .1 .2: 56,16.4 66,21.4 78,27.6 90,30.8 104,31.4 140,29.8 185,27.4 219,25',
+    'light .5 5 .9 .15 .12: 50,15.6 70,18.4 90,20 120,20 170,18.4 223,16', 'gap: o 40,82.4,6.2' ],
+  3: [      // Huracan LP610-4 (work/ref/3_1 to 3_4): one sharp shoulder from the tip of the side window down through the door to the mirror, a blade that rises from the rear arch to the air intake and a sill that turns out under it, a narrow edge round each arch
+    'shade .36 20 .8 .28 .22: 40,90.2 60,83.8 85,75.2 110,70 140,65.9 170,63.6 192,62.7 206,64.4 218,68.4', 'light .2 5 1.2 .3 .2: 196,63.2 170,64 140,66.4 110,70.6 85,75.8 60,84.4',
+    'light .18 7 1.2 .2 .35: 36,90.8 16,91.4 -10,90.6 -40,88.2 -58,85.8', 'shade .3 4.6 .6 .25 .3: -31.5,66 -24,72.4 -12,77 0,78.4 12,77.2 24,73 33,66.4',
+    'shade .3 4.6 .6 .25 .3: 231,63 240,69 251,73.2 262,74.4 273,73.2 285,68.6 294,61', 'shade .3 9 1 .06 .2: 100,34.8 86.6,37.6 72,35.6 56,32.4 39,29',
+    'light .5 12 .7 .08 .06: 38.6,28.8 56,32 72,35.2 86.4,37.2 96,35.4', 'light .55 4.6 .8 .06 .14: 40,19.4 62,21 82,20.2 118,17.6 160,16.6 222,15.4',
+    'light .32 5 1 .25 .05: 300,17.4 316,19.8 331,22.6' ],
+  33: [      // T.50 (work/ref/33_1.jpg, 33_a.png, 33_b.jpg): the front wing ends in a sharp edge over the hollow door, faint at the door handle, deep before the wheel; the rest is one smooth skin; below the nose a lip in the colour of the car
+    'shade .52 22 .4 .6 .02: 112,55.6 140,53.4 168.3,50 181,46.8 193.2,39.7 201.5,33 210.2,25.7',
+    'light .14 30 12 .01 .04: 34,23 370,23' ],
+  34: [      // 350Z (work/ref/34_1.jpg, 34_2.jpg): flat door with one crease, the sill panel stands out under it and catches light, the wings only swell over the wheels
+    'light .18 24 1 .01 .01: 38,28.6! 101,27.2! 187,27! 228,28.6!',
+    'shade .22 5 2.6 .25 .25: 92,34 140,33 190,33',
+    'light .2 9 4 .3 .3: 36,54 27,64 14,71.5 0,74 -14,71.5 -27,64 -36,54',
+    'light .2 9 4 .3 .3: 300,54 291,63.5 279,70 265,72.6 251,70 239,63.5 230,54' ],
+  35: [      // Civic (work/ref/35_1.jpg): one fine edge from the tail lamp to the headlamp, arches softly pressed out, rubber strips on doors and bumpers, a grey sill
+    'light .22 9 4 .25 .25: 38,40 35.4,52 26,64.4 12,71.4 0,73 -13,70.8 -26,63.6 -34.6,51.4',
+    'light .22 9 4 .25 .25: 298,42 296,53 287.4,64.6 274.6,71.4 262,73 249.4,71.4 236,64 227,52 224.6,40',
+    'light .14 22 6 .01 .01: -68,34! 35,34! 226,34! 343,30!' ],
+  56: [      // MX-5 (work/ref/56_1.jpg, 56_2.jpg): one pressed line at half height from wheel to wheel and along the rear bumper, a bright edge above the black sill, else smooth
+    'shade .34 18 .4 .02 .02: 28,46! 199,46!',
+    'light .4 1.6 .3 .03 .03: 199,46! 28,46!',
+    'shade .3 14 .4 .02 .02: -90,47! -24,47!',
+    'light .4 1.4 .3 .02 .02: -24,47! -90,47!',
+    'light .5 1.6 .3 .06 .12: 186,25.2! 36,25.4!',
+    'light .16 9 4 .3 .3: 32,44 25.5,54.5 14,61.5 0,64.5 -14,61.5 -25.5,54.5 -33,44',
+    'light .16 9 4 .3 .3: 259,44 252,54.5 240.5,61.5 226.5,64.5 212.5,61.5 201,54.5 194.5,44' ],
+  57: [      // Golf III (work/ref/57_1.jpg, 57_3.jpg, 57_4.jpg): one soft edge at the height of the handle from lamp to lamp, strip, arches and sill of grey plastic, else smooth
+    'light .12 16 5 .01 .01: -68,40! 40,34! 208,32! 330,34!',
+    'light .14 8 4 .3 .3: 33,57 24,64.4 12,70 0,71.6 -12,70 -24,64.4',
+    'light .14 8 4 .3 .3: 279,57 270,64 259,69.6 247.5,71.4 236,69.8 224,64 214,55' ],
+  58: [      // 205 GTI (work/ref/58_1.jpg, 58_2.jpg): plain flat sides, grey strip and arches of plastic, the window of the rear seat lies in a pressed frame, the sill a little lighter
+    'light .22 4 1.2 .2 .3: 19.4,121 17.8,106 18.6,93 27,84.4 46,83.6 68,83.4',
+    'light .16 18 2 .01 .01: 32,31! 207,31!',
+    'shade .2 3 .8 .02 .02: 28,44! 210,44!' ],
+  59: [      // Mustang GT (work/ref/59_1.jpg, 59_2.jpg): a raised band in the colour of the car with one fine groove, clear flat lips round the arches, a sill that comes out under the door; no edge at the door handle
+    'light .3 5 1.2 .2 .2: -38.6,56.6! 38.4,56.6(-0.5585)',
+    'light .3 5 1.2 .2 .2: 216.8,56.6! 293.8,56.6(-0.5584)',
+    'light .28 2.6 .6 .02 .02: -103,57! -39,57! ; 38.4,55.6! 217,55.6! ; 292.8,55.6! 349,55.6!',
+    'shade .26 7 .4 .02 .02: -101,45.6! -36.5,45.6! ; 37,45.6! 218,45.6! ; 291,45.6! 349,45.6!',
+    'light .34 9 .5 .02 .02: 60,29! 212,29!',
+    'light .12 20 8 .01 .01: -100,42! 38,42! 218,42! 348,42!' ],
+  60: [      // Silvia S13 (work/ref/60_1.jpg to 60_4.jpg): a fine groove from lamp to lamp through the handle, a thin moulding low on the side with the doors standing out a little above it, else round and smooth
+    'light .3 2.4 .5 .02 .02: 215,48.6! 32,48.6! ; -30,48.6! -106,48.6! ; 332,48.6! 280,48.6!',
+    'shade .16 9 .4 .02 .02: -106,45.2! -30,45.2! ; 32,45.2! 216,45.2! ; 280,45.2! 342,45.2!',
+    'light .16 20 8 .01 .01: -104,41! 34,41! 214,41! 342,41!',
+    'light .16 5 2 .2 .2: 40,42 34.6,55 24.6,65.4 12,71 0,72.4 -12.5,71 -24.5,66 -33.6,56 -38,44',
+    'light .16 5 2 .2 .2: 286,42 282,56 271,68 258.6,74 247.5,75 236,73.8 223,67.4 213,55 209.6,42' ],
+  61: [      // Trabant 601 (work/ref/61_1.jpg): plain sides of plastic, only the lips of the arches are pressed out softly; a dark welt runs along the waist, a bright strip under the roof
+    'light .2 8 3.5 .12 .12: 31,30 28.7,41.9 21,51 10.8,56.6 -2,58.4 -14.5,55.6 -24.5,50.4 -30.5,44.1 -33.8,35',
+    'light .2 8 3.5 .12 .12: 234.6,39 231.6,51.4 222.4,63.6 210,70.2 197,70.6 183.6,65.4 174,56.4 169.4,44 169,29',
+    'shade .05 7 4 .2 .2: 37.5,30 34.5,45 26,56 13,62.6 -2,64.4 -17,61.6 -29.4,54.6 -37,46 -40.4,35',
+    'shade .05 7 4 .2 .2: 241,39 237.6,54 227,68.6 212,76.4 196,76.8 180.6,71 168.6,60 163,45 162.6,29',
+    'light .15 24 9 .01 .01: -78,46! 29,46! 32,40! 170,40! 236,46! 251,46!' ],
+  5: [      // F2002 (work/ref/5_1 to 5_4): the engine cover ends in a seam over the side pod, the pod tucks in dark under the flip-up before the rear wheel, a split line runs along the floor, the tub lies deeper behind the leading edge of the pod
+    'shade .62 15 .6 .04 .5: 40,36.4 52,35.8 66,36.8 82,37.2 100,36.2 124,35.2', 'shade .3 5 .8 .2 .4: 40,48.4 60,49.8 80,50.4 96,51.4',
+    'light .2 5 1.6 .3 .3: 124,35.8 100,36.8 82,37.8 66,37.4 52,36.4 40,37', 'shade .4 9 .6 .15 .2: 187.8,11 187.4,24 188.4,41 189,48',
+    'gap: 62.6,61! 72,57.4! 78.6,57.8!', 'gap: 93.8,58.2! 108,60.2 119,64.4 130,68.4 144.4,68.8!',
+    'gap: 106.8,74! 106.4,61.2!', 'gap: 58,17.2! 120,15.6! 187.6,15!',
+    'hole: 86.4,41! 89,47.4! 93.6,41.8! z' ],
+  6: [      // 993 (work/ref/6_1 to 6_3): no crease on the whole body: the hip and the front wing swell out of the door, a narrow turned edge round each arch, the sill turns out under the door, the bumpers stand out a little under their gaps, the door handle is a bar over a hollow; the fuel flap is on the other side
+    'shade .15 26 2.8 .3 .3: 40,30 45,46 50,62 48,82', 'shade .11 20 2.6 .3 .3: 192,72 186,56 184,40 186,24',
+    'shade .22 4 .7 .3 .3: -36,53 -28,63.6 -15,70.6 0,73 15,70.6 28,63.6 36,53 40,40', 'shade .22 4 .7 .3 .3: 187.4,40 191,53 199,63.6 212,70.6 227.2,73 242,70.6 255,63.6 262,54',
+    'light .34 8 .9 .12 .06: 38.4,29.2 80,29 130,29 189.6,29', 'light .3 5 1 .3 .3: -99,53.4 -80,54 -60,54 -32,54',
+    'light .3 5 1 .2 .3: 262,51 280,51 296,51 309,51.6', 'shade .75 2 .5 .25 .25: 68,76.8 71,78 74,78.4 77,77.9 79.4,76.8',
+    'light .4 1.6 .4 .15 .2: 62,76.8 70,76.4 82,76' ],
+  7: [      // Supra A80 (work/ref/7_1 to 7_5): round everywhere; the only pressed edge is the hollow in the door that runs into the air intake before the rear wheel, the door foot turns out over the sill, the gap of the side piece meets the arch, a deep scoop in the nose
+    'shade .5 11 .8 .02 .7: 57,49.6 70,49.8 84,48.6 100,46.6 118,44.6', 'light .4 7 1.6 .1 .5: 71,38.4 90,37 114,36.4 140,36.4',
+    'shade .34 12 2 .55 .2: 104,44.4 130,43.4 160,43 184,41.4 206,35.4', 'light .4 6 1 .3 .2: 104,35.4 130,35.2 160,34.8 181,34.4 204,32',
+    'shade .66 9 .7 .15 .1: 67,31.8 57,34.2 51,38 48.6,42.6 50.4,47 56.4,49.2', 'shade .22 4 .7 .3 .3: -36.6,53 -28.6,63.8 -15,71 0,73.4 15,71 28.6,63.8 36.6,54 41,42',
+    'shade .22 4 .7 .3 .3: 214,42 218.4,54 226.4,64 240,71.4 255,74 270,71.4 283.6,63.6 291,54', 'shade .38 7 .8 .15 .15: 344.6,30.6 334,33 327.4,39 326,45.6 329.6,49.4 344,49',
+    'light .34 6 1.6 .3 .3: 28,91.6 6,89.6 -20,88 -44,87.2 -70,86.6', 'light .28 4 .9 .2 .1: 292,53.6 310,52.8 326,52.2 344,51.6' ],
+  8: [      // Sport quattro S1 E2 (work/ref/8_1 to 8_3): flat sides with set-on parts: the box over the rear wheel has a sharp upper edge, one pressed ledge runs through the door, the riveted strip over the front wheel is a part of its own that falls to the spoiler, the sill box stands out under the door
+    'light .75 3.4 .5 .02 .02: -77,69.4! 43.6,68.2!', 'shade .3 5 1 .05 .05: -77.4,75 43.6,73.8',
+    'light .6 2.6 .5 .01 .01: 58.8,56.8! 172.8,56.4!', 'shade .3 6 1 .02 .02: 58.4,54! 173,53.6!',
+    'light .5 7 .9 .03 .03: 61,32! 171,31.8!', 'shade .4 6 1 .06 .1: 198,66.8 233,66 252,62.6 268,55.4 316,24.8',
+    'light .3 5 .9 .08 .1: 201,73.6 227,73.6 250,68.6 269,61 304,37.6', 'shade .2 4 .7 .3 .3: -36,49 -28,59.6 -15,67.6 0,70 15,67.6 28,59.6 35,48',
+    'light .4 4 .8 .05 .1: 258.6,24.2! 327.6,24.2!' ],
+  9: [      // Civic Type R (work/ref/9_1.jpg to 9_3.jpg): a slab side with one soft shoulder under the windows; skirt, front lip and rear lip are separate parts that stand out: a lit upper edge, the body goes in above it
+    'light .3 7 1 .04 .04: 33.6,47.6 53,45.2 70,42.7 77,38.6 83,31.2 91,25.4 150,24.8 203,24.2 209,26.4 213.6,32.2 220.6,32.8',
+    'light .34 11 3 .02 .02: 226,19.5 150,20 31,20.5',
+    'light .3 15 3 .1 .02: 334,17.6 288,17.6',
+    'light .26 22 4 .5 .02: 92,20.4 31,20.6',
+    'shade .17 17 12 .2 .35: -32,85 5,84 40,79',
+    'gap: 206.4,26.4! 210.4,28.4 213.4,32.2 220.8,32.8!',
+    'light .4 8 .8 .1 .03: -73,42.6 -66,41 -58,40.4 -51,41.6 -44,44 -37.6,43.8',
+    'shade .2 7 2 .1 .1: -37.6,44 -44,44.2 -51,41.8 -58,40.6 -66,41.2 -73,42.8',
+    'gap: -56,40.5! -51,41.6 -44,44 -37.6,43.8!',
+    'light .4 9 .8 .03 .2: 292.8,33.6 304,33 318,30.4 330,26.6',
+    'shade .16 8 2 .2 .03: 330,26.8 318,30.6 304,33.2 292.8,33.8',
+    'gap: 292.8,33.6! 304,33 311,31.8!',
+    'shade .55 3.4 .4 .05 .05: 96.2,81.8 109,81.4',
+    'gap: 96.2,81.8! 97.4,84.2 101,84.8 106,84.2 109.2,81.4! 108,78.6 98.4,78.8 96.2,81.8 z' ],
+  10: [      // Impreza STI (work/ref/10_1.jpg to 10_4.jpg): crease from the tail lamp along the doors, a soft swell under it at the back, one narrow pressed rib, flared rear arch, a wedge from the door over the front wing, sill as a part of its own
+    'light .36 6 3 .3 .6: -56,80 0,79.6 40,78.6 84,76',
+    'shade .26 9 2.4 .3 .6: -52,75 0,75.4 40,74.6 84,72.6',
+    'light .55 1.7 .5 .12 .04: 38,56.2 80,56.8 130,56.2 206.6,53.6',
+    'shade .42 4.5 .5 .12 .04: 38,54.8 80,54.6 130,54 206.6,52.4',
+    'light .4 3.6 .6 .18 .2: -30.5,60.4 -22,67.8 -11,72.1 0,73.4 12,71.8 23.6,65.6 32.4,56 38.2,44',
+    'shade .28 6 1.6 .18 .2: 38.2,44.2 32.4,56.2 23.6,65.8 12,72 0,73.6 -11,72.3 -22,68 -30.5,60.6',
+    'shade .2 11 2 .1 .7: -93,60 -66,58.6 -38,57',
+    'light .4 3 .4 .1 .05: -89,41 -64,38.4 -37.6,35.2',
+    'light .34 5 1 .04 .45: 207,77.8 230,77.6 262,74.4 300,67.4',
+    'shade .3 13 1 .04 .4: 207,73.2 234,73 268,70.4 300,65.6',
+    'light .5 4.4 .8 .02 .02: 33,29 120,28.8 221,28.6',
+    'light .22 9 2 .02 .02: 221,19 120,19 33,19',
+    'shade .4 1.6 .5 .3 .05: 60,23.8 130,23.8 216,24.4',
+    'gap: 41.6,30! 37.2,29.4!',
+    'gap: 206,29.6! 216.4,29!',
+    'gap: 291.4,46.8! 318,46.4 345.4,46.6!',
+    'light .4 3 .6 .05 .1: 291.4,46.2 318,45.8 345.4,46',
+    'light .28 8 3 .1 .1: 349,20 287,20',
+    'light .6 2.4 .5 .1 .1: 294,33.4 306,34 316,33.4 320.8,31',
+    'shade .7 9 .5 .25 .2: 295,31.6 306,32.4 315,32 320,29.4',
+    'gap: r 28.8,86,16.4,2.4,1.2,-1.7',
+    'gap: r 121.8,82.3,16.6,2.4,1.2,-1.7' ],
+  11: [      // RX-7 FC (work/ref/11_1.jpg to 11_5.jpg): smooth sides, no crease but the soft one at the height of the lamps; the sill turns out under the door and catches the light; the wing goes down past the door to the sill
+    'light .42 5 1.4 .04 .04: 35,24.6 60,24.9 120,24.7 210,24.6',
+    'light .22 8 3 .04 .04: 209,19.8 120,19.8 35,19.8',
+    'gap: 172.2,25.4! 171.4,19.5!',
+    'light .3 3 1 .2 .1: 279.6,24.6 300,24.4 322,24.6',
+    'light .24 4 2 .1 .2: -40,30 -62,32.4 -84,35' ],
+  19: [      // Golf IV (work/ref/19_1.jpg to 19_5.jpg): flared arches with a soft lip, a turned-out ledge along the foot of the doors, the rest smooth; the bumpers end in black plastic below
+    'light .3 4.4 1.2 .2 .3: -36.4,52.7 -21,68.1 0,73.7 21,68.1 36.4,52.7 41.4,39',
+    'shade .24 8 2.4 .2 .3: 41.6,39 36.6,52.9 21.2,68.3 0,73.9 -21.2,68.3 -36.6,52.9',
+    'light .3 4.4 1.2 .3 .2: 209.7,39 214.7,52.7 230.1,68.1 251.1,73.7 272.1,68.1 287.5,52.7',
+    'shade .24 8 2.4 .2 .3: 287.7,52.9 272.3,68.3 251.1,73.9 229.9,68.3 214.5,52.9 209.5,39',
+    'light .42 4.4 1.2 .05 .03: 44.4,35.6 70,35.4 130,35 207,34.6',
+    'light .3 9 3 .01 .01: 218,21 120,21 33,21',
+    'gap: 273.6,61.6! 300,60.6 320.8,60.2!',
+    'light .3 4 1 .1 .1: 33,81 27.6,79.2 22.2,81',
+    'light .3 4 1 .1 .1: 122.8,77 117.4,75.2 112,77' ],
+  21: [      // Golf VII GTI (work/ref/21_1.jpg to 21_5.jpg): one crease along the doors through the handles line, a turned-out ledge at the foot of the doors that swings up before the front wheel, lit sill over the black edge, a shelf in the rear bumper
+    'light .34 5 1.6 .06 .1: 44,38 100,36.6 180,35 204,35.6 213.6,42',
+    'shade .16 5 2 .1 .1: 212,43 203,37 180,36.4 100,38 46,39.6',
+    'light .5 7 1.6 .01 .01: 231,21.6 130,22.4 33,23.6',
+    'light .5 14 5 .02 .1: 346,22.4 330,21.8 295,20.4',
+    'shade .2 5 1.4 .15 .15: 40.2,46 34.4,53.4 21.6,67 0,72.8 -21.6,67 -34.4,53.4',
+    'shade .2 5 1.4 .15 .15: 297.5,53.4 284.7,67 263.1,72.8 241.5,67 228.7,53.4 222.9,46',
+    'light .4 4 1 .05 .4: -76.6,59.4 -62,60 -50,64 -44,68',
+    'shade .18 7 2.4 .05 .4: -76.6,57.6 -62,58 -50,61.6 -43,65',
+    'light .34 3 .8 .05 .3: -75,43.6 -58,43 -44,39.6',
+    'shade .34 3.4 1 .2 .2: 21.6,87 28.4,86.8 35.4,86.6',
+    'shade .34 3.4 1 .2 .2: 113.6,84.6 120.4,84.4 127.6,84.2' ],
+  22: [      // Type 2 T2a (work/ref/22_1.jpg to 22_5.jpg): flat sides; a raised belt under the windows, pressed flanges round the arches, a round dish behind the handle of the sliding door and a flat one behind the front handle
+    'light .5 3.4 .7 .01 .02: -84,132 303,131.8 338,131.6',
+    'shade .3 3.4 1 .01 .02: -84,128.8 303,128.8 342,128.6',
+    'shade .46 6 .8 .01 .02: -84,125 200,125 343,125',
+    'shade .4 3.4 .8 .01 .01: -73.6,176 295,176',
+    'light .4 2.4 .5 .06 .06: -49.4,43.6 -42.6,59.1! -37,62.8! 31,62.8! 37,59.1! 46.5,41.8',
+    'shade .34 3.4 .8 .06 .06: 46.6,42 37.2,59.3! 31,63! -37,63! -42.8,59.3! -49.6,43.8',
+    'light .4 2.4 .5 .06 .06: 204.2,41.6 211.2,62.4 218,71.6 229,75.3! 257,75.3! 266,71.6 272,64.4 279.8,41.2',
+    'shade .34 2.6 .8 .06 .06: 280,41.4 272.2,64.6 266.2,71.8 257,75.5! 229,75.5! 217.8,71.8 211,62.6 204,41.8',
+    'light .3 24 14 .01 .01: 350,40 200,40 -90,40',
+    'shade .32 4 1.6 .2 .2: 203,111 212,113.4 222.6,109',
+    'light .28 3.4 1.4 .2 .2: 222.6,106.6 212,102.8 203,104.6' ],
+  23: [      // 787B (work/ref/23_1.jpg to 23_4.jpg): panels over a side that is set back below; the skin turns in to the two openings; the diagonal is the edge of the engine cover; bare metal round the exhaust
+    'shade .55 6 .8 .01 .06: 105,34.4 150,34.4 196,33.8 212,29.6 219,23',
+    'light .32 17 5 .01 .01: 236,8 150,8 105,8',
+    'light .3 9 3 .02 .1: 358,9 330,9 296,9',
+    'shade .46 15 6 .25 .2: 120.6,34 120.6,67',
+    'shade .5 13 4 .06 .1: 154.4,7 154.4,33',
+    'shade .4 8 3 .1 .06: 147,33 147,7' ],
+  24: [      // Mustang 1967 (work/ref/24_1.jpg to 24_9.jpg): the crease along the side comes up out of the rear wing and runs over the scoops to the nose; the side goes in below it and comes out again at a lower edge that dies away in the door; soft lips round the arches
+    'shade .5 9 .7 .5 .02: 20,69.2 48,69.5 74,69.9',
+    'light .3 4 1.6 .25 .5: 92,74.2 72,73.6 48,73.2 20,72.6',
+    'shade .5 7 1 .1 .05: 57,42.4 52.4,46 47.8,63.8 49.6,69',
+    'light .4 4.6 1.2 .04 .6: 53,44 78,44.2 124,43',
+    'shade .3 8 3 .6 .04: 124,44 78,45 53,45',
+    'light .32 3.6 1.4 .25 .25: -39.6,46 -30,60.4 -14,68.4 0,70.2 14,68.4 30,60.4 39.6,46',
+    'light .32 3.6 1.4 .25 .25: 234.7,46 244.3,60.4 260.3,68.4 274.3,70.2 288.3,68.4 304.3,60.4 313.9,46',
+    'gap: -91.8,87.8! -93.8,78 -94.8,63.8!' ],
+  25: [     // Skyline GT-R R34 (work/ref/25_1, 25_2): one pressed line along hip, door and wing; over the rear wheel a crease from the door to the tail with a hollow under it, then the swell of the arch; the sill is a part of its own with a lip
+    'light .6 1.6 .3 .05 .04: 40,54.4! 90,53.3! 150,52! 217,50.8!', 'shade .26 8 .8 .08 .05: 40,52.6! 90,51.5! 150,50.2! 217,49!',
+    'shade .46 12 .7 .25 .12: -72,83.2 -40,82.4 0,80.4 34,77 56,73.6 68,71',
+    'light .42 8 5 .3 .25: 50,54 42,63 30,71 12,76 -8,76.6 -24,73 -36,66',
+    'light .4 4 .8 .1 .06: 38,36.8! 82,36.8!', 'light .4 4 .8 .06 .1: 206,35! 229,35!', 'light .34 3 .8 .06 .06: 88,30.4! 200,30.4!', 'shade .62 3 .8 .02 .02: 38,27! 229,26.4!', 'light .6 2.6 .5 .02 .02: 38,23.8! 229,23.4!',
+    'light .3 6 1.4 .1 .3: 296,58.4 322,57.4 350,56', 'shade .4 6 .6 .1 .3: -91,40.4 -76,38.6 -60,35.4 -42,29.8',
+    'gap: -94.6,70.8! -76.2,70.4!' ],
+  26: [     // M5 E28 (work/ref/26_1, 26_2): a flat-sided car: one sharp pressed line under the handles from lamp to lamp, a raised lip round every wheel with a hard outer edge, the rear apron folded once
+    'shade .2 9 .4 .02 .04: -105,77.4! -84.86,77.42! 334.5,71.6!', 'light .3 2.4 .3 .02 .04: 334.5,72! -84.86,77.8! -105,77.8!',
+    'light .4 5 .5 .08 .08: -31.71,54.64! -5.46,70.42(-0.2035) 24.13,62.49(-0.2035) 38.99,35.7(-0.2035)', 'shade .3 4 .4 .12 .12: 38.99,35.7! 24.13,62.49(0.2035) -5.46,70.42(0.2035) -31.71,54.64(0.2035)',
+    'light .4 5 .5 .08 .08: 221.7,34.45! 237.09,63.6(-0.2110) 269.02,71.86(-0.2110) 296.62,53.82(-0.2110)', 'shade .3 4 .4 .12 .12: 296.62,53.82! 269.02,71.86(0.2110) 237.09,63.6(0.2110) 221.7,34.45(0.2110)',
+    'shade .24 6 .4 .04 .06: -107.4,39.7! -40,39.7!' ],
+  27: [     // 250 GTO 1962 (work/ref/27_1, 27_2): the hip swells out of the roof with a valley above it, the opening behind the rear wheel is a hollow in the metal with a black slot in front, the lamp in the nose sits in a blister with a dimple before it
+    'shade .4 11 4 .12 .3: 39,82 31,87.5 14,91.6 -8,92.6 -30,90.6 -62,84.6', 'light .4 9 5 .3 .16: -70,79 -44,85 -16,89 8,88.6 25,83 34,75',
+    'shade .62 20 .4 0 0: -50.7,40.2! -53.6,38(-0.4249) -67.7,42.4(-0.1434) -69,47.6(-0.3712) -63.63,54.31(-0.1337) -40.2,61.9(-0.1597)',
+    'shade .5 4.5 .8 .3 .1: 283,45.2 291,42.2 299,41.6', 'light .5 3.4 .8 .4 .05: 284,47 291,48.6 298.4,49', 'shade .42 7 1 .3 .3: 301,41.6! 301,49.8!' ],
+  28: [     // 5 Turbo 1980 (work/ref/28_1, 28_2, 28_5): the wide hips and front wings are boxes set onto the small car, each ending round the wheel in a hard edge; the sill is a square box of its own
+    'light .5 6 1 .3 .12: 203,28.6! 203,33.58! 204.89,46.41(-0.0735) 235.57,69.19(-0.3307) 279,69.2!', 'shade .5 9 .8 .3 .12: 279,69.4! 235.57,69.4! 204.7,46.41(0.3307) 202.8,33.58(0.0735) 202.8,28.8!',
+    'light .5 5 .8 .2 .1: -34,66.6! 9.67,66.57! 36.42,46.32(-0.3355) 38.2,33.42(-0.0690) 38.2,19!', 'shade .46 7 .7 .1 .16: 38.4,19! 38.4,33.42! 36.6,46.32(0.0690) 9.67,66.8(0.3355) -34,66.8!',
+    'light .34 7 3 .2 .15: -18,81 10,81.4 40,80.6 66,77.6',
+    'light .55 3.4 .5 .02 .02: 40,28! 202.6,28!', 'shade .4 2.2 .5 .02 .02: 202.6,28.6! 40,28.6!', 'gap: 40,28.2! 40,18.6!',
+    'light .32 4 1 .1 .3: -60,48.4! -30,48.4!', 'light .32 4 1 .3 .2: 258,54! 300,54!' ],
+  29: [     // Stratos HF Stradale (work/ref/29_1, 29_3): one hard line round the whole car at the height of the hubs, light above and tucked in below; over every wheel a flare laid on with a sharp outer edge
+    'shade .34 18 .5 .02 .02: 37,57.6! 186,53.2!', 'light .55 1.5 .3 .03 .03: 36,58.6! 186,54.2!',
+    'shade .3 14 .5 .02 .1: 251,50.6! 302,44.8!', 'light .5 1.4 .3 .03 .1: 252,51.6! 302,46!', 'shade .3 10 .5 .02 .02: -65,60.5! -29,59.4!', 'light .45 1.3 .3 .1 .05: -37,61! -28,59.9!',
+    'light .5 5 .7 .14 .14: -41.8,30.1! -30.04,55.7(-0.0768) 1.82,72.46(-0.2568) 30.77,55.57(-0.2605) 38.68,33.07(-0.0978) 40.4,21.1!', 'shade .42 5 .5 .2 .2: 40.7,21.1! 39,33.07(0.0978) 31,55.57(0.0978) 1.82,72.8(0.2605) -30.3,55.7(0.2568) -42,30.1(0.0768)',
+    'light .45 6 .7 .05 .3: 186,53.6! 203.31,72.28(-0.1450) 215,76.4(-0.0984)', 'shade .4 6 .5 .3 .05: 214,76.6! 203.1,72.5(0.0984) 185.8,53.9(0.1450)',
+    'light .42 5 .7 .3 .05: 230.4,74.5! 245.14,63.08(-0.1269) 252,50.8(-0.0748)', 'shade .34 6 .5 .05 .3: 252.3,51! 245.4,63.2(0.0748) 230.6,74.7(0.1269)' ],
+  30: [     // 2CV6 about 1970 (work/ref/30_1, 30_2, 30_4, 30_5): wings of their own bolted to a flat body, the rear one a round bulge under a trim strip that runs on over the doors, the front one a half round roll; the hollow for the air under the edge of the bonnet
+    'light .9 1 .2 .02 .02: -53.69,63.2! -29.61,82.45(-0.0858) 21.6,98.9(-0.0900)', 'gap: -29.61,82.45! 21.6,98.4(-0.0900)', 'light .9 1 .2 .02 .02: 24.6,99.7! 94,99.5!', 'light .9 1 .2 .02 .02: 96.4,99.4! 175,99!',
+    'light .55 9 3 .25 .3: -26.96,83.4! 16.75,82.91(-0.2214) 26.09,74.56(-0.1421) 40,42(-0.0700)', 'shade .5 6 .8 .25 .1: 41.34,38.82! 26.09,74.56(0.0781) 16.75,82.91(0.1421) -26.96,83.4(0.2214)',
+    'light .5 1.2 .3 .05 .02: -62.24,48.2! 40.4,41.9(0.0146)',
+    'light .5 8 3 .1 .2: 192,36.4! 197.66,49.12(0.0258) 206.58,66.23(-0.0566) 229.21,82.2(-0.1834) 256.8,82.6(-0.1193)', 'gap: 192,36.4! 197.66,49.12(0.0258) 206.58,66.23(-0.0566) 229.21,82.2(-0.1834) 256.8,82.6(-0.1193)',
+    'shade .5 6 .5 .06 .3: 188,97.3! 223.85,93.38(-0.0312) 257,83.4(-0.0600)', 'light .5 3 1 .3 .1: 248,85! 206,86.4! 199,89(-0.2) 194,95.6!' ],
+  31: [     // M3 E30 (work/ref/31_1 to 31_4): over both wheels the side stands out in a narrow ledge that starts at nothing at the door; sill, bumper lips and front apron flare outward and catch the light; fuel flap on this side
+    'light .6 4.5 .4 .04 .7: -84,73.6! 72,73!', 'shade .4 3 .5 .04 .7: -84,69! 60,71.6!', 'light .6 3.5 .4 .7 .04: 201,71.6! 312,68.8!', 'shade .36 3 .5 .7 .04: 214,70! 311,65.2!',
+    'light .6 1.1 .3 .02 .02: 31,45.6! 127.02,47.18(-0.0089) 196.65,47.09! 211.25,46(-0.0364) 225.6,45.5!',
+    'gap: 33.8,27.6! 194.7,28.79! 222.6,27.5!', 'light .6 6 .6 .16 .16: 42,27.4! 130,28.4! 214,27.2!',
+    'light .4 3 .8 .02 .02: -90,51.6! -27,51.6!', 'light .4 3 .8 .02 .02: 284,49.8! 320,49.8!',
+    'light .55 2.4 .5 .03 .03: -86.6,27.4! -33.8,22.9!', 'shade .4 5 .6 .02 .02: 289.8,37.1! 322.6,37.1!', 'light .45 5 2 .02 .02: 289.8,26! 319.6,26.6!',
+    'gap: r -46,62.6,12.6,12.6,2,0' ],
+  32: [     // 190 E 2.5-16 Evolution II (work/ref/32_1 to 32_5): flares set on with a clear edge that runs out to a point on the bumper line and on the door; cladding below one long line; louvres at the foot of the rear pillar
+    'light .6 7 .8 .2 .2: -74,51! -28.99,67.91(-0.0334) -8.84,71.94(-0.0475) 22.53,67.69(-0.1192) 50,50.4(-0.0952)', 'shade .45 4 .5 .2 .2: 50,50.8! 22.53,68(0.0952) -8.84,72.2(0.1192) -28.99,68.2(0.0475) -74,51.4(0.0334)',
+    'light .6 7 .8 .2 .2: 207.6,49! 238.38,69.12(-0.1151) 248.32,72.69(-0.0027) 290.1,67.68(-0.2331) 311,50(-0.0625)', 'shade .45 4 .5 .2 .2: 311,50.4! 290.1,68(0.0625) 248.32,73(0.2331) 238.38,69.4(0.0027) 207.6,49.4(0.1151)',
+    'light .6 1.2 .3 .02 .02: 49.8,49.6! 206,48.2!', 'light .4 3 .8 .02 .02: -100,50.4! -40,50.4!', 'light .4 3 .8 .02 .02: 304,48! 336,48!',
+    'light .55 2.4 .4 .02 .02: 45,19.6! 228.6,19.6!', 'light .28 6 2 .3 .3: -100,28.6! -44,22.6!', 'light .28 6 2 .4 .3: 305,25! 331,25!',
+    'hole: -23.6,95.8! 6,94! 5.2,93.2! -23.2,94.7! z ; -23.2,94.2! 4.6,92.6! 3.8,91.8! -23.6,93.3! z ; -23.8,92.8! 3,91.4! 2.2,90.7! -24.4,92! z' ],
+};
+const kept = {};
+export const formsOf = i => kept[i] ??= (FORMS[i] || []).map(t => { const m = t.match(/^(shade|light|gap|hole|dim|lit|gleam|own)((?: -?[\d.]+)*):\s*(.+)$/); if (!m) throw Error('carforms ' + i + ': ' + t); const [k = 0, reach = 10, soft = 1, a = .15, b = .15] = m[2].trim().split(/\s+/).filter(Boolean).map(Number); return { kind: m[1], k, reach, soft: /^(dim|lit|gleam)$/.test(m[1]) ? reach : soft, a, b, path: m[3] }; });
+
+// what shade and light add, for every point of a picture W by H at s points per cm (left edge x0, upper edge high): [dark, bright]
+const ease = v => { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); };
+// one patch: filled line by line, its edge softened by running over it three times
+function patch(f, W, H, s, x0, high, to) {
+  const P = f.lines.filter(l => l.length > 2).map(l => l.map(([x, y]) => [(x - x0) * s, (high - y) * s])); if (!P.length) return; const r = Math.max(0, Math.round(f.soft * s / 2)), m = 3 * r + 2, xs = P.flat().map(p => p[0]), ys = P.flat().map(p => p[1]), X0 = Math.floor(Math.min(...xs)) - m, Y0 = Math.floor(Math.min(...ys)) - m, w = Math.ceil(Math.max(...xs)) + m - X0, h = Math.ceil(Math.max(...ys)) + m - Y0; let A = new Float32Array(w * h), B = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let e = 0; e < 4; e++) { const Y = Y0 + y + (e + .5) / 4, c = []; for (const l of P) for (let n = 0; n < l.length; n++) { const [a, b] = l[n], [u, v] = l[(n + 1) % l.length]; if (b > Y !== v > Y) c.push(a + (u - a) * (Y - b) / (v - b)); } c.sort((a, b) => a - b); for (let n = 0; n + 1 < c.length; n += 2) { const a = c[n] - X0, b = c[n + 1] - X0; for (let x = Math.floor(a); x <= b && x < w; x++) if (x >= 0) A[y * w + x] += .25 * Math.max(0, Math.min(b, x + 1) - Math.max(a, x)); } }
+  if (r) for (let p = 0; p < 3; p++) { const q = 1 / (2 * r + 1); for (let y = 0; y < h; y++) { let t = 0; for (let x = -r; x < w; x++) { if (x + r < w) t += A[y * w + x + r]; if (x - r - 1 >= 0) t -= A[y * w + x - r - 1]; if (x >= 0) B[y * w + x] = t * q; } } for (let x = 0; x < w; x++) { let t = 0; for (let y = -r; y < h; y++) { if (y + r < h) t += B[(y + r) * w + x]; if (y - r - 1 >= 0) t -= B[(y - r - 1) * w + x]; if (y >= 0) A[y * w + x] = t * q; } } }
+  for (let y = Math.max(0, -Y0); y < h && y + Y0 < H; y++) for (let x = Math.max(0, -X0); x < w && x + X0 < W; x++) { const v = A[y * w + x]; if (v > .002) { const o = (y + Y0) * W + x + X0; to[o] = 1 - (1 - to[o]) * (1 - f.k * v); } }
+}
+export function cast(list, W, H, s, x0, high) {
+  const out = [new Float32Array(W * H), new Float32Array(W * H), null, null];
+  for (const f of list) { if (f.kind === 'own') { out[3] = [f.k, f.reach]; continue; } if (!/^(dim|lit|gleam)$/.test(f.kind)) continue; if (f.kind === 'gleam') out[2] ||= new Float32Array(W * H); patch(f, W, H, s, x0, high, out[{ dim: 0, lit: 1, gleam: 2 }[f.kind]]); }
+  for (const f of list) if (f.kind === 'shade' || f.kind === 'light') for (const L of f.lines) {
+    if (L.length < 2) continue; const at = [0]; for (let n = 1; n < L.length; n++) at.push(at[n - 1] + Math.hypot(L[n][0] - L[n - 1][0], L[n][1] - L[n - 1][1])); const all = at[at.length - 1] || 1, D = new Map(), R = f.reach + f.soft;
+    // the nearest point of the line for every point near it, and on which side of the line that lies
+    for (let n = 1; n < L.length; n++) { const [a, b] = L[n - 1], [c, d] = L[n], ux = c - a, uy = d - b, l2 = ux * ux + uy * uy; if (l2 < 1e-6) continue; const X0 = Math.max(0, Math.floor((Math.min(a, c) - R - x0) * s)), X1 = Math.min(W - 1, Math.ceil((Math.max(a, c) + R - x0) * s)), Y0 = Math.max(0, Math.floor((high - Math.max(b, d) - R) * s)), Y1 = Math.min(H - 1, Math.ceil((high - Math.min(b, d) + R) * s));
+      for (let Y = Y0; Y <= Y1; Y++) for (let X = X0; X <= X1; X++) { const x = x0 + X / s, y = high - Y / s, t0 = ((x - a) * ux + (y - b) * uy) / l2, t = t0 < 0 ? 0 : t0 > 1 ? 1 : t0, dx = x - a - ux * t, dy = y - b - uy * t, m = dx * dx + dy * dy; if (m > R * R) continue; const o = Y * W + X, q = D.get(o); if (q && q[0] <= m) continue; const past = t0 < 0 && n === 1 || t0 > 1 && n === L.length - 1 ? 1 : 0; D.set(o, [m, (dy * ux - dx * uy) / Math.sqrt(l2) < 0 ? 1 : -1, (at[n - 1] + t * Math.sqrt(l2)) / all, past]); } }
+    const to = out[f.kind === 'shade' ? 0 : 1]; for (const [o, [m, side, u, past]] of D) { if (past) continue; const e = Math.sqrt(m) * side, on = ease((e + f.soft / 2) / f.soft) * (1 - ease(e / f.reach)) * (f.a > 0 ? ease(u / f.a) : 1) * (f.b > 0 ? ease((1 - u) / f.b) : 1); to[o] = 1 - (1 - to[o]) * (1 - f.k * on); }
+  }
+  return out;
+}

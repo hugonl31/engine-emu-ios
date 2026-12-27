@@ -101,9 +101,15 @@ export class Channels {
   }
 }
 
+// Gear and speed in large figures: sideways they are read at a glance, the dial beside them is small there (rule 299)
+export const BIG = 116;
+export function quick(x, t, v, unit, l, y) {
+  x.save(); x.shadowColor = '#000B'; x.shadowBlur = 6; num(x, t.gear === -1 ? 'R' : !t.gear ? 'N' : t.gear, l + 9, y, F(25, 600), C.soft, 'center'); num(x, v, l + 86, y, F(37, 600), C.text); x.font = F(12.5, 500); x.fillStyle = C.soft; x.textAlign = 'left'; x.fillText(unit, l + 90, y); x.restore();
+}
 // On an upright phone the eight channels that matter stand left and right of the rev counter.
 const upright = matchMedia('(max-width:760px) and (min-height:521px)');
-export const flank = w => upright.matches ? clamp(w * 0.185, 60, 84) : 0;
+const low = matchMedia('(max-height:520px)'), held = () => document.body.classList.contains('hands'), there = () => document.body.dataset.view !== 'drive';      // sideways they stand beside the dial too, as narrow as upright: four on each side with a controller, one column of four with buttons on the screen
+export const flank = w => upright.matches ? clamp(w * 0.185, 60, 84) : low.matches && there() ? clamp(w * .2, 52, 62) : 0, flanks = w => [flank(w), low.matches && !held() ? 0 : flank(w)];
 // The gauges beside the dial. 'air' is boost, or manifold pressure on an engine without a turbo.
 export const SIDE = { kw: 'Power', nm: 'Torque', air: 'Boost', pmax: 'Cylinder', bottle: 'Nitrous', egt: 'Exhaust', g: 'G-force', slip: 'Tyre slip', tyreT: 'Tyre', brakeT: 'Brakes', oilT: 'Oil', oilP: 'Oil press.', coolT: 'Coolant', clutchT: 'Clutch', fuelL: 'Fuel', tyres: 'Tyre life', eff: 'Efficiency', advance: 'Spark' };
 export const SIDE_STD = ['kw', 'air', 'egt', 'g', 'tyres', 'tyreT', 'slip', 'brakeT'], GROUPED = ['kw', 'nm', 'air', 'pmax', 'egt', 'bottle', 'advance', 'eff', 'coolT', 'oilT', 'oilP', 'fuelL', 'clutchT', 'g', 'tyres', 'tyreT', 'slip', 'brakeT'];      // the engine first (left), then the car, then tyres and brakes (right), whatever was chosen in whatever order
@@ -113,13 +119,23 @@ export class Mini {
   setCar(car) { this.calm.clear(); const all = Object.fromEntries(channels(car).flatMap(g => g[1]).map(c => [c[0], c])); let want = this.want || SIDE_STD.map(k => k === 'egt' && car.tune?.nos > 0 ? 'bottle' : k === 'g' && car.bench ? 'nm' : k);      /* on the dyno it stands: torque instead of G-force */ want = [...want].sort((a, b) => GROUPED.indexOf(a) - GROUPED.indexOf(b));
     this.c = want.map(k => { const na = k === 'air' && car.blown === 'na', c = all[k === 'air' ? na ? 'map' : 'boost' : k]; if (!c) return null; const o = [...c]; o[1] = na ? 'Manifold' : SIDE[k]; return o; }).filter(Boolean).slice(0, 8); this.keys = new Set(this.c.map(c => c[0])); this.s.stale = true; }
   draw(t) {
-    const x = this.s.begin(); if (!x || !this.c) return; const { w, h } = this.s, L = Math.ceil(this.c.length / 2), row = this.row && this.c.length, cw = row ? (w - 14 * (row - 1)) / row : flank(w), ch = row ? 62 : Math.min(66, h / 4), y0 = (h - ch * 4) / 2, at = i => row ? [i * (cw + 14), h - ch] : [i < L ? 0 : w - cw, y0 + (i < L ? i : i - L) * ch], fs = Math.min(25, ch * .42, Math.max(13, (ch - 31) / .82));
+    const x = this.s.begin(); if (!x || !this.c) return; if (low.matches) return this.lines(x, t); const { w, h } = this.s, L = Math.ceil(this.c.length / 2), row = this.row && this.c.length, cw = row ? (w - 14 * (row - 1)) / row : flank(w), ch = row ? 62 : Math.min(66, h / 4), y0 = (h - ch * 4) / 2, at = i => row ? [i * (cw + 14), h - ch] : [i < L ? 0 : w - cw, y0 + (i < L ? i : i - L) * ch], fs = Math.min(25, ch * .42, Math.max(13, (ch - 31) / .82));
     if (this.s.stale || !this.fs) { x.font = F(100, 600); const n = x.measureText('0').width / 100, dot = x.measureText('.').width / 100, minus = x.measureText('−').width / 100; x.font = F(12); this.fs = this.c.map(([, , unit, dec, top, , , low = 0]) => { const wide = v => { const s = fix(v, dec); return [...s].reduce((a, c) => a + (c === '.' ? dot : c === '-' ? minus : n), 0); }; return Math.min(fs, (cw - x.measureText(unit).width - 11) / Math.max(wide(top), wide(low))); }); }     // the widest reading decides the size, so it never jumps
     this.s.layer(b => this.c.forEach((c, i) => { const [px, py] = at(i), y = py + ch - 9; label(b, c[1], px, y - fs * .82 - 9, 13); b.font = F(12); b.fillStyle = C.dim; b.textAlign = 'right'; b.fillText(c[2], px + cw - 2, y - 6); b.textAlign = 'left'; b.fillStyle = C.line; b.fillRect(px, y, cw, 2); for (let k = 0; k <= 10; k++) { b.fillStyle = k % 5 ? '#333C43' : '#56616A'; b.fillRect(px + (cw - 1) * k / 10, y + 2, 1, k % 5 ? 2 : 4); } }));
     this.c.forEach(([k, , unit, dec, top, warn, alarm, low = 0, mul = 1, plus = 0], i) => {
       const [px, py] = at(i), y = py + ch - 9, v = (t[k] ?? 0) * mul + plus, pos = q => clamp((q - low) / (top - low)) * cw, p = pos(v), z = pos(low < 0 ? 0 : low), c = worry(k, v, warn, alarm);
       x.fillStyle = c; x.fillRect(px + Math.min(p, z), y, Math.abs(p - z), 2); x.fillStyle = C.text; x.fillRect(px + p - 1, y - 2, 2, 6); num(x, fix(this.calm.at(k, v, top - low, dec), dec), px + 1.2, y - 5, F(this.fs[i], 600), c === C.soft ? C.text : c, 'left');
     });
+  }
+  // sideways: low cells, the name above the figure
+  lines(x, t) {
+    const { w, h } = this.s, desk = !there(), [fw, second] = desk ? [(w - 42) / 4, 1] : flanks(w), cw = fw; if (!cw) return; const rows = desk ? 2 : Math.max(1, Math.min(4, Math.floor(h / 36))), n = Math.min(desk ? 8 : second ? rows * 2 : rows, this.c.length), L = second ? Math.ceil(n / 2) : n, ch = Math.min(desk ? 47 : 39, (h - 2) / rows), fz = desk ? clamp(cw * .27, 13.5, 20) : 15.5, y0 = (h - ch * (desk ? 2 : L)) / 2, at = desk ? i => [i % 4 * (cw + 14), y0 + (i >> 2) * ch] : i => [i < L ? 0 : w - cw, y0 + (i < L ? i : i - L) * ch];      // on the dyno two rows of four under the dial
+    x.shadowColor = '#000C'; x.shadowBlur = 4 * this.s.d;
+    this.c.slice(0, n).forEach(([k, name, unit, dec, top, warn, alarm, lowest = 0, mul = 1, plus = 0], i) => {
+      const [px, py] = at(i), y = py + ch - 6, v = (t[k] ?? 0) * mul + plus, pos = q => clamp((q - lowest) / (top - lowest)) * cw, p = pos(v), z = pos(lowest < 0 ? 0 : lowest), c = worry(k, v, warn, alarm);
+label(x, name, px, y - 5 - fz * .85, desk ? 12.5 : 11.5, '#A9B3BA'); x.font = F(10.5); label(x, unit, px + cw, y - 4.5, desk ? 11.5 : 10.5, '#A9B3BA', 'right'); num(x, fix(this.calm.at(k, v, top - lowest, dec), dec), px, y - 4.5, F(fz, 600), c === C.soft ? C.text : c, 'left');
+      x.fillStyle = '#FFFFFF38'; x.fillRect(px, y, cw, 2); x.fillStyle = c; x.fillRect(px + Math.min(p, z), y, Math.abs(p - z), 2); x.fillStyle = C.text; x.fillRect(px + p - 1, y - 1.5, 2, 5);
+    }); x.shadowColor = 'transparent'; x.shadowBlur = 0;
   }
 }
 

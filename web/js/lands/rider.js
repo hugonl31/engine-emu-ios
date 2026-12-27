@@ -1,0 +1,6 @@
+// Who sits on a bicycle: a person in his own clothes with a face, one knee up and one knee down as the pedals go round. The bicycle itself is the vehicle 'cyclist' of roadcars.js without its rider (empty: true).
+// P: a pen with its foot under the bicycle (metres); o: how he looks (skin, hair, shirt, legs, hat, hatcol); tint: a colour in this light; load: what is drawn on the rack behind him
+export function rider(P, roll, o, tint, load) {
+  const leg = (e, q) => { const a = -roll / .9 + e, f = [.05 + .17 * Math.cos(a), .36 + .17 * Math.sin(a)], h = [-.2, .98], d = Math.hypot(f[0] - h[0], f[1] - h[1]), u = Math.sqrt(Math.max(0, .1764 - d * d / 4)) / d, k = [(h[0] + f[0]) / 2 - (f[1] - h[1]) * u, (h[1] + f[1]) / 2 + (f[0] - h[0]) * u]; P.lines([[h, k, f]], q, .13 * P.m); P.lines([[[f[0] - .06, f[1]], [f[0] + .14, f[1]]]], tint('#2c2a2c'), .08 * P.m); };
+  leg(Math.PI, tint(o.legs)); load?.(P); P.area([[-.34, .96], [-.2, 1.42], [-.04, 1.52], [.12, 1.46], [.1, 1.3], [-.04, .98]], tint(o.shirt)); leg(0, tint(o.legs)); P.lines([[[.05, 1.4], [.2, 1.14], [.45, 1.08]]], tint(o.shirt), .09 * P.m); P.disc(.13, 1.63, .115, tint(o.skin)); P.area([[.02, 1.62], [.03, 1.74], [.13, 1.77], [.23, 1.71], [.13, 1.68]], tint(o.hair || '#241f1f'), false);
+}

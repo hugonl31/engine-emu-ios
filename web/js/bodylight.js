@@ -1,7 +1,7 @@
 // The shape of a painted body (rule 251). A drawing from the side knows no depth, but a car body follows a few laws: it rounds over at the shoulder, stands nearly upright at the doors, turns in towards
 // the sill, swells a little over the wheels and wraps round at nose and tail. Seams and drawn lines change nothing in it (rule 253). From that the way the metal faces is worked out for every point, once per car, and with it how much light
 // falls there. Satin, not mirror, for cars in the world; with gloss (the showroom picture in the garage, rule 252) clear coat that shows the lamps, the dark wall and the floor of a studio. The result is two pictures without colour, light and shade, laid over whatever paint the car wears.
-import { lean as folded } from './carlines.js';
+import { lean as folded } from './carlines.js'; import { cast } from './carforms.js';
 const RAD = Math.PI / 180, clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, soft = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
 const run = P => x => { let i = 0; while (i < P.length - 2 && x > P[i + 1][0]) i++; const [a, p] = P[i], [b, q] = P[i + 1], t = clamp((x - a) / (b - a)); return p + (q - p) * t * t * (3 - 2 * t); };
 // how far the side leans back, in degrees (+ = looks at the sky), from the shoulder (0) down to the sill (1)
@@ -9,7 +9,7 @@ const SIDE = [[0, 0], [.07, 24], [.17, 12], [.34, 5], [.52, 0], [.68, -6], [.80,
 // what stands round a car in the studio, by height over the horizon in degrees: floor, dark wall, one long lamp with clean edges, dim ceiling: brightness 0..1
 const round = run([[-90, .05], [-40, .20], [-9, .14], [-1, .03], [15, .05], [21, .80], [34, 1], [50, .92], [57, .34], [100, .42]]);
 const blur = (a, n, r) => { if (r < 1) return a; const b = new Float32Array(n), w = 2 * r + 1; for (let p = 0; p < 3; p++) { let s = 0; for (let i = -r; i <= r; i++) s += a[clamp(i, 0, n - 1)]; for (let i = 0; i < n; i++) { b[i] = s / w; s += a[Math.min(n - 1, i + r + 1)] - a[Math.max(0, i - r)]; } a.set(b); } return a; };
-const kept = new Map(), queue = [], ROOM = 48e6, room = () => { let sum = 0; for (const m of kept.values()) sum += m ? m.light.width * m.light.height * 8 : 0; for (const [k, m] of kept) { if (sum <= ROOM) break; if (m && kept.size > 1) { sum -= m.light.width * m.light.height * 8; m.light.width = m.shade.width = 0; kept.delete(k); } } };      // a phone has little memory for pictures: what was not used longest goes first
+const kept = new Map(), queue = [], ROOM = 48e6, room = () => { let sum = 0; for (const m of kept.values()) sum += m ? m.light.width * m.light.height * 8 : 0; for (const [k, m] of kept) { if (sum <= ROOM) break; if (m && kept.size > 1) { sum -= m.light.width * m.light.height * 8; m.light.width = m.shade.width = 0; if (m.gleam) m.gleam.width = 0; kept.delete(k); } } };      // a phone has little memory for pictures: what was not used longest goes first
 let made = 0, busy = false;
 // i: which car; d: its data; p: its paths in cm; foot: lowest edge of the body; s: points per cm. Gives { light, shade, x, y, w, h, on } or null as long as it is not there (or there is nothing to paint on).
 // It takes 15 to 50 ms, so it is worked out between two pictures, one car at a time, and fades in (on: 0..1); now: at once, for a picture that is drawn only once
@@ -29,7 +29,7 @@ function build(d, p, foot, s, gloss) {
   let g0 = ledge.indexOf(1), g1 = ledge.lastIndexOf(1); if (g0 >= 0) for (let x = g0; x <= g1; x++) if (!ledge[x]) { let b = x; while (!ledge[b]) b++; for (let e = x; e < b; e++) { S[e] = S[x - 1] + (S[b] - S[x - 1]) * (e - x + 1) / (b - x + 1); ledge[e] = 1; } }
   const waist = d.waist || d.high * .62; for (let x = 0; x < W; x++) if (S[x] < 0) S[x] = Math.min(top[x], g0 >= 0 ? Math.max(waist, S[x < g0 ? g0 : g1]) : waist);
   blur(S, W, Math.round((gloss ? 24 : 12) * s)); blur(ledge, W, Math.round((gloss ? 14 : 8) * s)); const roof = blur(Float32Array.from(top), W, Math.round(2 * s)), lean = new Float32Array(W); for (let x = 0; x < W; x++) { const e = Math.round(3 * s), a = Math.max(0, x - e), b = Math.min(W - 1, x + e); lean[x] = (roof[b] - roof[a]) / ((b - a) * cm); S[x] = Math.min(S[x], top[x]); }
-  const row = new Float32Array(W), light = new ImageData(W, H), shade = new ImageData(W, H), L = light.data, D = shade.data, norm = Math.sin(48 * RAD), wheels = d.axles.map(a => [a[0], a[1], a[1] + 4]), e0 = d.ends[0], e1 = d.ends[1];
+  const row = new Float32Array(W), light = new ImageData(W, H), gleam = gloss && p.show?.cast?.some(f => f.kind === 'gleam') ? new ImageData(W, H) : null, shade = new ImageData(W, H), L = light.data, D = shade.data, norm = Math.sin(48 * RAD), wheels = d.axles.map(a => [a[0], a[1], a[1] + 4]), e0 = d.ends[0], e1 = d.ends[1];
   const F = new Float32Array(W * H), Q = new Float32Array(W * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const yc = Y(y), xc = x0 + x * cm, T = top[x], sh = S[x], c = 1 / Math.sqrt(1 + lean[x] * lean[x]);
@@ -41,13 +41,14 @@ function build(d, p, foot, s, gloss) {
     F[y * W + x] = clamp(f, -78, 82); Q[y * W + x] = turn; }
   for (let y = 0; y < H; y++) for (const f of [F, Q]) { const q = f.subarray(y * W, y * W + W); row.set(q); blur(row, W, Math.round((gloss ? 6 : 2) * s)); q.set(row); }      // metal has no steps from left to right
   if (gloss && p.show?.folds.length) { const E = folded(p.show.folds, d.axles, W, H, s, x0, high); for (let n = 0; n < F.length; n++) F[n] = clamp(F[n] + E[n], -78, 82); }      // pressed folds, only where the real car has them (rule 264)
+  const [CD, CL, CG, OWN] = gloss && p.show?.cast?.length ? cast(p.show.cast, W, H, s, x0, high) : [];      // hollows and swells after the photograph (rule 289)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const n = (y * W + x) * 4, a = M[n + 3]; if (!a) continue; const f = F[y * W + x], turn = Q[y * W + x], yc = Y(y);
     const up = Math.sin(clamp(f + 38, 0, 90) * RAD) / norm * (.72 + .28 * Math.cos(turn * RAD));
-    let dark = up < 1 ? 1 - up : 0, bright = .19 * soft(4, 62, f) * (.55 + .45 * Math.cos(turn * RAD)); if (gloss) { const coat = .055 + .17 * soft(5, 14, f) + .34 * Math.sin(Math.max(0, f - 3) * RAD) ** 2 + .10 * Math.sin(turn * RAD) ** 2, seen = round(2 * f); bright = coat * seen + .10 * soft(20, 70, f); dark = dark * 1.06 + .12 * (1 - soft(.03, .3, seen)) * soft(-24, -4, f); } dark = clamp(dark * .98 + .4 * Math.exp(-Math.max(0, yc - foot) / 3.5), 0, .93);
-    L[n] = L[n + 1] = L[n + 2] = 255; L[n + 3] = a * clamp(bright, 0, .75); D[n] = 3; D[n + 1] = 5; D[n + 2] = 8; D[n + 3] = a * dark;
+    let dark = up < 1 ? 1 - up : 0, bright = .19 * soft(4, 62, f) * (.55 + .45 * Math.cos(turn * RAD)); if (gloss) { const coat = .055 + .17 * soft(5, 14, f) + .34 * Math.sin(Math.max(0, f - 3) * RAD) ** 2 + .10 * Math.sin(turn * RAD) ** 2, seen = round(2 * f); bright = coat * seen + .10 * soft(20, 70, f); dark = dark * 1.06 + .12 * (1 - soft(.03, .3, seen)) * soft(-24, -4, f); } dark = clamp(dark * .98 + .4 * Math.exp(-Math.max(0, yc - foot) / 3.5), 0, .93); if (OWN) { dark *= OWN[0]; bright *= OWN[1]; } if (CD) { const h = CD[y * W + x], l = CL[y * W + x]; bright = bright * (1 - h) + (1 - bright) * l * .5; dark = (dark + (1 - dark) * h) * (1 - Math.min(1, l * 1.7)); dark = Math.min(dark, .95); }
+    L[n] = L[n + 1] = L[n + 2] = 255; L[n + 3] = a * clamp(bright, 0, .75); D[n] = 3; D[n + 1] = 5; D[n + 2] = 8; D[n + 3] = a * dark; if (CG) { const G = gleam.data; G[n] = 255; G[n + 1] = G[n + 2] = 238; G[n + 3] = a * CG[y * W + x]; }
   }
   const pic = q => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').putImageData(q, 0, 0); return c; }; made++;
-  return { light: pic(light), shade: pic(shade), x: x0, y: high, w: W * cm, h: H * cm };
+  return { light: pic(light), shade: pic(shade), gleam: gleam && pic(gleam), x: x0, y: high, w: W * cm, h: H * cm };
 }
 // The same for any loose painted part, only for the showroom: tank, fairing, cab, fuselage, wing, mirror. Every upright cut through it is taken for a round body: it looks up at its upper edge and down at its lower one.
 // slab: 1 a tube, 3 a box with rounded edges

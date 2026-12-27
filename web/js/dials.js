@@ -2,7 +2,7 @@
 // needle, small clocks and shift light. Nothing is copied: no makers' names, no exact replicas. What each one was
 // measured against stands in work/dials.md. EXTRA holds more dials that may be chosen for any car.
 import { AIR as AIRCOOLED, DRY } from './fluids.js';
-import { C, F, Surface, Calm, num, flank } from './draw.js'; import { U } from './tune.js'; import { classics } from './dials2.js'; import { bodyOf } from './swaps.js';
+import { C, F, Surface, Calm, num, flanks } from './draw.js'; import { U } from './tune.js'; import { classics } from './dials2.js'; import { bodyOf } from './swaps.js';
 const PI = Math.PI, TAU = PI * 2, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, clk = d => (d - 90) * PI / 180, mix = (a, b, f) => a + (b - a) * f;
 const FN = { bar: '"Barlow Condensed","Arial Narrow",sans-serif', helv: '"Helvetica Neue",Helvetica,Arial,Roboto,sans-serif', hand: '"Bradley Hand","Segoe Print","Comic Sans MS",cursive' };
 
@@ -433,10 +433,10 @@ export class Tach {
   // big: use the whole width, and keep so many pixels free at the bottom for the gauges that otherwise stand beside the dial
   // where everything goes: a narrow strip above (condition, shift lights), a narrow strip below (warning lamps, state), the dial between
   place(row) {
-    const { w } = this.s, h = this.s.h - (this.big || 0), D = this.d, side = this.big ? 0 : flank(w), W = w - side * 2 - (side ? 16 : 8), T = 17, B = 16, ar = D.ar, bar = D.sh ?? (ar <= 1.02 ? 62 : ar * 100); let H = Math.min(h - T - B - 2, W / ar);
-    let up = 0; if (!row && H < W / ar) { const G = Math.min(h - B - 3, W / ar); if (bar * G / 200 + 48 < Math.min(W / 2 + 2, Math.max(G * ar / 2, 118))) { up = 1; H = G; } }                       // no lights above: a dial with free corners uses the whole height
-    H = Math.floor(H); const all = H + B + (up ? 1 : T), top = Math.max(0, Math.round((h - all) / 2)), k = H / 200, half = Math.min(W / 2 + 2, Math.max(H * ar / 2, 118));
-    return { cx: w / 2, cy: top + (up ? 1 : T) + H / 2, k, H, half, top: up ? Math.max(0, top) : top, bottom: top + (up ? 1 : T) + H + B, W };
+    const { w } = this.s, h = this.s.h - (this.big || 0), D = this.d, [sl, sr] = this.big ? [0, 0] : flanks(w), W = w - sl - sr - (sl ? 16 : 8), small = sl && w < 380 && h < 220 ? 80 : 118, T = sl && h < 140 ? 3 : 17, B = 16, ar = D.ar, bar = D.sh ?? (ar <= 1.02 ? 62 : ar * 100); let H = Math.min(h - T - B - 2, W / ar);
+    let up = 0; if (!row && H < W / ar) { const G = Math.min(h - B - 3, W / ar); if (bar * G / 200 + 48 < Math.min(W / 2 + 2, Math.max(G * ar / 2, small))) { up = 1; H = G; } }                       // no lights above: a dial with free corners uses the whole height
+    H = Math.floor(H); const all = H + B + (up ? 1 : T), top = Math.max(0, Math.round((h - all) / 2)), k = H / 200, half = Math.min(W / 2 + 2, Math.max(H * ar / 2, small));
+    return { cx: (sl + w - sr) / 2 + (sl && !sr ? 4 : 0), cy: top + (up ? 1 : T) + H / 2, k, H, half, top: up ? Math.max(0, top) : top, bottom: top + (up ? 1 : T) + H + B, W };
   }
   draw(t, o, dt) {
     if (this.car && (this.shown !== this.extra || this.wasPlain !== this.plain)) this.setCar(this.car, this.lim);
@@ -456,7 +456,7 @@ export class Tach {
       ink: (a, b) => t.shifting ? b : a, lit: f => on && (test || rpm >= f), shift: kind === 'in' && (test || on && t.rpm > best * .985), fill: kind === 'in' ? test ? 1 : clamp((t.rpm / best - .80) / .185) : 0 };
     x.save(); x.translate(L.cx, L.cy); x.scale(L.k, L.k); this.marks(p, D, S, t, o, rpm, on); D.live.call(D, p, S, this, v); D.front?.call(D, p, S, this); x.restore();
     if (row) this.lights(x, L, kind, D, test ? 1 : clamp((t.rpm / best - .74) / .245), !test && t.rpm > best * .985, flash, on);
-    this.health(x, L.cx - L.half, L.top, 'ENG', t.engine ?? 100, 0); this.health(x, L.cx + L.half, L.top, 'BOX', t.gearbox ?? 100, 1); this.lamps(x, t, L, this.sweep > 0); this.state(x, t, L);
+    this.tiny = this.s.h < 140; if (!this.tiny || t.engine < 99.5) this.health(x, L.cx - L.half, L.top, 'ENG', t.engine ?? 100, 0); if (!this.tiny || t.gearbox < 99.5) this.health(x, L.cx + L.half, L.top, 'BOX', t.gearbox ?? 100, 1); this.lamps(x, t, L, this.sweep > 0); this.state(x, t, L);
   }
   // highest revs of the last moment, and where the next gear gives more
   marks(p, D, S, t, o, rpm, on) {
@@ -466,11 +466,12 @@ export class Tach {
   }
   // ---- around the dial, the same for every car
   health(x, px, top, name, v, right) {
-    const c = v > 60 ? C.soft : v > 25 ? C.warn : C.red, w = 44, l = right ? px - w : px; x.font = F(10.5); x.fillStyle = C.dim; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText(name, l, top + 9.5); num(x, Math.ceil(v), l + w, top + 9.5, F(10.5, 600), c); x.fillStyle = C.faint; x.fillRect(l, top + 12.5, w, 2.5); x.fillStyle = c; x.fillRect(l, top + 12.5, w * clamp(v / 100), 2.5);
+    const c = v > 60 ? C.soft : v > 25 ? C.warn : C.red, w = 44, l = right ? px - w : px; x.font = F(10.5); x.fillStyle = C.dim; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.strokeStyle = 'rgba(12,14,16,.45)'; x.lineWidth = 2; x.lineJoin = 'round'; x.strokeText(name, l, top + 9.5);      /* a dark edge: sideways this lies over the scene, and snow is as pale as the word */
+    x.fillStyle = C.soft; x.fillText(name, l, top + 9.5); num(x, Math.ceil(v), l + w, top + 9.5, F(10.5, 600), c); x.fillStyle = C.faint; x.fillRect(l, top + 12.5, w, 2.5); x.fillStyle = c; x.fillRect(l, top + 12.5, w * clamp(v / 100), 2.5);
   }
   lamps(x, t, L, all) {                                              // warning lamps, dark until something is wrong
     const on = t.power > 0, left = [DRY.has(this.car.i) || ['OIL', t.oilP < .7 || t.oilT > 130, C.red], ['BAT', !t.running, C.red], AIRCOOLED.has(this.car.i) || ['TEMP', t.coolT > 108, C.red]].filter(Array.isArray), right = [['COLD', t.oilT < 50, C.speed], ['FUEL', t.lowFuel ?? t.fuelL < Math.max(.4, (this.car.tank?.max || 60) * .04), C.warn], ['TYRE', t.tyres < 60, C.warn]], y = L.bottom - 3.5, gap = L.half > 130 ? 7 : 5;
-    x.font = F(10.5, 600); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; const wide = i => x.measureText(i[0]).width, put = (i, p) => { x.fillStyle = on && (i[1] || all) ? i[2] : '#343C41'; x.fillText(i[0], p, y); }; let p = L.cx - L.half; for (const i of left) { put(i, p); p += wide(i) + gap; } this.inner = p; p = L.cx + L.half; for (const i of right.reverse()) { p -= wide(i); put(i, p); p -= gap; } this.outer = p;
+    x.font = F(10.5, 600); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; const wide = i => x.measureText(i[0]).width, put = (i, p) => { if ((L.half < 84 || this.tiny) && !(on && (i[1] || all))) return; x.fillStyle = on && (i[1] || all) ? i[2] : '#343C41'; x.fillText(i[0], p, y); }; let p = L.cx - L.half; for (const i of left) { put(i, p); p += wide(i) + gap; } this.inner = p; p = L.cx + L.half; for (const i of right.reverse()) { p -= wide(i); put(i, p); p -= gap; } this.outer = p;
   }
   state(x, t, L) {
     const s = !t.power ? null : t.crank ? ['STARTER', C.warn] : !t.running ? ['ENGINE OFF', C.warn] : t.burst ? ['TYRE BURST', C.red] : t.turbo ? ['NO BOOST', C.red] : t.abs ? ['ABS', C.warn] : t.limiter ? ['LIMITER', C.red] : t.launch ? ['LAUNCH READY', '#7DB6FF'] : t.slip > .3 && t.wheelKmh > 6 ? ['WHEELSPIN', C.warn] : t.slip < -.3 && t.kmh > 5 ? ['LOCKED WHEELS', C.warn] : t.tc ? ['TRACTION', C.soft] : t.hand > .05 && t.kmh > 3 ? ['HANDBRAKE', C.red] : null; if (!s) return;

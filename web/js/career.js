@@ -6,7 +6,7 @@
 //   nextRun(s)                 what the strip has to run now, or null
 //   s = settle(s, result)      what came of it
 // The prices and where they come from: work/career.md.
-import { PAINTS, PLAIN, WILD, paintOf, other, idOf } from './paint.js';
+import { GONE } from './order.js'; import { PAINTS, PLAIN, WILD, paintOf, other, idOf } from './paint.js';
 import { ROWS, KITS, DOOMED, alias, bodyOf, engineOf, kitOf, doomOf } from './swaps.js'; import { builder, partsOf } from './builder.js';
 export const VERSION = 2, WEEKS = 20, EVENINGS = 4;
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000, sum = a => a.reduce((x, y) => x + y, 0);
@@ -32,7 +32,7 @@ export const CARS = {
   10: row(23000, 13500, 6500, 3500, 1400, 2000, 460, 1, 2005, 'car', 'sport', .7, 1, 0), 11: row(19000, 11000, 5500, 2400, 1300, 0, 440, 1, 1989, 'car', 'sport', 1, 1.1, .16),
   12: row(8200, 6000, 3800, 1800, 700, 0, 260, 0, 2010, 'bike', 'hard', .5, 1, 0), 13: row(13800, 9800, 3900, 2000, 600, 0, 340, 1, 2015, 'bike', 'sport', .6, 1.1, .07),
   14: row(2600, 1500, 650, 700, 250, 0, 130, 0, 1995, 'bike', 'sport', .8, .92, .29), 15: row(25000, 15000, 19000, 5500, 2800, 2600, 2400, 1, 2008, 'truck', 'hard', .3, .92, .29),
-  18: row(350, 180, 90, 60, 30, 0, 40, 0, 2020, 'cart', 'hard', .9, .92, .32), 19: row(2300, 1100, 3200, 1700, 1100, 1350, 260, 0, 2003, 'car', 'hard', .35, .92, .07),
+  19: row(2300, 1100, 3200, 1700, 1100, 1350, 260, 0, 2003, 'car', 'hard', .35, .92, .07),
   20: row(8200, 6200, 3400, 1900, 550, 0, 320, 0, 2018, 'bike', 'sport', .5, 1.1, .09), 21: row(13500, 9800, 5200, 5500, 2200, 2000, 420, 0, 2017, 'car', 'sport', .5, .92, .09),
   22: row(20000, 7500, 2800, 1800, 700, 0, 260, 0, 1968, 'car', 'hard', .6, .92, .06),
 };
@@ -49,10 +49,10 @@ export const LATER = {
   58: row(21500, 8500, 4300, 1800, 700, 0, 420, 1, 1987, 'car', 'sport', .6, 1.1, .14),
   59: row(17500, 7800, 4600, 1500, 650, 0, 520, 1, 1988, 'car', 'sport', .75, 1, 0), 60: row(20500, 8800, 4200, 1600, 750, 950, 400, 1, 1991, 'car', 'sport', .7, .92, .03), 61: row(6500, 1900, 850, 600, 260, 0, 200, 0, 1980, 'car', 'hard', .5, .92, .01),
 }, LATERGUESTS = { 27: 1962, 29: 1974 }, LATERGROUP = { 24: 'street', 26: 'street', 28: 'compact', 31: 'compact', 32: 'street', 34: 'street', 35: 'compact', 56: 'compact', 57: 'compact', 58: 'compact', 59: 'street', 60: 'compact' };             // the class races they fit; the four wheel drive coupe and the two-cylinders run for points
-const GUESTS = { 5: 1994, 8: 1985, 16: 1943, 17: 1943, 23: 1991 };                                                  // nobody sells you these; now and then somebody lets you sit in one
+const GUESTS = { 5: 1994, 8: 1985, 23: 1991 };                                                  // nobody sells you these; now and then somebody lets you sit in one
 let T = {};
 export function useCars(list, mixed = []) { T = Object.fromEntries([...list, ...mixed].map(c => [c.i, { name: c.strip.name, par: c.dist.map(d => d.par), trap: c.dist.map(d => d.trap), blown: c.strip.blown, burn: c.dist.map(d => d.burn || .3), litres: c.strip.litres, diesel: !!c.strip.diesel }])); for (const i in LATER) if (T[i]) { CARS[i] = LATER[i]; const g = GROUPS[LATERGROUP[i]]?.cars; if (g && !g.includes(+i)) g.push(+i); } for (const i in LATERGUESTS) if (T[i]) GUESTS[i] = LATERGUESTS[i];
-  for (const { i } of mixed) { const b = CARS[bodyOf(i)], k = kitOf(i), q = KITS[k], d = !q; if (!b) continue; const more = q ? Math.round(partsOf(k) * .3) : 0, x = q?.row, keep = q?.kept === i;                       // what a build adds to the car is under a third of what its parts cost, whoever did the work
+  for (const { i } of mixed) { const b = CARS[bodyOf(i)], k = kitOf(i), q = KITS[k], d = !q; if (!b) continue; const more = q?.slower ? -b.tired * .4 : q ? Math.round(partsOf(k) * .3) : 0, x = q?.row, keep = q?.kept === i;                       // what a build adds to the car is under a third of what its parts cost, whoever did the work
     Object.defineProperty(CARS, i, { enumerable: false, configurable: true, value: d ? row(b.good, b.tired * .3, b.eng, b.box, b.clu, b.tur, b.tyre, 9, b.year, b.kind, b.own, b.wear, 1, 0) : row(b.good + more, b.tired + more, x.eng, keep ? b.box : x.box, x.clu, x.tur, b.tyre, 9, b.year, b.kind, b.own, x.wear, 1, 0) }); }
   if (mixed.length) GROUPS.builders = { name: 'Home-built, heads-up', cars: mixed.filter(c => kitOf(c.i)).map(c => c.i), entry: 80, purse: [1800, 600, 250], up: 7 }; }
 export const carName = i => T[i]?.name || 'Car ' + i;
@@ -151,7 +151,7 @@ export function newCareer(seed = 1, { level = 2, name = '', begin = 'cash', star
   const f = shuffle(s, FIRST), l = shuffle(s, LAST); let n = 0;
   for (const c of Object.keys(CLASSES)) s.locals[c] = Array.from({ length: 14 }, (_, k) => { const w = CLASSES[c].who, m = n++; return { n: `${f[m % 30]} ${l[(m + 11 * Math.floor(m / 30)) % 30]}`, i: LOCALCARS[c][k % LOCALCARS[c].length], rt: r3(w.rt * between(s, .6, 1.5)), rs: r3(w.rs * between(s, .8, 1.3)), es: r3(w.es * between(s, .75, 1.4)), off: r3(between(s, .99, 1.04)), soft: .01 }; });
   Object.keys(CLASSES).forEach(c => s.points[c] = {});
-  s.lot = [listing(s, 19), listing(s, 14), listing(s, 22, .2), listing(s, 9, .15), listing(s, 18)];
+  s.lot = [listing(s, 19), listing(s, 14), listing(s, 22, .2), listing(s, 9, .15), listing(s, 61)];
   if (begin === 'uncle') { const c = makeCar(s, 19, .75); Object.assign(c, { engine: 58, gearbox: 52, clutch: 55, turbo: 48, odo: 340000, was: 340000, tyres: { kind: 'hard', left: 64 }, faults: [{ f: 'smoke', known: false }] }); s.cars.push(c); } if (begin === 'loan') s.loan = { left: 3400, was: 3000 };
   weekStart(s); note(s, begin === 'uncle' ? 'Uncle Bert gave me the diesel. “It has never let me down”, he said, from the passenger seat of my aunt’s car.' : begin === 'loan' ? 'Eight thousand dollars. The woman at the bank asked what the money was for. I said a car. That was not a lie.' : say(s, 'open', ['Five thousand dollars in an envelope marked “kitchen”. The kitchen can wait.', 'Sold the good stereo. Five thousand dollars, a day job and no car.', 'The bank book says five thousand. The garage says nothing, it is empty.'])); return s;
 }
@@ -175,7 +175,7 @@ export function makeCar(s, i, wear = .5) {                                      
 const has = (car, f) => car.faults.some(x => x.f === f), wearOf = (car, part) => car.faults.reduce((m, x) => FAULTS[x.f].part === part ? m * Math.pow(FAULTS[x.f].wear, x.g ?? 1) : m, 1);
 const baseOf = i => { const c = CARS[i]; return { eng: c.eng, box: c.box, clu: c.clu, tur: c.tur, body: c.good }; };
 // The odometer. Every 32,000 km (20,000 miles) take a fifth, and after 160,000 there is little left to take (carwow, webuyanycar, Auto Express). Old iron is bought by its condition.
-const ODO = { 0: 95000, 1: 0, 2: 38000, 3: 32000, 4: 22000, 6: 130000, 7: 120000, 9: 190000, 10: 160000, 11: 140000, 12: 45000, 13: 26000, 14: 12000, 15: 900000, 18: 0, 19: 290000, 20: 24000, 21: 120000, 22: 170000, 24: 110000, 25: 90000, 26: 210000, 28: 80000, 30: 95000, 31: 160000, 32: 62000, 33: 2500, 34: 165000, 35: 310000, 56: 168000, 57: 236000, 58: 185000, 59: 148000, 60: 142000, 61: 88000 };
+const ODO = { 0: 95000, 1: 0, 2: 38000, 3: 32000, 4: 22000, 6: 130000, 7: 120000, 9: 190000, 10: 160000, 11: 140000, 12: 45000, 13: 26000, 14: 12000, 15: 900000, 19: 290000, 20: 24000, 21: 120000, 22: 170000, 24: 110000, 25: 90000, 26: 210000, 28: 80000, 30: 95000, 31: 160000, 32: 62000, 33: 2500, 34: 165000, 35: 310000, 56: 168000, 57: 236000, 58: 185000, 59: 148000, 60: 142000, 61: 88000 };
 alias(ODO); export const odoCurve = (i, km) => { const c = CARS[i], f = c.year < 1981 ? .75 : .3; return f + (1 - f) * Math.exp(-km / ({ truck: 900000, bike: 40000 }[c.kind] || 100000)); };
 export const roadable = i => !!CARS[i] && !['race', 'cart'].includes(CARS[i].kind);
 // ---- its colour (rule 184): a used or won car has the colour it has, mostly one of its own, sometimes a cheap respray, very seldom something a brush did
@@ -365,7 +365,7 @@ function weekStart(s) {
   for (const c of s.cars) if (c.out && c.out <= now) { c.out = 0; if (c.ready) { note(s, c.ready); c.ready = null; } }
   s.lot = s.lot.filter(l => l.till >= now); const can = Object.keys(CARS).filter(i => CARS[i].tier <= t).map(Number); let guard = 0;
   while (s.lot.length < 5 && guard++ < 20) { let i = pick(s, can); if (hit(s, .45)) i = pick(s, can.filter(k => CARS[k].tier >= t - 1)); if (s.lot.filter(l => l.car.i === i).length < 1 + (guard > 12)) s.lot.push(listing(s, i)); }
-  if (!s.lot.some(l => l.ask <= Math.max(1200, s.money)) && !s.cars.length) s.lot[0] = listing(s, pick(s, [18, 19, 14]), .7);                                      // there is always something for sale
+  if (!s.lot.some(l => l.ask <= Math.max(1200, s.money)) && !s.cars.length) s.lot[0] = listing(s, pick(s, [61, 19, 14]), .7);                                      // there is always something for sale
   s.hire = shuffle(s, Object.keys(CARS).map(Number).filter(i => i !== 15 && CARS[i].tier <= t + 1 && (CARS[i].good < 60000 || s.name >= 35))).slice(0, 3).sort((x, y) => CARS[x].good - CARS[y].good).map(i => ({ i, day: round5(CARS[i].good * .0075 + 45), risk: round5(Math.max(150, CARS[i].good * .12)) }));
   if (!s.cars.length && !s.hire.some(h => h.day <= 90)) s.hire.unshift({ i: 19, day: 60, risk: 250 });
   { const l = lands.filter(k => LAND[k]?.away); s.away = l[(s.year * 2 + (s.week > 10 ? 1 : 0)) % l.length] || 'europe'; } if (!(s.year === 1 && s.week === 1)) s.road = jobsNow(s); s.grudges = grudgeOffers(s); s.drives = driveOffers(s); if (!s.offers.length && s.sponsors.length < 2 && s.sour <= now && s.week < LAST_RACE - 3 && hit(s, .1 + s.name / 250)) s.offers = sponsorOffers(s);
@@ -604,12 +604,12 @@ export function eventInfo(s, key) {
   if (k === 'show') return { ...q, name: 'Festival', day: 'Saturday', entry: 0, dist: 2, trials: 1, rounds: 1, pro: true, guest: +x, purse: [2000, 1000], up: 8, text: `They want somebody to drive the ${carName(+x)}. Against the ${carName(SHOWPAIR[+x])}. Bring it back.` };
   if (k === 'grudge') { const g = s.grudges[+x]; if (!g) return null; return { ...q, name: `Grudge race, ${RIVALS[g.rival].n}`, day: 'Friday', entry: 0, dist: g.dist, trials: 0, rounds: 1, g, pro: true, text: g.pink ? 'For the cars. Both keys on the bonnet.' : `${money(g.stake)} each, clocks off, an eighth of a mile.` }; } return null;
 }
-const SHOWPAIR = { 5: 17, 8: 23, 16: 17, 17: 5, 23: 8 };
+const SHOWPAIR = { 5: 23, 8: 23, 23: 8 };
 export function eventsNow(s) {                                                                                                                        // the keys that can be entered this week
   const out = []; if (!s.friday && !s.saturday) { out.push('test:on', 'test:off'); s.grudges.forEach((g, k) => out.push('grudge:' + k)); } if (s.saturday) return out;
   if (s.week === 1 && s.year === 1) out.push('opener'); for (const k of SATURDAY(s.week)) { if (k === 'points') out.push(...Object.keys(CLASSES).map(c => 'points:' + c)); if (k === 'class') out.push(...Object.keys(GROUPS).filter(g => g !== 'builders' || s.cars.some(c => GROUPS.builders.cars.includes(c.i))).map(g => 'class:' + g)); if (k === 'knock') out.push('knock'); if (k === 'big') out.push('big'); if (k === 'away' && s.away) out.push('away:' + s.away); if (k === 'fifty' && s.name >= 45) out.push('big:50'); if (k === 'record') out.push('record:3', 'record:4'); if (k === 'show' && s.name >= 50) out.push('show:' + guestFor(s)); } return out;
 }
-const guestFor = s => [17, 5, 8, 23, 16][(s.seed + s.year * 2 + (s.week > 15 ? 1 : 0)) % 5 | 0] ?? 17;
+const guestFor = s => [23, 5, 8][(s.seed + s.year * 2 + (s.week > 15 ? 1 : 0)) % 3 | 0] ?? 23;
 // Can this car start there, and what would it still need. ref: car id, 'rent' or 'drive:n'
 export function mayEnter(s, key, ref) {
   const q = eventInfo(s, key); if (!q) return { off: 'It is off.' }; if (q.guest) return { off: '', car: null, q, needs: [] }; const drive = String(ref).startsWith('drive') ? s.drives[+String(ref).split(':')[1]] : null; if (drive && drive.key !== key) return { off: 'Not that race.' };
@@ -620,7 +620,7 @@ export function mayEnter(s, key, ref) {
 }
 const isThere = (s, q, car) => !!q.away && s.flags.there?.w === stamp(s) && s.flags.there.land === q.away && s.flags.there.car === car.id;
 // To the strip and back: on its own wheels, or behind something with a tow bar.
-const tripFuel = (q, car) => q.day !== 'Saturday' ? 0 : CARS[car.i].kind === 'race' || car.i === 14 || car.i === 18 ? 40 : 10;
+const tripFuel = (q, car) => q.day !== 'Saturday' ? 0 : CARS[car.i].kind === 'race' || car.i === 14 ? 40 : 10;
 const partsText = l => l.length > 1 ? cap(l.map(([k, v]) => `${k} ${money(v)}`).join(', ')) : '';
 const lent = (s, d) => ({ id: 'lent', i: d.i, engine: 92, gearbox: 92, clutch: 92, turbo: 95, body: 95, tyres: { kind: CARS[d.i].own, left: 90 }, shelf: [], faults: [], km: 9999, parts: {}, fd: 1, safe: { harness: 1, bar: 1, loop: 1, cage: 1, chute: 1 }, out: 0, job: null, log: [], runs: 0, rented: true, risk: d.risk });
 function enter(s, key, ref, cover) {
@@ -751,7 +751,7 @@ function close(s) {
   if (e.kind === 'test') { const l = e.log.filter(x => x.et != null).map(x => x.et); const best0 = e.best0 ?? 99; if (l.length && (Math.min(...l) < best0 - .03 || Math.max(...l) - Math.min(...l) > .45)) { const best = Math.min(...l), sp = Math.max(...l) - best; note(s, say(s, 'test', [`Friday, ${l.length} run${l.length > 1 ? 's' : ''} in the ${name}. Best ${sec(best)}${l.length > 2 ? `, all of them within ${sec(sp)}` : ''}.`, `Test night. ${sec(best)} with the ${name}. ${e.quiet ? 'The board stayed dark.' : 'It was on the board for everybody.'}`, `${l.length} run${l.length > 1 ? 's' : ''}, best ${sec(best)}, one hot dog.`])); } if (e.broke && !e.said.some(x => /barrier|car off/.test(x))) note(s, `The ${name} broke on test night. ${e.notes?.[0] || ''}`, 'bad'); }
   if (e.kind === 'record') { const d = e.dist === 4 ? 'mile' : 'half mile'; if (e.champ) { got = prize(s, 750 + c.good * .004); known(s, 6); note(s, `Record day. The ${d} in ${a(car.i)} is mine: ${sec(s.marks[`${car.i}.${e.dist}`].et, 3)}. ${money(got)} and a line in a book nobody reads, except us.`, 'good'); } else note(s, `Record day, the ${d}. ${e.msg || 'No run.'}`); }
   if (e.kind === 'show') { const bent = e.said.some(x => /barrier|car off/.test(x)); if (!bent && e.res) { got = prize(s, e.purse[e.champ ? 0 : 1], 'prizes', false); known(s, e.champ ? 8 : 5); note(s, `They let me drive the ${name}. ${e.log.at(-1).et ? sec(e.log.at(-1).et) + ' s. ' : ''}${e.champ ? 'Beat' : 'Lost to'} the ${carName(e.foe)}. ${say(s, 'show', ['Could not hear anything until Sunday. Did not mind.', 'I would have paid them.', 'Gave it back without a scratch, which was the hard part.'])}`, 'good'); } else note(s, `The festival, the ${name}. It went back in more pieces than it came. Nobody said anything. That was worse.`, 'bad'); }
-  if (e.broke && !e.gone && !e.guest && c && !['race'].includes(c.kind) && ![14, 18].includes(car.i) && !car.rented) { pay(s, -TOW, 'damage'); lines.push(`Towed home, ${money(TOW)}.`); if (e.kind !== 'test') note(s, `Home on the back of a truck, ${money(TOW)}. ${e.notes?.find(x => /engine|rod|gear|clutch|Second/.test(x)) || ''}`.trim(), 'bad'); }
+  if (e.broke && !e.gone && !e.guest && c && !['race'].includes(c.kind) && car.i !== 14 && !car.rented) { pay(s, -TOW, 'damage'); lines.push(`Towed home, ${money(TOW)}.`); if (e.kind !== 'test') note(s, `Home on the back of a truck, ${money(TOW)}. ${e.notes?.find(x => /engine|rod|gear|clutch|Second/.test(x)) || ''}`.trim(), 'bad'); }
   if (e.broke && car.rented && !e.said.some(x => /barrier|car off/.test(x))) { const b = round5(Math.min(car.risk, (c?.eng || 0) * .25)); pay(s, -b, 'damage'); note(s, `Broke ${e.share ? 'somebody else’s' : 'the rented'} ${name}. ${money(b)} for my part in it.`, 'bad'); }
   if (e.crossed) { const m = s.rivals.sal; m.mood = 5; note(s, 'Beat Sal after all, envelope and all. He has stopped buying coffee.'); }
   if (e.cover && !e.said.some(x => /barrier|car off/.test(x))) { s.clean++; if (s.clean >= 8) { s.clean = 0; s.risk = Math.max(0, s.risk - 1); } }
@@ -802,6 +802,12 @@ function winter(s, k) {
 
 const dials = (s, c) => { const l = tuneLimits(c), o = []; for (const [k, list, name] of [['nos', [0, .1, .2, .3], 'Nitrous'], ['boost', [.9, 1, 1.1, 1.2, 1.3, 1.4], 'Boost']]) if (l[k][1] > (k === 'nos' ? 0 : 1)) for (const v of list) if ((c.set?.[k] ?? (k === 'nos' ? 0 : 1)) !== v) o.push(ch(`${name} ${k === 'nos' && !v ? 'off' : Math.round(v * 100) + '%'}`, ['set', c.id, k, v], { note: k === 'nos' ? (v > .2 ? 'Takes a piece of the engine every run.' : v ? 'The engine can take this.' : '') : v > 1.1 ? 'More than the maker had in mind.' : '' })); return o; };
 // ---- short answers for the screens: this week at a glance, one line of help for newcomers, a line for the list of drivers
+// Rule 316: the aircraft and the cart are no vehicles any more. Who still has a cart finds a dirt bike in its place, with the same number, so that everything that points at it still holds.
+export function without(s) {
+  const swap = c => { if (!c || !GONE.has(c.i)) return; c.i = 14; for (const k of ['set', 'dyno', 'looked', 'mix', 'coat']) delete c[k]; c.log = []; c.fd = 1; }, e = s.event;
+  s.cars.forEach(swap); swap(s.rent); s.lot = s.lot.filter(l => !GONE.has(l.car.i)); s.hire = (s.hire || []).filter(h => !GONE.has(h.i)); s.road = (s.road || []).filter(j => !GONE.has(j.i) && !GONE.has(j.car?.i));
+  if (e && e.kind === 'show' && (GONE.has(e.guest) || GONE.has(e.foe))) { e.guest = 5; e.foe = 23; e.alive = e.alive.map(n => n === 'you' ? n : 'the ' + carName(23)); } return s;
+}
 export function upgrade(s) {
   if (s?.v === VERSION) return s; if (s?.v !== 1) return null; s = structuredClone(s); s.v = 2; s.road = []; s.away ||= 'europe';
   const car = c => { if (!c || !CARS[c.i]) return; const w = clamp(1 - (c.engine + c.gearbox + c.body) / 300, 0, 1); c.odo ??= Math.round((ODO[c.i] || 0) * (.65 + .7 * w) * (.9 + .02 * ((c.id * 7) % 10 || 0)) / 100) * 100; c.was ??= c.odo; c.feel ??= Math.round(Math.min(45, (c.runs || 0) * .5)); };      // you have raced it: that counts
@@ -828,7 +834,7 @@ export function today(s) {
 export function hint(s, screen, arg) {
   if (screen !== 'event' && (s.log.rounds > 2 || s.year > 1)) return ''; const e = s.event;
   if (e) return e.phase === 'line' ? (e.pro ? 'Three yellows together, green right after. Let go of the brake as soon as they light.' : 'Let go of the brake on the last yellow. Whoever waits for green is late.') : e.phase !== 'pits' || !e.bracket ? '' : e.trials > 0 && !lastRuns(carOf(s) || { log: [] }, e.dist).length ? (e.soft ? 'One practice run first. Warm the tyres, it helps.' : 'Practise first. Then you know what to write on the window.') : e.soft ? '' : 'Quicker than the time on your window loses. Early at the end? Lift.';
-  if (screen === 'week') return s.saturday || s.slip ? '' : !s.cars.length && !s.rent ? 'First a car. Cheap is fine: on Saturdays you race your own time, not somebody else’s car.' : s.log.rounds || !s.rent && !s.cars.some(c => ready(s, c)) ? '' : 'You can race this Saturday, with this car, as it is. Cheap and slow is fine.';
+  if (screen === 'week') return s.saturday || s.slip ? '' : !s.cars.length && !s.rent ? 'First a car. Cheap is fine: on Saturdays you race your own time, not somebody else’s car.' : s.log.rounds || !s.rent && !s.cars.some(c => ready(s, c)) || !today(s).days[1].best ? '' : 'You can race this Saturday, with this car, as it is. Cheap and slow is fine.';
   if (screen === 'market') return s.cars.length ? '' : 'Listening is free. A tick is cheap, a knock is not.'; if (screen === 'event') { const q = eventInfo(s, arg), c = s.rent || s.cars.filter(c => q?.cars?.includes(c.i))[0], late = c && q.group ? expected(c) - Math.min(...q.cars.map(i => T[i].par[2])) : 0; if (late > .4) return `No head start here. The quick ones are about ${late > 1.5 ? Math.round(late) + ' seconds' : 'a second'} quicker than you.`; return !q?.bracket || q.soft || s.log.rounds > 2 || s.year > 1 ? '' : 'New here: quicker than the time you write down loses. Drive the same run every time.'; } return '';
 }
 export const briefing = (s, r) => r.mode === 'trial' ? 'Nothing to win. See what it runs.' : r.kind === 'record' ? `The mark is ${sec(s.event.mark, 3)}.` : r.kind === 'show' ? 'Bring it back in one piece.'   : r.soft ? 'First one there wins.' : r.bracket ? `Get there first, but no quicker than ${sec(r.dial)}.` : r.kind === 'grudge' ? (s.event.g.pink ? 'The keys are on the bonnet.' : `${money(s.event.g.stake)} says you can.`) : 'First one there wins.';
@@ -836,7 +842,7 @@ export const briefing = (s, r) => r.mode === 'trial' ? 'Nothing to win. See what
 // ---- what to show ------------------------------------------------------------------------------------------------------------------------------------------------------------
 // A choice: { label, note, price, evenings, do: [name, ...], off: why not } or { label, to: [screen, arg] }
 // The run just made, for the page between two rounds.
-const ran = e => { const l = e.log.at(-1); return l ? [['Reaction', sec(l.rt, 3)], ['Time', l.et == null ? '–' : sec(l.et, 3)], ...(l.dial ? [['Dial', sec(l.dial)]] : [])] : []; };
+const ran = e => { const l = e.log.at(-1); return l ? [['Reaction', l.rt || l.et != null ? sec(l.rt, 3) : '–'], ['Time', l.et == null ? '–' : sec(l.et, 3)], ...(l.dial ? [['Dial', sec(l.dial)]] : [])] : []; };
 const kms = v => `${(v < 20 ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString('en')} km`, cond = v => v <= 0 ? 'broken' : v < 15 ? 'nearly gone' : v < 38 ? 'worn out' : v < 60 ? 'tired' : v < 82 ? 'good' : 'fresh', ch = (label, d, x = {}) => ({ label, do: d, note: '', price: 0, evenings: 0, off: '', ...x }), go = (label, to, x = {}) => ({ label, to, note: '', ...x });
 const guard = (s, c) => { if (!c.off && c.price > 0 && !c.must && s.money < c.price) c.off = 'Not enough money.'; if (!c.off && c.evenings > 0 && s.evenings < Math.min(c.evenings, c.first || c.evenings)) c.off = 'No evening left.'; return c; };
 export const SCREENS = { week: 'This week', garage: 'Garage', market: 'For sale', people: 'Regulars', table: 'Standings', bank: 'Money', diary: 'Diary' };

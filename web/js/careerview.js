@@ -56,7 +56,7 @@ const CSS = `
 .k-new{border-left:2px solid var(--amber);padding:1px 0 1px 10px;font-size:17px;line-height:1.28}.k-new.named{border-color:#4FD3A6}
 .k-horn{display:grid;grid-template-columns:minmax(0,1fr) 78px;border-top:1px solid var(--line)}.k-horn .k-row{border-top:0}.k-horn>button:last-child{border-left:1px solid var(--line);color:var(--soft);font-size:16px;font-weight:600;display:grid;place-items:center;touch-action:none}.k-horn>button:last-child:active{background:var(--line);color:var(--text)}
 .k-big{font-size:44px;font-weight:600;line-height:1}.k-big.good{color:#4FD3A6}.k-chips{display:flex;gap:6px;flex-wrap:wrap}.k-chips button{min-height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:5px;color:var(--soft)}.k-chips button.on{border-color:var(--speed);color:var(--text)}
-@media(max-height:520px){.k-top{min-height:46px;padding-top:2px;padding-bottom:2px}#career.wide{display:grid;grid-template:"t t" auto "b f" minmax(0,1fr)/minmax(0,1fr) 220px}#career.wide .k-top{grid-area:t}#career.wide .k-body{grid-area:b;display:block}#career.wide .k-cols{display:block;columns:2;column-gap:12px}#career.wide .k-cols>*{break-inside:avoid;margin-bottom:9px;width:100%}#career.wide .k-foot{grid-area:f;border-top:0;border-left:1px solid var(--line);flex-direction:column;justify-content:flex-end}.k-foot button{flex:none}.k-foot button.second{flex:none}}
+@media(max-height:520px){.k-top{min-height:46px;padding-top:2px;padding-bottom:2px}#career.wide{display:grid;grid-template:"t t" auto "b f" minmax(0,1fr)/minmax(0,1fr) 220px}#career.wide .k-top{grid-area:t}#career.wide .k-body{grid-area:b;display:block}#career.wide .k-cols{display:block;columns:2;column-gap:12px}#career.wide .k-cols>*{break-inside:avoid;margin-bottom:9px;width:100%}#career.wide .k-foot{grid-area:f;border-top:0;border-left:1px solid var(--line);flex-direction:column;justify-content:flex-end}.k-foot button{flex:none}.k-foot button.second{flex:none}#career.wide:not(.shop):not(:has(>.k-foot)){grid-template-columns:minmax(0,1fr) 0}#career.wide:not(.shop):not(:has(>.k-foot)) .k-cols:not(:has(.k-pic,.k-first,.k-day)){columns:290px 3}#career.wide:not(.shop) .k-cols:has(>.k-day){columns:1;max-width:680px}}
 @media(min-width:761px) and (min-height:521px){#career .k-top,#career .k-body,#career .k-foot{width:min(720px,100%);margin:0 auto}}
 `;
 const sum = c => c.price ? (c.must ? '−' : '') + $$(c.price) : c.gives ? '+' + $$(c.gives) : '';                 // what a button does to the money
@@ -65,13 +65,13 @@ const low = v => v <= 0 ? 'out' : v < 20 ? 'out' : v < 40 ? 'low' : '', bars = c
 
 export class Career {
   constructor(el, app) {
-    this.el = el; this.app = app; K.useCars(app.cars, app.swaps); K.useNames(given); fetch(new URL('../data/horns.json', import.meta.url)).then(r => r.ok ? r.json() : null).then(l => l && K.useHorns(l)).catch(() => 0); this.at = ['week']; this.fold = {};
+    this.el = el; this.app = app; K.useCars(app.all || app.cars, app.swaps); K.useNames(given); fetch(new URL('../data/horns.json', import.meta.url)).then(r => r.ok ? r.json() : null).then(l => l && K.useHorns(l)).catch(() => 0); this.at = ['week']; this.fold = {};
     if (!document.getElementById('k-css')) { const s = document.createElement('style'); s.id = 'k-css'; s.textContent = CSS + ROOMS + FILM; document.head.append(s); }
     this.shop = new ShopView(app); this.film = new FilmView(app, el); el.classList.add('wide'); el.addEventListener('click', e => this.click(e)); addEventListener('resize', () => !el.hidden && this.pics());
     for (const n of ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, e => { const b = e.target.closest?.('[data-blip]'); if (b || n !== 'pointerdown') app.blip?.(n === 'pointerdown'); const o = e.target.closest?.('[data-horn]'); if (o || n !== 'pointerdown') Runs.now?.honk(n === 'pointerdown' ? +o.dataset.horn : 0); }, true);
   }
   // The driver may have changed since last time, so nothing is kept from before.
-  open() { this.s = this.app.store.get('career', null); if (this.s && this.s.v !== K.VERSION) this.s = K.upgrade(this.s); this.lands(); this.at = ['week']; if (this.s?.event?.under) { delete this.s.event.under; this.s = K.settle(this.s, { et: null, rt: 0 }); this.save(); this.word = 'You left while the run was on. That counts as not finished.'; } this.begin = 'uncle'; this.sure = null; this.quiet(); if (this.film.on) this.film.close(); this.draw(); }
+  open() { this.s = this.app.store.get('career', null); if (this.s && this.s.v !== K.VERSION) this.s = K.upgrade(this.s); if (this.s) K.without(this.s); this.lands(); this.at = ['week']; if (this.s?.event?.under) { delete this.s.event.under; this.s = K.settle(this.s, { et: null, rt: 0 }); this.save(); this.word = 'You left while the run was on. That counts as not finished.'; } this.begin = 'uncle'; this.sure = null; this.quiet(); if (this.film.on) this.film.close(); this.draw(); }
   lands() { const r = Runs.now; if (r) K.useLands(r.lands, r.land); }
   save() { this.app.store.set('career', this.s); }
   tell(was) { const g = K.callAfter(was, this.s); if (g) this.app.tell?.(g); }
@@ -116,7 +116,7 @@ export class Career {
   }
   race() {
     const run = K.nextRun(this.s); if (!run) return; this.quiet(); this.at = ['week'];
-    this.app.race(run, { began: () => { this.s.event.under = true; this.save(); }, done: r => { delete this.s.event.under; const was = this.s; this.s = K.settle(this.s, r); this.tell(was); if (['lost', 'done'].includes(this.s.event?.phase) && !this.s.event.canBuy) this.s = K.act(this.s, 'home'); this.seen('race', was, this.s); this.save(); } });
+    this.app.race(run, { began: () => { if (this.s.event) this.s.event.under = true; this.save(); }, done: r => { if (this.s.event) delete this.s.event.under; const was = this.s; this.s = K.settle(this.s, r); this.tell(was); if (['lost', 'done'].includes(this.s.event?.phase) && !this.s.event.canBuy) this.s = K.act(this.s, 'home'); this.seen('race', was, this.s); this.save(); } });
   }
 
   // ---- drawing

@@ -4,7 +4,7 @@
 //   bodyOf(place), engineOf(place)   any place, also an ordinary one
 //   alias(table)                     lets a table that is kept by place answer for the swapped cars with their body's entry
 // Another swap: a row in data/swaps.sheet.json, its place here, then an entry in KITS (a real one) or DOOMED (rule 207).
-export const ROWS = { '-11': [22, 10], '-12': [11, 23], '-13': [19, 5], '-14': [30, 15], '-15': [22, 10], '-16': [11, 23] };
+export const ROWS = { '-11': [22, 10], '-12': [11, 23], '-13': [19, 5], '-14': [30, 15], '-15': [22, 10], '-16': [11, 23], '-17': [22, 16], '-18': [24, 17], '-19': [61, 18], '-20': [22, 16], '-21': [24, 17], '-22': [61, 18] };
 export const bodyOf = i => i < -10 && ROWS[i] ? ROWS[i][0] : i, engineOf = i => i < -10 && ROWS[i] ? ROWS[i][1] : i, mixed = i => i < -10 && !!ROWS[i];
 export const alias = t => { for (const i in ROWS) if (t[ROWS[i][0]] !== undefined) Object.defineProperty(t, i, { value: t[ROWS[i][0]], enumerable: false, configurable: true, writable: true }); return t; };
 
@@ -12,6 +12,7 @@ export const alias = t => { for (const i in ROWS) if (t[ROWS[i][0]] !== undefine
 // body, engine: places. place: with the gearbox a good workshop fits; kept: with the one the car had. name: what it is called on a plan.
 // money: what the finished car is worth above the old one, and what its parts cost to do again (as in CARS of career.js).
 // from: where the engine comes from. price; hp: how good it is (yard: between these two, and nobody knows). new: it wants running in.
+// late: 1 nobody speaks of it before you have the name for it (tier), however much you ask. slower: 1 it is a joke, and does not beat the old engine.
 // steps, in order: price of the parts, evenings; act: which work of shopacts.js shows it (none: nothing there is true to it); part: what the hands of the workshops are judged by; bad: the fault a botched job leaves; parts: what lies on the bench, for the workshop pictures.
 export const KITS = {
   bus: {
@@ -59,6 +60,70 @@ export const KITS = {
       shop: ['Marta puts the telephone down', '“That was a man who bolts two twin-rotors together. He wanted to know if I know somebody with the right car.” She looks at yours. “I said I would ask.”'],
       pump: ['Somebody listens to your exhaust', 'He walks round it once. “Two rotors”, he says. “There are people who fit four.” He writes a name on the back of his petrol slip and is gone.'],
       rival: ['{r} lifts the bonnet', '“You beat me, so look.” It is a picture on a telephone, in truth: the same coupe, and an engine that is too long for it. Four rotors. “Next winter”, {he} says. Everybody says that.'] },
+  },
+  radial: {
+    body: 22, engine: 16, place: -17, kept: -20, name: 'Aircraft radial', short: 'the radial', fame: 9, tier: 4, late: 1,
+    text: 'Nine cylinders in a star, thirty litres, 1,200 hp, out of a small naval fighter. It is a metre and forty across. The only car door in town it fits through is the side door of a bus.',
+    row: { eng: 26000, box: 7000, clu: 2600, tur: 0, wear: 1.1 }, was: 'the old air-cooled engine',
+    from: { new: { name: 'Overhauled, with a log book', price: 48000, hp: [100, 100], new: 1, note: 'From people who do this for aeroplanes. They asked for the registration. I said it has number plates.' }, yard: { name: 'From a barn beside an airfield', price: 15500, hp: [34, 80], note: 'It ran in 1961. A swallow has lived in cylinder five. What is worn shows on the dyno or on the road.' } },
+    steps: [
+      { id: 'out', act: 'engine', name: 'Old engine out', price: 0, evenings: 1, part: 'eng', parts: ['engine'], text: 'It looks like the starter motor of the new one. From now on the car is in pieces.' },
+      { id: 'mounts', name: 'Steel ring and frame', price: 2600, evenings: 4, part: 'eng', bad: 'loose', parts: ['subframe', 'mounts', 'welder'], text: 'The engine hangs in a ring, as it did behind the propeller. The ring sits where the back seat was, and so does everything else.' },
+      { id: 'box', act: 'gearbox', name: 'Gearbox and step-up gear', price: 7200, evenings: 4, part: 'box', bad: 'whine', parts: ['gearbox', 'adapter', 'ringgear'], text: 'The automatic of a city bus. The engine is done at 2,500 r/min, so a gear in front of it turns everything faster.', keep: { name: 'Keep the bus gearbox', note: 'It was made for 100 Nm and gets 3,700, so it will not be with us for long. And the engine is done at 2,500 r/min: top gear ends at 69 km/h.' } },
+      { id: 'clutch', act: 'clutch', name: 'Clutch from a truck', price: 1800, evenings: 2, part: 'clu', bad: 'slip', parts: ['clutch', 'flywheel'], text: 'An aeroplane has none. The propeller just goes when the engine goes.' },
+      { id: 'cooling', name: 'Fan, ducts, oil tank', price: 3400, evenings: 4, part: 'eng', bad: 'knock', parts: ['fan', 'oilcooler', 'hoses'], text: 'It was cooled by flying. Now a fan does the flying. The oil tank holds sixty litres, and it will want them.' },
+      { id: 'shafts', name: 'Rear axle of a truck', price: 2900, evenings: 3, part: 'box', bad: 'whine', parts: ['differential', 'shafts'], text: 'Narrowed by thirty centimetres and turned the right way round, on the second try.' },
+      { id: 'brakes', act: 'brakes', name: 'Brakes all round', price: 2400, evenings: 2, part: 'body', parts: ['brakes'], text: 'Two tonnes with the shape of a loaf of bread. It has to stop as well.' },
+      { id: 'loom', act: 'fit', name: 'Two magnetos, one switch', price: 900, evenings: 2, part: 'eng', bad: 'loose', parts: ['loom', 'fuelpump'], text: 'No computer. A switch for left, a switch for right, and a handle on the starter that you wind up first.' },
+      { id: 'exhaust', act: 'exhaust', name: 'Exhaust ring', price: 1300, evenings: 3, part: 'eng', bad: 'loose', parts: ['exhaust'], text: 'Nine pipes into a ring, and one pipe out of it that a cat could sleep in. Not this week.' },
+      { id: 'start', act: 'swap', name: 'First start', price: 260, evenings: 1, part: 'eng', parts: ['oil', 'tools'], text: 'Sixty litres of oil. Turn it by hand first, nine times, or the lower cylinders bend something. Then stand beside it, not behind it.' }],
+    done: 'It coughed, blew a smoke ring over the street and ran, one cylinder at a time. The windows of the bus are still in. A man on a bicycle asked where the wings go. The parcels have to go by post now.',
+    heard: {
+      card: ['A card on the board at the strip', '“Radial, nine cylinders, complete. Was going to put it in an aeroplane. The aeroplane is gone, please do not ask.” Somebody has written under it: “How wide is your car?”'],
+      shop: ['Marta measures a doorway', 'She has a tape measure and a photograph of an aircraft engine. “One metre forty”, she says. “It goes into one car I know. Do not look at me like that. I only measured it.”'],
+      pump: ['An old man looks into a bus', 'He looks for a long time, with his hands behind his back. “I worked on naval fighters”, he says. “The engine would go in there. With the rear seat out.” He seems surprised himself.'],
+      rival: ['{r} has seen something at an air show', '“They ran an engine on a trailer. Just the engine. Children were crying. I thought of you.” It was meant kindly, you think.'] },
+  },
+  fighter: {
+    body: 24, engine: 17, place: -18, kept: -21, name: 'Fighter-plane V12', short: 'the fighter V12', fame: 14, tier: 6, late: 1,
+    text: 'Twenty-seven litres, a supercharger, 1,700 hp, and it once kept an aeroplane in the air. The last engine anybody needs, and the first one nobody does.',
+    row: { eng: 60000, box: 9000, clu: 3400, tur: 0, wear: 1.3 }, was: 'the old 390',
+    from: { new: { name: 'Overhauled, with papers', price: 118000, hp: [100, 100], new: 1, note: 'Four people in white coats have signed it. One of them wrote “why” in the margin.' }, yard: { name: 'Off a museum’s shelf', price: 42000, hp: [36, 80], note: 'It ran for visitors on Sundays, on a stand. Not fit to fly any more, they say. That suits us. What is worn shows on the dyno or on the road.' } },
+    steps: [
+      { id: 'out', act: 'engine', name: 'Old engine out', price: 0, evenings: 1, part: 'eng', parts: ['engine'], text: 'They called it a big block. It stands next to the crate now and looks at its shoes. From now on the car is in pieces.' },
+      { id: 'mounts', name: 'New frame, new bulkhead', price: 6800, evenings: 6, part: 'eng', bad: 'loose', parts: ['subframe', 'mounts', 'welder'], text: 'The engine is two metres twenty long. Half of it lives where your knees used to be, so your knees move back.' },
+      { id: 'box', act: 'gearbox', name: 'Gearbox and step-up gear', price: 9800, evenings: 4, part: 'box', bad: 'whine', parts: ['gearbox', 'adapter', 'crossmember'], text: 'A three-speed made for drag racing, behind a gear that makes 3,000 r/min out of the engine into something a car can use.', keep: { name: 'Keep the old four-speed', note: 'A strong one: it holds 900 Nm. This engine gives 4,300, and is done so early that top gear ends at 110 km/h.' } },
+      { id: 'clutch', act: 'clutch', name: 'Clutch, four plates', price: 3200, evenings: 2, part: 'clu', bad: 'slip', parts: ['clutch', 'flywheel'], text: 'From a tractor that pulls sledges for a prize. Your left leg will grow.' },
+      { id: 'cooling', name: 'Two radiators and a tank', price: 4200, evenings: 4, part: 'eng', bad: 'gasket', parts: ['radiator', 'oilcooler', 'hoses', 'fan'], text: 'In the wing it had a radiator as big as a door. There is no wing. There is a boot.' },
+      { id: 'shafts', name: 'Axle and shafts', price: 4900, evenings: 3, part: 'box', bad: 'whine', parts: ['differential', 'shafts'], text: 'The thickest there are. They will still be the thinnest part of the car.' },
+      { id: 'brakes', act: 'brakes', name: 'Bigger brakes', price: 3600, evenings: 2, part: 'body', parts: ['brakes'], text: 'There were flaps for this once.' },
+      { id: 'loom', act: 'fit', name: 'Magnetos, pumps, switches', price: 2700, evenings: 3, part: 'eng', bad: 'loose', parts: ['loom', 'fuelpump'], text: 'Twenty-four plugs and two magnetos, and a red cover over the starter button. The cover is not needed. Everybody wants the cover.' },
+      { id: 'exhaust', act: 'exhaust', name: 'Twelve stubs', price: 1900, evenings: 2, part: 'eng', bad: 'loose', parts: ['exhaust'], text: 'Six out of each side, as long as a hand. A silencer was discussed, briefly.' },
+      { id: 'start', act: 'swap', name: 'First start', price: 480, evenings: 1, part: 'eng', parts: ['oil', 'coolant', 'tools'], text: 'Oil, water, a hundred litres of the good petrol, and a telephone call to everybody who has a dog.' }],
+    done: 'It turned twice, spat six flames on each side and then it was simply there, like weather. Two streets away somebody looked up at the sky. At the pumps they know my name now, and my bank.',
+    heard: {
+      card: ['A card on the board at the strip', 'No text, only a photograph: twelve cylinders on a stand, and a thumb for scale. The thumb does not help. A telephone number, and “not for boats”.'],
+      shop: ['Marta closes the door first', '“There is a museum that is selling its engine”, she says. “The twelve-cylinder out of the fighter. I know one long bonnet it would nearly fit under.” She has already made the drawing. It is a very good drawing.'],
+      pump: ['A silver-haired man taps your bonnet', '“Long”, he says. “Not long enough. But one could move the bulkhead.” He flew once, he says, a long time ago, and he leaves you the address of a museum.'],
+      rival: ['{r} asks what is left', '“You have beaten everybody. What now?” Then {he} takes out a picture of a car with an aeroplane’s engine in it. “This is what people build when nobody stops them.”'] },
+  },
+  cart: {
+    body: 61, engine: 18, place: -19, kept: -22, name: 'The engine of a cart', short: 'the cart engine', fame: 3, tier: 0, slower: 1,
+    text: 'A hundred cc, one cylinder, 5 hp, on bottled gas. One valve does not close, and you can hear which. It makes the car slower. It has never been about that.',
+    row: { eng: 90, box: 600, clu: 260, tur: 0, wear: .9 }, was: 'the old two-stroke',
+    from: { new: { name: 'New, in a shoebox', price: 90, hp: [100, 100], new: 1, note: 'By post, from a man with a catalogue. With a sticker that says “not a toy”.' }, yard: { name: 'Out of somebody’s cart', price: 35, hp: [45, 85], note: 'His mother wants it gone. She was very clear about that.' } },
+    steps: [
+      { id: 'out', act: 'engine', name: 'Old engine out', price: 0, evenings: 1, part: 'eng', parts: ['engine'], text: 'One person can carry it. That was a small engine. It is about to be the big one.' },
+      { id: 'mounts', name: 'A plank and four bolts', price: 15, evenings: 1, part: 'eng', bad: 'loose', parts: ['mounts', 'bolts'], text: 'The engine weighs as much as a cat and sits in the middle of an empty room.' },
+      { id: 'box', act: 'gearbox', name: 'Chain to the gearbox', price: 45, evenings: 1, part: 'box', bad: 'whine', parts: ['gearbox', 'adapter'], text: 'Two sprockets, so that the engine turns more and the car turns up. Without them it does not get over a kerb.', keep: { name: 'No chain, straight in', note: 'Saves $45. Hills are then for other people.' } },
+      { id: 'loom', act: 'fit', name: 'Gas bottle and hose', price: 30, evenings: 1, part: 'eng', bad: 'loose', parts: ['hose', 'tape'], text: 'The bottle comes from the barbecue. Remember that in summer.' },
+      { id: 'start', act: 'swap', name: 'First start', price: 5, evenings: 1, part: 'eng', parts: ['oil', 'tools'], text: 'With the foot. Look serious, somebody is always filming.' }],
+    done: 'It runs. There is no polite word for the sound. The neighbour opened her window, listened, and blamed the dog. It climbs the drive if I get out. I have not laughed like that since I bought it.',
+    heard: {
+      card: ['A card on the board at the strip', '“100 cc, gas, one owner, one valve loose. Fits anything. Improves nothing.” Eleven of the little paper strips with the number have already been torn off.'],
+      shop: ['Marta will not say it out loud', '“Somebody has put the engine of a cart into one of those plastic cars”, she says. “I have heard it.” She has to turn round for a moment. “I am a professional.”'],
+      pump: ['A noise at the next pump', 'A plastic car goes by at walking pace. Everybody at the pumps looks at everybody else. Then the driver lifts his hat, and does it again at the corner.'],
+      rival: ['{r} dares you', '“You have beaten me with a fast car”, {he} says. “Now try to go past the tribune in the slowest one there is, with a straight face.” There is an address with it.'] },
   },
 };
 

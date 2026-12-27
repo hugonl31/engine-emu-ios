@@ -12,7 +12,7 @@ const ridge = (sd, k, x) => 1 - Math.abs(noise(sd, k, x)), dip = z => 232 * ease
 export const edge = (sd, X) => { const q = noise(sd, 1961, X / 760) + .35 * noise(sd, 1962, X / 190); return q > -.34 ? 56 : 56 + 290 * ease(-.34 - q, 0, .5) + 14 * noise(sd, 1963, X / 60); };
 export const SHAPE = {
   rim: (X, z, base, k, sd) => {
-    if (z < 55) return base; const e = edge(sd, X), top = z < 300 ? base : base - 3, low = RIM - top; if (z < e) return base + (.4 + .012 * (z - 53)) * noise(sd, k, X / 60);
+    if (z < 55) return base; const e = edge(sd, X), top = z < 300 ? base : base - 3, low = RIM - top; if (z < e) return base + (.4 + .012 * (z - 53)) * noise(sd, k, X / 60) - z * .055 * ease(z - e, -34, 0);      // the ground falls away before the edge, or the rim ends in an upright cut
     if (z < 5000) { const at = z < 100 ? 0 : z < 1000 ? 1 : 2, w = z * [.6, .8, .7][at] + 220, q = ridge(sd, 1964 + k, X / w) ** 1.5 * .8 + .24 * ridge(sd, 1970 + k, X / (w * .3)) + .05 * noise(sd, 1975 + k, X / (w * .08)), u = z < 100 ? -.4 : z < 1000 ? -.5 + 1.62 * q : z < 2000 ? .1 + .95 * q : .28 + .72 * q; return strat(u) - low - (u >= .925 ? 0 : 10); }      // capes of the plateau that stand out into the empty air, then the red temples
     if (z < 9000) { const q = ridge(sd, 1980, X / 3300) ** 1.4 * .62 + .34 * ridge(sd, 1981, X / 1250) + .10 * ridge(sd, 1982, X / 420); return strat(.12 + .82 * q); }
     if (z < 20000) { const q = .5 + .5 * noise(sd, 1983, X / 5200), g = ridge(sd, 1984, X / 1700) * .5 + .5 * ridge(sd, 1985, X / 620); return strat(.74 + .42 * q - .30 * (1 - g)) + dip(z); }
@@ -20,7 +20,8 @@ export const SHAPE = {
   },
   river: (X, z, base, k, sd) => {
     if (z < 50) return base; const B = BANK(sd, X); if (z < 60) return RIVER + 2.2 + .5 * noise(sd, k, X / 30); if (z < 72) return RIVER + .7; if (z < B) return RIVER - 3;
-    if (z < 300) return RIVER + 3 + 5 * (z - B) / 40 + 5 * noise(sd, k, X / 120); if (z < 600) { const q = ridge(sd, 1990, X / 380) * .7 + .3 * ridge(sd, 1991, X / 110); return RIVER + 8 + 100 * ease(q, .45, .95); }
+    if (z < 300) { const on = ease(z - B, 0, 24); return RIVER - 3 + 6 * on + (5 * (z - B) / 40 + 5 * noise(sd, k, X / 120)) * on; }      // the beach rises slowly out of the water, never as a step
+    if (z < 600) { const q = ridge(sd, 1990, X / 380) * .7 + .3 * ridge(sd, 1991, X / 110); return RIVER + 8 + 100 * ease(q, .45, .95); }
     const w = z * .5 + 260, q = ridge(sd, 1992 + k, X / w) * .62 + .34 * ridge(sd, 1994 + k, X / (w * .36)) + .08 * noise(sd, 1996 + k, X / (w * .1)), [lo, up] = z < 1200 ? [.06, .5] : z < 2400 ? [.14, .72] : z < 5000 ? [.26, .8] : z < 9000 ? [.46, .7] : [.7, .5]; return strat(lo + up * q) + dip(z);
   },
 };
@@ -30,7 +31,7 @@ const share = (K, k) => X => K.world.of(X, R => R[k] ? 1 : 0);
 export function rocks(K, n, z, i0, N, x0, dx, SP, Y) {
   const deep = K.RG[K.ra].canyon || K.RG[K.rb].canyon; if (!deep || z < 150 || z > 20000) return; const { c, css, mixc, L, world, tone } = K, sd = world.seed, m = K.f / (z + K.dz), on = share(K, 'canyon'), st = Math.max(1, Math.round(3 / SP)), rim = deep === 'rim', D = dip(z), sh = rim ? 0 : 0;
   // only where there is rock: the flat top of the plateau close by keeps its grass and pines
-  const wall = i => { const X = (i0 + i) * dx; return Y[i] < K.bot + 30 && on(X) > .02 && !(rim && z < 300 && z < edge(sd, X)) && !(!rim && K.H0 && Y[i] > K.PY(RIVER + 6, z)); };
+  const wall = i => { const X = (i0 + i) * dx; return Y[i] < K.bot + 30 && on(X) > .02 && !(rim && z < 300 && z < edge(sd, X)) && !(!rim && K.H0 && Y[i] > K.PY(RIVER + .6, z)); };
   let a = -1; for (let i = 0; i <= N; i++) { const q = i < N && wall(i); if (q && a < 0) a = i; if (q || a < 0) continue; const b = i - 1; if (b - a > 2) piece(a, b); a = -1; }
   function piece(a, b) {
     const top = (i, h) => K.PY(h + D + sh, z) + m * (z * .0014 + 3) * noise(sd, 1700 + (h | 0) % 61, (i0 + i) * dx / (z * .016 + 14)), X0 = (i0 + a) * dx, X1 = (i0 + b) * dx, w0 = on(X0), w1 = on(X1), whole = w0 > .98 && w1 > .98, paintOn = (q, al = 1) => { if (whole) return css(q, al); const g = c.createLinearGradient(x0 + a * SP, 0, x0 + b * SP + 1, 0); for (let e = 0; e <= 8; e++) g.addColorStop(e / 8, css(q, al * clamp(on(mix(X0, X1, e / 8))))); return g; };

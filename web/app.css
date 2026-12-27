@@ -51,7 +51,7 @@ body.fresh #fix,body.broken #demo,body:not(.low):not([data-view=road]) #fill{dis
 .pedal span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:14px;font-weight:600;color:var(--text);pointer-events:none;text-shadow:0 0 4px var(--bg)}
 /* power off: the dashboard is dark */
 :is(#tach,#mini,#chan,#side){transition:opacity .35s}body.unlit :is(#tach,#mini,#chan,#side){opacity:.2}
-#tabs{display:none}#tabs button{flex:1;height:34px;color:var(--dim);font-size:14.5px;border-bottom:1px solid var(--line)}#tabs button.on{color:var(--text);border-color:var(--hot)}
+#tabs{display:none}#tabs button::before{content:"";position:absolute;inset:-4px 0 -6px}#tabs button{position:relative;flex:1;height:34px;color:var(--dim);font-size:14.5px;border-bottom:1px solid var(--line)}#tabs button.on{color:var(--text);border-color:var(--hot)}
 
 /* large screens */
 #deck{grid-template:"car strip strip" 44px "chan strip strip" minmax(0,1fr) "chan tach side" minmax(0,2.1fr) "left tach right" minmax(0,92px) "left mid right" 74px / minmax(230px,1fr) minmax(340px,1.5fr) minmax(230px,1fr)}
@@ -61,7 +61,7 @@ body[data-view=strip] #side{grid-template-rows:1.7fr 1fr}body[data-view=strip] #
 @media(min-width:761px) and (min-height:521px){#left,#right{display:grid;grid-template:"s p" 46px "u p" 1fr/1fr 1fr}#left .pedal,#right .pedal{grid-area:p}.slot{grid-area:s}.paddle{grid-area:u}#right{grid-template:"p s" 1fr/1fr 1fr}#right .slot{height:auto}}
 /* phone held upright */
 @media(max-width:760px) and (min-height:521px){
- #bar{padding:0 10px 0 4px;gap:6px}#bar b,#load{display:none}#bar nav{gap:0}#bar nav button{padding:0 7px}#stat{gap:9px;font-size:15px}#mic span{display:none}#settings,#mic{min-width:32px!important;justify-content:center}#stat{gap:6px}
+ #bar{padding:0 10px 0 4px;gap:6px}#bar b,#load{display:none}#bar nav{gap:0}#bar nav button{padding:0 7px}#stat{gap:9px;font-size:15px}#mic span{display:none}#settings,#mic{min-width:clamp(32px,9vw,42px)!important;min-height:44px!important;justify-content:center}#stat{gap:6px}
  #deck{padding:4px 12px 8px;gap:6px 12px;grid-template:"car car" 40px "strip strip" clamp(118px,17dvh,176px) "tach tach" minmax(0,1fr) "say say" auto "c c" auto "d d" auto / minmax(0,1fr) minmax(0,1fr)}
  /* thumbs: the pedals above the row of switches, not down at the home bar (work/touch.md) */
  #mid{display:contents}#prompt{grid-area:say}#left,#right{height:calc(var(--ch)*var(--pz,1));grid-row:-3/-2}#left,body.lefty #right{grid-area:auto;grid-row:-3/-2;grid-column:1}#right,body.lefty #left{grid-area:auto;grid-row:-3/-2;grid-column:2}#acts{grid-row:-2/-1;grid-column:1/-1}#deck{--ch:clamp(196px,29dvh,290px)}
@@ -121,7 +121,7 @@ body:has(#career:not([hidden])) #lvl{display:none}body.inrace :is(#prev,#next,#r
 /* garage */
 #list canvas{display:block;width:104px;height:38px;grid-column:1/-1;margin:0 0 3px}#turn{position:relative;overflow:hidden;width:100%;max-width:460px;height:clamp(170px,28dvh,230px);margin:0 auto 6px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#tune #turn canvas{position:absolute;inset:0 auto auto 0;display:block;width:100%;height:100%}
 #garage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);overflow:hidden}
-#list{overflow:auto;border-right:1px solid var(--line);padding:8px}#list button{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:7px 10px;border-radius:4px;font-size:16px;gap:0 10px}#list small{color:var(--dim);font-size:13px}#list button.on{background:var(--line)}#list em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--soft)}#list small:last-child{text-align:right}
+#list{overflow:auto;border-right:1px solid var(--line);padding:8px}#list button{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:7px 10px;border-radius:4px;font-size:16px;gap:0 10px}#list small{color:var(--dim);font-size:13px}#list button.on{background:var(--line)}#list em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}#list small:last-child{text-align:right}
 #tune{overflow:auto;padding:16px 20px 24px;user-select:none}#tune h2{font-size:26px;font-weight:600;line-height:1.1}#tune h3{font-size:17px;font-weight:600;margin:0 0 6px}#tune>p{color:var(--dim);margin-bottom:14px}#tune>p b{font-weight:600;color:var(--soft)}.called button{display:flex;align-items:center;gap:9px;max-width:100%;min-height:44px;margin:-6px 0 -4px;text-align:left;font:inherit;color:inherit}#list button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list button em,#list button small{white-space:nowrap}.called span{overflow:hidden;text-overflow:ellipsis}.called svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--dim);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.called input{display:block;width:100%;max-width:420px;height:44px;margin:-8px 0 6px;padding:0 10px;border:1px solid var(--edge);border-radius:5px;background:var(--bg);color:var(--text);font:600 24px "Barlow Condensed","Arial Narrow",sans-serif;user-select:text;-webkit-user-select:text}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 32px}
 .spec td{padding:3px 0;border-top:1px solid var(--line)}.spec td:last-child{text-align:right;font-weight:600}.spec td:first-child{color:var(--dim)}
@@ -133,11 +133,12 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--edg
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-10px;background:var(--text);border:4px solid var(--bg);border-width:0 4px;border-radius:0}input[type=range]::-moz-range-thumb{width:4px;height:22px;background:var(--text);border:0;border-radius:0}
 .hues{display:flex;align-items:center;gap:0;max-width:460px;margin:-4px 0 2px -7px;min-height:44px}.hues button{width:40px;height:44px;display:grid;place-items:center;flex:none}.hues i{display:block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 5px 6px -3px rgba(255,255,255,.35)}.hues .on i{outline:2px solid var(--text);outline-offset:2px}.hues span{margin-left:8px;color:var(--soft);font-size:15px;line-height:1.1}
 #list h4{margin:12px 10px 3px;font-size:13px;font-weight:600;color:var(--dim)}#list .sort{display:flex;gap:4px;padding:2px 2px 4px}#list .sort button{display:block;width:auto;flex:1;text-align:center;padding:7px 6px;font-size:14px;color:var(--dim)}#list .sort button.on{color:var(--text)}
-@media(max-width:760px){#garage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#list{display:flex;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;padding:6px}#list button{flex:none;width:auto;max-width:190px;white-space:nowrap}#tune{padding:12px 14px 24px}#list h4{flex:none;margin:0 2px 0 8px;display:grid;place-items:center;border-left:1px solid var(--line);padding-left:8px}#list h4 span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;font-size:12.5px}#list .sort{flex:none;flex-direction:column;justify-content:center;gap:0;padding:0 4px 0 0}#list .sort button{flex:none;padding:5px 10px;text-align:left;font-size:13.5px}}
+@media(max-width:760px){#garage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#list{display:flex;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;padding:6px}#list button{flex:none;width:auto;max-width:190px;white-space:nowrap}#tune{padding:12px 14px 24px}#list h4{flex:none;margin:0 2px 0 8px;display:grid;place-items:center;border-left:1px solid var(--line);padding-left:8px}#list h4 span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;font-size:12.5px}#list .sort{flex:none;flex-direction:column;justify-content:center;gap:0;padding:0 4px 0 0}#list .sort button{flex:none;padding:8px 10px;text-align:left;font-size:13.5px}}
 /* first screen */
-#start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(12,14,16,.96);text-align:center;padding:24px}#start h1{font-size:44px;font-weight:600;line-height:1}#start p{color:var(--soft);font-size:18px;margin:10px 0 24px}#start .fine a{color:var(--soft)}#start .fine{font-size:14.5px;color:var(--dim);margin:18px 0 0}
+#start{position:fixed;inset:0;z-index:20;display:grid;place-items:safe center;overflow:auto;background:rgba(12,14,16,.96);text-align:center;padding:24px}#start h1{font-size:44px;font-weight:600;line-height:1}#start p{color:var(--soft);font-size:18px;margin:10px 0 24px}#start .fine a{display:inline-block;padding:9px 3px;margin:-3px 0;color:var(--soft)}#start .fine{font-size:14.5px;color:var(--dim);margin:18px 0 0}
 #ways{display:grid;gap:9px;width:min(400px,100%);margin:0 auto;text-align:left}#ways button{position:relative;text-align:left;padding:12px 44px 12px 16px;border:1px solid var(--edge);border-radius:6px;background:var(--bg)}#ways b{display:block;font-size:22px;font-weight:600;line-height:1.15}#ways span{display:block;font-size:16px;color:var(--soft);line-height:1.25}
 #ways button::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--dim);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}#ways button.last{border-color:var(--text);background:var(--line)}#ways button:active{background:var(--line)}#ways button:disabled{opacity:.4}
+@media(max-height:680px) and (min-height:521px){#start{padding:10px 24px}#start h1{font-size:34px}#start p{font-size:16px;margin:6px 0 12px}#ways{gap:7px}#ways button{padding:8px 44px 8px 16px}#start .fine{margin:8px 0 0}}
 @media(max-height:520px){#start{padding:10px 24px}#start h1{font-size:28px}#start p{font-size:15px;margin:4px 0 10px}#ways{grid-template-columns:1fr 1fr;width:min(640px,100%)}#ways button:first-child{grid-column:1/-1}#ways button{padding:7px 40px 7px 14px}#start .fine{margin:8px 0 0;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -193,10 +194,10 @@ body.racing #sheet :is(.all,[data-p=reset]){display:none}body.racing #sheet{padd
 }
 @media(max-width:760px) and (min-height:521px) and (max-height:680px){body[data-view=road] #road{--up:calc(var(--t) + 80px)}body[data-view=road] #deck{grid-template-rows:28px minmax(0,.8fr) minmax(0,1fr) auto auto auto}}
 @media(max-height:520px){
- body[data-view=road] #road{position:fixed;inset:0;width:100vw;height:100dvh;z-index:0}body[data-view=road] :is(#bar,#clock){z-index:3}body[data-view=road] #bar{border-color:transparent;position:relative}
- body[data-view=road] #deck>:not(#road){position:relative;z-index:2}body[data-view=road] :is(#bar,#car,#clock){text-shadow:0 1px 3px #000A}
- body[data-view=road] #deck{grid-template:"left car car right" 34px "left strip strip right" minmax(0,1.22fr) "left tach mid right" minmax(0,1fr) / clamp(96px,14vw,130px) minmax(0,.66fr) minmax(0,1fr) clamp(96px,14vw,130px)}
- body[data-view=road] #mid{justify-content:flex-end}body[data-view=road] :is(.slot,.paddle,.pedal,#acts button),body.live[data-view=road] #right #slotB{background:#0E1215A8}
+ body:not([data-view=drive]) :is(#road,#strip){position:fixed;inset:0;width:100vw;height:100dvh;z-index:0}body:not([data-view=drive]) :is(#bar,#clock){z-index:3}body:not([data-view=drive]) #bar{border-color:transparent;position:relative}
+ body:not([data-view=drive]) #deck>:not(#road,#strip){position:relative;z-index:2}body:not([data-view=drive]) :is(#bar,#car,#clock){text-shadow:0 1px 3px #000A}
+ body:not([data-view=drive]) #deck{grid-template:"left car car right" 34px "left strip strip right" minmax(0,1.22fr) "left tach mid right" minmax(0,1fr) / clamp(96px,14vw,130px) minmax(0,.66fr) minmax(0,1fr) clamp(96px,14vw,130px)}
+ body:not([data-view=drive]) #mid{justify-content:flex-end}body:not([data-view=drive]) :is(.slot,.paddle,.pedal,#acts button),body.live:not([data-view=drive]) #right #slotB{background:#0E1215A8}
 }
 /* the light button beside the horn: blue while the lamps are lit, bright while it flashes */
 #keys #lamp{flex:0 0 50px;display:flex;align-items:center;justify-content:center;height:44px!important}#keys #horn{flex-basis:50px}#keys #lamp[hidden]{display:none}body:not(.live) #keys #lamp{flex:1 1 auto;height:36px!important}body:not([data-view=road]) #lights{display:none}#lamp.held{border-color:#E9EDEF;color:#fff}
@@ -208,9 +209,96 @@ body.racing #sheet :is(.all,[data-p=reset]){display:none}body.racing #sheet{padd
 #name{transition:transform .2s}body.racing:not(.peek) :is(#ear,#more){display:none}body.racing:not(.peek) #car{pointer-events:none}
 body[data-view=road] #name span{padding:6px 10px;margin:-6px -10px}body[data-view=road] :is(#name span,#prev,#next,#bar nav button){text-shadow:0 0 3px #000C,0 1px 7px #000A}body.racing:not(.peek) #name b{font-size:14px}body[data-view=road] #name b{text-shadow:0 0 3px #000B,0 1px 6px #0009}body.racing[data-view=road]:not(.peek) #name{transform:translateY(-42px)}body.racing[data-view=road]:not(.peek) #name span{display:none}
 body.racing.peek #more{visibility:hidden}      /* the menu above has the same button */
-@media(max-height:520px){body.racing[data-view=road]:not(.peek) #name{transform:translateY(-35px)}}@media(max-height:520px){body[data-view=road] #prompt{transform:translateY(5px)}}
+@media(max-height:520px){body.racing:not([data-view=drive],.peek) #name{transform:translateY(-35px)}body.racing:not([data-view=drive],.peek) #name span{display:none}body:not([data-view=drive]) #prompt{margin-bottom:46px;text-shadow:0 0 3px #000C,0 1px 6px #000B}}      /* a message stands above the figures, never on them (rule 290) */
 body.walk #left,body.walk #right,body.walk #acts button:not(#fill){opacity:.32;pointer-events:none;transition:opacity .5s}
 body.walk :is(#land,#name,#prev,#next){opacity:0;pointer-events:none;transition:opacity .5s}
 #land{transition:opacity .5s}body.racing:not(.peek) #land{opacity:0;pointer-events:none}
 /* where we listen from, for a moment after switching */
 #place{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translate(-50%,-6px);display:flex;gap:4px;padding:5px;border-radius:8px;background:#0B0E10E0;border:1px solid var(--edge);font-size:16px;line-height:1;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:40;transition:opacity .18s,transform .18s,visibility 0s .18s}#place.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .1s,transform .1s}#place span{padding:9px 13px;border-radius:5px;color:var(--soft)}#place .on{background:var(--speed);color:#fff;font-weight:600}@media(prefers-reduced-motion:reduce){#place,#place.show{transform:translate(-50%,0)}}
+
+/* with a controller in the hands (rule 286): no buttons, the world as large as it goes. Gas and brake stay as two slim bars beside the dial */
+body.hands :is(#left,#right){grid-area:tach!important;position:relative;z-index:3;width:6px;height:auto;margin:22px 0 20px!important;pointer-events:none;display:flex}
+body.hands #left,body.hands.lefty #right{justify-self:start}body.hands #right,body.hands.lefty #left{justify-self:end}
+body.hands :is(#left,#right)>:not(.pedal),body.hands .pedal span,body.hands #acts{display:none!important}
+body.hands .pedal{flex:1;min-height:0;border:0;border-radius:3px;background:#20262BCC}body.hands .pedal::after{content:none!important}body.hands .pedal u{opacity:1;border-top-width:0}body.hands .pedal s{height:2px;opacity:1}
+body.hands :is(#tach,#mini){width:calc(100% - 24px);margin:0 12px}
+body.hands:is(.peek,.broken) #acts{display:flex!important;position:fixed;z-index:6;left:calc(var(--l) + 12px);right:calc(var(--r) + 12px);bottom:calc(var(--b) + 8px)}body.hands #acts button{background:#0E1215F2;height:44px}
+@media(max-width:760px) and (min-height:521px){
+ body.hands[data-view] #deck{grid-template:"car car" 40px "strip strip" minmax(0,1fr) "say say" auto "tach tach" clamp(170px,27dvh,250px) / minmax(0,1fr) minmax(0,1fr)}
+ body.hands[data-view=strip] #strip{width:calc(100% + 24px + var(--l) + var(--r));margin-left:calc(-12px - var(--l))}
+}
+@media(max-height:520px){
+ body.hands[data-view] #deck{grid-template:"car car" 34px "strip strip" minmax(0,1.22fr) "tach mid" minmax(0,1fr) / minmax(0,clamp(330px,37vw,350px)) minmax(0,1fr)}
+ #mini{display:block;pointer-events:none}body[data-view=drive] #mini{display:none}#mini{grid-area:tach}
+ body.hands:not([data-view=drive]) #prompt{margin-bottom:44px}body[data-view=strip] #prompt{margin-bottom:56px!important}body.hands[data-view=strip] #prompt{margin-bottom:50px!important}
+}
+@media(min-width:761px) and (min-height:521px){
+ body.hands[data-view] #deck{grid-template:"car strip strip" 44px "chan strip strip" minmax(0,2fr) "chan tach side" minmax(0,1.6fr) "mid mid mid" auto / minmax(230px,1fr) minmax(340px,1.5fr) minmax(230px,1fr)}
+}
+
+/* sideways every screen shows first what it is for (rule 299) */
+@media(max-height:520px){
+ /* Drive: the landscape. A low road, a small dial, buttons of clear glass */
+ body[data-view=road]:not(.off) #deck{grid-template-rows:34px minmax(0,1fr) 122px}
+ body[data-view=road]:not(.off) :is(.slot,.pedal,.paddle,#acts button),body.live[data-view=road]:not(.off) #right #slotB{background:#0E121540;border-color:#FFFFFF3D;color:var(--text);text-shadow:0 0 3px #000C,0 1px 5px #000A}
+ body[data-view=road]:not(.hands) .pedal u{opacity:.42}body[data-view=road] .pedal s{opacity:.35}body[data-view=road] .slot svg{filter:drop-shadow(0 0 2px #000C)}
+ body[data-view=road] #acts button{height:36px}body[data-view=road]:not(.off):not(.hands) #prompt{margin-bottom:52px}
+ /* Race: the track, both cars, the dial and the distance to go */
+ body[data-view=strip]:not(.off) :is(.slot,.pedal,.paddle,#acts button){background:#0E121573}body[data-view=strip]:not(.hands) .pedal u{opacity:.55}
+ body.racing[data-view=strip]:not(.peek) :is(#box,#tc,#abs,#race,#fix){display:none}body.racing[data-view=strip] #acts{justify-content:flex-end}body.racing[data-view=strip] #again{flex:0 0 38%}
+ body[data-view=strip] #prompt{margin-bottom:62px!important}body.hands[data-view=strip] #prompt{margin-bottom:56px!important}body.racing[data-view=strip] #prompt{padding-left:130px}
+ /* Dyno: the dial, eight readings, the car or a chart, and the traces */
+ body[data-view=drive]:not(.off) #deck{grid-template:"left car tabs right" 34px "left tach chan right" minmax(0,1.35fr) "left tach traces right" minmax(0,.75fr) "left cells traces right" 32px "left cells mid right" 58px / clamp(96px,12.4vw,130px) minmax(0,1fr) minmax(0,1.12fr) clamp(96px,12.4vw,130px)}
+ body[data-view=drive] #mini{display:block;grid-area:cells}body[data-view=drive] #traces.pane{display:block;grid-area:traces}body[data-view=drive][data-tab=traces] #traces.pane{grid-row:2/5}
+ body[data-view=road]:not(.off):not(.hands) #prompt:not(:empty){white-space:nowrap}
+ /* Garage: the car as large as the screen allows, its name, paint and three ways out always in reach; the data below */
+ #garage{grid-template:minmax(0,1fr)/216px minmax(0,1fr)}#tune{display:grid;grid-template:"name hues" 44px "car car" calc(100dvh - var(--t) - var(--b) - 154px) "go go" 46px / minmax(0,1fr) auto;gap:0 12px;padding:6px 16px 24px;align-content:start}
+ #tune>*{grid-column:1/-1}#tune>.called{grid-area:name;align-self:center}#tune>.called button{margin:0}#tune>.hues{grid-area:hues;margin:0}#tune>#turn{grid-area:car;max-width:none;height:100%;margin:0}#tune>.go{grid-area:go;max-width:none;margin:0;align-self:end}#tune>#plain{margin:14px 0}
+ body.simple[data-view=drive] #stage.pane{display:block;grid-row:1/3}body.simple[data-view=drive] :is(#chan,#cyl,#curve).pane{display:none}body.simple[data-view=drive] #traces.pane{grid-area:traces}
+}
+/* the small telephone on its side */
+@media(max-width:760px) and (max-height:520px){
+ #garage{grid-template-columns:176px minmax(0,1fr)}#list{display:block;border-right:1px solid var(--line);border-bottom:0;overflow:auto;padding:6px}#list button{display:grid;width:100%;max-width:none}#list h4{display:block;border:0;margin:10px 8px 2px;padding:0}#list h4 span{writing-mode:horizontal-tb;transform:none}#list .sort{flex-direction:row;padding:0 0 4px}#list .sort button{padding:7px 4px;text-align:center}
+ .hues span{display:none}.hues button{width:34px}#tune h2{font-size:22px}
+ body:not([data-view=drive]) #prompt{font-size:13px;line-height:1.1}body.racing[data-view=strip] #prompt{padding-left:0}
+ body[data-view=drive] #prompt{font-size:13.5px;white-space:nowrap}
+}
+@media(max-height:520px){.padded :is(#hand,#key)::after{font-size:9.5px!important;top:3px!important;right:5px!important}}
+/* the dyno with a controller (rule 300): the room and the traces take the place of the buttons */
+@media(max-height:520px){
+ body.hands[data-view=drive]:not(.off) #deck{grid-template:"car tabs" 34px "tach chan" minmax(0,1.3fr) "tach traces" minmax(0,1fr) "cells traces" 74px "cells mid" 20px / minmax(0,344px) minmax(0,1fr)}
+ body.hands.racing[data-view=drive]:not(.off,.peek) #deck{margin-top:-34px}body.hands.racing[data-view=drive]:not(.peek) :is(#bar){visibility:hidden}
+ body.hands[data-view=drive] #mini{width:100%;margin:0}body.hands[data-view=drive] :is(#left,#right){margin:26px 0 22px!important}
+ body.hands.simple[data-view=drive] #stage.pane{grid-row:1/3}
+}
+@media(max-width:760px) and (min-height:521px){
+ body.hands[data-view=drive] #deck{grid-template:"car car" 40px "tabs tabs" auto "chan chan" minmax(0,1.25fr) "traces traces" minmax(0,1fr) "say say" 22px "tach tach" clamp(170px,29dvh,260px) / minmax(0,1fr) minmax(0,1fr)!important}
+ body.hands[data-view=drive] #traces.pane{display:block!important;grid-area:traces}body.hands[data-view=drive][data-tab=traces] #traces.pane{grid-row:3/5}
+ body.hands.simple[data-view=drive] #stage.pane{display:block!important;grid-area:chan}
+}
+@media(min-width:761px) and (min-height:521px){body.hands[data-view=drive] #deck{grid-template:"car stage side" 44px "chan stage side" minmax(90px,1fr) "chan tach side" minmax(0,1.5fr) "mid mid mid" auto / minmax(310px,1fr) minmax(360px,1.35fr) minmax(300px,1fr)}}
+@media(max-height:520px){body.hands.racing[data-view=drive]:not(.off,.peek) #name{visibility:hidden}body.hands.racing[data-view=drive]:not(.off,.peek) #clock{right:auto;width:calc(var(--l) + 362px)}}
+
+/* the view straight ahead (rule 311): side view or straight ahead, and the camera; the lanes at the two edges of the picture */
+.cam path{display:none}[data-cam="0"] .c0,[data-cam="1"] .c1,[data-cam="2"] .c2{display:inline}
+:is(#three,#three2){display:none;align-items:center;gap:0;padding:0;font-size:14px}:is(#three,#three2) i{font-style:normal;font-weight:600;padding:5px 6px;color:var(--dim);line-height:1}
+[data-on="0"] i:first-child,[data-on="1"] i:last-child{color:var(--text)!important;background:#FFFFFF1F;border-radius:6px}
+body:is([data-view=road],[data-view=strip]) #three{display:flex}body.racing #three2{display:flex;min-width:60px;min-height:44px;justify-content:center}body.racing:not(.peek) #three2,body.racing.peek #three2{display:none}
+#lanes{grid-area:strip;position:relative;z-index:2;pointer-events:none;display:flex;justify-content:space-between;align-items:center;margin:0 -8px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}#lanes[hidden]{display:none}
+#lanes button{pointer-events:auto;width:58px;height:112px;display:flex;align-items:center;justify-content:center;color:#F2F6F8;opacity:.62;background:none!important;border:0!important;box-shadow:none!important;touch-action:none;filter:drop-shadow(0 1px 3px #000A)}#lanes button:active{opacity:1}
+body.hands #lanes{display:none}
+@media(max-height:520px){body.incab:is([data-view=road],[data-view=strip]) #tach{visibility:hidden}}
+/* sideways these are only 32 to 34 high: the finger gets the gap round them as well */
+@media(max-height:520px){#acts button,#keys button,#left :is(#hand,#slotA),#prev,#next{position:relative;overflow:visible}#acts button::before,#keys button::before,#left :is(#hand,#slotA)::before,#prev::before,#next::before{content:"";position:absolute;inset:-5px -3px}}
+/* the race sideways lies over the scene as the road does: the same shadow under the words */
+@media(max-height:520px){body[data-view=strip] :is(#bar nav button,#name span,#prev,#next){color:var(--soft)}body[data-view=strip] #bar nav button.on{color:var(--text)}body[data-view=strip] :is(#name b,#name span,#prev,#next,#bar nav button){text-shadow:0 0 3px #000C,0 1px 7px #000A}}
+/* the time slip sideways: high enough for the result, and its buttons never below the edge */
+@media(max-height:520px){#slip{position:fixed!important;left:auto;top:auto;right:calc(var(--r) + clamp(96px,14.6vw,142px) + 8px);bottom:calc(var(--b) + 52px);width:min(430px,48vw);max-height:calc(100dvh - var(--t) - var(--b) - 96px);padding:12px 16px}body.hands #slip{right:calc(var(--r) + 10px);bottom:calc(var(--b) + 10px);max-height:calc(100dvh - var(--t) - var(--b) - 54px)}#slip .row{position:sticky;bottom:-12px;margin:8px -16px -12px;padding:8px 16px 12px;background:var(--panel)}}
+/* a tablet held upright is narrower than the three columns want: they share what there is, or the key lies off the screen */
+@media(min-width:761px) and (max-width:1029px) and (min-height:521px){body[data-view] #deck,body.hands[data-view] #deck{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr)}#keys{gap:5px}#keys #key{padding:0 4px;font-size:14.5px}#keys :is(#horn,#lamp){flex-basis:38px}}
+/* a short sheet ends in the middle of the hint below it, which then looks cut in half */
+body:has(#sheet:not([hidden])) #prompt{visibility:hidden}
+/* sideways the two last words of a sheet stand side by side: high enough for a finger and more room for the page */
+.alls{display:contents}@media(max-height:520px){.alls{display:flex;gap:8px;margin-bottom:-8px}#sheet .alls .all{flex:1;width:auto;min-height:40px;margin:0}#sheet .btn{height:40px}}
+/* the race straight ahead: as much picture as on the road (rule 311) */
+@media(max-width:760px) and (min-height:521px){body.ahead:not(.hands)[data-view=strip] #deck{grid-template:"car car" 40px "strip strip" minmax(0,1.25fr) "tach tach" minmax(0,1fr) "say say" auto "c c" auto "d d" auto / minmax(0,1fr) minmax(0,1fr);--ch:clamp(176px,24dvh,240px)}}

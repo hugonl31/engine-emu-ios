@@ -39,6 +39,7 @@ export const WATERS = {
   japan: { rice: [.72, 'river', 'ditch', 'pond', 'river'], expressway: [.50, 'river', 'reservoir', 'bay'], cedar: [.50, 'reservoir', 'brook', 'brook'], tea: [.61, 'bay', 'pond', 'river'], snowland: [.58, 'biglake', 'river', 'brook'], pass: [.47, 'deeplake', 'brook', 'tarn'] },
 };
 const pick = (r, [a, b]) => a + (b - a) * r;
+const wide = b => b.kind === 'bay' ? b.half * 1.6 : b.half + Math.max(b.half * .6, 620);      // as far as a lake shapes the land beside it
 export class Waters {
   constructor(w) { this.w = w; this.cells = new Map(); this.table = WATERS[w.land.id] || {}; }
   // the water of one stretch, or null. A place where something stands, or where the road is on a bridge or in a town, is passed over for the next one
@@ -49,30 +50,32 @@ export class Waters {
   }
   make(s, kind, name, i, t = 0) {
     const w = this.w, sd = w.seed, r = n => hash(sd, 2600 + n, i, t), k = KIND[kind], RG = w.land.regions, half = pick(r(2), k.half), near = pick(r(3), k.near), b = { s, kind, k, half, near, far: k.run ? near + pick(r(4), k.wide) : near * pick(r(4), k.far), i: i * 7 + t, name };
-    for (const u of [-1.15, -.6, 0, .6, 1.15]) { const R = w.blend(s + u * half); for (const q of [R[0], R[1]]) if (q !== name && (RG[q].sea || RG[q].river || RG[q].town || RG[q].deep)) return null; }
+    for (const u of [-1.6, -1.15, -.6, 0, .6, 1.15, 1.6]) { const R = w.blend(s + u * half); for (const q of [R[0], R[1]]) if (q !== name && (RG[q].sea || RG[q].river || RG[q].town || RG[q].deep)) return null; }
     for (const o of w.list(s - half * 1.2 - 300, s + half * 1.2 + 300)) { const a = o.s, e = o.end ?? o.s; if (o.kind === 'sight') { if (o.what === 'lake' && kind !== 'pond' || o.z > near * .62 && o.z < b.far * 1.12 && Math.abs(a - s) < half + 60) return null; } else if ((o.kind === 'bridge' || o.kind === 'tunnel' || o.kind === 'fuel' || o.kind === 'rest' || o.kind === 'town' || o.kind === 'gallery') && e > s - half - 60 && a < s + half + 60 && !(near > 2000 && o.kind !== 'town')) return null; }
     for (let q = 0; q < 4; q++, b.half *= .7) if (this.level(b, pick(r(5), k.low))) return b; return null;
   }
   level(b, low) { let lo = 1e9, hi = -1e9; for (let q = -6; q <= 6; q++) { const h = this.w.height(b.s + q / 6 * b.half); lo = Math.min(lo, h); hi = Math.max(hi, h); } const X3 = [-.45, 0, .45].map(q => b.s + q * b.half), edge = Math.max(...X3.map(X => farOf(this.w.across(X)))), most = sill(b.near, edge), here = this.w.height(b.s); if (b.kind === 'bay') { if (lo < 24 || hi > 420) return null; b.L = 0; } else { b.L = Math.min(here - low * most, lo - 1.6); if (here - b.L > most * 1.05 || hi - b.L > most * 1.5 || b.L < .4) return null; } b.mid = Math.sqrt(b.near * b.far); b.R = Math.log(b.far / b.near) / 2; return b; }
   // the old single lakes among the sights are real ones too
   sight(i) { const k = -Math.round(i.s); let b = this.cells.get(k + .5); if (b === undefined) { b = this.level({ s: i.s, kind: 'sight', k: { ...KIND[this.w.land.id === 'alps' ? 'tarn' : 'meadowlake'], boats: 1 }, half: 330, near: this.w.land.id === 'alps' ? 172 : 136, far: 620, i: k, name: '' }, .85); this.cells.set(k + .5, b); } return b; }
-  list(a, b) { const out = [], w = this.w; if (this.a !== undefined && a >= this.a && b <= this.b) { for (const q of this.l) if (q.s + q.half * 1.6 > a && q.s - q.half * 1.6 < b) out.push(q); return out; }
-    const a0 = a - 3000, b0 = b + 3000, l = []; for (let i = Math.floor((a0 - 12000) / CELL); i <= (b0 + 12000) / CELL; i++) { const q = this.cell(i); if (q && q.s + q.half * 1.6 > a0 && q.s - q.half * 1.6 < b0) l.push(q); }
+  list(a, b) { const out = [], w = this.w; if (this.a !== undefined && a >= this.a && b <= this.b) { for (const q of this.l) if (q.s + wide(q) > a && q.s - wide(q) < b) out.push(q); return out; }
+    const a0 = a - 3000, b0 = b + 3000, l = []; for (let i = Math.floor((a0 - 12000) / CELL); i <= (b0 + 12000) / CELL; i++) { const q = this.cell(i); if (q && q.s + wide(q) > a0 && q.s - wide(q) < b0) l.push(q); }
     for (const i of w.list(a0 - 700, b0 + 700, 'sight')) if (i.what === 'lake' && !w.land.alien) { const q = this.sight(i); if (q) l.push(q); }
     // two that would run through each other: the first one stays
-    l.sort((p, q) => p.i - q.i); this.l = l.filter((q, n) => !l.some((o, m) => m < n && Math.abs(o.s - q.s) < (o.half + q.half) * 1.1 && o.near < q.far * 1.25 && q.near < o.far * 1.25)); this.a = a0; this.b = b0; return this.list(a, b); }
+    l.sort((p, q) => p.i - q.i); this.l = l.filter((q, n) => !l.some((o, m) => m < n && Math.abs(o.s - q.s) < (o.half + q.half) * 1.1 && o.near < q.far * 1.25 && q.near < o.far * 1.25)).sort((p, q) => (q.kind === 'bay') - (p.kind === 'bay')); this.a = a0; this.b = b0; return this.list(a, b); }
   // the near and the far shore at X, or null where there is no water
-  shores(b, X) {
-    const u = (X - b.s) / b.half, a = Math.abs(u); if (a >= 1) return null; const sd = this.w.seed, n = b.i & 65535;
+  shores(b, X, on = false) {      // on: a river also where it is no longer seen, as the line its valley follows
+    const u = (X - b.s) / b.half, a = Math.min(1, Math.abs(u)); if (a >= 1 && !on) return null; const sd = this.w.seed, n = b.i & 65535;
     if (b.k.run) { const away = 1 + 4.5 * ease(a, .55, 1) ** 2, bend = b.k.straight ? 1 : 1 + .20 * (1 + noise(sd, 2640 + n, X / (b.near * 1.9))) + .05 * noise(sd, 2641 + n, X / (b.near * .5)), z = b.near * away * bend; return [z, z + (b.far - b.near) * (b.k.straight ? 1 : .8 + .35 * noise(sd, 2642 + n, X / (b.near * .8))) * (1 - ease(a, .8, 1))]; }
     const v = b.k.straight ? 1 - ease(a, .86, 1) : (1 - a * a) ** .42, s1 = 90 + b.near * .5, p = v * clamp(.86 + .14 * noise(sd, 2643 + n, X / s1) - .05 * Math.abs(noise(sd, 2645 + n, X / s1 * 3.3)), .5, 1), q = v * clamp(.80 + .24 * noise(sd, 2644 + n, X / (s1 * 1.3)) + .07 * noise(sd, 2646 + n, X / s1 * 3.1), .4, 1.05); return [b.mid * Math.exp(-b.R * (b.k.straight ? v : p)), b.mid * Math.exp(b.R * (b.k.straight ? v : q))];
   }
   // the ground with its water: a bed under it, a near side that does not hide it, a far side that stands above it
   ground(X, z, h) {
-    if (this.a === undefined || X < this.a || X > this.b) this.list(X, X); for (const b of this.l) { const a = Math.abs(X - b.s) / b.half; if (a > 1.6) continue; const q = 1 - ease(a, 1, 1.6), S = this.shores(b, X), n = S ? S[0] : b.k.run ? b.near * 5 : b.mid, F = S ? S[1] : n, L = b.L; if (S && z >= n && z <= F) { h = Math.min(h, L - 1.5); continue; }
-      const side = Math.max(0, a - 1) * b.half;      // banks rise gently from the water, to every side
-      if (z < n) { const eye = this.w.height(X) + EYE, cap = Math.max(L + .4, eye - (eye - L) * z / n - .25 - z * .0012); h = mix(h, Math.min(h, cap), q); if (z > b.near * .8 && z > 60) h = Math.min(h, L + (b.k.run ? .3 : .6) + (n - z) * (b.k.run ? .03 : .07) + side * .22); if (S) h = Math.max(h, L + .4); }
-      else if (b.kind !== 'bay') { if (z < F * 1.8) h = Math.min(h, L + 1.6 + (z - F) * .20 + side * .22 + 400 * ease(z, F * 1.3, F * 1.8)); if (z < F * 9) h = mix(h, Math.max(h, L + 1 + Math.min(7, (z - F) * .012)), q); } } return h;
+    if (this.a === undefined || X < this.a || X > this.b) this.list(X, X); for (const b of this.l) { const a = Math.abs(X - b.s) / b.half; if (a * b.half > wide(b)) continue; const q = 1 - ease(a, 1, 1.6), S = this.shores(b, X), n = S ? S[0] : b.k.run ? this.shores(b, X, true)[0] : b.mid, F = S ? S[1] : n, L = b.L; if (S && z >= n && z <= F) { h = Math.min(Math.max(h, L - 9), L - 1.5); continue; }
+      // so many metres from the shore of a lake the land may be so high: gentle at the water, then as steep as it likes, the same to every side
+      if (!b.k.run && b.kind !== 'bay') { const u = (X - b.s) / b.half, v = Math.log(z / b.mid) / b.R, e = Math.hypot(u, v), g = Math.hypot(u / b.half, v / (b.R * z)) / Math.max(e, .01), d = Math.max(0, (e - 1) / Math.max(g, 1e-6)); h = mix(h, Math.min(h, L + (z > F ? 1.6 : .6) + d * (z > b.mid ? .2 : .1) + d * d / 700), ease(z, b.near * .6, b.near * .95)); const D = Math.max(0, a - 1) * b.half + Math.max(0, z - 3 * b.far) * .12; h = Math.max(h, L + .4 - D * .12 - D * D / 700); }
+      const away = Math.max(0, a - 1) * b.half, side = away * .22 + away * away / 700;      // banks rise gently from the water, to every side, and where the lake no longer counts they are as high as any mountain
+      if (z < n) { const eye = this.w.height(X) + EYE, cap = Math.max(L + .4, eye - (eye - L) * z / n - .25 - z * .0012); h = mix(h, Math.min(h, cap), q); if (b.k.run && z > b.near * .8 && z > 60) h = mix(h, Math.min(h, L + 0.3 + (n - z) * .03 + side), ease(z, 60, 110)); if (S) h = Math.max(h, L + .4); }
+      else if (b.kind !== 'bay') { if (b.k.run) h = mix(h, Math.min(h, L + 1.6 + (z - F) * .20 + (z - F) ** 2 / 900 + side), 1); if (b.k.run && z < F * 9) h = mix(h, Math.max(h, L + 1 + Math.min(7, (z - F) * .012)), q); } } return h;
   }
   // is X, z in the water, or on the strip before a bay of it where nothing tall may stand
   wet(X, z) { if (this.a === undefined || X < this.a || X > this.b) this.list(X, X); for (const b of this.l) { const S = this.shores(b, X); if (S && z > b.near * .93 && z < S[1] * 1.03) return true; } return false; }

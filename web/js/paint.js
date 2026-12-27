@@ -8,7 +8,7 @@ export const PAINTS = [
   [['Candy red', '#A3121C', SILVER], ['Plum purple', '#4C2466', SILVER], ['Metalflake blue', '#1E4E9C', SILVER], ['Black', '#121416', SILVER]],
   [['Racing red', '#C2160F', SILVER, YEL], ['Yellow', '#E9BE10', DARK, '#1B1E20'], ['Black', '#111417', SILVER, RED], ['Dark grey', '#4A5157', DARK, YEL], ['White', '#DDE0E0', SILVER, RED]],
   [['Lime green', '#77B41C', BLACKR, '#1B1E20'], ['Orange', '#E0650F', BLACKR, '#1B1E20'], ['Yellow', '#E8C30E', BLACKR, '#1B1E20'], ['White', '#E0E3E2', BLACKR, YEL], ['Matt grey', '#5B6267', BLACKR, YEL, { matt: 1 }]],
-  [['Red', '#B5140F', SILVER, YEL], ['Midnight blue', '#17294D', SILVER, YEL], ['Silver grey', '#8B949A', DARK, RED], ['Black', '#111417', DARK, RED], ['Yellow', '#E3B812', DARK, '#1B1E20']],
+  [['Red', '#E20D16', '#D6DADC', '#A9AFB2'], ['Midnight blue', '#17294D', SILVER, YEL], ['Silver grey', '#8B949A', DARK, RED], ['Black', '#111417', DARK, RED], ['Yellow', '#E3B812', DARK, '#1B1E20']],
   [['Scarlet', '#D0170E', GREY], ['Silver', '#AEB6BB', GREY], ['Blue', '#1C3E8E', GREY], ['White', '#E1E4E4', GREY]],
   [['Guards red', '#C11A17', SILVER], ['Polar silver', '#AEB6BB', SILVER], ['Black', '#131619', SILVER], ['Speed yellow', '#EBC313', SILVER], ['Dark green', '#17392F', SILVER]],
   [['White', '#DFE2E1', SILVER], ['Red', '#B01A1D', SILVER], ['Black', '#121518', SILVER], ['Silver', '#A4ACB1', DARK], ['Blue', '#1D3F86', SILVER]],

@@ -20,6 +20,7 @@ export class Dock {
     const d = s - i.s, a = Math.abs(d); if (tap && !this.in) { this.turn = !this.turn; this.urge = false; }
     if (a > STOP.from) this.in = false; else if (!this.in) {
       if (v > 0 && d < -95) { if (this.turn && v <= STOP.fast || mode && v < 8 && d > -180) this.in = true; else if (this.turn && d > -150) this.fast = true; } else if (v < 0 && d > 95) this.in = true;                      // backwards in through the way out
+      if (this.in) this.fast = false;      // it did get in after all
     }
     if (this.in && d > STOP.from - 8 && v > 0) { this.turn = false; } this.drift(this.in ? slip(d) * STOP.off : 0, v, dt); this.past(s, v, dt, d, len, things, i.kind);
     const near = this.in || a < 250 ? Math.max(0, 1 - Math.max(0, a - 20) / 230) * (this.in ? 1 : .6) : 0, out = { state: 'none', litres: 0, near, filling: false, dock: -1, distance: 0, left: i.s - s, station: i }; this.fuel = out;

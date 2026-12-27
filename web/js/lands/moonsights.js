@@ -53,7 +53,7 @@ export const smalls = {
   // light for those who lose the road
   beaconmast(K, q, T) { const P = small(K, T), f = T.fill, on = (K.time * .6 + q.r(1)) % 1 < .2 ? 1 : .12; P.lines(lattice(P, 0, .7, .3, 6.4, 5), null, .9); P.box(-.4, 6.4, .8, .7, f([224, 224, 216])); K.c.fillStyle = K.css([255, 206, 120], .3 + .7 * on); K.c.fillRect(P.X(-.26), P.Y(6.96), .52 * T.m, .5 * T.m); if (on > .5) glow(K, P.X(0), P.Y(6.8), 5 * T.m, [255, 200, 110], .35 + .5 * K.L.dark); P.box(.5, .2, 1.3, 1, f([44, 58, 92])); },
   // sunday outside: folding chairs, a rug, the Earth to look at
-  picnic(K, q, T) { const P = small(K, T), f = T.fill; P.area([[-2.6, .02], [2.6, .02], [2.2, .16], [-2.2, .16]], f([176, 82, 66])); P.box(-.4, .05, .8, .5, f([206, 200, 186])); for (const [x, b] of [[-1.6, 0], [1.1, 2]]) { P.lines([[[x - .4, 0], [x + .3, .5]], [[x + .4, 0], [x - .3, .5], [x - .5, 1.1]]], null, 1.2); who(K, q.s + x, q.z - .1, { dir: 1, pose: 'sit', up: -.32, band: HUE[b] }); } },
+  picnic(K, q, T) { const P = small(K, T), f = T.fill; P.area([[-2.6, .02], [2.6, .02], [2.2, .16], [-2.2, .16]], f([176, 82, 66])); P.box(-.4, .05, .8, .5, f([206, 200, 186])); for (const [x, b] of [[-1.6, 0], [1.1, 2]]) { P.lines([[[x - .4, 0], [x + .3, .5]], [[x + .4, 0], [x - .3, .5], [x - .5, 1.1]], [[x - .3, .5], [x + .3, .5]]], null, 1.2); who(K, q.s + x, q.z - .1, { dir: 1, pose: 'sit', up: 0, band: HUE[b] }); } },
   // somebody quite alone, very far from anywhere, who only stands there. One does not see a car
   lonesuit(K, q) { who(K, q.s, q.z, { dir: -1, tint: [236, 234, 226], band: HUE[1] }); },
   // blocks of ice on a cart, a machine pulls it

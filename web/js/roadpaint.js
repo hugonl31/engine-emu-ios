@@ -85,7 +85,7 @@ function arrows(K, R, col, at) {
 // where a light stands: the mouth of the street that crosses, a stop line on both sides, stripes for people on foot
 function crossings(K, R, col) {
   const { c, PX, PY, world, css, near, smear } = K, H = world.height, one = (X0, X1, z0, z1) => { c.moveTo(PX(X0, z0), PY(H(X0), z0)); c.lineTo(PX(X1, z0), PY(H(X1), z0)); c.lineTo(PX(X1, z1), PY(H(X1), z1)); c.lineTo(PX(X0, z1), PY(H(X0), z1)); c.closePath(); };
-  for (const i of near) { if (i.kind !== 'lights' || i.s < R.X0 - 14 || i.s > R.X1 + 14) continue; const q = world.across(i.s), a = nearOf(q), b = farOf(q), m = OURS + LANE * (q.n - .5) + q.sep / 2; c.beginPath(); one(i.s - 3.4, i.s + 3.4, b - .1, b + 5); one(i.s - 3.4, i.s + 3.4, a + .1, a - 7); c.fillStyle = css(R.asphalt); c.fill();
+  for (const i of near) { if (i.kind !== 'lights' || i.s < R.X0 - 14 || i.s > R.X1 + 14) continue; const q = world.across(i.s), a = nearOf(q), b = farOf(q), m = OURS + LANE * (q.n - .5) + q.sep / 2; c.beginPath(); one(i.s - 3.4, i.s + 3.4, b - .1, b + 5); c.fillStyle = css(R.asphalt); c.fill();
     c.beginPath(); for (let z = a + .5; z < b - .4; z += 1) { one(i.s - 7 - smear * .2, i.s - 4.2 + smear * .2, z, z + .5); one(i.s + 4.2 - smear * .2, i.s + 7 + smear * .2, z, z + .5); } one(i.s - 8.6, i.s - 8.1, a + .3, m - .2); one(i.s + 8.1, i.s + 8.6, m + .2, b - .3); c.fillStyle = css(col, .8 / (1 + smear * .3)); c.fill(); }
 }
 // ---- the lights themselves, as pieces for the stage. Europe: a post on both sides; America and Japan: a head on an arm over the road, in Japan lying down ----

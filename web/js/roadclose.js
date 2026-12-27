@@ -21,11 +21,11 @@ export class Close {
   step(dt, s, v, q, N, st, here) {
     const T = this.T, l = T.l, time = T.time; T.s = s; T.v = v; T.dir = 1; T.q = q; T.at = T.out; const was = this.force; this.force = null; for (const o of l) if (o.slipFor > 0) o.slipFor -= dt; else if (o.slip !== undefined) { o.slip = undefined; o.hurry = false; }
     const open = N === 1 && !here.town && !here.tunnel && !st.off && v > 13 && !T.fast.chase && !T.herds.length; if (this.next === null) { this.next = this.every(st) * (.3 + .7 * this.rnd()); this.rare = this.every(st, 2.2); } if (open && T.busy > .02) { this.next -= dt; this.rare -= dt; }
-    if (N === 1 && !st.off) this.ahead(dt, s, v, st, open, time); else this.sc = null;
+    if (N === 1 && !st.off && !T.hand.on) this.ahead(dt, s, v, st, open, time); else this.sc = null;
     // we have come to a stand in the lane of the others: whoever comes slows down and goes round us by the verge
     if (N === 1 && !st.off && v <= 3 && T.out > .3) for (const o of l) if (o.dir < 0 && !o.still) { const d = o.s - s; if (d > -(o.len + T.len) / 2 - 1 && d < 40 + o.v * 3.2) { this.slip(o, -.72, .5, true); if (o.v > 6 && d > 0) o.care = Math.max(o.care || 0, .2); } }
     // everybody who is on the other half, and we. In the locks of the Moon nobody makes room for one who only creeps past: it would keep the other side waiting before the gates
-    for (const o of l) if (!o.still && (o.v > 4 || !T.w.land.halts) && (o.dir > 0 ? o.q.n : o.q.m) < 1.5 && this.lane(o) > .22) this.solve(o, dt, st, s, v); if (N === 1 && !st.off && v > 3 && (T.out > .15 || T.goal > .3)) this.solve(T, dt, st, s, v); if (was && !this.force && was.at < 0) this.force = (was.left = (was.left ?? .5) - dt) > 0 ? was : null;
+    for (const o of l) if (!o.still && (o.v > 4 || !T.w.land.halts) && (o.dir > 0 ? o.q.n : o.q.m) < 1.5 && this.lane(o) > .22) this.solve(o, dt, st, s, v); if (N === 1 && !st.off && !T.hand.on && v > 3 && (T.out > .15 || T.goal > .3)) this.solve(T, dt, st, s, v); if (was && !this.force && was.at < 0) this.force = (was.left = (was.left ?? .5) - dt) > 0 ? was : null;
     if (this.three && (this.three.t -= dt) < 0) this.three = null; for (const [o, e] of this.told) if (!l.includes(o) || time - e.t > 30) this.told.delete(o);
     // how far the outer wheels are off the asphalt, metres: 0 on the road. Half a track is .85 m
     for (const o of l) if (!o.still) { const z = T.w.z(o.s, o.at, o.dir); o.verge = clamp(o.dir > 0 ? T.nearOf(o.q) - z + .85 : z + .85 - T.farOf(o.q), 0, 1.8); } const z = 30 + (T.out >= 0 ? 3.7 : 2.4) * T.out; this.verge = st.off || v < 2 ? 0 : clamp(T.nearOf(q) - z + .85, 0, 1.8);

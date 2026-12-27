@@ -1,5 +1,5 @@
 // How Japan is put together: which drawing comes at which row of the land. The parts: japankit.js, japantokyo.js, japantowns.js, japansights.js, japanlittles.js, japancars.js.
-import { plain } from '../form.js'; import { shapes, season, fuji, paddies, tea, mist, woods, pen } from './japankit.js'; import { behindCity, frontsCity, overCity, bed, wetlight, setHall } from './japantokyo.js';
+import { plain } from '../form.js'; import { shapes, season, fuji, paddies, tea, mist, woods, pen } from './japankit.js'; import { FZ, behindCity, frontsCity, overCity, bed, wetlight, setHall } from './japantokyo.js';
 import { behindTown, temple } from './japantowns.js';
 import { city } from './japansights.js'; import { country, hut } from './japanplaces.js';
 import { centre, farwall, veil } from './japanroad.js'; import { littles, voices, strollers } from './japanlittles.js';
@@ -34,4 +34,4 @@ export const bodies = {
 };
 export const roam = { shinkansen: 1700, localtrain: 1050, koiriver: 120, bigferry: 1500, pleasureship: 700, trawlers: 900, yakatabune: 400, squidboats: 1400, fishharbour: 120, oysterrafts: 140 }, afloat = new Set(['ferriswheel', 'yakatabune', 'cranes', 'bigferry', 'kombinat', 'laketorii', 'swanboats', 'pleasureship', 'seatorii', 'rockpair', 'fishharbour', 'oysterrafts', 'squidboats', 'trawlers', 'fireworks']);
 const front = ['kannon', 'dam', 'waterfall', 'farmhouse', 'grove', 'greenhouses', 'sobaya', 'konbini', 'school', 'drivingrange', 'shrine', 'templegate', 'templehall', 'pagoda', 'toriipath', 'sawmill', 'kiln', 'bamboogrove', 'teafactory', 'mikan', 'flowerfield', 'onsenhotel', 'campers', 'fishmarket', 'gassho', 'monkeybath', 'brewery', 'factoryhall', 'lovehotel', 'goldhall', 'stagehall'];
-export const view = { things, littles, over, fronts: frontsCity, behind: K => { behindTown(K); behindCity(K); farwall(K); strollers(K); }, road, veil, shapes, season, front, hut, banks: true, dress, station, resting: () => resting };
+export const view = { things, littles, over, fronts: frontsCity, facade: { z: X => X.R.look === 'rail' ? 60 : FZ, draw: K => { behindTown(K); behindCity(K, true); frontsCity(K); } }, behind: K => { behindTown(K); behindCity(K); farwall(K); strollers(K); }, road, veil, shapes, season, front, hut, banks: true, dress, station, resting: () => resting };

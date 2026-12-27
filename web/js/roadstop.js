@@ -41,6 +41,12 @@ export function boxes(K, i, ink) {
     text(t, x, y, h, col, w = 600, al = 'left') { c.font = K.F(Math.max(7, h * m), w); c.textAlign = al; c.fillStyle = col; c.fillText(t, this.X(x), this.Y(y, x)); c.textAlign = 'left'; } }; };
 }
 // ---- the shop, the pumps, the roof: pieces with their distance, for the row of everything that hides something else ----
+// the front of the shop, or the board with the prices, alone and solid: a card for the view straight ahead
+export function shopCard(K, i, shop) {
+  const { css, mixc, L, line, c, world } = K, ink = css(mixc(line, [233, 237, 239], .2), .9), box = boxes(K, i, ink), look = world.land.station || {}, own = LOOK[i.look] || LOOK.station, T = tint(K, i, look, ink); T.room = B => { const R = roomOf(world, i); if (R) drawRoom(K, B, T, R, { seed: i.seed || 1, people: [], box }); };
+  c.save(); if (shop) (look.shop || own.shop)(K, i, box(AT.shop), T); else (look.price || price)(K, i, box(26.3), T, -58); c.restore();
+}
+const tint = (K, i, look, ink) => { const { css, mixc, L } = K, P = q => { const o = mixc(L.paint(q), L.land, .12); return L.dark > .01 ? mixc(o, lampOn(q), .42 * L.dark) : o; }; return { P, ink, glow: (al = 1) => css([255, 196, 122], (.14 + .74 * L.dark) * al), n: L.dark, r: n => hash(i.seed || 1, n), accent: (look.accents || ACCENT)[(i.seed || 0) % (look.accents || ACCENT).length] }; };
 export function shopFront(K, i, me, live) {
   const { c, world, css, mixc, L, PX, dz, line } = K, ink = css(mixc(line, [233, 237, 239], .2), .9), out = []; void PX;
   const box = boxes(K, i, ink);
@@ -60,7 +66,7 @@ function pumps(K, i, B, T, look, me) {
   if (!look.bare) for (const x of look.posts || [-10, 0, 10]) B.rect(x * .99 + 3.3 * (x === 0 ? 1 : 0) - .13, .14, .26, 4.6, T.P(look.post || [170, 172, 172]));
   for (let q = 0; q < STOP.docks; q++) { const x = (q - (STOP.docks - 1) / 2) * STOP.gap, on = me && me.dock === q && (me.state === 'lane' || me.state === 'dock' || me.state === 'fill' || me.state === 'full'), at = on && me.state !== 'lane';
     if (look.pumpAt) { look.pumpAt(K, i, B, T, x, on, at); } else { B.rect(x - .45, .14, .9, 1.72, T.P(body)); B.rect(x - .45, 1.62, .9, .24, css(T.P(stripe)), false); B.rect(x - .3, 1.12, .6, .38, css(K.mixc([58, 72, 72], [190, 226, 210], L.on(.5, 2, -2, 1)), .9), false); B.rect(x - .32, .4, .26, .5, css(T.P([90, 94, 98])), false); B.rect(x + .06, .4, .26, .5, css(T.P([90, 94, 98])), false); }
-    if (me && me.state !== 'fill' && me.state !== 'full' || !on) B.lines([[[x + .42, 1.35], [x + .62, .5], [x + .56, 1]]], 1, .8);
+    if (!look.pumpAt && (me && me.state !== 'fill' && me.state !== 'full' || !on)) B.lines([[[x + .42, 1.35], [x + .62, .5], [x + .56, 1]]], 1, .8);
     // the number over the pump: green when the car stands right
     const shown = 1 - ease(K.st.near || 0, 1.5, 7); if (shown < .02) continue; c.save(); c.globalAlpha *= shown; c.beginPath(); c.arc(B.X(x), B.Y(2.32, x), .33 * m, 0, 7); c.fillStyle = at ? css([23, 166, 122]) : on ? css([240, 169, 43], .95) : css(K.mixc(L.land, [20, 24, 28], .5), .9); c.fill(); c.strokeStyle = T.ink; c.lineWidth = .9; c.stroke(); B.text(String(q + 1), x, 2.32 - .15, .5, css([233, 237, 239], .95), 700, 'center'); c.restore(); }      // once we stand and the camera has come closer nobody needs the number, and it hides the door
 }

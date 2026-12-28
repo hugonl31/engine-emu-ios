@@ -3,11 +3,13 @@
 #include "kinds.hpp"
 #include <chrono>
 #include <csetjmp>
+#include <typeinfo>
 
 namespace rt {
 constinit thread_local Heap* Heap::here = nullptr; constinit thread_local bool Heap::dying = false;
 static double ms() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 
+bool Heap::strict = std::getenv("EE_STRESS") != nullptr;
 Heap::Heap() { here = this; }
 Heap::~Heap() {
   for (Block* b : blocks) { for (uint32_t i = 0; i < b->count; i++) { Cell* c = reinterpret_cast<Cell*>(b->first + size_t(i) * b->size); if (c->kind != Kind::Free) kill(c); } std::free(b); }
@@ -47,7 +49,7 @@ void Heap::trace(Cell* c) {
     case Kind::View: obj(static_cast<Obj*>(c)); push(static_cast<View*>(c)->from); break;
     case Kind::Map: case Kind::Set: { Table* t = static_cast<Table*>(c); obj(t); for (const auto& e : t->l) { mark(e.k); mark(e.v); } break; }
     case Kind::Weak: obj(static_cast<Obj*>(c)); break;                           // its keys are looked at when all is marked
-    case Kind::Gen: { Gen* g = static_cast<Gen*>(c); obj(g); mark(g->out); mark(g->in); if (g->inner) push(g->inner); if (g->frame) if (auto q = frames.find(g->frame); q != frames.end()) scan(q->first, static_cast<char*>(q->first) + q->second); break; }
+    case Kind::Gen: { Gen* g = static_cast<Gen*>(c); obj(g); mark(g->out); mark(g->in); mark(g->with[0]); mark(g->with[1]); if (g->inner) push(g->inner); if (g->frame) if (auto q = frames.find(g->frame); q != frames.end()) scan(q->first, static_cast<char*>(q->first) + q->second); break; }
     case Kind::Host: { Host* h = static_cast<Host*>(c); obj(h); if (h->thing) h->thing->hold(*this); break; }
     default: obj(static_cast<Obj*>(c));
   }
@@ -74,10 +76,14 @@ void Heap::beginMark(bool stack) {
   state = Marking;
 }
 
+void Heap::check(Cell* c) {
+  if (c && c->kind != Kind::Free && c->kind <= Kind::Host) return; std::string t = "RUBBISH held by "; if (!whose) t += "a root, a thing or the stack"; else { t += "kind " + std::to_string(int(whose->kind)); if (whose->kind != Kind::Str && whose->kind != Kind::Pair && whose->kind != Kind::Box) { Obj* o = static_cast<Obj*>(whose); t += " {"; for (size_t i = 0; i < o->shape->slots.size() && i < 24; i++) { const Value v = o->s[i]; t += (i ? ", " : "") + narrow(nameText(o->shape->slots[i].n)) + (v.b >= Value::STR && v.b < (Value::OBJ + (1ull << 48)) && v.cell() == c ? " <- this one" : ""); } t += "}"; if (o->proto == c) t += " as its prototype"; if (whose->kind == Kind::Fn) t += " function " + std::to_string(static_cast<Fn*>(whose)->held) + " held"; if (whose->kind == Kind::Host) t += std::string(" thing ") + (static_cast<Host*>(whose)->thing ? typeid(*static_cast<Host*>(whose)->thing).name() : "-"); } }
+  std::fprintf(stderr, "%s\n", t.c_str()); std::fflush(stderr); std::abort();
+}
 // A few wait in a ring between being taken out and being looked at, while the memory brings them.
 void Heap::drain() {
   Cell* ring[8] = {}; unsigned at_ = 0, in = 0;
-  while (in || !grey.empty()) { Cell* c = nullptr; if (!grey.empty()) { c = grey.back(); grey.pop_back(); __builtin_prefetch(c, 1); in++; } std::swap(c, ring[at_++ & 7]); if (!c) continue; in--; if (c->bits & (MARK | FOREVER)) continue; c->bits |= MARK; if (c->kind != Kind::Str) trace(c); }
+  while (in || !grey.empty()) { Cell* c = nullptr; if (!grey.empty()) { c = grey.back(); grey.pop_back(); __builtin_prefetch(c, 1); in++; } std::swap(c, ring[at_++ & 7]); if (!c) continue; in--; if (c->bits & (MARK | FOREVER)) continue; c->bits |= MARK; if (c->kind != Kind::Str) { whose = c; trace(c); whose = nullptr; } }
 }
 // Marking is done in one go between two pictures: it touches only what lives, and what lives is little. Sweeping, which touches everything, goes in portions while the game runs on.
 void Heap::collect(bool stack) {

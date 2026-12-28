@@ -89,10 +89,11 @@ struct Heap {
   void collect(bool stack);                                                      // all of it, at once
   bool step(double ms);                                                          // between two pictures: a little of it; true when a round is done
   RT_HOT void mark(Value v) { if (v.b >= Value::STR && v.b < (Value::OBJ + (1ull << 48))) push(v.cell()); }
-  RT_HOT void push(Cell* c) { __builtin_prefetch(c, 1); grey.push_back(c); }      // looked at only when it is taken out again: by then it has come from memory
+  RT_HOT void push(Cell* c) { if (!RT_LIKELY(!strict)) check(c); __builtin_prefetch(c, 1); grey.push_back(c); }      // looked at only when it is taken out again: by then it has come from memory
   Cell* find(uint64_t word) const;                                               // the living cell this word points into, or null
 
   size_t live = 0, limit = 24u << 20, rounds = 0; ptrdiff_t extra = 0; double spent = 0, worst = 0;      // for the log
+  static bool strict; void check(Cell* c); Cell* whose = nullptr;      // for tests (EE_STRESS): everything is tidied after every step, and what points to something thrown away is named
   bool hasWeak = false; char* bottom = nullptr;                                                        // where the stack of this thread begins
 
 private:

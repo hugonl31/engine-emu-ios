@@ -62,7 +62,7 @@ template <class F> struct Finally { F f; int was = std::uncaught_exceptions(); e
 // ---- functions that sleep ----
 struct Closed {};                                                                // goes up through a sleeping function that is not wanted any more
 struct Sleeper { struct promise_type {
-    Gen* g = nullptr; static void* operator new(size_t n); static void operator delete(void* p); Sleeper get_return_object(); std::suspend_always initial_suspend() noexcept { return {}; } std::suspend_always final_suspend() noexcept { return {}; } void return_value(Value v) { g->out = v; } void unhandled_exception() { throw; }
+    Gen* g = nullptr; Value with[2] = {undefined, undefined}; promise_type() = default; promise_type(const Call&, const Value& f, Arr* const& l) : with{f, Value(l)} {} promise_type(const Value& v) : with{v, undefined} {} static void* operator new(size_t n); static void operator delete(void* p); Sleeper get_return_object(); std::suspend_always initial_suspend() noexcept { return {}; } std::suspend_always final_suspend() noexcept { return {}; } void return_value(Value v) { g->out = v; } void unhandled_exception() { throw; }
   }; Gen* g; };
 inline Value begin(Sleeper s) { return s.g; }
 struct Rest { Value v; Gen* g = nullptr; bool await_ready() const noexcept { return false; } void await_suspend(std::coroutine_handle<Sleeper::promise_type> h) noexcept { g = h.promise().g; g->out = v; } Value await_resume() const { const uint8_t how = g->how; g->how = 0; if (how == 1) throw Thrown{g->in}; if (how == 2) throw Closed{}; return g->in; } };      // yield v

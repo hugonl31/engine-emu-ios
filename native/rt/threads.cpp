@@ -62,7 +62,7 @@ struct Birth { std::string role; std::shared_ptr<Room> room, up; uint32_t upTo; 
 static void* live(void* q) {
   std::unique_ptr<Birth> b(static_cast<Birth*>(q)); char here; threadBegins(b->role.c_str());
   { Heap h; h.bottom = reinterpret_cast<char*>((reinterpret_cast<uint64_t>(&here) + 256) & ~7ull); setup(); D->room = b->room; D->up = b->up; D->upTo = b->upTo; lost = [](Value v) { std::string s; try { s = narrow(toStr(v.obj() ? v.o()->get(name("stack")) : v)); } catch (Thrown&) { s = "?"; } if (D->up) D->up->post({D->upTo, {}, s}); };
-    try { program(b->role.c_str()); while (!b->room->stop) { const bool more = turn(); mail(); soon(); if (b->room->stop) break; if (h.due()) h.collect(false); else h.step(1); sleepFor(more ? nextTimer() : 1000); } } catch (Thrown& t) { lost(t.v); } programEnds(); }
+    try { program(b->role.c_str()); while (!b->room->stop) { const bool more = turn(); mail(); soon(); if (b->room->stop) break; if (h.due() || Heap::strict) h.collect(false); else h.step(1); sleepFor(more ? nextTimer() : 1000); } } catch (Thrown& t) { lost(t.v); } programEnds(); }
   return nullptr;
 }
 static Value hand(const std::shared_ptr<Room>& to, uint32_t address, Obj* proto) { Hand* h = new Hand; h->to = to; h->address = address; h->mine = ++D->ids; const Value v = hosted(h, proto); D->at[h->mine] = v; return v; }

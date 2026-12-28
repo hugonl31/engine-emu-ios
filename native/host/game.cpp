@@ -72,7 +72,7 @@ void Game::picture(double at) {
   dev.begin(); in->moving = D.tick(sinceStart()); beat(at); lap(took.code);
   D.layout(); soon(); if (L.flat) L.flat->flush(); show(); lap(took.page);
   took.painted = false; if (L.pen) { pen::Chip& P_ = *L.pen; P_.begin(where ? where : dev.screen(), in->size.W, in->size.H, in->size.dpr, !where && !dev.screen()); if (D.dirty() || in->moving || !P_.again()) { D.paint(P_); took.painted = true; } P_.end(); } lap(took.menu);
-  dev.end(); lap(took.chip); saveStore(false); if (in->heap.due()) in->heap.collect(true); else in->heap.step(1); if (in->heap.rounds != in->rounds) { in->rounds = in->heap.rounds; sweepPage(); } lap(took.tidy);
+  dev.end(); lap(took.chip); saveStore(false); if (in->heap.due() || rt::Heap::strict) in->heap.collect(true); else in->heap.step(1); if (in->heap.rounds != in->rounds) { in->rounds = in->heap.rounds; sweepPage(); } lap(took.tidy);
 }
 std::string Game::state() {
   char b[400]; const auto& s = shell.dev->last; std::snprintf(b, sizeof b, "mail %.1f code %.1f page %.1f menu %.1f%s chip %.1f tidy %.1f | held %.1f MB, rounds %zu, mean %.1f worst %.1f ms | draws %d passes %d textures %.1f MB", took.mail, took.code, took.page, took.menu, took.painted ? "*" : "", took.chip, took.tidy, memory() / 1e6, in->heap.rounds, in->heap.spent / double(std::max<size_t>(1, in->heap.rounds)), in->heap.worst, static_cast<int>(s.draws), static_cast<int>(s.passes), static_cast<double>(s.textures) / 1e6); return b;

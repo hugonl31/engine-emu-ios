@@ -12,7 +12,7 @@ struct Table : Obj {
 Table* table(Kind k);
 
 // A function that sleeps between two steps (function*). frame: where the compiler keeps its locals
-struct Gen : Obj { void* frame; bool (*go)(void*, Gen*); void (*drop)(void*); Value out, in; Gen* inner; uint8_t done, how, runs; };      // inner: the one it hands on (yield*);      // how it was woken: 0 next, 1 throw, 2 return
+struct Gen : Obj { void* frame; bool (*go)(void*, Gen*); void (*drop)(void*); Value out, in, with[2]; Gen* inner; uint8_t done, how, runs; };      // with: the function and the list of what it was called with. Until the first step nothing else holds them, and the compiler leaves out of the frame what no line uses      // inner: the one it hands on (yield*);      // how it was woken: 0 next, 1 throw, 2 return
 Value step(Gen* g, Value in = undefined, uint8_t how = 0);                       // { value, done }
 bool wake(Gen* g, Value in = undefined, uint8_t how = 0);                        // without the object: true while there is a value, it lies in g->out
 

@@ -1,4 +1,5 @@
 #import <MetricKit/MetricKit.h>
+#import <QuartzCore/QuartzCore.h>
 #import <UIKit/UIKit.h>
 #include "log.hpp"
 #include "../../rt/trace.hpp"
@@ -104,9 +105,14 @@ void guard() {      // its own thread: does the game still move?
 std::string quoted(std::string_view s) { std::string o = "\""; for (char c : s) { const auto k = static_cast<unsigned char>(c); if (c == '"' || c == '\\') { o += '\\'; o += c; } else if (c == '\n') o += "\\n"; else if (k < 32) o += ' '; else o += c; } return o + "\""; }
 double footprint() { task_vm_info_data_t i{}; mach_msg_type_number_t n = TASK_VM_INFO_COUNT; return task_info(mach_task_self(), TASK_VM_INFO, reinterpret_cast<task_info_t>(&i), &n) == KERN_SUCCESS ? double(i.phys_footprint) / 1048576 : -1; }
 double freeLeft() { return double(os_proc_available_memory()) / 1048576; }
-void line(const char* kind, const std::string& json) { if (!on) return; char b[80]; snprintf(b, sizeof b, "{\"k\":\"%s\",\"t\":%.0f,\"d\":", kind, wall()); add([NSString stringWithUTF8String:(b + json + "}\n").c_str()]); }
+#if TARGET_OS_SIMULATOR
+static void aloud(const std::string& s) { fprintf(stderr, "%.2f %.1500s\n", CACurrentMediaTime(), s.c_str()); fflush(stderr); }      // the build machine listens
+#else
+static void aloud(const std::string&) {}
+#endif
+void line(const char* kind, const std::string& json) { aloud(std::string(kind) + " " + json); if (!on) return; char b[80]; snprintf(b, sizeof b, "{\"k\":\"%s\",\"t\":%.0f,\"d\":", kind, wall()); add([NSString stringWithUTF8String:(b + json + "}\n").c_str()]); }
 void lines(const std::string& id, const std::string& t) { if (!on || t.size() > PART) return; NSString* s = [NSString stringWithUTF8String:id.c_str()]; dispatch_async(work, ^{ if (s.length && ![s isEqualToString:sid]) { flush(); sid = s; } }); add([NSString stringWithUTF8String:(t.empty() || t.back() != '\n' ? t + "\n" : t).c_str()]); if (alive) { strlcpy(alive->last, t.size() > sizeof alive->last - 1 ? t.c_str() + (t.size() - sizeof alive->last + 1) : t.c_str(), sizeof alive->last); } }
-void words(int level, const std::string& s) { os_log_with_type(OS_LOG_DEFAULT, level == 2 ? OS_LOG_TYPE_ERROR : OS_LOG_TYPE_DEFAULT, "%{public}s", s.c_str()); if (level == 0) line("say", quoted(s.substr(0, 900))); }      // warnings and errors come through the game's own report
+void words(int level, const std::string& s) { aloud((level == 2 ? "ERROR " : "say ") + s); os_log_with_type(OS_LOG_DEFAULT, level == 2 ? OS_LOG_TYPE_ERROR : OS_LOG_TYPE_DEFAULT, "%{public}s", s.c_str()); if (level == 0) line("say", quoted(s.substr(0, 900))); }      // warnings and errors come through the game's own report
 void gameThread() { game = pthread_self(); haveGame = true; beatAt = 0; stackOfItsOwn(); }
 void playing(bool v) { isPlaying = v; beatAt = clockNow(); glassWas = 0; if (alive) alive->playing = v; }
 void place(const std::string& s) { if (alive) strlcpy(alive->place, s.c_str(), sizeof alive->place); }

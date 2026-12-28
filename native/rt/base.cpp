@@ -114,10 +114,10 @@ void* Sleeper::promise_type::operator new(size_t n) { void* p = std::malloc(n); 
 void Sleeper::promise_type::operator delete(void* p) { Heap::here->awake(p); std::free(p); }
 using Frame = std::coroutine_handle<Sleeper::promise_type>;
 Sleeper Sleeper::promise_type::get_return_object() {
-  g = Heap::here->make<Gen>(Kind::Gen); g->shape = Shape::empty(); g->proto = P.gen; g->s = nullptr; g->room = g->inside = 0; g->out = g->in = undefined; g->inner = nullptr; g->done = g->how = g->runs = 0; g->frame = Frame::from_promise(*this).address();
+  g = Heap::here->make<Gen>(Kind::Gen); g->shape = Shape::empty(); g->proto = P.gen; g->s = nullptr; g->room = g->inside = 0; g->out = g->in = undefined; g->with[0] = with[0]; g->with[1] = with[1]; g->inner = nullptr; g->done = g->how = g->runs = 0; g->frame = Frame::from_promise(*this).address();
   g->go = [](void* f, Gen*) { Frame h = Frame::from_address(f); h.resume(); return !h.done(); }; g->drop = [](void* f) { Frame::from_address(f).destroy(); }; return {g};
 }
-static void over(Gen* g) { g->done = 1; g->inner = nullptr; if (void* f = g->frame) { g->frame = nullptr; g->drop(f); } }
+static void over(Gen* g) { g->done = 1; g->inner = nullptr; g->with[0] = g->with[1] = undefined; if (void* f = g->frame) { g->frame = nullptr; g->drop(f); } }
 bool wake(Gen* g, Value in, uint8_t how) {
   if (g->runs) fail("TypeError", "generator is already running"); if (g->done) { g->out = how == 2 ? in : undefined; if (how == 1) throw Thrown{in}; return false; }
   struct Runs { Gen* g; explicit Runs(Gen* q) : g(q) { g->runs = 1; } ~Runs() { g->runs = 0; } } runs(g);

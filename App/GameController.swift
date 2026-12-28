@@ -125,7 +125,7 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
           setTimeout(() => { CHIP.on = false; }, 14000); } catch (e) { r.road = String(e && e.stack || e); }
         r.app = await (await fetch('app.json')).json(); r.errors = engineApp.errors; return JSON.stringify(r);
         """
-        let out: String
+        var out: String
         do { out = try await web.callAsyncJavaScript(js, contentWorld: .page) as? String ?? "nothing" } catch {
             out = "\(error)"; try? await Task.sleep(nanoseconds: 30_000_000_000)
             let at = (try? await web.callAsyncJavaScript("return String(localStorage.getItem('probe.at')) + ', this page is ' + Math.round(performance.now() / 1000) + ' s old, errors: ' + JSON.stringify(window.engineApp?.errors)", contentWorld: .page)) as? String ?? "no answer"

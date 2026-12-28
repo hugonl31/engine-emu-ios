@@ -21,3 +21,19 @@ export class Player {
     if (this.played - this.told >= 384 || !this.on) { this.told = this.played; this.port.postMessage([this.played, this.under]); }
   }
 }
+// Whoever else makes a sound beside the engine (the stand, web/js/crowd.js) gets only the room it leaves: at full noise outside the engine alone reaches .99, and
+// with the crowd on top the loudspeaker was driven over full scale. The engine is never touched. The guest goes down at most 6 dB at once, comes back in a tenth of a
+// second, and in the few samples where even that is too much it stops at the ceiling.
+export const TOP = .995;
+export class Room {
+  constructor(rate) { this.g = 1; this.up = 1 - Math.exp(-1 / (.05 * rate)); }
+  pass(eL, eR, cL, cR, oL, oR) {
+    let g = this.g; const up = this.up;
+    for (let n = 0; n < oL.length; n++) {
+      const a = cL[n], b = cR[n], l = Math.max(0, a > 0 ? TOP - eL[n] : TOP + eL[n]), r = Math.max(0, b > 0 ? TOP - eR[n] : TOP + eR[n]), A = Math.abs(a), B = Math.abs(b); g += (1 - g) * up;
+      if (A * g > l) g = Math.min(g, Math.max(.5, l / A)); if (B * g > r) g = Math.min(g, Math.max(.5, r / B));
+      const x = Math.min(A * g, l), y = Math.min(B * g, r); oL[n] = a > 0 ? x : -x; oR[n] = b > 0 ? y : -y;
+    }
+    this.g = g;
+  }
+}

@@ -37,11 +37,11 @@ export class Host {
   behind(echo) { this.outside = echo; this.wire(); }
   // the engine to the loudspeaker, straight or through the pane. While a new sound chain is being built the old node waits for nothing: the new one is wired as soon as it is there
   wire() {
-    const c = this.ctx, n = this.node, echo = this.outside; if (!c || n?.context !== c) return; try { n.disconnect(); for (const q of this.far || []) q.disconnect(); } catch {} this.far = null; if (!echo) { n.connect(c.destination); return; }
+    const c = this.ctx, n = this.node, echo = this.outside; if (!c || n?.context !== c) return; try { n.disconnect(0); for (const q of this.far || []) q.disconnect(); } catch {} this.far = null; if (!echo) { n.connect(c.destination); return; }
     const a = c.createBiquadFilter(), b = c.createBiquadFilter(), g = c.createGain(), v = c.createConvolver(), r = c.createBuffer(2, echo[0].length, c.sampleRate); echo.forEach((e, i) => r.getChannelData(i).set(e)); v.normalize = false; v.buffer = r; a.type = b.type = 'lowpass'; a.frequency.value = 1500; b.frequency.value = 3200; a.Q.value = b.Q.value = .5; g.gain.value = .5; n.connect(a); a.connect(b); b.connect(g); b.connect(v); v.connect(g); g.connect(c.destination); this.far = [a, b, v, g];
   }
   // iOS can take the sound away while another app is open. Then the old sound chain is thrown away and a new one built.
-  revive() { const old = this.ctx; this.far = null; this.ctx = null; this.pending = null; try { old?.close(); } catch {} this.startSound(); }
+  revive() { const old = this.ctx; this.far = null; this.ctx = null; this.room = null; this.pending = null; try { old?.close(); } catch {} this.startSound(); }
   async startSound() {
     this.wanted = true; const turn = this.turn = (this.turn || 0) + 1;
     try {
@@ -51,7 +51,7 @@ export class Host {
       this.ctx = ctx; const resumed = ctx.resume(); const ch = new MessageChannel(); let target = 1536;
       if (ctx.audioWorklet) {
         await ctx.audioWorklet.addModule(new URL('./worklet.js', import.meta.url));
-        const node = new AudioWorkletNode(ctx, 'engine-player', { numberOfInputs: 0, outputChannelCount: [2] }); node.port.postMessage(ch.port1, [ch.port1]); node.connect(ctx.destination);
+        const node = new AudioWorkletNode(ctx, 'engine-player', { numberOfInputs: 1, numberOfOutputs: 2, outputChannelCount: [2, 2] }); node.port.postMessage(ch.port1, [ch.port1]); node.connect(ctx.destination); node.connect(ctx.destination, 1); this.room = node;      // the second way out: the stand, as far as the engine leaves room for it (player.js)
         this.sound = 'worklet'; if (turn === this.turn) { this.node = node; if (this.outside) this.wire(); }
       } else {                                                    // plain http: browsers keep the better way for https
         const { Player } = await import('./player.js'); const p = new Player(ch.port1, ctx.sampleRate), node = ctx.createScriptProcessor(1024, 0, 2);

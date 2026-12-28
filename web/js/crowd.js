@@ -271,10 +271,10 @@ export class Crowd {
   // ---- sound -------------------------------------------------------------------------------------------------
   ctxOk() { return !!this.h?.ctx && this.h.ctx.state !== 'closed'; }
   chain() {                                                              // built once per sound output; a phone may throw its output away and make another
-    const c = this.h.ctx; if (c === this.ctx) return; this.ctx = c; this.bed = null; this.air = {}; this.voices.forEach(v => { v.gain = null; });
+    const c = this.h.ctx, to = this.h.room?.context === c ? this.h.room : c.destination; if (c === this.ctx) { if (to !== this.to) { this.out.disconnect(); this.out.connect(this.to = to); } return; } this.ctx = c; this.to = to; this.bed = null; this.air = {}; this.voices.forEach(v => { v.gain = null; });
     const G = v => { const g = c.createGain(); g.gain.value = v; return g; }, F = (type, f) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; return b; };
     this.out = G(0); const lim_ = c.createDynamicsCompressor(); lim_.threshold.value = -12; lim_.knee.value = 8; lim_.ratio.value = 8; lim_.attack.value = .004; lim_.release.value = .22; this.tone = F('lowpass', 16000); const cut = F('highpass', 110);
-    this.near = G(1); this.near.connect(cut); this.back = G(1); this.back.connect(cut); cut.connect(this.tone); this.tone.connect(lim_); lim_.connect(this.out); this.out.connect(c.destination);
+    this.near = G(1); this.near.connect(cut); this.back = G(1); this.back.connect(cut); cut.connect(this.tone); this.tone.connect(lim_); lim_.connect(this.out); this.out.connect(to);      // through the engine's player, which leaves it only the room there is
     // the stand across the track answers, and one microphone's recording is spread over the width of the stand (left plus, right minus: nothing is lost on a phone's single speaker)
     const d = c.createDelay(.3), l = F('lowpass', 2100), e = G(.2); d.delayTime.value = .094; this.near.connect(d); d.connect(l); l.connect(e); e.connect(cut); const fb = G(.42); l.connect(fb); fb.connect(d);      // from stand to stand and back, duller every time
     this.wide = G(1); this.wide.connect(this.near); const w = c.createDelay(.05), a = G(.55), b = G(-.55), m = c.createChannelMerger(2); w.delayTime.value = .0127; this.wide.connect(w); w.connect(a); w.connect(b); a.connect(m, 0, 0); b.connect(m, 0, 1); m.connect(this.near);

@@ -13,7 +13,7 @@ const RAMP = 512, ROWS = 512, ATLAS = 2048, UNITS = 8, TOL = .12;
 const Old = globalThis.Path2D, ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
 class Path extends (Old || Object) {
   constructor(p) { if (Old) p === undefined ? super() : super(p); else super(); this.o = p instanceof Path ? p.ops().slice() : []; this.d = typeof p === 'string' ? p : null; this.g = null; }
-  ops() { if (this.d !== null) { const o = this.o; this.o = []; svg(this.d, this); this.o.push(...o); this.d = null; } return this.o; }
+  ops() { if (typeof this.d === 'string') { const o = this.o; this.o = []; svg(this.d, this); this.o.push(...o); this.d = null; } return this.o; }
   moveTo(x, y) { this.o.push(0, x, y); this.g = null; super.moveTo?.(x, y); } lineTo(x, y) { this.o.push(1, x, y); this.g = null; super.lineTo?.(x, y); }
   quadraticCurveTo(a, b, x, y) { this.o.push(2, a, b, x, y); this.g = null; super.quadraticCurveTo?.(a, b, x, y); } bezierCurveTo(a, b, c, d, x, y) { this.o.push(3, a, b, c, d, x, y); this.g = null; super.bezierCurveTo?.(a, b, c, d, x, y); }
   closePath() { this.o.push(4); this.g = null; super.closePath?.(); } rect(x, y, w, h) { this.o.push(5, x, y, w, h); this.g = null; super.rect?.(x, y, w, h); }

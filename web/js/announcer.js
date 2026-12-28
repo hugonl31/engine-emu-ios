@@ -7,7 +7,7 @@ import { U } from './units.js';
 export const TALK = ['Off', 'Now and then', 'Normal', 'Non-stop'], WILD = ['Dry', 'Lively', 'Wild', 'Like the nineties'], WHO = ['Both', 'The deep one', 'The high one'];
 const CHANCE = [[0, 0, 0], [.22, .7, 1], [.62, 1, 1], [1, 1, 1]], REST = [1e9, 11, 4.5, 1.2], IDLE = [1e9, 55, 24, 9], LIMIT = [.25, .45, .65, 1];
 // what to say when a recording has no line of its own for a moment
-const ELSE = { winhair: 'win', winmile: 'win', losehair: 'lose', losemile: 'lose', lead: 'ahead', lost: 'behind', lane2: 'lane', out: 'crash', bump: 'near', backfire: 'nos', grind: 'miss', sixty: 'go', solo: 'staged', staged1: 'staged', car41: 'car28', car46: 'car3', car53: 'car21' };      // the two little turbo fours share their name, and so do the two V10s
+const ELSE = { winhair: 'win', winmile: 'win', losehair: 'lose', losemile: 'lose', lead: 'ahead', lost: 'behind', lane2: 'lane', out: 'crash', bump: 'near', backfire: 'nos', grind: 'miss', sixty: 'go', solo: 'staged', staged1: 'staged' };
 // the little exchanges between the two, each after the one moment it is about
 const DUO = { welcome: [1], wait: [2, 3], rod: [4], win: [5], lose: [6], slow: [7], record: [8], burn: [10], home: [11], near: [12], start: [13], late: [14], crash: [15], bye: [16], cup: [17], intro18: [18] };
 const HOLD = 520;                                                         // seconds of extra lines kept in memory (48 kB each)
@@ -49,6 +49,8 @@ export class Announcer {
     if (!this.ready || !this.set.talk || this.away?.()) return false; const now = performance.now(), lone = what.flat(), g = lone.find(w => typeof w === 'string'), fig = lone.find(w => w.ways); if (!g && !fig) return false;
     if (this.rnd() > CHANCE[this.set.talk][rank]) return false; if (rank === 0 && (this.busy() || now - this.quiet < REST[this.set.talk] * 1000)) return false;
     let who = this.speaker(g); if (fig && !this.way(who, fig).length) who = Object.keys(this.v).find(q => this.way(q, fig).length) || who;                      // whoever can say the number
+    const car = lone.filter(w => /^car-?\d+$/.test(w)); if (car.some(c => !this.v[who][c])) who = Object.keys(this.v).find(q => car.every(c => this.v[q][c])) || who;      // whoever has a name for the car
+    for (let i = lone.length; i--;) if (/^car-?\d+$/.test(lone[i]) && !this.v[who][lone[i]]) { const k = /^lane/.test(lone[i - 1]) ? i - 1 : i; lone.splice(k, i - k + 1); }      // a car this voice has no name for is not announced at all: never "in the left lane" and then nothing
     const rec = lone.includes('record'), swap = rec && this.rnd() < .4 * CHANCE[this.set.talk][0]; if (swap) lone.splice(lone.indexOf('record'), 1);      // a record gets its line or an exchange, not both
     const l = lone.flatMap(w => typeof w === 'number' ? w : w.ways ? this.way(who, w) : this.pick(who, w)).filter(Boolean); if (!l.some(c => typeof c !== 'number')) return false;
     this.play(l, rank === 2, who); if (swap) { const c = !this.duo('record') && this.pick(who, 'record'); if (c) this.play([.2, c], false, who); } else if (!rec) { const m = lone.find(w => DUO[w]); if (m) this.duo(m, .4 * CHANCE[this.set.talk][0]); } return true;

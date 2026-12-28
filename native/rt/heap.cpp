@@ -74,11 +74,16 @@ void Heap::beginMark(bool stack) {
   state = Marking;
 }
 
+// A few wait in a ring between being taken out and being looked at, while the memory brings them.
+void Heap::drain() {
+  Cell* ring[8] = {}; unsigned at_ = 0, in = 0;
+  while (in || !grey.empty()) { Cell* c = nullptr; if (!grey.empty()) { c = grey.back(); grey.pop_back(); __builtin_prefetch(c, 1); in++; } std::swap(c, ring[at_++ & 7]); if (!c) continue; in--; if (c->bits & (MARK | FOREVER)) continue; c->bits |= MARK; if (c->kind != Kind::Str) trace(c); }
+}
 // Marking is done in one go between two pictures: it touches only what lives, and what lives is little. Sweeping, which touches everything, goes in portions while the game runs on.
 void Heap::collect(bool stack) {
   if (state == Sweeping) sweepSome(1e300);
-  const double t0 = ms(); beginMark(stack); while (!grey.empty()) { Cell* c = grey.back(); grey.pop_back(); trace(c); }
-  for (bool more = true; more;) { more = false; for (Block* b : blocks) for (uint32_t i = 0; i < b->count; i++) { Cell* c = reinterpret_cast<Cell*>(b->first + size_t(i) * b->size); if (c->kind != Kind::Weak || !(c->bits & MARK)) continue; for (auto& e : static_cast<Table*>(c)->l) if (!e.k.hole() && (e.k.cell()->bits & (MARK | FOREVER))) { const size_t was = grey.size(); mark(e.v); more |= grey.size() > was; } } while (!grey.empty()) { Cell* c = grey.back(); grey.pop_back(); trace(c); } if (!hasWeak) break; }
+  const double t0 = ms(); beginMark(stack); drain();
+  for (bool more = true; more;) { more = false; for (Block* b : blocks) for (uint32_t i = 0; i < b->count; i++) { Cell* c = reinterpret_cast<Cell*>(b->first + size_t(i) * b->size); if (c->kind != Kind::Weak || !(c->bits & MARK)) continue; for (auto& e : static_cast<Table*>(c)->l) if (!e.k.hole() && (e.k.cell()->bits & (MARK | FOREVER))) if (e.v.b >= Value::STR && e.v.b < (Value::OBJ + (1ull << 48)) && !(e.v.cell()->bits & (MARK | FOREVER))) { push(e.v.cell()); more = true; } } drain(); if (!hasWeak) break; }
   if (hasWeak) for (Block* b : blocks) for (uint32_t i = 0; i < b->count; i++) { Cell* c = reinterpret_cast<Cell*>(b->first + size_t(i) * b->size); if (c->kind == Kind::Weak && (c->bits & MARK)) static_cast<Table*>(c)->weed(); }
   for (auto q = large.begin(); q != large.end();) { Cell* c = reinterpret_cast<Cell*>(q->first); if (c->bits & (MARK | FOREVER)) { c->bits &= static_cast<uint8_t>(~MARK); ++q; } else { kill(c); live -= q->second; std::free(c); q = large.erase(q); } }      // the large ones at once: they are few
   std::memset(free_, 0, sizeof free_); for (Block* b : blocks) b->listed = false; swept = 0; state = Sweeping; rounds++; const double t = ms() - t0; spent += t; worst = std::max(worst, t);

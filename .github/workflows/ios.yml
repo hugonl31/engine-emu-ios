@@ -7,7 +7,7 @@ on:
     inputs:
       testflight: { description: Upload to TestFlight, type: boolean, default: false }
       logs: { description: The build tells the maker's server how it runs (secret LOG_HOST), type: boolean, default: true }
-      runner: { description: Mac, type: choice, options: [macos-26, macos-latest, macos-15], default: macos-26 }
+      runner: { description: Mac, type: choice, options: [macos-26, macos-latest, macos-15, macos-15-intel, macos-26-intel], default: macos-26 }
 permissions: { contents: read }
 concurrency: { group: "ios-${{ inputs.testflight }}-${{ inputs.runner }}", cancel-in-progress: false }
 jobs:

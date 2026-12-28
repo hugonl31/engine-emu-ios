@@ -89,14 +89,14 @@ struct Heap {
   void collect(bool stack);                                                      // all of it, at once
   bool step(double ms);                                                          // between two pictures: a little of it; true when a round is done
   RT_HOT void mark(Value v) { if (v.b >= Value::STR && v.b < (Value::OBJ + (1ull << 48))) push(v.cell()); }
-  RT_HOT void push(Cell* c) { if (!(c->bits & (MARK | FOREVER))) { c->bits |= MARK; grey.push_back(c); } }
+  RT_HOT void push(Cell* c) { __builtin_prefetch(c, 1); grey.push_back(c); }      // looked at only when it is taken out again: by then it has come from memory
   Cell* find(uint64_t word) const;                                               // the living cell this word points into, or null
 
   size_t live = 0, limit = 24u << 20, rounds = 0; ptrdiff_t extra = 0; double spent = 0, worst = 0;      // for the log
   bool hasWeak = false; char* bottom = nullptr;                                                        // where the stack of this thread begins
 
 private:
-  void* slow(size_t n); void trace(Cell* c); void scan(const void* from, const void* to); void beginMark(bool stack); void sweepSome(double until); void kill(Cell* c);
+  void* slow(size_t n); void trace(Cell* c); void scan(const void* from, const void* to); void beginMark(bool stack); void drain(); void sweepSome(double until); void kill(Cell* c);
   void* free_[KINDS + 1] = {}; std::vector<Block*> blocks; std::unordered_map<uint64_t, Block*> at; std::unordered_map<uint64_t, size_t> large; std::unordered_map<void*, size_t> frames; std::vector<Root> roots; std::vector<Cell*> grey; size_t swept = 0; enum { Rest, Marking, Sweeping } state = Rest; uint64_t low = ~0ull, high = 0;
 };
 

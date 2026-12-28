@@ -75,7 +75,7 @@ void Game::picture(double at) {
   dev.end(); lap(took.chip); saveStore(false); if (in->heap.due()) in->heap.collect(true); else in->heap.step(1); if (in->heap.rounds != in->rounds) { in->rounds = in->heap.rounds; sweepPage(); } lap(took.tidy);
 }
 std::string Game::state() {
-  char b[400]; const auto& s = shell.dev->last; std::snprintf(b, sizeof b, "mail %.1f code %.1f page %.1f menu %.1f%s chip %.1f tidy %.1f | held %.1f MB, rounds %zu, worst %.1f ms | draws %d passes %d textures %.1f MB", took.mail, took.code, took.page, took.menu, took.painted ? "*" : "", took.chip, took.tidy, memory() / 1e6, in->heap.rounds, in->heap.worst, static_cast<int>(s.draws), static_cast<int>(s.passes), static_cast<double>(s.textures) / 1e6); return b;
+  char b[400]; const auto& s = shell.dev->last; std::snprintf(b, sizeof b, "mail %.1f code %.1f page %.1f menu %.1f%s chip %.1f tidy %.1f | held %.1f MB, rounds %zu, mean %.1f worst %.1f ms | draws %d passes %d textures %.1f MB", took.mail, took.code, took.page, took.menu, took.painted ? "*" : "", took.chip, took.tidy, memory() / 1e6, in->heap.rounds, in->heap.spent / double(std::max<size_t>(1, in->heap.rounds)), in->heap.worst, static_cast<int>(s.draws), static_cast<int>(s.passes), static_cast<double>(s.textures) / 1e6); return b;
 }
 // for tests: what a name of the game is worth, or a tap on the first element a selector finds
 std::string Game::ask(const std::string& code) {

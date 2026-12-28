@@ -33,7 +33,11 @@ namespace {
 Motor *heavy, *light; bool one = false; __weak GCController* held; double last = 0, tried = 0; NSTimer* guardian; std::mutex gate; GCController* pad_; bool motors_ = false; CMMotionManager* motion;
 GCController* shaker() { GCController* c = GCController.current; if (c.haptics) return c; for (GCController* q in GCController.controllers) if (q.haptics) return q; return nil; }
 void drop() { [heavy close]; [light close]; heavy = light = nil; held = nil; [guardian invalidate]; guardian = nil; }
-void look() { GCController* c = GCController.current; if (!c.extendedGamepad) { c = nil; for (GCController* q in GCController.controllers) if (q.extendedGamepad) { c = q; break; } } { std::lock_guard k(gate); pad_ = c; motors_ = shaker() != nil; }
+void look() {
+#if TARGET_OS_SIMULATOR
+  line("pad", "null"); return;      // the simulated phone always claims to have one; tests are made with fingers
+#endif
+  GCController* c = GCController.current; if (!c.extendedGamepad) { c = nil; for (GCController* q in GCController.controllers) if (q.extendedGamepad) { c = q; break; } } { std::lock_guard k(gate); pad_ = c; motors_ = shaker() != nil; }
   if (c) line("pad", "{\"name\":" + quoted((c.vendorName ?: @"?").UTF8String) + ",\"kind\":" + quoted((c.productCategory ?: @"?").UTF8String) + ",\"motors\":" + (motors_ ? "true" : "false") + "}"); else line("pad", "null"); }
 bool ready() {
   if (heavy && !heavy.dead && !light.dead && held) return true; const double t = CACurrentMediaTime(); if (t - tried < 1) return false; tried = t; drop(); GCController* c = shaker(); GCDeviceHaptics* h = c.haptics; if (!h) return false; NSSet<GCHapticsLocality>* l = h.supportedLocalities;

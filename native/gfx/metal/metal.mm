@@ -98,7 +98,7 @@ public:
   Target* target(const TargetDesc& d) override { auto* t = new Tgt; t->d = d; return t; }
   Program* program(const ProgramText& q, const char*, bool whole, const char* name) override {
     const NameRow* r = nullptr; for (auto& n : NAMES) if (!strcmp(n.name, name)) r = &n; if (!r) { if (!whole) log(std::string("no shader of this name: ") + name); return nullptr; }
-    auto* p = new Prog; p->name = name; p->size = q.size; p->nSamplers = q.nSamplers; p->looks = r->looks; p->v = [lib newFunctionWithName:@(r->v)]; p->f = [lib newFunctionWithName:@(r->f)]; if (!p->v || !p->f) { log(std::string("not in the library: ") + name); delete p; return nullptr; } add(p); return p;
+    auto* p = new Prog; p->name = name; p->size = q.size; p->nSamplers = q.nSamplers; p->looks = r->looks; p->v = [lib newFunctionWithName:@(r->v)]; p->f = [lib newFunctionWithName:@(r->f)]; if (!p->v || !p->f) { log(std::string("not in the library: ") + name); delete p; return nullptr; } add(p); granted(p->name); return p;
   }
   // Metal holds on to whatever a picture under way still needs, so all of these can go at once
   void free(Buffer* q) override { if (!q) return; auto* b = static_cast<Buf*>(q); if (vb == b) vb = nullptr; if (ub == b) ub = nullptr; if (lastU.b == b) lastU = {}; stats.buf -= b->size; stats.buffers--; delete b; }
@@ -115,8 +115,8 @@ public:
     if (Format(k.depth) != Format::None) { d.depthAttachmentPixelFormat = formatOf(Format(k.depth)); if (Format(k.depth) == Format::D24S8) d.stencilAttachmentPixelFormat = d.depthAttachmentPixelFormat; } return d;
   }
   id<MTLRenderPipelineState> pipeOf(const Key& k) {
-    { std::unique_lock<std::mutex> g(mu); auto q = pipes.find(k); if (q != pipes.end()) { if (q->second.under) cv.wait(g, [&] { return !pipes[k].under; }); return pipes[k].p; } }
-    NSError* e = nil; id<MTLRenderPipelineState> p = [dev newRenderPipelineStateWithDescriptor:describe(k) error:&e]; if (!p) log("pipeline " + progs[k.prog]->name + ": " + (e ? e.localizedDescription.UTF8String : "?")); stats.pipelines++; std::lock_guard<std::mutex> g(mu); pipes[k] = { p, false }; made.push_back(k); return p;
+    { std::unique_lock<std::mutex> g(mu); auto q = pipes.find(k); if (q != pipes.end()) { if (q->second.under) { const double t0 = nowMs(); cv.wait(g, [&] { return !pipes[k].under; }); if (const double t = nowMs() - t0; t > 4) { g.unlock(); char w[96]; snprintf(w, sizeof w, "note: waited %.0f ms for %.60s", t, progs[k.prog]->name.c_str()); log(w); g.lock(); } } return pipes[k].p; } }
+    const double t0 = nowMs(); NSError* e = nil; id<MTLRenderPipelineState> p = [dev newRenderPipelineStateWithDescriptor:describe(k) error:&e]; if (const double t = nowMs() - t0; t > 4) { char w[96]; snprintf(w, sizeof w, "note: %.60s made in %.0f ms while the picture waited", progs[k.prog]->name.c_str(), t); log(w); } if (!p) log("pipeline " + progs[k.prog]->name + ": " + (e ? e.localizedDescription.UTF8String : "?")); stats.pipelines++; std::lock_guard<std::mutex> g(mu); pipes[k] = { p, false }; made.push_back(k); return p;
   }
   void ahead(const Key& k_) {      // in the background
     const Key k = k_;      // a copy: a block keeps of a reference only the reference
@@ -226,9 +226,11 @@ public:
 
   // ---- pipelines from one start to the next ----
   std::string told() { std::lock_guard<std::mutex> g(mu); std::string r; for (const Key& k : made) { if (!k.lay || !progs[k.prog]) continue; const VertexLayout& l = lays[k.lay]; char s[96]; r += progs[k.prog]->name; snprintf(s, sizeof s, " %u %u %u %u %u %u", k.blend, k.mask, k.color, k.depth, k.samples, l.count); r += s; for (int i = 0; i < l.count; i++) { snprintf(s, sizeof s, " %d", l.a[i].n * 2 + l.a[i].bytes); r += s; } r += '\n'; } return r; }
+  std::multimap<std::string, std::string> wish;      // lines of programs that are not there yet: done when they come
+  void granted(const std::string& name) { auto [a, b] = wish.equal_range(name); if (a == b) return; std::vector<std::string> l; for (auto q = a; q != b; ++q) l.push_back(q->second); wish.erase(a, b); for (auto& q : l) warm(q); }
   void warm(std::string_view s) {
     while (!s.empty()) { const size_t e = s.find('\n'); const std::string line(s.substr(0, e)); s = e == s.npos ? std::string_view() : s.substr(e + 1); char name[64]; unsigned b, m, c, d, n, k; int at = 0; if (sscanf(line.c_str(), "%63s %u %u %u %u %u %u%n", name, &b, &m, &c, &d, &n, &k, &at) < 7 || !k || k > 8 || m > 15 || c > unsigned(Format::BGRA8) || d > unsigned(Format::BGRA8) || (n != 1 && n != 4) || (b >> 1 & 15) > 9 || (b >> 5 & 15) > 9 || (b >> 9 & 15) > 9 || (b >> 13) > 9) continue;
-      VertexLayout l{ "warm", uint8_t(k), {} }; const char* p = line.c_str() + at; bool ok = true; for (unsigned i = 0; i < k; i++) { int v = 0, u = 0; if (sscanf(p, "%d%n", &v, &u) < 1 || v < 0 || v > 9) { ok = false; break; } l.a[i] = { uint8_t(v / 2), bool(v & 1) }; p += u; } if (!ok) continue; const Prog* g = nullptr; for (Prog* q : progs) if (q && q->name == name) g = q; if (!g) continue; uint32_t i = 0; while (i < lays.size() && !sameLay(lays[i], l)) i++; if (i == lays.size()) lays.push_back(l); ahead({ g->n, i, b, uint8_t(m), uint8_t(c), uint8_t(d), uint8_t(n) }); }
+      VertexLayout l{ "warm", uint8_t(k), {} }; const char* p = line.c_str() + at; bool ok = true; for (unsigned i = 0; i < k; i++) { int v = 0, u = 0; if (sscanf(p, "%d%n", &v, &u) < 1 || v < 0 || v > 9) { ok = false; break; } l.a[i] = { uint8_t(v / 2), bool(v & 1) }; p += u; } if (!ok) continue; const Prog* g = nullptr; for (Prog* q : progs) if (q && q->name == name) g = q; if (!g) { if (wish.size() < 400) wish.emplace(name, line); continue; } uint32_t i = 0; while (i < lays.size() && !sameLay(lays[i], l)) i++; if (i == lays.size()) lays.push_back(l); ahead({ g->n, i, b, uint8_t(m), uint8_t(c), uint8_t(d), uint8_t(n) }); }
   }
 };
 }

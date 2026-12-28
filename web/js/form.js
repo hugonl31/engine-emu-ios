@@ -16,17 +16,21 @@ function line(x, y) {
   far = d; px = x; py = y;
 }
 const solid = s => { let r, g; if (s.length === 7) { r = parseInt(s.slice(1, 3), 16); g = parseInt(s.slice(3, 5), 16); } else { if (s[0] !== 'r' || +s.slice(s.lastIndexOf(',') + 1, -1) < .85) return false; const q = s.slice(5).split(','); r = +q[0]; g = +q[1]; } return Math.max(r, g) <= S.glow; };
+// The box of a path is what is drawn of it now. A field, a wood, a long wall is drawn only as far as the picture reaches, so its box grows and shrinks while one drives by, and with it the shade ran over the crop and went off and on (rule 413).
+// Therefore: less with the width and nothing from S.wide on, never from one picture to the next; `row` for what stands in long rows (light from the top to the foot, whatever the width); `plain` for ground that lies flat.
+let up = false; const less = W => up ? 1 : Math.min(1, Math.max(0, 2 - 2 * W / S.wide));
+export const row = f => { const was = up; up = true; try { return f(); } finally { up = was; } };
 function paint(rect) {
-  const f = c.fillStyle; if (typeof f !== 'string') return; const w = x1 - x0, h = y1 - y0, W = w * Math.abs(kx), H = h * Math.abs(ky); if (W > S.wide || W < 4 || H < 6 || !solid(f) || c.globalCompositeOperation !== 'source-over') return;
-  const a = Math.min(1, (H - 6) / 10) * Math.min(1, (W - 4) / 6); if (a < .05) return; n++;
-  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, sx = kx < 0 ? -S.x : S.x, sy = ky < 0 ? S.y : -S.y, r = (Math.abs(sx) * w + Math.abs(sy) * h) / 2, g = P.createLinearGradient.call(c, mx + sx * r, my + sy * r, mx - sx * r, my - sy * r); g.addColorStop(0, S.c0); g.addColorStop(.38, S.c1); g.addColorStop(.5, S.d1); g.addColorStop(1, S.d0);
+  const f = c.fillStyle; if (typeof f !== 'string') return; const w = x1 - x0, h = y1 - y0, W = w * Math.abs(kx), H = h * Math.abs(ky); if (W > S.wide && !up || W < 4 || H < 6 || !solid(f) || c.globalCompositeOperation !== 'source-over') return;
+  const a = Math.min(1, (H - 6) / 10) * Math.min(1, (W - 4) / 6) * less(W); if (a < .05) return; n++;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, sx = up ? 0 : kx < 0 ? -S.x : S.x, sy = (ky < 0 ? 1 : -1) * (up ? 1 : S.y), r = (Math.abs(sx) * w + Math.abs(sy) * h) / 2, g = P.createLinearGradient.call(c, mx + sx * r, my + sy * r, mx - sx * r, my - sy * r); g.addColorStop(0, S.c0); g.addColorStop(.38, S.c1); g.addColorStop(.5, S.d1); g.addColorStop(1, S.d0);
   const A = c.globalAlpha; c.globalAlpha = A * a; c.fillStyle = g; if (rect) P.fillRect.call(c, x0, y0, w, h); else P.fill.call(c); c.fillStyle = f; c.globalAlpha = A;
 }
 // the same light where the chip paints (flat.js): there the canvas itself knows the box of its path and calls this after every shape
 const chipLight = (x, rect, X, Y, W_, H_) => {
   if (off || x.lay !== 'source-over') return; const f = x.fs; if (f.u === undefined) return; let a0 = x.ux0, b0 = x.uy0, w = x.ux1 - a0, h = x.uy1 - b0; if (rect) { if (H_ * x.ky < 6 && H_ * x.ky > -6) return; a0 = Math.min(X, X + W_); b0 = Math.min(Y, Y + H_); w = Math.abs(W_); h = Math.abs(H_); }
-  const W = w * Math.abs(x.kx), H = h * Math.abs(x.ky); if (W > S.wide || W < 4 || H < 6 || f.a < .85 || Math.max(f.r, f.g) > S.glow) return; const a = Math.min(1, (H - 6) / 10) * Math.min(1, (W - 4) / 6); if (a < .05) return; n++;
-  const mx = a0 + w / 2, my = b0 + h / 2, sx = x.kx < 0 ? -S.x : S.x, sy = x.ky < 0 ? S.y : -S.y, r = (Math.abs(sx) * w + Math.abs(sy) * h) / 2, g = S.chip ||= [[0, S.c0], [.38, S.c1], [.5, S.d1], [1, S.d0]].reduce((g, q) => (g.addColorStop(...q), g), x.createLinearGradient(0, 0, 1, 0)), q = g.a; q[0] = mx + sx * r; q[1] = my + sy * r; q[2] = mx - sx * r; q[3] = my - sy * r;
+  const W = w * Math.abs(x.kx), H = h * Math.abs(x.ky); if (W > S.wide && !up || W < 4 || H < 6 || f.a < .85 || Math.max(f.r, f.g) > S.glow) return; const a = Math.min(1, (H - 6) / 10) * Math.min(1, (W - 4) / 6) * less(W); if (a < .05) return; n++;
+  const mx = a0 + w / 2, my = b0 + h / 2, sx = up ? 0 : x.kx < 0 ? -S.x : S.x, sy = (x.ky < 0 ? 1 : -1) * (up ? 1 : S.y), r = (Math.abs(sx) * w + Math.abs(sy) * h) / 2, g = S.chip ||= [[0, S.c0], [.38, S.c1], [.5, S.d1], [1, S.d0]].reduce((g, q) => (g.addColorStop(...q), g), x.createLinearGradient(0, 0, 1, 0)), q = g.a; q[0] = mx + sx * r; q[1] = my + sy * r; q[2] = mx - sx * r; q[3] = my - sy * r;
   const A = x.globalAlpha; x.globalAlpha = A * a; x.fs = g; if (rect) x.rectPlain(a0, b0, w, h); else x.fillPlain(); x.fs = f; x.globalAlpha = A;
 };
 const OWN = {

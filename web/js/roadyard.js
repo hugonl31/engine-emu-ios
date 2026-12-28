@@ -2,7 +2,7 @@
 // u: metres beside our lane of the road, measured in the middle of the place (30 - u = distance from the lens). A our row at the pumps, D the lane past it, W the very edge of the tarmac, B the second row, C the lane past
 // that one, before the shop. A rest place has no pumps: there M, the open strip between the rows, is the way past.
 // A car is a box that turns: it steers along arcs no tighter than its wheels allow, so it needs a gap in front to pull out, or backs up a little first. Whether there is room is found by driving the way in the head.
-import { ease, STOP, slip } from './road.js';
+import { plain } from './form.js'; import { ease, STOP, slip } from './road.js';
 const { abs, sin, cos, min, max, acos, sqrt, sign } = Math;
 export const YARD = { A: STOP.off, D: STOP.off + 3, W: STOP.off + 4.2, X: STOP.off + 5.3, B: STOP.offB, C: 7.4, M: 11.55, R: STOP.offR, T: 7.6 }, SIDE = 4.7, KEEP = 2.1;      // SIDE: width of tarmac beyond the middle of our row; KEEP: what one leaves free before a bumper, enough to pull out again
 export const ways = kind => kind === 'rest' ? ['R', 'M', 'A', 'D'] : ['A', 'D', 'B', 'C'];
@@ -15,7 +15,7 @@ export const tarmac = d => edge(d, SIDE * (1 - .54 * ease(abs(d), STOP.to + 6, S
 export const slope = (d, u) => Math.atan((lat(d + .5, u) - lat(d - .5, u)));      // on the slip roads the lanes run at an angle
 // the gravel in 2D, under the tarmac. K: the drawing kit of roadview.js, XS: places along the road
 export function gravel(K, i, XS) {
-  const { c, world, css, mixc, L, PX, PY } = K, g = world.land.station?.gravel || [146, 138, 122], q = mixc(L.paint(g), L.land, .35); for (const side of [-1, 1]) { const l = XS.filter(X => (X - i.s) * side > STOP.to + 2 && abs(X - i.s) < STOP.from + 30); if (l.length < 2) continue; c.beginPath(); for (const X of l) c.lineTo(PX(X, tarmac(X - i.s) + .4), PY(world.height(X), tarmac(X - i.s) + .4)); for (const X of l.reverse()) c.lineTo(PX(X, verge(X - i.s)), PY(world.height(X), verge(X - i.s))); c.closePath(); c.fillStyle = css(K.white > .3 ? mixc(q, L.paint([214, 220, 226]), .8 * K.white) : q); c.fill(); }
+  const { c, world, css, mixc, L, PX, PY } = K, g = world.land.station?.gravel || [146, 138, 122], q = mixc(L.paint(g), L.land, .35); for (const side of [-1, 1]) { const l = XS.filter(X => (X - i.s) * side > STOP.to + 2 && abs(X - i.s) < STOP.from + 30); if (l.length < 2) continue; c.beginPath(); for (const X of l) c.lineTo(PX(X, tarmac(X - i.s) + .4), PY(world.height(X), tarmac(X - i.s) + .4)); for (const X of l.reverse()) c.lineTo(PX(X, verge(X - i.s)), PY(world.height(X), verge(X - i.s))); c.closePath(); c.fillStyle = css(K.white > .3 ? mixc(q, L.paint([214, 220, 226]), .8 * K.white) : q); plain(() => c.fill()); }
 }
 const WIDTH = { rig: 2.5, bigrv: 2.5, camper: 2.2, bus9: 1.9, van: 2, vancamp: 2, icevan: 2, truck: 2.4, tuk: 1.35, kei: 1.48, keitruck: 1.48, keicamp: 1.48, minivan: 1.7, jtaxi: 1.7, parcel: 1.9, open: 1.7, small: 1.6, songthaew: 1.75 };
 export const width = o => o.wid ??= WIDTH[o.k] || (o.len < 2.7 ? .8 : o.len < 5.4 ? 1.8 : o.len < 6.6 ? 2.1 : 2.5);

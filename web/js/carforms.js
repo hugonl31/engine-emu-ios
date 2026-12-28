@@ -80,7 +80,7 @@ export const FORMS = {
     'light .15 7 2.4 .36 .36: -33.4,52.6 -27,62.4 -14,69 0,71 14,69 27,62.4 32.4,54', 'light .15 7 2.4 .36 .36: 206,53 212.6,62.4 226,69 240,71 254,69 267,62.4 274,52.6',
     'light .2 2.2 .6 .06 .06: 37,41.4! 201,41.4!' ],
   38: [      // E-Type coupe (four cars from the side and at an angle): no edge anywhere, one round body like a wing: a soft hip over the rear wheel that the waist runs out of, the flank falling inwards to a low sill, a long swell over the front wheel
-    'light .22 9 6 .10 .12: -78,70.4 -50,77 -15,81.4 28,79.8 70,77.2 110,79.6 170,83.4 222,85.2 270,79 305,66', 'shade .20 20 9 .08 .10: -90,58 -50,62 -10,63.4 60,62 130,62 200,63 260,62 310,54',
+    'light .22 9 6 .10 .12: -78,75.54 -50,80.9 -15,83.28 28,79.91 70,77.2 110,79.6 170,83.4 222,85.2 270,79 305,66', 'shade .20 20 9 .08 .10: -90,63.42 -50,65.9 -10,65 60,62 130,62 200,63 260,62 310,54',
     'light .20 5 2 .2 .2: 44,33! 199,33!' ],
   39: [      // Lancer Evo VI (five photographs of three cars): arches pulled out in one soft swell, doors with a crease high at the handles and one low, a sill that stands out
     'own .13 .4: 0,0 1,1', 'shade .20 40 7 .16 .12: -86,84! 0,82! 110,78.4! 240,73! 300,64!', 'shade .20 36 20 0 0: -104,54! 0,52! 250,50! 352,46!', 'shade .28 12 4 0 0: -104,31! 0,29! 125,27.4! 250,26! 352,25!', 'light .22 9 5 .2 .2: 225,77! 110,83! 0,87! -78,89!',
@@ -398,4 +398,4 @@ export function cast(list, W, H, s, x0, high) {
   }
   return out;
 }
-
+

@@ -45,7 +45,7 @@ export class Crowd {
     if (volume != null) this.volume = lim(+volume, 0, 1.5); if (involved != null) this.involved = lim(+involved); if (wild != null) this.wild = lim(+wild); if (mic != null) this.mic = mic | 0;
     if (!this.awake()) this.hush();
   }
-  // mode: 'strip', 'road', anything else is a place without people. finish, barrier: metres from the start.
+  // mode: 'strip', anything else is a place without people, the open road too (rule 417). finish, barrier: metres from the start.
   // seats: 'none', 'club', 'half', 'packed' (0..3) or 'auto', which goes by the car
   scene({ mode, seats, car, finish, barrier } = {}) {
     if (car != null && car !== this.car) { this.car = car; this.newCar = true; } if (finish) this.finish = finish; if (barrier) this.barrier = barrier; if (seats != null) this.want = seats;
@@ -61,7 +61,7 @@ export class Crowd {
   // e: the simulation's event number or a word; d: { a, b } as the simulation gives them, or for
   // 'result' { et, trap, margin (s, + = we won), record, best (s, if known), foul }, 'arrive' {}, 'out' { hurt }, 'walk' {}, 'doused' {} (the fire is out)
   on(e, d = {}) {
-    const k = NAMES[e] || e; if (!this.awake()) return; if (this.mode === 'road') return this.roadside(k); if (!this.here()) return;
+    const k = NAMES[e] || e; if (!this.awake()) return; if (!this.here()) return;
     const n = this.now, p = this.past, W = this.wild, first = !n.told[k]; n.told[k] = 1; this.lastNews = this.t;
     switch (k) {
       case 'arrive': { const stay = new Set([...this.voices.map(v => v.p?.c.who), ...this.plan.map(p => p.c.who)]); this.seat = Object.fromEntries(Object.entries(this.seat || {}).filter(([k]) => stay.has(k))); } this.again(); this.greet(); break;
@@ -158,10 +158,6 @@ export class Crowd {
     const n = this.now; if (n.hit) return; if (left < 8 && !n.pulled) { n.pulled = true; if (left < 3) this.react(2, 'relief', { q: .7 }); else this.maybe(.8, 2, ['relief', 'laugh', 'ooh'], { q: .5 }); return; }
     if ((n.scare || n.broke) && !n.fire) return this.unhurt(); this.maybe(.25, 1, ['clap', 'whistle'], { q: .15, wait: .6 });
   }
-  roadside(k) {                                                          // on the open road: now and then somebody at the kerb, never a stand
-    if (!['stall', 'backfire', 'burnout', 'empty'].includes(k) || this.t - this.past.by < 180) return; if (this.rnd() > .35 * this.involved) return;
-    this.past.by = this.t; this.play(0, k === 'burnout' ? ['yell', 'whistle', 'dog'] : k === 'backfire' ? ['dog', 'kid'] : ['laugh', 'dog'], { wait: .8, one: true });
-  }
 
   // ---- the clock ---------------------------------------------------------------------------------------------
   // t: the gauges' picture of now; gap: metres we lead the other car by, null without one
@@ -169,7 +165,7 @@ export class Crowd {
     const wall = this.wall ? this.wall() : typeof performance !== 'undefined' ? performance.now() : 0; if (this.seen && wall - this.seen > 1500 && !this.log) this.hush(); this.seen = wall;
     this.t += dt; if (!this.awake()) return; const n = this.now, here = this.here(), ph = Math.round(t.phase || 0);
     for (let i = this.voices.length; i--;) if (this.voices[i].to <= this.t) this.voices.splice(i, 1);
-    if (here) this.watch(t, dt, gap, ph, n); else if (this.mode === 'road') this.smoke(t, dt, () => this.roadside('burnout'));
+    if (here) this.watch(t, dt, gap, ph, n);
     this.ph = ph; this.moods(t, dt, ph);
     for (let i = this.plan.length; i--;) if (this.plan[i].at <= this.t) this.start(this.plan.splice(i, 1)[0]);
     if (this.h) this.mix(t, dt); this.deal(dt);

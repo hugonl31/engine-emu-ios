@@ -36,6 +36,9 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         CADisableMinimumFrameDurationOnPhone: true
         GCSupportsControllerUserInteraction: true
+        # test builds tell the maker's own server how the game runs (App/Log.swift): the workflow adds its address (LogHost, with a way through App Transport Security for it alone). Without it nothing is sent
+        NSLocalNetworkUsageDescription: This test version tells the maker's own server how smoothly the game runs. Nothing about you.
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
         GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

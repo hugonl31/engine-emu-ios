@@ -6,6 +6,7 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     private var web: WKWebView!
     private let files = WebFiles()
     private let rumble = Rumble()
+    private let log = Log()
     private let start = URL(string: "engine://localhost/index.html")!
     private let night = UIColor(red: 0x0C / 255, green: 0x0E / 255, blue: 0x10 / 255, alpha: 1)
 
@@ -21,6 +22,7 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
         c.setURLSchemeHandler(files, forURLScheme: WebFiles.scheme)
         c.userContentController.addUserScript(WKUserScript(source: Self.script, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         c.userContentController.add(rumble, name: "rumble")
+        if Log.host != nil { c.userContentController.add(log, name: "log") }      // without a server the page finds nobody to tell
         web = WKWebView(frame: .zero, configuration: c)
         rumble.web = web
         web.navigationDelegate = self
@@ -72,7 +74,7 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     // iOS may drop the page to save memory
     // Steering by tilt: the player has switched it on in the settings of the game, the pages are its own
     func webView(_ webView: WKWebView, requestDeviceOrientationAndMotionPermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, decisionHandler: @escaping (WKPermissionDecision) -> Void) { decisionHandler(.grant) }
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.load(URLRequest(url: start)) }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { log.note("pagelost", [:]); webView.load(URLRequest(url: start)) }
 
     // licences: a sheet one can pull away; as a page there would be no way back
     private func show(_ url: URL) {

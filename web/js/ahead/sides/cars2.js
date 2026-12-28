@@ -2,6 +2,30 @@
 const speaker = (D, b, h, r, col = [16, 18, 19]) => { D.f(D.round(b, h, r), col); D.ring(D.round(b, h, r), .45, [90, 95, 99], .5); D.ring(D.round(b, h, r * .72), .3, 'black', .8); };
 const crank = (D, b, h, x, y, col = 'silver') => { D.f(D.round(b, h, 2.4), 'coal', 1, 1); D.ring(D.round(b, h, 2.4), .3, 'grey', .8, 1); D.l([[b, h], [b + x, h + y]], 1.7, col, 1, 3); D.f(D.round(b + x, h + y, 2), 'black', 1, 6); D.ring(D.round(b + x, h + y, 2), .3, 'grey', .7, 6); };
 export default {
+  // the glued two-seater: skin of paint along the top of the door, a stitched black panel under it with its three rubber buttons, crank at the front, behind it the high bare sill
+  45: {
+    near: { foot: [52.6, -23], top: [79, 46], wide: [8, 10], pillar: [24, 26, 28], end: [60, -24.6], belt: -31 }, far: { foot: [70, -21], top: [92, 24], wide: [6, 8], pillar: [24, 26, 28], end: [82, -22.4], belt: -23.4, away: 118 },
+    col: [34, 36, 38], roll: ['body', 6], post: 0, farPost: 0, mirror: { at: [80, -14.8], size: [14, 9], form: 'egg', col: 'body', foot: '70,-23.4 73,-18! 76,-17! 76,-22! 72,-26!' }, farMirror: { at: [88, -13], size: [9, 6], form: 'egg', col: 'body' },
+    door(D) { D.f('-4,0! 60,0! 60,9! 40,9.6 20,11.6 6,16! -4,18!', 'body'); D.l('6,16! 20,11.8 40,9.8 60,9.2!', .5, 'black', .7); const I = '8,18.4 20,14 40,12 60,11.6! 60,38! 24,38 10,33'; D.f(I, [26, 28, 30]); D.ring(I, .5, [96, 101, 105], .5); for (const [b, h] of [[14, 22], [30, 17], [48, 33], [22, 33]]) { D.f(D.round(b, h, 1), 'black', 1, 1); D.ring(D.round(b, h, 1), .3, 'grey', .6, 1); } crank(D, 15, 26, 6, -4, [120, 126, 130]); D.f(D.box(38, 5, 49, 7.4, 1), 'black'); D.f(D.box(39, 5.6, 48, 6.8, .6), 'silver', .8, 1); D.f('-2,42! 60,42! 60,58! -2,58!', [120, 127, 131]); D.l('-2,42! 60,42!', .8, [196, 201, 204], .9); D.l('-2,49! 60,49!', .4, 'black', .6); },
+  },
+  // the turbo of 1988: a full armrest that swings up to the opener, pocket with a lid below, round speaker low in front
+  48: {
+    near: { foot: [53, -26.6], top: [80, 46], wide: [8, 11], pillar: [28, 30, 32], end: [61, -28], belt: -34.6 }, far: { foot: [73, -23.6], top: [99, 24], wide: [6, 8], pillar: [28, 30, 32], end: [84, -24.6], belt: -25.8, away: 124 },
+    col: [36, 38, 40], roll: [[38, 41, 43], 6], post: 0, farPost: 0, mirror: { at: [81, -15.4], size: [18, 11], form: 'box', col: 'body', foot: '71,-25.6 73.6,-20! 79,-19.6! 79,-25! 73,-28!' }, farMirror: { at: [92, -13.6], size: [10, 7], form: 'box', col: 'body' },
+    door(D) { const I = '6,8! 60,8! 60,26! 8,27'; D.f(I, [48, 51, 54]); D.ring(I, .4, 'black', .7); D.f(D.box(14, 12, 25, 18, 1.4), 'black'); D.f(D.box(15.4, 13.2, 23.6, 16.4, .7), 'silver', .85, 1); D.f('4,28 20,26.4 34,27.4 60,27! 60,33! 34,33.6 6,35', [28, 30, 32], 1, 5); D.l('6,28 20,26.6 34,27.6 60,27.2!', .5, [104, 110, 114], .6, 5); D.f('10,38! 60,37.4! 60,50! 12,50.6!', [26, 28, 30], 1, 2); D.ring('10,38! 60,37.4! 60,50! 12,50.6!', .4, 'black', .8); speaker(D, 3, 45, 5.4); },
+  },
+  // the aluminium two-seater: black leather all over, a long oval hollow with the opener in it, a row of switches in the rest, crease of the stitching
+  54: {
+    near: { foot: [54, -29.6], top: [82, 46], wide: [9, 12], pillar: [28, 30, 32], end: [62, -31], belt: -36 }, far: { foot: [75, -26], top: [101, 24], wide: [7, 9], pillar: [28, 30, 32], end: [86, -27], belt: -27.6, away: 122 },
+    col: [32, 34, 36], roll: [[36, 38, 41], 6], post: 0, farPost: 0, mirror: { at: [83, -19.4], size: [17, 10], form: 'egg', col: 'body', foot: '73,-28.4 75.6,-22.6! 80,-22! 80,-27! 75,-30.4!' }, farMirror: { at: [94, -16.4], size: [10, 6.4], form: 'egg', col: 'body' },
+    door(D) { const I = '6,12! 40,9 60,8.6! 60,30! 30,31 8,29 4,20'; D.f(I, [22, 24, 25]); D.ring(I, .5, [92, 97, 101], .6); D.f(D.box(12, 14, 26, 21, 3), 'black'); D.f(D.box(14, 15.6, 24, 18.6, 1.2), 'silver', .85, 1); D.f('4,31! 60,30! 60,36! 5,36.4!', [28, 30, 32], 1, 4); for (const b of [34, 40, 46]) D.f(D.box(b, 31.4, b + 4, 33.4, .5), [62, 66, 69], 1, 4); D.l('-2,40! 60,39!', .4, 'black', .7); speaker(D, 6, 48, 6); },
+  },
+  // the coupe of the mountain passes: grey plastic top, a panel of pale cloth with the opener in its black frame, crank with a long arm, low pocket
+  55: {
+    near: { foot: [51, -25], top: [77, 46], wide: [7, 10], pillar: [30, 32, 34], end: [61, -26.4], belt: -34 }, far: { foot: [71, -23.4], top: [98, 24], wide: [6, 8], pillar: [30, 32, 34], end: [82, -24.4], belt: -25.4, away: 128 },
+    col: [44, 47, 50], roll: [[40, 43, 46], 5], post: 0, farPost: 0, mirror: { at: [79, -16.6], size: [17, 11], form: 'box', col: [28, 30, 32], foot: '70,-24.6 72.6,-19! 77,-19! 77,-25! 72,-27!' }, farMirror: { at: [89, -14.6], size: [10, 7], form: 'box', col: [28, 30, 32] },
+    door(D) { D.l('-2,6.4! 60,6.4!', .5, 'black', .7); const I = '6,10! 60,10! 60,27! 7,27!'; D.f(I, [128, 131, 128]); for (let h = 12; h < 27; h += 2) D.l([[7, h], [60, h]], .3, [96, 99, 97], .4); D.ring(I, .4, 'black', .7); D.f(D.box(10, 13, 20, 20.4, 1), 'black'); D.f(D.box(11.4, 14.4, 18.6, 19, .7), 'silver', .8, 1); crank(D, 24, 21, 8, -3); D.f('4,30! 60,29! 60,33.6! 5,34.4!', [30, 32, 34], 1, 3); D.f('8,38! 60,38! 60,50! 9,50!', [24, 26, 28]); D.ring('8,38! 60,38! 60,50! 9,50!', .4, 'black', .8); speaker(D, 5, 44, 5); },
+  },
   // the flat two-seater of 1970: black weave on the door, a bright bowl with the opener, crank, the pull that hangs from the top and runs into the pocket; quarter pane with a chrome post, square chrome mirror on it
   47: {
     near: { foot: [51.6, -25], top: [73, 46], wide: [8, 11], pillar: [28, 30, 32], end: [61, -26.4], belt: -34 }, far: { foot: [71, -23.6], top: [96, 24], wide: [6, 8], pillar: [28, 30, 32], end: [82, -24.4], belt: -25.6, away: 126 },

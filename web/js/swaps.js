@@ -4,7 +4,7 @@
 //   bodyOf(place), engineOf(place)   any place, also an ordinary one
 //   alias(table)                     lets a table that is kept by place answer for the swapped cars with their body's entry
 // Another swap: a row in data/swaps.sheet.json, its place here, then an entry in KITS (a real one) or DOOMED (rule 207).
-export const ROWS = { '-11': [22, 10], '-12': [11, 23], '-13': [19, 5], '-14': [30, 15], '-15': [22, 10], '-16': [11, 23], '-17': [22, 16], '-18': [24, 17], '-19': [61, 18], '-20': [22, 16], '-21': [24, 17], '-22': [61, 18] };
+export const ROWS = { '-11': [22, 10], '-12': [11, 23], '-13': [19, 5], '-14': [30, 15], '-15': [22, 10], '-16': [11, 23], '-17': [22, 16], '-18': [24, 17], '-19': [61, 18], '-20': [22, 16], '-21': [24, 17], '-22': [61, 18], '-23': [45, 62], '-24': [45, 62] };
 export const bodyOf = i => i < -10 && ROWS[i] ? ROWS[i][0] : i, engineOf = i => i < -10 && ROWS[i] ? ROWS[i][1] : i, mixed = i => i < -10 && !!ROWS[i];
 export const alias = t => { for (const i in ROWS) if (t[ROWS[i][0]] !== undefined) Object.defineProperty(t, i, { value: t[ROWS[i][0]], enumerable: false, configurable: true, writable: true }); return t; };
 
@@ -60,6 +60,27 @@ export const KITS = {
       shop: ['Marta puts the telephone down', '“That was a man who bolts two twin-rotors together. He wanted to know if I know somebody with the right car.” She looks at yours. “I said I would ask.”'],
       pump: ['Somebody listens to your exhaust', 'He walks round it once. “Two rotors”, he says. “There are people who fit four.” He writes a name on the back of his petrol slip and is gone.'],
       rival: ['{r} lifts the bonnet', '“You beat me, so look.” It is a picture on a telephone, in truth: the same coupe, and an engine that is too long for it. Four rotors. “Next winter”, {he} says. Everybody says that.'] },
+  },
+  highcam: {
+    body: 45, engine: 62, place: -23, kept: -24, name: 'The high-cam four', short: 'the high-cam four', fame: 3, tier: 0,
+    text: 'The same maker, the same size, and a second set of cams that it keeps to itself up to 6,200 r/min. Then it goes on to 8,500. 192 hp where there were 136, and 13 kilos more.',
+    row: { eng: 5200, box: 2400, clu: 800, tur: 0, wear: .8 }, was: 'the old low-cam four',
+    from: { new: { name: 'Rebuilt, with a bill', price: 6800, hp: [100, 100], new: 1, note: 'New rings, new shells, and the bolts of the high cams replaced. They ask you to run it in below the change. That is not easy.' }, yard: { name: 'Out of a wrecked coupe', price: 2500, hp: [42, 86], note: 'From a family coupe that had a hard life at the top of the scale. What is worn shows on the dyno or on the road.' } },
+    steps: [
+      { id: 'out', act: 'engine', name: 'Old engine out', price: 0, evenings: 1, part: 'eng', parts: ['engine', 'crane'], text: 'It comes out through the lid at the back, with the boot on the grass. From now on the car is in pieces.' },
+      { id: 'mounts', name: 'Mounts and brackets', price: 380, evenings: 1, part: 'eng', bad: 'loose', parts: ['mounts', 'bolts'], text: 'Nearly the same block. Nearly is one bracket and one evening.' },
+      { id: 'box', act: 'gearbox', name: 'Six-speed gearbox', price: 1750, evenings: 2, part: 'box', bad: 'whine', parts: ['gearbox', 'shafts'], text: 'The one that belongs to it. When you change up at 8,000 the next gear lands above the change of the cams again.', keep: { name: 'Keep the five-speed', note: 'It bears the torque. But its gears lie far apart, and after every change up the engine is back on its low cams.' } },
+      { id: 'clutch', act: 'clutch', name: 'Clutch and light flywheel', price: 520, evenings: 1, part: 'clu', bad: 'slip', parts: ['clutch', 'flywheel'], text: 'With the box off it would be silly not to.' },
+      { id: 'cooling', name: 'Oil coolers in the nose', price: 760, evenings: 2, part: 'eng', bad: 'knock', parts: ['oilcooler', 'hoses'], text: 'At eight thousand it throws its oil about, in long bends most of all. Two coolers, two long hoses, and a wall in the oil pan.' },
+      { id: 'loom', act: 'fit', name: 'Loom and computer', price: 1450, evenings: 2, part: 'eng', bad: 'loose', parts: ['loom', 'computer'], text: 'The old computer does not know that there are two sets of cams. It would never have told you.' },
+      { id: 'exhaust', act: 'exhaust', name: 'Manifold and silencer', price: 850, evenings: 1, part: 'eng', bad: 'loose', parts: ['exhaust'], text: 'Four pipes, one catalyst, one box across the tail. The way out is as short as before.' },
+      { id: 'start', act: 'swap', name: 'First start', price: 70, evenings: 1, part: 'eng', parts: ['oil', 'coolant'], text: 'Oil, water, and patience. The high cams stay asleep until it is warm.' }],
+    done: 'For a week it felt like the old one with better manners. Then it was warm and the road was empty, and at 6,200 somebody else began to drive. The lid at the back hums on that note. I took the long way home, twice.',
+    heard: {
+      card: ['A card on the board at the strip', '“High-cam four with six-speed, out of a coupe that met a tree. The tree is fine, the engine too.” Under it somebody has drawn a rev counter with the needle standing at eight.'],
+      shop: ['Marta turns a camshaft in her hand', '“Two lobes for the town, one for the weekend”, she says. “It fits into the little glued one, because it is a cousin of what is in there. The maker did it himself, in the dearer model.”'],
+      pump: ['The same car, another noise', 'One just like it leaves the pumps before you. It sounds the same, up to the second lamp post. Then it changes its voice and is gone. A boy on a bicycle says a rude word, full of respect.'],
+      rival: ['{r} asks how high yours goes', '“Six eight? There is one that goes on to eight and a half, and it bolts in.” Then {he} makes the noise with {his} mouth. It is not a bad copy.'] },
   },
   radial: {
     body: 22, engine: 16, place: -17, kept: -20, name: 'Aircraft radial', short: 'the radial', fame: 9, tier: 4, late: 1,

@@ -1,6 +1,6 @@
 // The one order of the cars, the same everywhere one steps through them (rule 183): by cylinders, within that by power, and what is only for fun at the very end.
 // The one place that says which cars are out as vehicles (rule 316): the two aircraft and the cart. Their numbers, data and engines stay, for the engine swaps of the career; nobody can choose, meet or race them.
-export const GONE = new Set([16, 17, 18]), inPlay = cars => [...cars].filter(c => !GONE.has(c.i));
+export const GONE = new Set([16, 17, 18, 62]), inPlay = cars => [...cars].filter(c => !GONE.has(c.i));
 const HEADS = [['Twin', c => c.strip.cyl === 2], ['Fours', c => c.strip.cyl === 4], ['Five', c => c.strip.cyl === 5], ['Sixes', c => c.strip.cyl === 6], ['V8', c => c.strip.cyl === 8], ['V10', c => c.strip.cyl === 10], ['V12', c => c.strip.cyl === 12]];
 const OWN = { 11: 'Rotary', 23: 'Rotary', 12: 'Motorbikes', 13: 'Motorbikes', 14: 'Motorbikes', 20: 'Motorbikes', 15: 'Heavy', 16: 'Just for fun', 17: 'Just for fun', 18: 'Just for fun' }, NAMES = [...HEADS.map(h => h[0]), 'Rotary', 'Motorbikes', 'Heavy', 'Just for fun'], FUN = NAMES.at(-1);
 export const SORTS = [['cyl', 'Cylinders'], ['kw', 'Power'], ['year', 'Year']];

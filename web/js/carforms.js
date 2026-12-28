@@ -68,10 +68,24 @@ export const FORMS = {
     'light .22 9 4 .25 .25: 38,40 35.4,52 26,64.4 12,71.4 0,73 -13,70.8 -26,63.6 -34.6,51.4',
     'light .22 9 4 .25 .25: 298,42 296,53 287.4,64.6 274.6,71.4 262,73 249.4,71.4 236,64 227,52 224.6,40',
     'light .14 22 6 .01 .01: -68,34! 35,34! 226,34! 343,30!' ],
+  45: [      // Elise (Wikimedia Commons, green one of 2006 from the front, yellow one from behind): wings that swell round the wheels without any lip, the door hollow under a soft fold that runs into the inlet, the sill tucked in
+    'light .24 11 4.5 .1 .1: 40,50 33,66 16,76 -4,78 -24,73 -39,58', 'light .22 10 4.5 .1 .1: 271,48 264,63 250,72 232,75 213,71 200,61 194,48',
+    'shade .22 15 4 .08 .5: 44,69! 55,70.2 90,66 128,60', 'light .14 9 5 .2 .25: 66,46! 110,40 165,37', 'shade .22 12 4 .05 .05: 40,30! 190,23!' ],
   47: [      // 914 (Wikimedia Commons, silver 1.7 of 1973 from both ends; form 3004 of the FIA): flat sides that turn in softly at the waist, a narrow lip round each arch, the sill a black board of plastic, no crease anywhere
     'light .2 7 2.4 .1 .1: 276,71.4 262,76.4 230,78.6 180,79 90,78 28,80.4 -25,78 -58,70',
     'shade .16 16 3 .05 .05: 40,46! 206,46!',
     'light .3 2.2 .5 .02 .02: 37.4,35 36.2,45.2 20.6,61.2 4.8,63.5 -15.6,62.6 -36.2,41.2 -36.9,35', 'light .3 2.2 .5 .02 .02: 280.8,35 272,57 248.7,68.1 232.8,67.3 211.6,50.4 207.4,35' ],
+  48: [      // 944 Turbo (Wikimedia Commons, black one from behind and the side, white and red ones): the wings stand out like boxes with a soft upper edge, the doors hollow between them, the skirts turned in
+    'light .30 8 2.6 .1 .1: 44,34 40,50 28,66 10,74 -8,74 -26,67 -40,52', 'light .28 8 2.6 .1 .1: 286,40 276,58 260,70 244,74 226,72 208,60 198,44',
+    'light .3 2 .5 .02 .02: 36,34 31.6,48 18,62.2 0,67.2 -18,62.2 -31.6,48 -36,34', 'light .3 2 .5 .02 .02: 276,34 271.6,48 258,62.2 240,67.2 222,62.2 208.4,48 204,34',
+    'shade .24 14 3.5 .12 .3: 44,62! 60,66 110,66 180,64', 'shade .2 10 2 .05 .05: 42,33! 196,33!' ],
+  54: [      // NSX (Wikimedia Commons, red and black ones, a red one of 1991 from behind): one long fold from the inlet to the front wheel, below it the door falls inwards, soft wings without a lip
+    'shade .24 15 2.6 .05 .25: 56,65! 140,62.4 214,59.6', 'light .16 7 2.4 .1 .2: 214,60.4 140,63.4 60,66.2',
+    'light .24 9 3.6 .1 .1: 43,40 36,57 20,71 0,76 -22,71 -38,56', 'light .24 9 3.6 .1 .1: 296,38 286,54 270,67 252,72 232,67 218,54 211,40',
+    'shade .3 7 1.6 .1 .1: 70,65! 73,54 80,42 92,33', 'light .16 6 2 .05 .05: 218,35! 140,36.6 64,38.6' ],
+  55: [      // AE86 (Wikimedia Commons, three-door in white over black from both ends): flat pressed sides, a crease over the rubber strip, black lips round the arches, the skin under the glass turned a little up to the sky
+    'light .14 8 2.6 .08 .08: 262,78.6 160,81 60,83 -30,85 -80,82', 'shade .15 9 .8 .05 .05: 34,67.4! 190,67!',
+    'shade .2 10 2 .05 .05: 36,46! 206,46!', 'light .14 3 .8 .05 .05: 206,30! 36,30!' ],
   56: [      // MX-5 (work/ref/56_1.jpg, 56_2.jpg): one narrow groove at half height from wheel to wheel, along the rear bumper and round the nose, a bright edge above the black sill, else smooth
     'shade .28 18 .4 .02 .02: 28,45.4! 199,45.4!', 'shade .5 .6 .2 .01 .01: 199,45.6! 28,45.6!', 'light .5 .7 .2 .01 .01: 28,45.6! 199,45.6!',
     'shade .26 14 .4 .02 .02: -90,46.6! -24,46.6!', 'shade .5 .6 .2 .02 .01: -24,46.8! -90,46.8!', 'light .5 .7 .2 .02 .01: -90,46.8! -24,46.8!',

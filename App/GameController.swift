@@ -74,7 +74,8 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     // iOS may drop the page to save memory
     // Steering by tilt: the player has switched it on in the settings of the game, the pages are its own
     func webView(_ webView: WKWebView, requestDeviceOrientationAndMotionPermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, decisionHandler: @escaping (WKPermissionDecision) -> Void) { decisionHandler(.grant) }
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { log.note("pagelost", [:]); webView.load(URLRequest(url: start)) }
+    private var lost = 0
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { lost += 1; log.note("pagelost", [:]); webView.load(URLRequest(url: start)) }
 
     // licences: a sheet one can pull away; as a page there would be no way back
     private func show(_ url: URL) {
@@ -109,22 +110,27 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
         }
         try? await Task.sleep(nanoseconds: 6_000_000_000)
         let js = """
+        const at = v => localStorage.setItem('probe.at', v + ' ' + Math.round(performance.now() / 1000) + ' s'); addEventListener('pagehide', () => at('page left after ' + localStorage.getItem('probe.at'))); at('begin');
         const r = { ready: document.readyState, secure: isSecureContext, size: [innerWidth, innerHeight], title: document.title, buttons: document.querySelectorAll('button').length };
         try { const w = new Worker(new URL('js/dyno.worker.js', location.href), { type: 'module' }); r.worker = await new Promise(q => { w.onerror = e => q('error ' + e.message); setTimeout(() => q('ok'), 2500); }); w.terminate(); } catch (e) { r.worker = String(e); }
-        try { const m = await (await import('/sim.js')).default(); r.engines = m._fo_init(); } catch (e) { r.engines = String(e); }
-        try { const c = new AudioContext(); await c.audioWorklet.addModule('js/worklet.js'); r.worklet = 'ok ' + c.state; } catch (e) { r.worklet = String(e); }
+        at('engine'); try { const m = await (await import('/sim.js')).default(); r.engines = m._fo_init(); } catch (e) { r.engines = String(e); }
+        at('sound'); try { const c = new AudioContext(); await c.audioWorklet.addModule('js/worklet.js'); r.worklet = 'ok ' + c.state; } catch (e) { r.worklet = String(e); }
         try { const b = await (await fetch('station/index.json')).json(); r.station = Object.keys(b).length; } catch (e) { r.station = String(e); }
         try { localStorage.setItem('probe', '1'); r.keeps = localStorage.getItem('probe'); localStorage.removeItem('probe'); } catch (e) { r.keeps = String(e); }
-        try { const W = ms => new Promise(q => setTimeout(q, ms)), { CHIP } = await import('/js/draw.js'); document.querySelector('[data-way=road]').click(); await W(4000);
-          app.S.rules.box = 0; app.host.send('set', { k: 0, v: 0 }); app.host.send('quick', { warm: true }); await W(1500); app.setGas(1); await W(15000);
+        try { const W = ms => new Promise(q => setTimeout(q, ms)), { CHIP } = await import('/js/draw.js'); at('road'); document.querySelector('[data-way=road]').click(); await W(4000); at('road there');
+          app.S.rules.box = 0; app.host.send('set', { k: 0, v: 0 }); app.host.send('quick', { warm: true }); await W(1500); app.setGas(1); at('gas'); await W(15000); at('frames');
           const f = await new Promise(q => { let n = 0, t; const s = now => { t ??= now; now - t > 5000 ? q(n * 1000 / (now - t)) : (n++, requestAnimationFrame(s)); }; requestAnimationFrame(s); });
-          const c = CHIP.F?.cv, g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'), m = await new Promise(q => requestAnimationFrame(() => { if (!c) return q('no chip'); const k = document.createElement('canvas'); k.width = 90; k.height = 40; const x = k.getContext('2d'); x.drawImage(c, 0, 0, 90, 40); const d = x.getImageData(0, 0, 90, 40).data; let s = 0, u = new Set(); for (let i = 0; i < d.length; i += 4) { s += d[i + 1] * d[i + 3] / 255; u.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]); } q({ bright: Math.round(s / 3600), colours: u.size }); }));
+          at('picture'); const c = CHIP.F?.cv, g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'), m = await new Promise(q => requestAnimationFrame(() => { if (!c) return q('no chip'); const k = document.createElement('canvas'); k.width = 90; k.height = 40; const x = k.getContext('2d'); x.drawImage(c, 0, 0, 90, 40); const d = x.getImageData(0, 0, 90, 40).data; let s = 0, u = new Set(); for (let i = 0; i < d.length; i += 4) { s += d[i + 1] * d[i + 3] / 255; u.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]); } q({ bright: Math.round(s / 3600), colours: u.size }); }));
           r.road = { chip: !!CHIP.F?.host, fell: CHIP.fell, size: c && [c.width, c.height], gl: g && String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : 7937)), frames: Math.round(f * 10) / 10, picture: m, speed: document.querySelector('#road')?.dataset?.v };
           setTimeout(() => { CHIP.on = false; }, 14000); } catch (e) { r.road = String(e && e.stack || e); }
         r.app = await (await fetch('app.json')).json(); r.errors = engineApp.errors; return JSON.stringify(r);
         """
         let out: String
-        do { out = try await web.callAsyncJavaScript(js, contentWorld: .page) as? String ?? "nothing" } catch { out = "\(error)" }
+        do { out = try await web.callAsyncJavaScript(js, contentWorld: .page) as? String ?? "nothing" } catch {
+            out = "\(error)"; try? await Task.sleep(nanoseconds: 30_000_000_000)
+            let at = (try? await web.callAsyncJavaScript("return String(localStorage.getItem('probe.at')) + ', this page is ' + Math.round(performance.now() / 1000) + ' s old, errors: ' + JSON.stringify(window.engineApp?.errors)", contentWorld: .page)) as? String ?? "no answer"
+            out += "\npage process lost \(lost) times; last step: \(at)"
+        }
         let to = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("probe.json")
         try? out.write(to: to, atomically: true, encoding: .utf8)
     }

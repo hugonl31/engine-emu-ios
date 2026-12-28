@@ -146,7 +146,8 @@ export class Tour {
     const q = this.s; if (this.fw === q.w && this.fh === q.h) return this.fr; this.fw = q.w; this.fh = q.h; const r = q.el.getBoundingClientRect(), full = r.width >= innerWidth - 2, wide = full && innerHeight <= 520, side = n => document.querySelector(n)?.getBoundingClientRect(), car = side('#car');
     const hands = document.body.classList.contains('hands') || !wide && document.body.classList.contains('bare'); return this.fr = { wide, hands, raise: wide ? innerHeight - side('#mid').bottom + (hands ? 38 : 94) : 0, low: wide ? ((side('#tach').top || side('#mini').top) - 14) / innerHeight : 0, l: wide ? side('#mid').left + 2 : full ? 14 : 8, r: wide ? innerWidth - side('#mid').right + 2 : full ? 14 : 8, mini: wide ? side('#mini') : null, top: full && car ? car.bottom - r.top : 0 };
   }
-  draw(t) {
+  draw(t) { this.s.chip(!(this.three && this.ride?.full)); try { this.paint(t); } finally { this.s.end(); } }
+  paint(t) {
     if (!(this.three && this.ride) && this.s.pace.step(performance.now())) this.s.fit();      // the view straight ahead has its own measure (ahead/ride.js)
     const x = this.s.begin(); if (!x || !this.world) return; const { w, h } = this.s, i = this.app.car(), g = this.app.gauges(), mph = U.k < 1; void g;
     // The picture runs edge to edge under the menu and the car's name; the numbers lie over the verge. Sideways it is the whole screen and the dials lie over it.

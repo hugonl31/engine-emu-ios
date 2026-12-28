@@ -22,6 +22,13 @@ function paint(rect) {
   const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, sx = kx < 0 ? -S.x : S.x, sy = ky < 0 ? S.y : -S.y, r = (Math.abs(sx) * w + Math.abs(sy) * h) / 2, g = P.createLinearGradient.call(c, mx + sx * r, my + sy * r, mx - sx * r, my - sy * r); g.addColorStop(0, S.c0); g.addColorStop(.38, S.c1); g.addColorStop(.5, S.d1); g.addColorStop(1, S.d0);
   const A = c.globalAlpha; c.globalAlpha = A * a; c.fillStyle = g; if (rect) P.fillRect.call(c, x0, y0, w, h); else P.fill.call(c); c.fillStyle = f; c.globalAlpha = A;
 }
+// the same light where the chip paints (flat.js): there the canvas itself knows the box of its path and calls this after every shape
+const chipLight = (x, rect, X, Y, W_, H_) => {
+  if (off || x.lay !== 'source-over') return; const f = x.fs; if (f.u === undefined) return; let a0 = x.ux0, b0 = x.uy0, w = x.ux1 - a0, h = x.uy1 - b0; if (rect) { if (H_ * x.ky < 6 && H_ * x.ky > -6) return; a0 = Math.min(X, X + W_); b0 = Math.min(Y, Y + H_); w = Math.abs(W_); h = Math.abs(H_); }
+  const W = w * Math.abs(x.kx), H = h * Math.abs(x.ky); if (W > S.wide || W < 4 || H < 6 || f.a < .85 || Math.max(f.r, f.g) > S.glow) return; const a = Math.min(1, (H - 6) / 10) * Math.min(1, (W - 4) / 6); if (a < .05) return; n++;
+  const mx = a0 + w / 2, my = b0 + h / 2, sx = x.kx < 0 ? -S.x : S.x, sy = x.ky < 0 ? S.y : -S.y, r = (Math.abs(sx) * w + Math.abs(sy) * h) / 2, g = S.chip ||= [[0, S.c0], [.38, S.c1], [.5, S.d1], [1, S.d0]].reduce((g, q) => (g.addColorStop(...q), g), x.createLinearGradient(0, 0, 1, 0)), q = g.a; q[0] = mx + sx * r; q[1] = my + sy * r; q[2] = mx - sx * r; q[3] = my - sy * r;
+  const A = x.globalAlpha; x.globalAlpha = A * a; x.fs = g; if (rect) x.rectPlain(a0, b0, w, h); else x.fillPlain(); x.fs = f; x.globalAlpha = A;
+};
 const OWN = {
   beginPath() { has = held = false; x0 = y0 = 1e9; x1 = y1 = -1e9; P.beginPath.call(this); },
   moveTo(x, y) { see(x, y); if (held) flush(); has = true; ax = x; ay = y; P.moveTo.call(this, x, y); }, lineTo(x, y) { see(x, y); line(x, y); },
@@ -36,12 +43,12 @@ const OWN = {
 };
 // L: { x, y: where the light comes from (y up), light: [r,g,b], a: how much of it, shade: how deep, wide: widest thing in px, dark 0..1 }
 export function lit(ctx, L) {
-  if (!P || !(ctx instanceof CanvasRenderingContext2D)) return; if (c) done(); c = ctx; kx = ky = 1; stack.length = 0; x0 = y0 = 1e9; x1 = y1 = -1e9; off = n = 0; const q = L.light.map(v => v | 0).join(','), l = Math.hypot(L.x, L.y) || 1;
-  S = { x: L.x / l, y: L.y / l, wide: L.wide, glow: L.dark > .25 ? 150 : 256, c0: `rgba(${q},${L.a.toFixed(3)})`, c1: `rgba(${q},${(L.a * .25).toFixed(3)})`, d1: 'rgba(4,8,14,0)', d0: `rgba(4,8,14,${L.shade.toFixed(3)})` }; for (const k of NAMES) ctx[k] = OWN[k];
+  if (!P || ctx.gl !== true && !(ctx instanceof CanvasRenderingContext2D)) return; if (c) done(); c = ctx; kx = ky = 1; stack.length = 0; x0 = y0 = 1e9; x1 = y1 = -1e9; off = n = 0; const q = L.light.map(v => v | 0).join(','), l = Math.hypot(L.x, L.y) || 1;
+  S = { x: L.x / l, y: L.y / l, wide: L.wide, glow: L.dark > .25 ? 150 : 256, c0: `rgba(${q},${L.a.toFixed(3)})`, c1: `rgba(${q},${(L.a * .25).toFixed(3)})`, d1: 'rgba(4,8,14,0)', d0: `rgba(4,8,14,${L.shade.toFixed(3)})` }; if (ctx.gl === true) { ctx.kx = ctx.ky = 1; ctx.light = chipLight; return; } for (const k of NAMES) ctx[k] = OWN[k];
 }
 // a small part that belongs to a larger thing (bumps on the edge of a crown) gets the light of that thing: the box of the whole, in the measure of the drawing
-export const partOf = (a, b, d, e, f) => { if (!c) return f(); const was = [x0, y0, x1, y1]; x0 = a; y0 = b; x1 = d; y1 = e; f(); [x0, y0, x1, y1] = was; };
+export const partOf = (a, b, d, e, f) => { if (!c) return f(); if (c.gl === true) { const o = c, was = [o.ux0, o.uy0, o.ux1, o.uy1]; o.ux0 = a; o.uy0 = b; o.ux1 = d; o.uy1 = e; f(); [o.ux0, o.uy0, o.ux1, o.uy1] = was; return; } const was = [x0, y0, x1, y1]; x0 = a; y0 = b; x1 = d; y1 = e; f(); [x0, y0, x1, y1] = was; };
 export const plain = f => { off++; try { return f(); } finally { off--; } };      // what has its own light: cars
-export function done() { if (!c) return 0; flush(); for (const k of NAMES) delete c[k]; c = null; return n; }
+export function done() { if (!c) return 0; if (c.gl === true) { c.light = null; c = null; return n; } flush(); for (const k of NAMES) delete c[k]; c = null; return n; }
 // the same light on another canvas for a moment: a thing that is painted once and then kept (stills.js)
-export function onto(x, f) { if (!c) return f(); flush(); has = false; const was = c, q = [x0, y0, x1, y1, kx, ky], l = stack.splice(0); for (const k of NAMES) x[k] = OWN[k]; c = x; x0 = y0 = 1e9; x1 = y1 = -1e9; kx = ky = 1; try { return f(); } finally { flush(); has = false; for (const k of NAMES) delete x[k]; c = was; [x0, y0, x1, y1, kx, ky] = q; stack.length = 0; stack.push(...l); } }
+export function onto(x, f) { if (!c) return f(); if (c.gl === true && x.gl) { const was = c; c = x; x.kx = x.ky = 1; x.light = chipLight; try { return f(); } finally { x.light = null; c = was; } } flush(); has = false; const was = c, q = [x0, y0, x1, y1, kx, ky], l = stack.splice(0); for (const k of NAMES) x[k] = OWN[k]; c = x; x0 = y0 = 1e9; x1 = y1 = -1e9; kx = ky = 1; try { return f(); } finally { flush(); has = false; for (const k of NAMES) delete x[k]; c = was; [x0, y0, x1, y1, kx, ky] = q; stack.length = 0; stack.push(...l); } }

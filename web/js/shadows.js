@@ -29,6 +29,13 @@ export function lie(D, ground, X, H, z, T, prof, near, reach = 1e9, memo = {}, k
   for (let i = 0; i < LEVELS.length; i++) { const u = Math.min(LEVELS[i], tl), w = Math.max(0, prof[i] * T * k + out(u)), y = h(u); L.push(X + ex * u - D.sx * w, y, Math.max(near, z + ez * u - D.sz * w)); R.push([X + ex * u + D.sx * w, y, Math.max(near, z + ez * u + D.sz * w)]); last = u; if (LEVELS[i] >= tl) break; }
   if (last < tl) L.push(X + ex * tl, h(tl), z + ez * tl); for (let i = R.length - 1; i >= 0; i--) L.push(...R[i]); L.end = z + Math.min(0, ez * tl); return L;
 }
+export const KEPT = { on: true };      // false: everything is worked out anew for every picture, to compare
+// The soft sheets of the shadow of a tree o that is T points high on the screen, m of them to a metre. They are kept with the tree and worked out anew only when sun, haze or view have moved them by a sixteenth of a point: while one drives by nothing of it changes (rule 386)
+export function lies(D, S, o, ground, z, T, m, prof, near, reach, k) {
+  const q = o.lies ||= {}, high = T / m, ray = Math.hypot(1, D.l), es = rings((S.foot + S.edge * high * ray) * m);
+  if (q.R && KEPT.on && q.es === es && q.prof === prof && q.near === near && q.reach === reach && q.k === k && (Math.abs(q.x - D.x) + Math.abs(q.z - D.z) + Math.abs(q.edge - S.edge) * ray) * T + Math.abs(q.foot - S.foot) * m < .06) return q.R;
+  const R = es.map(e => lie(D, ground, o.X, o.H, z, high, prof, near, reach, q, k, e * S.edge * .5, e * S.foot / 2)); let end = 1e9; for (const l of R) end = Math.min(end, l.end); q.es = es; q.prof = prof; q.near = near; q.reach = reach; q.k = k; q.x = D.x; q.z = D.z; q.edge = S.edge; q.foot = S.foot; return q.R = { rings: R, end };
+}
 // the outermost points of a heap, in order
 export function hull(p) { p.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = l => { const r = []; for (const q of l) { while (r.length > 1 && turn(r[r.length - 2], r[r.length - 1], q) <= 0) r.pop(); r.push(q); } r.pop(); return r; }; return [...half(p), ...half([...p].reverse())]; }
 // a car seen from the side: [share of its length from the middle, forwards; height in m]

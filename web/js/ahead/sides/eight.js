@@ -23,6 +23,16 @@ export default {
     },
   },
   // the wedge of 2014: flat pillars, a small fixed pane, a silver wing as handle and the speaker below it
+  // the V10 of 2009: a card of leather with one long arch in it, a bright handle, the black bow one pulls it shut with
+  46: {
+    near: { foot: [46.6, -20], top: [86, 40], wide: [10, 15], bow: 1, pillar: [30, 32, 35], end: [66, -23.4], belt: -28 }, far: { foot: [66, -19.8], top: [97, 26], wide: [7, 10], pillar: [30, 32, 35], end: [83, -21.8], belt: -23, away: 130 },
+    col: [36, 39, 42], roll: [[92, 97, 102], 4.2], sail: [6, 7], mirror: { at: [79, -14], size: [16, 10.4], form: 'egg', col: 'body', foot: '70,-22 74,-17! 77,-17! 78,-25! 71,-25!' }, farMirror: { at: [90, -12], size: [9.4, 6.6], form: 'egg', col: 'body' }, farSail: [4, 5],
+    door(D) {
+      D.l('-2,5.4! 60,5.4!', .4, 'black', .7); D.f('4,8! 24,7.4 60,8! 60,30! 26,31 9,24', [44, 47, 50]); D.g('4,8! 24,7.4 60,8! 60,30! 26,31 9,24', [[0, 'white', .08], [.5, 'white', 0], [1, 'black', .3]]); D.ring('4,8! 24,7.4 60,8! 60,30! 26,31 9,24', .4, 'black', .75);
+      D.f('7,10! 17,9.4! 19.6,12.4! 15.4,14.6 9.4,14!', [30, 32, 34], 1, 1.5); D.f('8.6,10.8! 17,10.4! 18.4,12.2! 14.6,13.2 10.4,12.8!', [184, 191, 195], 1, 1.5); D.l('24,12! 27,19 36,22.6 48,22.4 60,21!', 3, [17, 19, 20], 1, 4); D.l('24.8,11.6! 27.8,18 36,21.2 48,21 60,19.6!', .5, [140, 147, 152], .7, 4);
+      D.f(D.round(15, 24.6, 5.4), [28, 30, 32]); for (const r of [2, 3.6]) D.ring(D.round(15, 24.6, r), .3, [84, 90, 94], .6); D.f('8,36! 60,35! 60,46! 14,46', [26, 28, 30]); D.ring('8,36! 60,35! 60,46! 14,46', .35, 'black', .8);
+    },
+  },
   3: {
     near: { foot: [45.4, -19.6], top: [88, 40], wide: [10, 15], bow: 1, pillar: [24, 26, 29], end: [68.6, -23.4], belt: -27.2 }, far: { foot: [64, -19.4], top: [98, 26], wide: [6, 9], pillar: [24, 26, 29], end: [82.4, -21.6], belt: -23, away: 130 },
     col: [32, 35, 38], roll: [[94, 99, 104], 4], post: [66.6, 68.4, 7.4, 1.3, 'black'], farPost: 0, mirror: { at: [81, -13.6], size: [15, 9], form: 'flag', col: 'body', foot: '74,-20 78,-16 81,-18! 78,-24! 74,-24!', arm: 'black' }, farMirror: { at: [90, -11], size: [9, 6], form: 'flag', col: 'body' },

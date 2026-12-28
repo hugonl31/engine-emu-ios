@@ -1,15 +1,17 @@
 // The two voices on the strip's loudspeakers: who says what, when, and how much. The words are recordings of a
-// computer voice; how a time is put together from numbers is decided here. The horns and echoes are computed in C++.
-//   deep: old, warm, dry, in no hurry. high: young, quick, cannot believe his luck.
+// computer voice; how a time is put together from numbers is decided here.
+//   deep: the big rough American voice of the racing games of the nineties. high: young, quick, cannot believe his luck.
+// What an old table microphone, a tired amplifier and a horn do to a voice is already in the recordings (voice/tower.py);
+// distance, wind, the opposite stand and the glass of the car are computed live in C++ (struct Stands).
 import { U } from './units.js';
 export const TALK = ['Off', 'Now and then', 'Normal', 'Non-stop'], WILD = ['Dry', 'Lively', 'Wild', 'Like the nineties'], WHO = ['Both', 'The deep one', 'The high one'];
 const CHANCE = [[0, 0, 0], [.22, .7, 1], [.62, 1, 1], [1, 1, 1]], REST = [1e9, 11, 4.5, 1.2], IDLE = [1e9, 55, 24, 9], LIMIT = [.25, .45, .65, 1];
 // what to say when a recording has no line of its own for a moment
-const ELSE = { winhair: 'win', winmile: 'win', losehair: 'lose', losemile: 'lose', lead: 'ahead', lost: 'behind', lane2: 'lane', out: 'crash', bump: 'near', backfire: 'nos', grind: 'miss', sixty: 'go', solo: 'staged', staged1: 'staged', car41: 'car28' };      // the two little turbo fours share their name
+const ELSE = { winhair: 'win', winmile: 'win', losehair: 'lose', losemile: 'lose', lead: 'ahead', lost: 'behind', lane2: 'lane', out: 'crash', bump: 'near', backfire: 'nos', grind: 'miss', sixty: 'go', solo: 'staged', staged1: 'staged', car41: 'car28', car46: 'car3', car53: 'car21' };      // the two little turbo fours share their name, and so do the two V10s
 // the little exchanges between the two, each after the one moment it is about
 const DUO = { welcome: [1], wait: [2, 3], rod: [4], win: [5], lose: [6], slow: [7], record: [8], burn: [10], home: [11], near: [12], start: [13], late: [14], crash: [15], bye: [16], cup: [17], intro18: [18] };
 const HOLD = 520;                                                         // seconds of extra lines kept in memory (48 kB each)
-const LOUD = new Set(['peak', 'up', 'build', 'low']);                    // moods in which the young one is likely to grab the microphone
+const LOUD = new Set(['peak', 'up', 'build', 'low']);                    // moods in which the young one breaks in more often
 export class Announcer {
   constructor(host, rnd = Math.random) { this.h = host; this.rnd = rnd; this.set = { who: 0, talk: 2, wild: 1 }; this.v = {}; this.past = {}; this.until = 0; this.quiet = performance.now(); this.log = []; }
   options(o) { const who = this.set.who; Object.assign(this.set, o); if (!this.set.talk) this.hush(); if (this.started && who !== this.set.who) this.load(); }
@@ -40,8 +42,8 @@ export class Announcer {
   }
   has(g) { return Object.values(this.v).some(v => v[g]); }
   busy() { return performance.now() < this.until; }
-  // Who takes this one: with two at the desk the young one shouts and the old one concludes, with some chance of the reverse.
-  speaker(g) { const l = Object.keys(this.v); if (l.length < 2) return l[0]; const c = this.v.high[g]?.[0] || this.v.high[ELSE[g]]?.[0], p = c && LOUD.has(c.mood) ? .68 : .36; return this.rnd() < p ? 'high' : 'deep'; }
+  // Who takes this one: the big voice calls the race (rule 390), the young one breaks in, a little more often when there is something to shout about.
+  speaker(g) { const l = Object.keys(this.v); if (l.length < 2) return l[0]; const c = this.v.high[g]?.[0] || this.v.high[ELSE[g]]?.[0], p = c && LOUD.has(c.mood) ? .4 : .34; return this.rnd() < p ? 'high' : 'deep'; }
   // rank: 0 chatter, only when it is quiet; 1 news, waits in line; 2 cuts in. what: group names and pauses in seconds.
   say(rank, ...what) {
     if (!this.ready || !this.set.talk || this.away?.()) return false; const now = performance.now(), lone = what.flat(), g = lone.find(w => typeof w === 'string'), fig = lone.find(w => w.ways); if (!g && !fig) return false;

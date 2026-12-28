@@ -32,10 +32,11 @@ against figures and recordings of the real cars.
 
 The typeface is Barlow Condensed, under the SIL Open Font License. See fonts/OFL.txt.
 
-The announcers are computer voices, not recordings of people. They were made with Dramabox by Resemble AI (built on
-LTX-2 by Lightricks, LTX-2 Community License Agreement) from written descriptions, and are not the voices of real
-persons. The spare voice was made the same way with VoxCPM2 by OpenBMB (Apache License 2.0). The crowd is made of recordings;
-their authors and licences are in crowd/licences.txt. The music and sounds of the filling stations, the animals, trains and
+The announcers are computer voices, not recordings of people. The deep one was made with ElevenLabs (Eleven v4, a voice of its
+Voice Library, under a paid plan), the high one with Dramabox by Resemble AI (built on LTX-2 by Lightricks, LTX-2 Community
+License Agreement) from a written description; neither is meant to be a real person. The spare voice was made the same way with
+VoxCPM2 by OpenBMB (Apache License 2.0). The crowd is made of recordings and, for some of its cheers and all shouted words, of
+computer voices and sounds made with ElevenLabs. The authors and licences of the recordings are in crowd/licences.txt. The music and sounds of the filling stations, the animals, trains and
 towns are recordings and pieces of our own; authors and licences are in station/licences.txt, among them music by
 Kevin MacLeod (incompetech.com), Jason Shaw (audionautix.com), Shane Ivers (silvermansound.com), Josh Woodward
 (joshwoodward.com) and TeknoAXE (teknoaxe.com), Creative Commons: By Attribution 4.0,

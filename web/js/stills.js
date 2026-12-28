@@ -22,10 +22,10 @@ export class Stills {
   // has the light moved on so far that one could see it?
   old(e) { const a = e.sig, b = this.sig; for (let i = 0; i < b.length; i++) if (a[i] - b[i] > 1.2 || b[i] - a[i] > 1.2) return true; return Math.abs(e.m / e.m1 - 1) > .012; }
   draw(c, key, x, y, m, box, turn, paint, again, high = 1e9) {      // high: metres from y to the top of the picture: of a tower that stands out of it only so much is kept
-    if (this.moves.has(key) || typeof document === 'undefined') return paint(); let e = this.m.get(key); if (e) { e.used = this.n; e.m1 = m; if (e.up < box[1] && e.up < high) { this.drop(key, e); e = null; } }
+    if (this.moves.has(key) || typeof document === 'undefined') return paint(); let e = this.m.get(key); if (e && e.el.F !== (c.gl === true ? c.F : undefined)) { this.drop(key, e); e = null; } if (e) { e.used = this.n; e.m1 = m; if (e.up < box[1] && e.up < high) { this.drop(key, e); e = null; } }
     if (!e) {
       const d = this.d, up = Math.min(box[1], high + 60 / m), ox = Math.ceil(-box[0] * m * d) + 3, oy = Math.ceil(up * m * d) + 3, W = ox + Math.ceil(box[2] * m * d) + 3, H = oy + Math.ceil(box[3] * m * d) + 3; if (!(W > 0 && H > 0) || W * H > BIG || this.left <= 0 || this.bytes + W * H * 4 > MOST) return paint();
-      const el = document.createElement('canvas'); el.width = W; el.height = H; const X = el.getContext('2d'); if (!X) return paint(); e = { el, X, up, W, H, ox, oy, m, m1: m, sig: null, hold: null, used: this.n }; if (this.fill(e, x, y, turn, paint)) { this.moves.add(key); el.width = el.height = 0; return paint(); } this.m.set(key, e); this.bytes += W * H * 4;
+      const el = c.gl === true ? c.F.sheet(W, H) : document.createElement('canvas'); el.width = W; el.height = H; const X = el.getContext('2d'); if (!X) return paint(); e = { el, X, up, W, H, ox, oy, m, m1: m, sig: null, hold: null, used: this.n }; if (this.fill(e, x, y, turn, paint)) { this.moves.add(key); el.width = el.height = 0; return paint(); } this.m.set(key, e); this.bytes += W * H * 4;
     } else if (this.left > 0 && e.at !== this.n && this.old(e)) { const q = m / e.m; if (q > 1.03 || q < .97) { this.drop(key, e); return this.draw(c, key, x, y, m, box, turn, paint, again, high); } e.m = m; e.X.setTransform(1, 0, 0, 1, 0, 0); e.X.clearRect(0, 0, e.W, e.H); this.fill(e, x, y, turn, paint); }
     if (e.hold.under.length) again(e.hold.under); const q = m / e.m / this.d; c.drawImage(e.el, x - e.ox * q, y - e.oy * q, e.W * q, e.H * q); this.shown++; if (e.hold.length) again(e.hold);
   }

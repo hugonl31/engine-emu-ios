@@ -1,7 +1,7 @@
-import { Beat } from './beat.js'; import { Wait } from './ahead/ready.js'; import { SENSE, SPEED, speedSet, lively, calmer } from './motion.js';
+import './flat.js'; import { Beat } from './beat.js'; import { Wait } from './ahead/ready.js'; import { SENSE, SPEED, speedSet, lively, calmer } from './motion.js';
 import { Host } from './host.js';
 import { Tach, EXTRA, SEEN } from './dials.js';
-import { EYE, HUD, Channels, Mini, Traces, Cylinder, Curve, SIDE, SIDE_STD } from './draw.js';
+import { EYE, HUD, Channels, Mini, Traces, Cylinder, Curve, SIDE, SIDE_STD, CHIP } from './draw.js';
 import { word } from './lineup.js'; import { RULES, GROUPS, TASTE, LEVELS, DAMAGE, changed, levelName, toSim } from './rules.js';
 import { Strip, shape } from './strip.js';
 import { ART } from './carart.js'; import { Garage } from './garage.js'; import { row, inPlay, GONE } from './order.js'; import { wear, first as firstCoat } from './paint.js';
@@ -528,13 +528,15 @@ let man = null, gone = false, wasOut = 0, wasJet = 0; function people(t, dt) {
   } else { if (station.front) { station.front = 0; host.send('set', { k: 83, v: 0 }); } station.scene({ off: true }); }
   { const road = S.mode === 'road', off = road ? Math.round(20 * Math.max(0, Math.min(1, (tour.dock?.off || 0) / STOP.off))) / 20 : 0, foot = road && !!tour.out; if (off !== aside || foot !== afoot) { aside = off; afoot = foot; sets(); } }
   { const a = S.mode === 'road' ? station.thin ?? 1 : 1, q = airless !== (S.mode === 'road' && !!station.vac); if (q || a !== thin && (Math.abs(a - thin) > .07 || a === 1)) { if (q) airless = !airless; thin = a || 1; sets(); } }      // in a lock of the Moon the sound comes with the air
+  if (S.mode === 'strip' && t.phase === 2 && (strip.scene?.ps?.wheelie || 0) > .06) stand.on('wheelie');      // the front wheels in the air, as the picture shows it
   stand.scene({ mode: away() || !S.started ? 'away' : S.mode }); stand.tick(t, dt, S.rv && t.phase === 2 ? t.pos - rivalNow(t).pos : null);
 }
 /* a picture that stumbles must not take pedals and gauges down with it: it is told once and the next one is tried */ const told = new Set(), safely = f => { try { f(); } catch (e) { if (!told.has(e.message)) { told.add(e.message); console.error(e.stack || e); } for (const q of [tour, strip, stage]) for (let i = 0; i < 40; i++) q.s?.x?.restore?.(); } };
-const beat = new Beat();
+const beat = new Beat(); let drawnAt = -99;
 function frame(now) {
-  requestAnimationFrame(frame); beat.tick(now); const dt = Math.min(.1, beat.dt / 1000); let t = host.frame(beat.t); if (S.mode === 'drive' && S.view === 'drive' && t.g) t = { ...t, push: t.g, g: 0 };      /* strapped down on the dyno nothing is felt */ if (t.rpm === undefined || !S.car) return;
+  requestAnimationFrame(frame); if (now - drawnAt < 11.5 && now >= drawnAt) return; drawnAt = now;      /* sixty pictures a second, also where the display could show 120: twice the pictures are twice the heat (rule 386) */ beat.tick(now); const dt = Math.min(.1, beat.dt / 1000); let t = host.frame(beat.t); if (S.mode === 'drive' && S.view === 'drive' && t.g) t = { ...t, push: t.g, g: 0 };      /* strapped down on the dyno nothing is felt */ if (t.rpm === undefined || !S.car) return;
   people(t, dt);
+  if (S.view === 'garage' || S.view === 'career') CHIP.F?.host?.chip(false);      // the large canvas of the graphics chip gives its memory back while nobody sees it
   if (S.view === 'garage') { garage.frame(t); return; } if (S.view === 'career') { career.frame(dt); return; }
   if (S.mode !== 'road') {                                            // the strip under the clock and the weather of the road; the dyno stands indoors: always dry and still
     venue.step(dt, { strip: S.mode === 'strip', race: !!S.race || S.mode === 'drive', send: (k, v) => host.send('set', { k, v }) }); if (S.run && t.phase >= 1 && t.phase <= 3 && !venue.dry) S.run.wet = venue.word;
@@ -552,7 +554,7 @@ function frame(now) {
   if ((slow += dt) > .5) { slow = 0; $('#load').textContent = `Simulation ${Math.round(host.cpu * 100)}% of a core`; }
 }
 const ways = [...document.querySelectorAll('[data-way]')]; await host.ready; try { await Promise.all(['500', '600', '700'].map(w => document.fonts.load(w + ' 16px "Barlow Condensed"'))); } catch {}
-look(); padSet(); front(); pa.options(S.talk); { let t0 = performance.now(); setInterval(() => { const n = performance.now(), dt = Math.min(.1, (n - t0) / 1000); t0 = n; if (S.car && !document.hidden) { pad.poll(dt); if (pad.on) { rum.power = POWER[S.ctl.buzz] ?? 1; const road = S.mode === 'road'; rum.step(host.now, dt, { on: S.started && ['road', 'strip', 'drive'].includes(S.view), road: road ? tour.feel : null }); if (road && tour.feel) tour.feel.joint = false; } } }, 8); }     // the controller has a clock of its own, quicker than the screen
+look(); padSet(); front(); pa.options(S.talk); { let t0 = performance.now(), id = 0, every = 0; const ask = () => { const n = performance.now(), dt = Math.min(.1, (n - t0) / 1000); t0 = n; if (S.car && !document.hidden) { pad.poll(dt); if (pad.on) { rum.power = POWER[S.ctl.buzz] ?? 1; const road = S.mode === 'road'; rum.step(host.now, dt, { on: S.started && ['road', 'strip', 'drive'].includes(S.view), road: road ? tour.feel : null }); if (road && tour.feel) tour.feel.joint = false; } } const e = pad.on && !document.hidden ? 8 : 250; if (e !== every) { clearInterval(id); id = setInterval(ask, every = e); } }; ask(); addEventListener('gamepadconnected', () => { if (S.car && !document.hidden) pad.poll(.008); }); }     // the controller has a clock of its own, quicker than the screen
   strip.pro = S.pro; applyCar(); ways.forEach(b => { b.disabled = false; }); requestAnimationFrame(frame);
 async function begin(sound = true) { if (S.started) return; S.started = true; $('#start').hidden = true; body.classList.remove('off'); host.send('pause', { v: false }); if (sound) { await host.startSound(); pa.load().then(() => { if (S.view === 'strip') pa.say(1, .8, 'welcome', .35, 'lane', 'car' + engineOf(S.i)); return stand.load(); }).then(sets); } try { S.lock = await navigator.wakeLock?.request('screen'); } catch {} }
 ways.forEach(b => b.onclick = () => { go(b.dataset.way); begin(); }); addEventListener('pointerup', () => S.started && host.wake()); document.addEventListener('visibilitychange', () => { if (!S.started) return; const h = document.hidden; if (h) { setGas(0); setBrake(0); aUp(); bUp(); clearTimeout(keyT); keyT = 0; if (cranking && !easy()) crank(false); horn(false); lampUp(); } if (h) rum.still(); host.hide(h); });

@@ -113,6 +113,12 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
         try { const c = new AudioContext(); await c.audioWorklet.addModule('js/worklet.js'); r.worklet = 'ok ' + c.state; } catch (e) { r.worklet = String(e); }
         try { const b = await (await fetch('station/index.json')).json(); r.station = Object.keys(b).length; } catch (e) { r.station = String(e); }
         try { localStorage.setItem('probe', '1'); r.keeps = localStorage.getItem('probe'); localStorage.removeItem('probe'); } catch (e) { r.keeps = String(e); }
+        try { const W = ms => new Promise(q => setTimeout(q, ms)), { CHIP } = await import('/js/draw.js'); document.querySelector('[data-way=road]').click(); await W(4000);
+          app.S.rules.box = 0; app.host.send('set', { k: 0, v: 0 }); app.host.send('quick', { warm: true }); await W(1500); app.setGas(1); await W(15000);
+          const f = await new Promise(q => { let n = 0, t; const s = now => { t ??= now; now - t > 5000 ? q(n * 1000 / (now - t)) : (n++, requestAnimationFrame(s)); }; requestAnimationFrame(s); });
+          const c = CHIP.F?.cv, g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'), m = await new Promise(q => requestAnimationFrame(() => { if (!c) return q('no chip'); const k = document.createElement('canvas'); k.width = 90; k.height = 40; const x = k.getContext('2d'); x.drawImage(c, 0, 0, 90, 40); const d = x.getImageData(0, 0, 90, 40).data; let s = 0, u = new Set(); for (let i = 0; i < d.length; i += 4) { s += d[i + 1] * d[i + 3] / 255; u.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]); } q({ bright: Math.round(s / 3600), colours: u.size }); }));
+          r.road = { chip: !!CHIP.F?.host, fell: CHIP.fell, size: c && [c.width, c.height], gl: g && String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : 7937)), frames: Math.round(f * 10) / 10, picture: m, speed: document.querySelector('#road')?.dataset?.v };
+          setTimeout(() => { CHIP.on = false; }, 14000); } catch (e) { r.road = String(e && e.stack || e); }
         r.app = await (await fetch('app.json')).json(); r.errors = engineApp.errors; return JSON.stringify(r);
         """
         let out: String

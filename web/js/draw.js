@@ -1,6 +1,6 @@
 // All gauges are drawn on canvas, at the screen's full resolution.
 import { AIR, DRY } from './fluids.js';
-import { U } from './tune.js';
+import { U } from './tune.js'; import { Flat, watch } from './flat.js';
 export const C = { bg: '#0C0E10', panel: '#101316', line: '#20262B', faint: '#2E363C', dim: '#87929A', text: '#E9EDEF', soft: '#B9C2C8',
   speed: '#3D8BEB', gas: '#17A67A', boost: '#D08A00', brake: '#E0567A', red: '#FF4A3D', needle: '#FF6A3D', ok: '#17A67A', warn: '#F0A92B' };
 export const F = (px, w = 500) => `${w} ${px}px "Barlow Condensed", "Arial Narrow", sans-serif`;
@@ -9,24 +9,30 @@ const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
 
 // How fine a large picture is painted (rule 376): as fine as the screen as long as the phone keeps up, else a little less fine, never fewer pictures. After a quiet while it tries the finer one again, and waits longer each time that was too much
 export class Pace {
-  constructor(most = 3) { this.top = this.most = most; this.slow = 0; this.calm = 0; this.wait = 8; this.mean = 16; this.low = 0; this.up = 1e9; this.last = 0; this.capped = false; }
+  constructor(most = 3, least = 1.7) { this.least = least; this.top = this.most = most; this.slow = 0; this.calm = 0; this.wait = 8; this.mean = 16; this.low = 0; this.up = 1e9; this.last = 0; this.capped = false; }
   // now: milliseconds. true: the fineness has changed
   step(now) {
     const dt = now - this.last; this.last = now; if (!(dt > 0 && dt < 100)) return false; const k = Math.min(.05, dt / 900), was = this.most; this.mean += (dt - this.mean) * k; this.slow += ((dt > 21.5 ? 1 : 0) - this.slow) * k; this.up += dt / 1000;
     if (this.capped) { if (this.slow < .5) this.capped = false; return false; }
-    if (this.slow > .5) { this.calm = 0; if (this.up < 6) { this.wait = Math.min(240, this.wait * 2.5); this.up = 1e9; } if (this.most > 1.7) { this.most *= .84; this.slow = .1; this.low = 0; } else if ((this.low += dt / 1000) > 5) { this.low = 0; if (this.mean > 31.5 && this.mean < 35.2) { this.capped = true; this.most = this.top; } } }      // even at the coarsest exactly every second picture: the phone saves its battery and shows no more than that. Then at least fine ones
+    if (this.slow > .5) { this.calm = 0; if (this.up < 6) { this.wait = Math.min(240, this.wait * 2.5); this.up = 1e9; } if (this.most > this.least) { this.most *= .84; this.slow = .1; this.low = 0; } else if ((this.low += dt / 1000) > 5) { this.low = 0; if (this.mean > 31.5 && this.mean < 35.2) { this.capped = true; this.most = this.top; } } }      // even at the coarsest exactly every second picture: the phone saves its battery and shows no more than that. Then at least fine ones
     else if (this.slow < .06) { if (this.most < this.top && (this.calm += dt / 1000) > this.wait) { this.calm = 0; this.up = 0; this.most = Math.min(this.top, this.most / .84); } } else this.calm = Math.max(0, this.calm - dt / 1000);
     return this.most !== was;
   }
 }
 // Where a message stands on a screen held sideways: the end of its last line at spot.y of the canvas el, between spot.x and spot.x + spot.w. null: where the layout has it (upright, under the picture)
-let spoke = ''; export function speak(spot, el) {
-  if (typeof document === 'undefined' || !document.body) return; const B = document.body, r = spot && el.getBoundingClientRect(), k = spot ? [r.left + spot.x, spot.w, innerHeight - r.top - spot.y].map(Math.round).join() : ''; if (k === spoke) return; spoke = k; B.classList.toggle('spot', !!spot); if (spot) k.split(',').forEach((v, i) => B.style.setProperty(['--sx', '--sw', '--sy'][i], v + 'px'));
+let spoke = '', asked = null, again = 0; export function speak(spot, el) {      // where the canvas lies is asked anew when something changed, and three times a second: asking costs a layout of the page
+  if (typeof document === 'undefined' || !document.body) return; const ask = spot ? `${spot.x},${spot.w},${spot.y},${innerWidth},${innerHeight}` : ''; if (ask === asked && ++again % 20) return; asked = ask; const B = document.body, r = spot && el.getBoundingClientRect(), k = spot ? [r.left + spot.x, spot.w, innerHeight - r.top - spot.y].map(Math.round).join() : ''; if (k === spoke) return; spoke = k; B.classList.toggle('spot', !!spot); if (spot) k.split(',').forEach((v, i) => B.style.setProperty(['--sx', '--sw', '--sy'][i], v + 'px'));
 }
+// The large pictures from the side are painted by the graphics chip (flat.js): one canvas for all of them, it stands in the page in the place of the ordinary one, which waits. Where the device cannot do it, or it fails, everything is painted as before.
+// ?flat=0 in the address, or CHIP.on = false: the old way, to compare. The dyno room is small and gains nothing from it, so it keeps the ordinary canvas; ?flat=2: that one on the chip too
+export const CHIP = { on: !/[?&]flat=0/.test(globalThis.location?.search || ''), dyno: /[?&]flat=2/.test(globalThis.location?.search || ''), F: undefined, fell: 0, at: 0, born: 0 };
+const chip = () => { const now = performance.now(); if (CHIP.F?.lost()) { CHIP.F.host?.chip(false); CHIP.F = undefined; CHIP.fell = now - CHIP.born > 60000 ? 1 : CHIP.fell + 1; CHIP.at = now + 700 * CHIP.fell ** 2; } if (!CHIP.on || CHIP.fell > 6 || now < CHIP.at) return null; if (CHIP.F === undefined) { watch(); CHIP.born = now; CHIP.F = Flat.make(document.createElement('canvas')); if (CHIP.F) passOn(CHIP.F); } return CHIP.F; };
+// a finger on the chip's canvas is a finger on the one it stands for
+const passOn = F => { for (const k of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click', 'dblclick']) F.cv.addEventListener(k, e => { const o = F.host?.own; if (!o) return; o.setPointerCapture = id => F.cv.setPointerCapture(id); o.dispatchEvent(new (k.startsWith('pointer') ? PointerEvent : MouseEvent)(k, { bubbles: false, cancelable: true, pointerId: e.pointerId, pointerType: e.pointerType, isPrimary: e.isPrimary, clientX: e.clientX, clientY: e.clientY, button: e.button, buttons: e.buttons })); }); };
 export class Surface {                                               // a canvas that follows its box and the screen's pixel density
   constructor(el, onSize) {
     this.el = el; this.x = el.getContext('2d'); this.w = this.h = 0; this.onSize = onSize;
-    new ResizeObserver(() => this.fit()).observe(el); this.fit();
+    this.eye = new ResizeObserver(() => this.fit()); this.eye.observe(el); this.fit();
   }
   fit() {
     const r = this.el.getBoundingClientRect(), d = Math.min(this.pace ? this.pace.most : 3, devicePixelRatio || 1), w = Math.round(r.width), h = Math.round(r.height);
@@ -34,7 +40,13 @@ export class Surface {                                               // a canvas
     if (w === this.w && h === this.h && d === this.d) return;
     this.w = w; this.h = h; this.d = d; this.stale = true; this.onSize?.();      // the bitmap itself changes in begin(): a new size wipes it, and wiped here it would stay black until the next picture
   }
-  begin() { if (!this.w) return null; const x = this.x, W = Math.round(this.w * this.d), H = Math.round(this.h * this.d); if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; } x.setTransform(this.d, 0, 0, this.d, 0, 0); x.clearRect(0, 0, this.w, this.h); return x; }
+  // on: this picture is painted by the chip from now on
+  chip(on) {
+    const F = on && this.w ? chip() : null, has = CHIP.F?.host === this ? CHIP.F : null; if (F === has) return; if (has) { has.cv.replaceWith(this.own); this.eye.unobserve(has.cv); this.el = this.own; this.x = this.el.getContext('2d'); has.host = null; has.cv.width = has.cv.height = 1; this.own = null; this.stale = true; return; }
+    if (F.host) F.host.chip(false); const o = this.own = this.el, c = F.cv; for (const a of [...c.attributes]) if (!['width', 'height'].includes(a.name)) c.removeAttribute(a.name); for (const a of o.attributes) if (!['width', 'height'].includes(a.name)) c.setAttribute(a.name, a.value); F.host = this; this.el = c; this.x = F.pen; o.replaceWith(c); o.width = o.height = 1; this.eye.observe(c); this.stale = true;
+  }
+  end() { const F = CHIP.F; if (F?.host === this) F.end(); }
+  begin() { if (!this.w) return null; if (CHIP.F && CHIP.F.host === this) { const x = CHIP.F.begin(Math.round(this.w * this.d), Math.round(this.h * this.d)); x.setTransform(this.d, 0, 0, this.d, 0, 0); return x; } const x = this.x, W = Math.round(this.w * this.d), H = Math.round(this.h * this.d); if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; } x.setTransform(this.d, 0, 0, this.d, 0, 0); x.clearRect(0, 0, this.w, this.h); return x; }
   layer(paint) {                                                     // the parts that never move, drawn once
     if (!this.back || this.stale) {
       this.back = document.createElement('canvas'); this.back.width = this.el.width; this.back.height = this.el.height;

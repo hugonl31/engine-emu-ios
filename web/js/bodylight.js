@@ -31,13 +31,14 @@ function build(d, p, foot, s, gloss) {
   blur(S, W, Math.round((gloss ? 24 : 12) * s)); blur(ledge, W, Math.round((gloss ? 14 : 8) * s)); const roof = blur(Float32Array.from(top), W, Math.round(2 * s)), lean = new Float32Array(W); for (let x = 0; x < W; x++) { const e = Math.round(3 * s), a = Math.max(0, x - e), b = Math.min(W - 1, x + e); lean[x] = (roof[b] - roof[a]) / ((b - a) * cm); S[x] = Math.min(S[x], top[x]); }
   const row = new Float32Array(W), light = new ImageData(W, H), gleam = gloss && p.show?.cast?.some(f => f.kind === 'gleam') ? new ImageData(W, H) : null, shade = new ImageData(W, H), L = light.data, D = shade.data, norm = Math.sin(48 * RAD), wheels = d.axles.map(a => [a[0], a[1], a[1] + 4]), e0 = d.ends[0], e1 = d.ends[1];
   const F = new Float32Array(W * H), Q = new Float32Array(W * H);
+  const COS = new Float64Array(W), BACK = new Float64Array(W), PIL = new Float64Array(W), TURN = new Float64Array(W), NEAR = wheels.map(([wx, , r]) => [Math.max(0, Math.floor((wx - r - 45 - x0) / cm)), Math.min(W, Math.ceil((wx + r + 45 - x0) / cm))]); for (let x = 0; x < W; x++) { const xc = x0 + x * cm; COS[x] = 1 / Math.sqrt(1 + lean[x] * lean[x]); BACK[x] = Math.max(12, S[x] - foot); PIL[x] = ledge[x] * (1 - ledge[x]) * soft(4, 14, top[x] - S[x]); TURN[x] = 58 * ((1 - soft(0, 42, e1 - xc)) - (1 - soft(0, 34, xc - e0))); }      // what is the same all the way down a column
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const yc = Y(y), xc = x0 + x * cm, T = top[x], sh = S[x], c = 1 / Math.sqrt(1 + lean[x] * lean[x]);
-    let f; if (yc <= sh) { const u = clamp((sh - yc) / Math.max(12, sh - foot)); f = u < .07 ? 30 - 6 * u / .07 : side(u); } else f = 30 - 12 * soft(0, 7, yc - sh) + 6 * clamp((yc - sh) / Math.max(10, T - sh));
-    f -= (gloss ? 3 : 13) * Math.exp(-(((yc - sh) / 9) ** 2)) * 4 * ledge[x] * (1 - ledge[x]) * soft(4, 14, T - sh);      // behind the last window the shoulder melts into the pillar
-    const near = Math.exp(-Math.max(0, (T - yc) * c - .5) / 3.4); f += (74 * c - f) * near * .85;                                        // the edge of roof, bonnet and boot
-    let turn = 58 * ((1 - soft(0, 42, e1 - xc)) - (1 - soft(0, 34, xc - e0)));                                                // round the corner at nose and tail
-    for (const [wx, wy, r] of wheels) { const dx = xc - wx, dy = yc - wy, q = Math.hypot(dx, dy) - r; if (q > 44 || q < -6) continue; const b = 6 * Math.exp(-(((q - 14) / 11) ** 2)), l = q + r || 1; f += b * dy / l; turn += .8 * b * dx / l; }
+    const yc = Y(y), T = top[x], sh = S[x], c = COS[x];
+    let f; if (yc <= sh) { const u = clamp((sh - yc) / BACK[x]); f = u < .07 ? 30 - 6 * u / .07 : side(u); } else f = 30 - 12 * soft(0, 7, yc - sh) + 6 * clamp((yc - sh) / Math.max(10, T - sh));
+    if (PIL[x]) f -= (gloss ? 3 : 13) * Math.exp(-(((yc - sh) / 9) ** 2)) * 4 * PIL[x];      // behind the last window the shoulder melts into the pillar
+    const deep = (T - yc) * c - .5; if (deep < 130) { const near = deep > 0 ? Math.exp(-deep / 3.4) : 1; f += (74 * c - f) * near * .85; }                                        // the edge of roof, bonnet and boot
+    let turn = TURN[x];                                                // round the corner at nose and tail
+    for (let i = 0; i < wheels.length; i++) { const at = NEAR[i]; if (x < at[0] || x >= at[1]) continue; const w = wheels[i], wx = w[0], wy = w[1], r = w[2], dx = x0 + x * cm - wx, dy = yc - wy, q = Math.hypot(dx, dy) - r; if (q > 44 || q < -6) continue; const b = 6 * Math.exp(-(((q - 14) / 11) ** 2)), l = q + r || 1; f += b * dy / l; turn += .8 * b * dx / l; }
     F[y * W + x] = clamp(f, -78, 82); Q[y * W + x] = turn; }
   for (let y = 0; y < H; y++) for (const f of [F, Q]) { const q = f.subarray(y * W, y * W + W); row.set(q); blur(row, W, Math.round((gloss ? 6 : 2) * s)); q.set(row); }      // metal has no steps from left to right
   if (gloss && p.show?.folds.length) { const E = folded(p.show.folds, d.axles, W, H, s, x0, high); for (let n = 0; n < F.length; n++) F[n] = clamp(F[n] + E[n], -78, 82); }      // pressed folds, only where the real car has them (rule 264)

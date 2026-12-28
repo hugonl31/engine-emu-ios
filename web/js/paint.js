@@ -90,7 +90,7 @@ export const PLAIN = [['Red', '#B81B18'], ['Orange', '#D9611A'], ['Yellow', '#E5
 // which one a vehicle wears: a number = one of its own colours, 'w:galaxy' = wild, '#RRGGBB' = a plain respray
 export const paintOf = (i, v = 0) => typeof v === 'string' ? v.startsWith('w:') ? WILD[v.slice(2)] || PAINTS[i][0] : PLAIN.find(p => p.c === v) || { n: 'Respray', c: v, rim: SILVER, brake: '#626C73' } : PAINTS[i]?.[v] || PAINTS[i]?.[0];
 // The colour a car shows before anybody chose one: the one it is famous for (rule 269). Where several are as famous, the one that leaves no two reds or whites side by side (rule 261). In a career 0 stays 0.
-const FIRST = { 0: 2, 1: 1, 6: 3, 7: 1, 11: 1, 19: 4, 20: 2, 21: 1, 26: 1, 28: 1, 30: 3, 35: 2, 57: 1, 58: 1, 59: 4 }; export const first = i => FIRST[i] ?? 0;
+const FIRST = { 0: 2, 1: 1, 6: 3, 7: 1, 11: 1, 19: 4, 20: 2, 21: 1, 26: 1, 28: 1, 30: 3, 35: 2, 36: 1, 38: 2, 57: 1, 58: 1, 59: 4 }; export const first = i => FIRST[i] ?? 0;
 const mine = {}; export const wear = (i, v) => { mine[i] = v; }, worn = i => paintOf(i, mine[i] ?? first(i));
 // a person's own number, made from the name
 export const idOf = name => { let h = 7; for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) % 9973; return h; };

@@ -549,3 +549,4 @@ export default {
     },
   },
 };
+export { sym, sec, ell, box, round, band, under, pane, mirror, bars, slats };

@@ -68,6 +68,34 @@ export const FORMS = {
     'light .22 9 4 .25 .25: 38,40 35.4,52 26,64.4 12,71.4 0,73 -13,70.8 -26,63.6 -34.6,51.4',
     'light .22 9 4 .25 .25: 298,42 296,53 287.4,64.6 274.6,71.4 262,73 249.4,71.4 236,64 227,52 224.6,40',
     'light .14 22 6 .01 .01: -68,34! 35,34! 226,34! 343,30!' ],
+  36: [      // Charger 1969 (work/ref/36_1.jpg, 36_2.jpg): two scoops pressed into the front of the door, deep at their front edge and running out to the rear; one soft edge along the whole side at half height, below it the side goes in; the hip swells up over the rear wheel; soft lips round the arches
+    'shade .36 10 .7 .45 .12: 166,88.6 190,88.6 208,88.2 214.6,87 218.4,84 218.6,76 215.4,72.4 209,71', 'shade .36 8 .7 .45 .12: 178,65.2 194,65.2 208,65 214.6,64 218.4,61.2 218.6,52.4 215.4,49 209,47.8',
+    'light .34 1.6 .5 .1 .1: 209,71.2 215,71.8 219.2,75.4 219.2,84.6 215,88 209,89', 'light .34 1.6 .5 .1 .1: 209,48 215,48.4 219.2,51.8 219.2,61.6 215,64.8 209,65.8',
+    'light .24 4 .8 .05 .5: 212,71 190,70.8 164,70.4', 'light .24 4 .8 .05 .5: 212,47.6 196,47.4 176,47.2',
+    'light .30 5 2.4 .3 .3: 60,96 20,97.6 -20,95.4 -60,91.4 -100,87', 'shade .16 16 5 .3 .3: -90,86 -40,90 10,92.6 60,91.4',
+    'shade .26 8 .5 .02 .02: 40.6,39.6! 253,39.6!', 'light .14 3 .8 .04 .04: 253,40.6! 40.6,40.6!',
+    'light .26 3 1.2 .2 .2: -40.4,38 -31.8,52 -4,65.4 17.4,64.8 38.2,47', 'light .26 3 1.2 .2 .2: 255.6,30 261,52.4 285,69.8 309,69.8 329.4,61.6' ],
+  37: [      // GTV6 (photographs of three cars from the side and at an angle): the flank is round and falls inwards above and below a soft edge at half its height, which is lost over the rear wheel; lips that turn out round both arches; a small step low on the door
+    'light .20 12 5 .06 .10: 205,75.4 150,76.4 60,77.2 -10,77.6 -70,77', 'shade .18 16 6 .06 .10: -74,70.6 0,71 100,70.4 205,69',
+    'light .30 4 1 .2 .2: -33.4,52.6 -27,62.4 -14,69 0,71 14,69 27,62.4 32.4,54', 'light .30 4 1 .2 .2: 206,53 212.6,62.4 226,69 240,71 254,69 267,62.4 274,52.6',
+    'light .28 2 .5 .02 .02: 37,41.4! 201,41.4!' ],
+  38: [      // E-Type coupe (four cars from the side and at an angle): no edge anywhere, one round body like a wing: a soft hip over the rear wheel that the waist runs out of, the flank falling inwards to a low sill, a long swell over the front wheel
+    'light .22 9 6 .10 .12: -78,70.4 -50,77 -15,81.4 28,79.8 70,77.2 110,79.6 170,83.4 222,85.2 270,79 305,66', 'shade .20 20 9 .08 .10: -90,58 -50,62 -10,63.4 60,62 130,62 200,63 260,62 310,54',
+    'light .20 5 2 .2 .2: 44,33! 199,33!' ],
+  39: [      // Lancer Evo VI (five photographs of three cars): arches pulled out in one soft swell, doors with a crease high at the handles and one low, a sill that stands out
+    'light .28 6 2.4 .16 .16: -40,64 -22,73 0,76 20,72 36,60 42,50', 'light .28 6 2.4 .16 .16: 212,56 224,69 242,76.4 262,75 280,66 291,56',
+    'shade .20 7 2 .08 .08: 48,58! 206,54.6!', 'light .26 3 .8 .04 .04: 50,30.4! 204,28.6!' ],
+  40: [      // 850 estate (six photographs): a box with round edges: one long swell under the windows, flat doors, a lip pressed round both arches, a fold from the pillar to the lamp
+    'light .16 7 4 .05 .05: -86,86 0,85.4 100,83.6 205,80.4', 'shade .14 12 6 .05 .05: -86,74 -34,74 40,72 130,70 226,68' ],
+  42: [      // F1 (Commons, an orange car of 1995 from the side): one smooth skin, a sharp edge from the handle to the front wheel with a deep hollow under it, and in the hollow a fin that runs out to a point; before it the wing rises again
+    'shade .46 17 .4 .22 .03: 92,69.4 120,65.4 150,61 180,56.4 205,52.8 220.4,50.4', 'light .30 3.2 .5 .3 .02: 88,57.4! 205,36.8!', 'shade .42 6 .35 .3 .03: 90,55.2! 204,34.6!',
+    'light .30 9 .5 .1 .1: 166,24.4 178,27.8 196,36 208.6,42.8 220.8,50.2', 'light .18 7 4 .1 .1: -52,82.6 -20,84.6 20,83.4 60,79.8 120,73.6 180,69 226,68.4',
+    'light .20 5 2 .12 .10: -44,60 -31,71 -14,77.4 4,78.6 20,75 34,66', 'light .18 5 2 .12 .10: 238,58 250,66 266,72.6 284,72 300,65' ],
+  43: [      // LFA (Commons, a white one at a race track from the side, another at a show from behind): the door falls in towards the opening before the rear wheel, a hollow with a sharp floor, the sill standing out under it; round shoulders over both wheels
+    'shade .22 17 5 .6 .12: 176,48 150,50.4 120,52.4 90,53.6 60,54.8', 'shade .5 5 .4 .4 .02: 80,29.4 66,41.6 58.4,51.6', 'light .26 7 1.2 .1 .3: 74,37! 90,25.6 113,18.8 160,17.8 210,17.6',
+    'shade .30 9 1.4 .15 .3: 66,46 78,37.6 92,29.6 112,25.6 150,24.2',
+    'light .24 10 4.5 .1 .1: 46,46 40,62 24,75 2,80 -20,77 -36,66 -44,52', 'light .22 9 4.5 .1 .1: 306,46 298,62 284,75 262,80.6 240,78 224,66 216,50',
+    'light .20 5 1.6 .1 .2: 33,93.6 41,91 52,89.4! 58,89.2!', 'shade .22 6 .8 .1 .2: 31.6,94.6 40,98.6 49,101.6' ],
   45: [      // Elise (Wikimedia Commons, green one of 2006 from the front, yellow one from behind): wings that swell round the wheels without any lip, the door hollow under a soft fold that runs into the inlet, the sill tucked in
     'light .24 11 4.5 .1 .1: 40,50 33,66 16,76 -4,78 -24,73 -39,58', 'light .22 10 4.5 .1 .1: 271,48 264,63 250,72 232,75 213,71 200,61 194,48',
     'shade .22 15 4 .08 .5: 44,69! 55,70.2 90,66 128,60', 'light .14 9 5 .2 .25: 66,46! 110,40 165,37', 'shade .22 12 4 .05 .05: 40,30! 190,23!' ],
@@ -79,6 +107,14 @@ export const FORMS = {
     'light .30 8 2.6 .1 .1: 44,34 40,50 28,66 10,74 -8,74 -26,67 -40,52', 'light .28 8 2.6 .1 .1: 286,40 276,58 260,70 244,74 226,72 208,60 198,44',
     'light .3 2 .5 .02 .02: 36,34 31.6,48 18,62.2 0,67.2 -18,62.2 -31.6,48 -36,34', 'light .3 2 .5 .02 .02: 276,34 271.6,48 258,62.2 240,67.2 222,62.2 208.4,48 204,34',
     'shade .24 14 3.5 .12 .3: 44,62! 60,66 110,66 180,64', 'shade .2 10 2 .05 .05: 42,33! 196,33!' ],
+  51: [      // F40 (Wikimedia Commons, red ones from both ends and the side): a hollow behind the door that deepens to the duct, soft wings, the skin over the black seam turned to the sky, under it to the ground
+    'light .2 7 2.4 .1 .1: 300,54 270,68 236,74.6 200,70.6 120,72 40,77.6 -40,83', 'shade .3 16 2.4 .3 .05: 156,66 120,61.6 72,57.4',
+    'light .24 9 3.4 .1 .1: 287,38 279,54 264,66 246,70 226,66 212,54 204,40', 'light .24 9 3.4 .1 .1: 44,40 37,58 21,72 0,77 -22,72 -38,58',
+    'shade .26 9 .8 .05 .05: 34,44.6! 212,42.6!', 'light .16 4 1.2 .05 .05: 36,27! 206,25!' ],
+  52: [      // Countach (Wikimedia Commons, red, black, green and white ones): hard folds, the blade in the door looks down into its hollow, boxes over the arches with a flat upper face
+    'light .22 6 1 .1 .2: 230,75.6 184,75.7 132,78.3 17,85.9 -62,79', 'shade .3 18 1.6 .15 .1: 196,68 150,64.6 104,58 80,56',
+    'light .32 6 1.4 .1 .1: 292,30 274,55.6 261,65 237,67.6 221,57.4 209,38', 'light .32 6 1.4 .1 .1: 49,39 6.6,71.6 -18,73.4 -36.6,62.8 -45,34',
+    'shade .24 12 .7 .05 .05: 50,37! 204,37!' ],
   54: [      // NSX (Wikimedia Commons, red and black ones, a red one of 1991 from behind): one long fold from the inlet to the front wheel, below it the door falls inwards, soft wings without a lip
     'shade .24 15 2.6 .05 .25: 56,65! 140,62.4 214,59.6', 'light .16 7 2.4 .1 .2: 214,60.4 140,63.4 60,66.2',
     'light .24 9 3.6 .1 .1: 43,40 36,57 20,71 0,76 -22,71 -38,56', 'light .24 9 3.6 .1 .1: 296,38 286,54 270,67 252,72 232,67 218,54 211,40',
@@ -93,12 +129,23 @@ export const FORMS = {
     'light .5 1.6 .3 .06 .12: 186,25.2! 36,25.4!',
     'light .16 9 4 .3 .3: 32,44 25.5,54.5 14,61.5 0,64.5 -14,61.5 -25.5,54.5 -33,44',
     'light .16 9 4 .3 .3: 259,44 252,54.5 240.5,61.5 226.5,64.5 212.5,61.5 201,54.5 194.5,44' ],
+  46: [      // R8 5.2 FSI (Wikimedia Commons, from the side and at an angle): one tight shoulder over the rear wheel that dies in the door, the dark blade laid on the body behind the door, a hollow door with a sharp sill under it, soft arches
+    'own .45 .55: 0,0 1,1',
+    'light .3 9 1.2 .2 .3: -52,83 -30,86.4 0,85.6 22,83.4 44,80!', 'shade .3 7 1 .2 .2: -52,80 -34,79 -8,77.4 16,77.4 42,73!',
+    'light .26 7 .8 .12 .1: 92,79! 150,77.6 200,76.4 222,76 249,78 280,77 312,62.6!', 'shade .22 10 1 .12 .12: 90,77! 150,75.8 200,74.4 222,74!',
+    'shade .26 15 1.2 .2 .12: 110,39.4! 150,36.4 180,33.6 200,31 220,27.6!', 'light .36 5 .6 .12 .06: 78,22! 120,23.6 170,22.4 222,20!',
+    'shade .26 4.6 .7 .25 .3: -32,62 -24,69.4 -12,74 0,75.4 12,74.2 24,70 33,63', 'shade .24 4.6 .7 .25 .3: 232,60 241,66.4 252,70.4 263,71.6 274,70.4 286,66 295,59' ],
   41: [      // 695 Biposto (Wikimedia Commons, Geneva 2014, from behind and from the side; two others at an angle): glued-on arches with a sharp edge all round, one soft fold from lamp to lamp under the windows, a door that curves in at its foot over a dark step, the sill in the colour of the car
     'own .45 .55: 0,0 1,1',
     'light .26 7 .4 .06 .1: -28,61! -6,72.4 9.9,72.6 31.2,62 44.6,36.4!', 'shade .16 6 .8 .1 .1: 44.6,36.4! 31.2,62 9.9,72.6 -6,72.4 -28,61!',
     'light .26 7 .4 .1 .06: 186.6,30.6! 192,49.7 210.1,68.7 222.6,72.8 238,71 256,63.6!', 'shade .16 6 .8 .1 .1: 256,63.6! 238,71 222.6,72.8 210.1,68.7 192,49.7 186.6,30.6!',
     'light .14 22 9 .03 .03: 72,56! 187,56!',
     'dim .6 .3: 83,33! 88.4,31 101,29.8 141,29.4 184.6,28.8! 185.4,26.4! 141,26.8 96,27.4 81,31.4! z', 'light .3 5 .5 .04 .04: 46,29! 82,30.6! 96,27 186,25.8!' ],
+  53: [      // Delta HF integrale Evoluzione (Wikimedia Commons and The Drive, from the side and at an angle): boxes pressed out over the wheels with a hard upper edge that runs out in the doors, flat faces between, a plain fold low on the doors
+    'light .5 5 1 .06 .1: -50,69! -17,73 12,71.4 46,66!', 'shade .3 12 1.1 .06 .12: -50,64! -17,68 14,66 46,62!',
+    'light .5 5 1 .1 .06: 208,67! 240,72.6 280,70 311,65!', 'shade .3 12 1.1 .1 .06: 208,62! 240,67.4 280,65 311,60!',
+    'light .2 9 .8 .02 .02: 20,80! 96,78! 200,75!', 'light .22 4 .8 .02 .02: 40,53.4! 200,53.2!',
+    'shade .24 14 1.2 .02 .02: 36,36! 212,36!' ],
   57: [      // Golf III (work/ref/57_1.jpg, 57_3.jpg, 57_4.jpg): one soft edge at the height of the handle from lamp to lamp, strip, arches and sill of grey plastic, else smooth
     'light .12 16 5 .01 .01: -68,40! 40,34! 208,32! 330,34!',
     'light .14 8 4 .3 .3: 33,57 24,64.4 12,70 0,71.6 -12,70 -24,64.4',
@@ -306,18 +353,19 @@ const ease = v => { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
 function patch(f, W, H, s, x0, high, to) {
   const P = f.lines.filter(l => l.length > 2).map(l => l.map(([x, y]) => [(x - x0) * s, (high - y) * s])); if (!P.length) return; const r = Math.max(0, Math.round(f.soft * s / 2)), m = 3 * r + 2, xs = P.flat().map(p => p[0]), ys = P.flat().map(p => p[1]), X0 = Math.floor(Math.min(...xs)) - m, Y0 = Math.floor(Math.min(...ys)) - m, w = Math.ceil(Math.max(...xs)) + m - X0, h = Math.ceil(Math.max(...ys)) + m - Y0; let A = new Float32Array(w * h), B = new Float32Array(w * h);
   for (let y = 0; y < h; y++) for (let e = 0; e < 4; e++) { const Y = Y0 + y + (e + .5) / 4, c = []; for (const l of P) for (let n = 0; n < l.length; n++) { const [a, b] = l[n], [u, v] = l[(n + 1) % l.length]; if (b > Y !== v > Y) c.push(a + (u - a) * (Y - b) / (v - b)); } c.sort((a, b) => a - b); for (let n = 0; n + 1 < c.length; n += 2) { const a = c[n] - X0, b = c[n + 1] - X0; for (let x = Math.floor(a); x <= b && x < w; x++) if (x >= 0) A[y * w + x] += .25 * Math.max(0, Math.min(b, x + 1) - Math.max(a, x)); } }
-  if (r) for (let p = 0; p < 3; p++) { const q = 1 / (2 * r + 1); for (let y = 0; y < h; y++) { let t = 0; for (let x = -r; x < w; x++) { if (x + r < w) t += A[y * w + x + r]; if (x - r - 1 >= 0) t -= A[y * w + x - r - 1]; if (x >= 0) B[y * w + x] = t * q; } } for (let x = 0; x < w; x++) { let t = 0; for (let y = -r; y < h; y++) { if (y + r < h) t += B[(y + r) * w + x]; if (y - r - 1 >= 0) t -= B[(y - r - 1) * w + x]; if (y >= 0) A[y * w + x] = t * q; } } }
+  if (r) for (let p = 0; p < 3; p++) { const q = 1 / (2 * r + 1); for (let y = 0; y < h; y++) { let t = 0; for (let x = -r; x < w; x++) { if (x + r < w) t += A[y * w + x + r]; if (x - r - 1 >= 0) t -= A[y * w + x - r - 1]; if (x >= 0) B[y * w + x] = t * q; } } const t = new Float64Array(w); for (let y = -r; y < h; y++) { const a = (y + r) * w, b = (y - r - 1) * w, o = y * w; if (y + r < h) for (let x = 0; x < w; x++) t[x] += B[a + x]; if (y - r - 1 >= 0) for (let x = 0; x < w; x++) t[x] -= B[b + x]; if (y >= 0) for (let x = 0; x < w; x++) A[o + x] = t[x] * q; } }
   for (let y = Math.max(0, -Y0); y < h && y + Y0 < H; y++) for (let x = Math.max(0, -X0); x < w && x + X0 < W; x++) { const v = A[y * w + x]; if (v > .002) { const o = (y + Y0) * W + x + X0; to[o] = 1 - (1 - to[o]) * (1 - f.k * v); } }
 }
 export function cast(list, W, H, s, x0, high) {
   const out = [new Float32Array(W * H), new Float32Array(W * H), null, null];
   for (const f of list) { if (f.kind === 'own') { out[3] = [f.k, f.reach]; continue; } if (!/^(dim|lit|gleam)$/.test(f.kind)) continue; if (f.kind === 'gleam') out[2] ||= new Float32Array(W * H); patch(f, W, H, s, x0, high, out[{ dim: 0, lit: 1, gleam: 2 }[f.kind]]); }
   for (const f of list) if (f.kind === 'shade' || f.kind === 'light') for (const L of f.lines) {
-    if (L.length < 2) continue; const at = [0]; for (let n = 1; n < L.length; n++) at.push(at[n - 1] + Math.hypot(L[n][0] - L[n - 1][0], L[n][1] - L[n - 1][1])); const all = at[at.length - 1] || 1, D = new Map(), R = f.reach + f.soft;
+    if (L.length < 2) continue; const at = [0]; for (let n = 1; n < L.length; n++) at.push(at[n - 1] + Math.hypot(L[n][0] - L[n - 1][0], L[n][1] - L[n - 1][1])); const all = at[at.length - 1] || 1, R = f.reach + f.soft, lx = L.map(q => q[0]), ly = L.map(q => q[1]), bx = Math.max(0, Math.floor((Math.min(...lx) - R - x0) * s) - 1), by = Math.max(0, Math.floor((high - Math.max(...ly) - R) * s) - 1), bw = Math.min(W, Math.ceil((Math.max(...lx) + R - x0) * s) + 2) - bx, bh = Math.min(H, Math.ceil((high - Math.min(...ly) + R) * s) + 2) - by; if (!(bw > 0 && bh > 0)) continue; const DM = new Float64Array(bw * bh).fill(-1), DS = new Int8Array(bw * bh), DU = new Float64Array(bw * bh);
     // the nearest point of the line for every point near it, and on which side of the line that lies
     for (let n = 1; n < L.length; n++) { const [a, b] = L[n - 1], [c, d] = L[n], ux = c - a, uy = d - b, l2 = ux * ux + uy * uy; if (l2 < 1e-6) continue; const X0 = Math.max(0, Math.floor((Math.min(a, c) - R - x0) * s)), X1 = Math.min(W - 1, Math.ceil((Math.max(a, c) + R - x0) * s)), Y0 = Math.max(0, Math.floor((high - Math.max(b, d) - R) * s)), Y1 = Math.min(H - 1, Math.ceil((high - Math.min(b, d) + R) * s));
-      for (let Y = Y0; Y <= Y1; Y++) for (let X = X0; X <= X1; X++) { const x = x0 + X / s, y = high - Y / s, t0 = ((x - a) * ux + (y - b) * uy) / l2, t = t0 < 0 ? 0 : t0 > 1 ? 1 : t0, dx = x - a - ux * t, dy = y - b - uy * t, m = dx * dx + dy * dy; if (m > R * R) continue; const o = Y * W + X, q = D.get(o); if (q && q[0] <= m) continue; const past = t0 < 0 && n === 1 || t0 > 1 && n === L.length - 1 ? 1 : 0; D.set(o, [m, (dy * ux - dx * uy) / Math.sqrt(l2) < 0 ? 1 : -1, (at[n - 1] + t * Math.sqrt(l2)) / all, past]); } }
-    const to = out[f.kind === 'shade' ? 0 : 1]; for (const [o, [m, side, u, past]] of D) { if (past) continue; const e = Math.sqrt(m) * side, on = ease((e + f.soft / 2) / f.soft) * (1 - ease(e / f.reach)) * (f.a > 0 ? ease(u / f.a) : 1) * (f.b > 0 ? ease((1 - u) / f.b) : 1); to[o] = 1 - (1 - to[o]) * (1 - f.k * on); }
+      for (let Y = Y0; Y <= Y1; Y++) for (let X = X0; X <= X1; X++) { const x = x0 + X / s, y = high - Y / s, t0 = ((x - a) * ux + (y - b) * uy) / l2, t = t0 < 0 ? 0 : t0 > 1 ? 1 : t0, dx = x - a - ux * t, dy = y - b - uy * t, m = dx * dx + dy * dy; if (m > R * R) continue; const o = (Y - by) * bw + X - bx, q = DM[o]; if (q >= 0 && q <= m) continue; const past = t0 < 0 && n === 1 || t0 > 1 && n === L.length - 1; DM[o] = m; DS[o] = past ? 0 : (dy * ux - dx * uy) / Math.sqrt(l2) < 0 ? 1 : -1; DU[o] = (at[n - 1] + t * Math.sqrt(l2)) / all; } }
+    const to = out[f.kind === 'shade' ? 0 : 1]; for (let k = 0; k < DM.length; k++) { const m = DM[k], side = DS[k], u = DU[k]; if (m < 0 || !side) continue; const o = ((k / bw | 0) + by) * W + k % bw + bx, e = Math.sqrt(m) * side, on = ease((e + f.soft / 2) / f.soft) * (1 - ease(e / f.reach)) * (f.a > 0 ? ease(u / f.a) : 1) * (f.b > 0 ? ease((1 - u) / f.b) : 1); to[o] = 1 - (1 - to[o]) * (1 - f.k * on); }
   }
   return out;
 }
+

@@ -1,7 +1,7 @@
 // Runs the simulation. The pace is set by the sound card, or by the clock when there is no sound.
 import createSim from '../sim.js'; import { at, along } from './rival.js';
 const BLOCK = 256;
-let m, N = 0, telP = 0, port = null, clock = true, paused = true, t0 = 0;
+let m, N = 0, telP = 0, port = null, clock = true, paused = true, t0 = 0, pace = () => {};
 let produced = 0, played = 0, playedAt = 0, target = 2048, under = 0, epoch = 0, busy = 0, lastCpu = 0, lastTrace = 0;
 let rv = null, rvCar = -1, pcm = [], map = {}, rateOf = 24000, X = {};                                                // the rival's recording; telemetry index by name
 const wall = () => performance.timeOrigin + performance.now();
@@ -43,18 +43,19 @@ const on = {
   async init() {
     m = await createSim(); const count = m._fo_init(); m._fo_seed((Math.random() * 2 ** 31) | 0);
     const names = m.UTF8ToString(m._fo_names()).split(',').filter(Boolean); N = names.length; X = Object.fromEntries(names.map((k, i) => [k, i])); telP = m._fo_tel() >> 2;
-    postMessage({ t: 'ready', names, count }); setInterval(() => {
+    postMessage({ t: 'ready', names, count }); let id = 0, every = 0; const look = () => {
       if (clock) pump();
       else if (!paused && wall() - playedAt > 450) { clock = true; restart(); postMessage({ t: 'stalled' }); }     // the sound card went silent: carry on without it
-    }, 5);
+      pace();
+    }; pace = () => { const e = clock && !paused ? 5 : 100; if (e !== every) { clearInterval(id); id = setInterval(look, every = e); } }; pace();      // while the sound card asks for itself, or everything stands still, a look now and then is enough: nobody is woken two hundred times a second
   },
   audio(d) {
     port = d.port; clock = false; target = d.target; restart();
     port.onmessage = e => { if (clock) return; [played] = e.data; playedAt = wall(); if (e.data[1] > under) { under = e.data[1]; target = Math.min(9600, target + 512); } pump(); };
     port.postMessage('flush'); pump();
   },
-  silent() { clock = true; restart(); },
-  pause(d) { paused = d.v; if (!paused) { playedAt = wall(); t0 = performance.now() - produced / 48; pump(); } },
+  silent() { clock = true; restart(); pace(); },
+  pause(d) { paused = d.v; pace(); if (!paused) { playedAt = wall(); t0 = performance.now() - produced / 48; pump(); } },
   load(d) {
     m._fo_pedals(0, 0, 0); m._fo_crank(0); m._fo_set(16, d.track.finish); m._fo_set(17, d.temp ?? 18); m._fo_set(19, d.tank.max); m._fo_set(20, d.tank.std); m._fo_set(13, d.tune.fuel); m._fo_tune(d.tune.boost, d.tune.limiter, d.tune.final, d.tune.launch);
     for (let g = 1; g < 12; g++) { m._fo_gear(g, d.tune.gears[g - 1] ?? 1); m._fo_opt(g, d.opt[g - 1] ?? 0); }

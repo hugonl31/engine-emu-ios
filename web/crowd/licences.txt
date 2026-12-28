@@ -107,3 +107,6 @@ Public domain
   grassiman: "The Stadium of Light, Sunderland SR5, UK - Matchday. Sunderland AFC" archive.org/details/aporee_38280_43777
   LIGNA: "Italian Fans, Circle, Aarau, Schweiz - Italian Fans 3" archive.org/details/aporee_33277_38262
   timocarlier.music: "Frankrijklei, 2000 Antwerpen, Belgium - Antwerp Night Marathon" archive.org/details/aporee_54419_62244
+
+Computer voices and sounds
+  made for this game with ElevenLabs (Eleven v4 with voices of its Voice Library, and Sound Effects), under a paid plan: burn01 to burn13, cheer76 to cheer85, clap53 to clap55, expect1 to expect2, fear01 to fear04, gasp19 to gasp22, go01 to go42, groan06 to groan09, nah01 to nah08, omg01 to omg12, ooh20 to ooh22, ready01 to ready08, red01 to red02, roar2 and roar3, safe01 to safe04, whistle13 to whistle16, worry1, wow01 to wow20, yay01 to yay27

@@ -46,6 +46,16 @@ export default {
     mirror: { at: [79, -1.6], size: [12.6, 26], form: 'box', col: 'chrome', rim: .9 }, farMirror: 0,
     door(D) { D.f('-6,.6! 60,.6! 60,6.4! -6,6.4!', 'body'); D.g(D.strip(0, 7), [[0, 'black', .35], [.6, 'black', .1], [1, 'white', .1]]); D.l('-6,6.4! 60,6.4!', .55, 'black', .9); D.ring('3,8.6! 60,8.6! 60,46! 7,46 3.6,42', .4, 'black', .7); D.f(D.round(10, 10, 2.2), 'chrome', 1, 1); D.l('10,10! 18,11.4!', 1.6, 'chrome', 1, 3); crank(D, 9, 20, 4.6, 8, 'chrome'); D.f('18,28! 60,28! 60,34! 22,34.6', [34, 36, 38], 1, 6); D.l('18,28! 60,28!', .6, [116, 120, 122], .55, 6); },
   },
+  // the rally hatch: a flat card with a hollow for the pull, light suede in it, a square mirror
+  53: {
+    near: { foot: [50, -24.4], top: [76, 46], wide: [7, 12], pillar: [58, 61, 64], frame: [2.4, [22, 24, 26]], end: [57, -26], belt: -32.6 }, far: { foot: [67, -21.6], top: [97, 30], wide: [4, 8], pillar: [52, 55, 58], frame: [1.6, [22, 24, 26]], end: [76, -25], belt: -27.6, away: 118 },
+    col: [34, 37, 39], roll: [[104, 109, 113], 4.2], sail: [8, 10], mirror: { at: [76, -16], size: [17.6, 10.6], form: 'box', col: 'body', foot: '66,-20 71,-19! 71,-24! 65,-25!' }, farMirror: { at: [87, -13], size: [10.6, 7.4], form: 'box', col: 'body', foot: '80,-17 84,-16! 84,-20! 80,-21!' },
+    door(D) {
+      D.l('-6,6! 60,6!', .5, 'black', .7); D.f('2,8! 60,8! 60,24! 8,24.6 3,21', [122, 112, 92]); D.g('2,8! 60,8! 60,24! 8,24.6 3,21', [[0, 'white', .08], [.5, 'white', 0], [1, 'black', .35]]); D.ring('2,8! 60,8! 60,24! 8,24.6 3,21', .4, 'black', .7);
+      D.f(D.box(13, 9.6, 26, 14.4, 1), [18, 20, 21]); D.f(D.box(14.6, 10.8, 24, 13, .7), [58, 62, 65], 1, 1.5); D.f('18,17! 44,17! 45,22! 19,22.4', [26, 28, 30], 1, 4); D.l('18,17! 44,17!', .5, [104, 109, 113], .5, 4);
+      D.f(D.round(6, 32, 6.6), [22, 24, 26]); D.ring(D.round(6, 32, 6.6), .4, 'grey', .35); D.f('16,29! 60,29! 60,40! 20,40!', [24, 26, 28]); D.ring('16,29! 60,29! 60,40! 20,40!', .35, 'black', .7);
+    },
+  },
   // the narrow six of 1992: black and grey plastic, mirror on a black corner piece, opener in its own bowl
   57: {
     near: { foot: [52, -24.6], top: [76, 46], wide: [7, 13], pillar: [70, 74, 77], frame: [2.6, [26, 29, 31]], end: [59, -26.4], belt: -33.5 }, far: { foot: [68, -22], top: [98, 30], wide: [4, 8], pillar: [62, 66, 69], frame: [1.6, [26, 29, 31]], end: [77, -25.4], belt: -28, away: 120 },

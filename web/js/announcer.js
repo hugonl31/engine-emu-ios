@@ -16,6 +16,12 @@ export class Announcer {
   constructor(host, rnd = Math.random) { this.h = host; this.rnd = rnd; this.set = { who: 0, talk: 2, wild: 1 }; this.v = {}; this.past = {}; this.until = 0; this.quiet = performance.now(); this.log = []; }
   options(o) { const who = this.set.who; Object.assign(this.set, o); if (!this.set.talk) this.hush(); if (this.started && who !== this.set.who) this.load(); }
   names() { return this.set.who === 1 ? ['deep'] : this.set.who === 2 ? ['high'] : ['deep', 'high']; }
+  // Every picture: want says whether anybody is heard now (a race, and the calls not switched off). The recordings take some 150 MB of a phone, so they come with the race and go when nobody has come back for a minute (rule 418). may: the first tap has been, there is sound
+  tend(want, came) {
+    if (want && this.set.talk) { this.gone = 0; if (this.may && !this.started) this.load().then(came); return; }
+    if (!this.started) return; const t = performance.now(); this.gone ||= t; if (t - this.gone > 60000) this.drop();
+  }
+  drop() { this.turn = (this.turn || 0) + 1; this.started = this.ready = false; this.gone = 0; this.v = {}; this.hush(); this.h.send('clips', { pcm: new Int16Array(0), map: {}, rate: 24000, first: true }); }
   // Loads after the first tap; the page works without it. Each voice has a first part with every number and at least one line
   // for every moment; parts under "always" (what the engines are called) come with it. Of the other parts a few are drawn by lot, up to HOLD seconds in all: a phone's memory is not a jukebox,
   // and another evening brings other lines.

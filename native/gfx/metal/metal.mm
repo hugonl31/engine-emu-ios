@@ -118,7 +118,8 @@ public:
     { std::unique_lock<std::mutex> g(mu); auto q = pipes.find(k); if (q != pipes.end()) { if (q->second.under) cv.wait(g, [&] { return !pipes[k].under; }); return pipes[k].p; } }
     NSError* e = nil; id<MTLRenderPipelineState> p = [dev newRenderPipelineStateWithDescriptor:describe(k) error:&e]; if (!p) log("pipeline " + progs[k.prog]->name + ": " + (e ? e.localizedDescription.UTF8String : "?")); stats.pipelines++; std::lock_guard<std::mutex> g(mu); pipes[k] = { p, false }; made.push_back(k); return p;
   }
-  void ahead(const Key& k) {      // in the background
+  void ahead(const Key& k_) {      // in the background
+    const Key k = k_;      // a copy: a block keeps of a reference only the reference
     { std::lock_guard<std::mutex> g(mu); if (pipes.count(k)) return; pipes[k] = { nil, true }; made.push_back(k); }
     [dev newRenderPipelineStateWithDescriptor:describe(k) completionHandler:^(id<MTLRenderPipelineState> p, NSError* e) { if (!p) log(std::string("pipeline: ") + (e ? e.localizedDescription.UTF8String : "?")); { std::lock_guard<std::mutex> g(mu); pipes[k] = { p, false }; } cv.notify_all(); }];
   }

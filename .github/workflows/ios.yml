@@ -16,6 +16,18 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+      # what is compiled already stays from one start test to the next: every file gets a date out of its own content, so only what has changed is compiled again
+      - name: Dates out of the contents
+        if: ${{ !inputs.testflight }}
+        run: |
+          python3 -c "
+          import os, subprocess
+          for l in subprocess.run(['git', 'ls-files', '-s', '-z'], capture_output=True, text=True).stdout.split('\0'):
+              if l: a, f = l.split('\t', 1); t = 1500000000 + int(a.split()[1][:7], 16); os.utime(f, (t, t), follow_symlinks=False)"
+          defaults write com.apple.dt.XCBuild IgnoreFileSystemDeviceInodeChanges -bool YES
+      - uses: actions/cache/restore@v6
+        if: ${{ !inputs.testflight }}
+        with: { path: "${{ runner.temp }}/dd", key: "dd-${{ inputs.runner }}-${{ github.run_id }}", restore-keys: "dd-${{ inputs.runner }}-" }
       - name: Xcode project
         run: |
           X=$(find /Applications -maxdepth 1 -type d -name 'Xcode_2[6-9]*.app' | grep -v -i -E 'beta|release_candidate|_rc' | sort -V | tail -1)
@@ -47,6 +59,9 @@ jobs:
           echo "== probe"; cut -c1-700 out/probe.txt | head -120; echo "== console"; tail -40 out/console.txt | cut -c1-400
           grep -q '^END' out/probe.txt || { echo '::error::the start test did not get to its end'; exit 1; }
           ! grep -iE 'TypeError|ReferenceError|^ERROR' out/console.txt out/probe.txt | head -20 | grep . || { echo '::error::mistakes while it ran'; exit 1; }
+      - uses: actions/cache/save@v6
+        if: ${{ always() && !inputs.testflight }}
+        with: { path: "${{ runner.temp }}/dd", key: "dd-${{ inputs.runner }}-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v7
         if: ${{ always() && !inputs.testflight }}
         with: { name: start, path: out, if-no-files-found: ignore, retention-days: 7 }

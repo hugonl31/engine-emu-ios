@@ -2,7 +2,7 @@
 // with tables, a small house with toilets, lamps, a loudspeaker, a board, bins and trees of the land. Turning in: roaddock.js. The people: stationlife.js, stationrest.js.
 // Distances from the lens as in roadstop.js: 15.9 our place, 18.4 the open lane between the rows (rule 271), 21 the second row, 22.4 trucks and campers, 23.4 the kerb, 25.2 the tables, 25 the front of the little house.
 import { hash, clamp, mix, ease, STOP, slip } from './road.js';
-import { tarmac } from './roadyard.js'; import { boxes, lampOn, lanes } from './roadstop.js'; import { workOf } from './leafwork.js';
+import { tarmac, inner, gravel } from './roadyard.js'; import { boxes, lampOn, lanes } from './roadstop.js'; import { workOf } from './leafwork.js';
 export const TABLES = [-8.2, -2.6, 3], SEAT = .95, TZ = 25.2, WC = { a: 6.9, b: 12.7, door: 9, z: 25 }, LAMPS = [-5.4, 5.4], BIN = 4.9, BOARD = -13.6, SCOPE = -11.2;
 // wall, roof, kind of roof, wood of the tables, what it says over the doors, shade over the tables, a playground
 const LOOK = {
@@ -17,8 +17,8 @@ const paintOf = K => q => { const o = K.mixc(K.L.paint(q), K.L.land, .12); retur
 // ---- the ground: the slip road, the place to stand, the kerb, the path to the toilets, pools of light ----
 export function restBack(K, i) {
   const { c, world, css, mixc, L, PX, PY, X0, X1, white } = K, a = Math.max(i.s - STOP.from - 30, X0), b = Math.min(i.s + STOP.from + 30, X1); if (b <= a) return; const XS = K.along(a, b, 3), n = XS.length - 1;
-  const near = X => tarmac(X - i.s), far = X => { const d = Math.abs(X - i.s); return mix(KERB, Math.min(28.1, laneZ(d) + 2.1), ease(d, 44, 78)); }, at = (X, z) => [PX(X, z), PY(world.height(X), z)], trace = (z, back) => { for (let q = 0; q <= n; q++) { const X = XS[back ? n - q : q]; c.lineTo(...at(X, z(X))); } };
-  const tar = mixc(L.paint(world.land.station?.ground || [104, 106, 107]), L.line, .08); c.beginPath(); trace(near); trace(far, true); c.closePath(); c.fillStyle = css(white > .3 ? mixc(tar, L.paint([180, 188, 196]), .25 * white) : tar); c.fill(); if (K.here.wet > .05) { c.fillStyle = css(mixc(L.hor, [233, 237, 239], .1), .24 * K.here.wet); c.fill(); }
+  const near = X => tarmac(X - i.s), far = X => { const d = Math.abs(X - i.s); return mix(KERB, Math.min(28.1, laneZ(d) + inner(d)), ease(d, 44, 78)); }, at = (X, z) => [PX(X, z), PY(world.height(X), z)], trace = (z, back) => { for (let q = 0; q <= n; q++) { const X = XS[back ? n - q : q]; c.lineTo(...at(X, z(X))); } };
+  gravel(K, i, XS); const tar = mixc(L.paint(world.land.station?.ground || [104, 106, 107]), L.line, .08); c.beginPath(); trace(near); trace(far, true); c.closePath(); c.fillStyle = css(white > .3 ? mixc(tar, L.paint([180, 188, 196]), .25 * white) : tar); c.fill(); if (K.here.wet > .05) { c.fillStyle = css(mixc(L.hor, [233, 237, 239], .1), .24 * K.here.wet); c.fill(); }
   const mark = mixc(L.line, [233, 237, 239], .4), P = paintOf(K), slab = (xa, xb, za, zb, q, al = 1) => { if (xb < X0 || xa > X1) return; c.beginPath(); c.moveTo(...at(xa, za)); c.lineTo(...at(xb, za)); c.lineTo(...at(xb, zb)); c.lineTo(...at(xa, zb)); c.closePath(); c.fillStyle = css(q, al); c.fill(); };
   const run = (z, al, w) => { c.beginPath(); for (let q = 0; q <= n; q++) { const X = XS[q]; c[q ? 'lineTo' : 'moveTo'](...at(X, z(X))); } c.strokeStyle = css(mark, al); c.lineWidth = w; c.stroke(); }; run(X => near(X) + .25, .7, 1.4);
   // the green: a little lighter than the wild land around it, mown; paving along the kerb and before the toilets; worn earth under the tables

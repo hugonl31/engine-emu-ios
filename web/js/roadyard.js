@@ -7,9 +7,16 @@ const { abs, sin, cos, min, max, acos, sqrt, sign } = Math;
 export const YARD = { A: STOP.off, D: STOP.off + 3, W: STOP.off + 4.2, X: STOP.off + 5.3, B: STOP.offB, C: 7.4, M: 11.55, R: STOP.offR, T: 7.6 }, SIDE = 4.7, KEEP = 2.1;      // SIDE: width of tarmac beyond the middle of our row; KEEP: what one leaves free before a bumper, enough to pull out again
 export const ways = kind => kind === 'rest' ? ['R', 'M', 'A', 'D'] : ['A', 'D', 'B', 'C'];
 // the lane past the pumps has its own tarmac along the slip roads and ends a little after them, on the road's shoulder
-export const beside = d => 1 - ease(abs(d), STOP.from - 14, STOP.from + 32), lat = (d, u) => slip(d) * min(u, STOP.off) + max(0, u - STOP.off) * beside(d);
-export const tarmac = d => 30 - max(lat(d, STOP.off) + 2.2 * (abs(d) < STOP.from - 4 ? 1 : 0), lat(d, STOP.off + SIDE));      // the near edge of the tarmac, metres from the lens
+// Between road and yard the way is one lane, 4.3 m wide with the car in its middle (rule 401, 28 December: it had two all the way, and a lone car seemed to drive along the edge, half in the dirt)
+// What is left of the second lane there is a strip of gravel, for whoever has to get past somebody standing
+export const beside = d => 1 - ease(abs(d), STOP.from - 14, STOP.from + 32), inner = d => 2.1 - .15 * ease(abs(d), STOP.to, STOP.to + 30), lat = (d, u) => slip(d) * min(u, STOP.off) + max(0, u - STOP.off) * beside(d);
+const edge = (d, side) => 30 - max(lat(d, STOP.off) + 2.2 * (abs(d) < STOP.from - 4 ? 1 : 0), lat(d, STOP.off + side));
+export const tarmac = d => edge(d, SIDE * (1 - .54 * ease(abs(d), STOP.to + 6, STOP.to + 40))), verge = d => edge(d, SIDE);      // the near edge of the tarmac and of the gravel beside it, metres from the lens
 export const slope = (d, u) => Math.atan((lat(d + .5, u) - lat(d - .5, u)));      // on the slip roads the lanes run at an angle
+// the gravel in 2D, under the tarmac. K: the drawing kit of roadview.js, XS: places along the road
+export function gravel(K, i, XS) {
+  const { c, world, css, mixc, L, PX, PY } = K, g = world.land.station?.gravel || [146, 138, 122], q = mixc(L.paint(g), L.land, .35); for (const side of [-1, 1]) { const l = XS.filter(X => (X - i.s) * side > STOP.to + 2 && abs(X - i.s) < STOP.from + 30); if (l.length < 2) continue; c.beginPath(); for (const X of l) c.lineTo(PX(X, tarmac(X - i.s) + .4), PY(world.height(X), tarmac(X - i.s) + .4)); for (const X of l.reverse()) c.lineTo(PX(X, verge(X - i.s)), PY(world.height(X), verge(X - i.s))); c.closePath(); c.fillStyle = css(K.white > .3 ? mixc(q, L.paint([214, 220, 226]), .8 * K.white) : q); c.fill(); }
+}
 const WIDTH = { rig: 2.5, bigrv: 2.5, camper: 2.2, bus9: 1.9, van: 2, vancamp: 2, icevan: 2, truck: 2.4, tuk: 1.35, kei: 1.48, keitruck: 1.48, keicamp: 1.48, minivan: 1.7, jtaxi: 1.7, parcel: 1.9, open: 1.7, small: 1.6, songthaew: 1.75 };
 export const width = o => o.wid ??= WIDTH[o.k] || (o.len < 2.7 ? .8 : o.len < 5.4 ? 1.8 : o.len < 6.6 ? 2.1 : 2.5);
 

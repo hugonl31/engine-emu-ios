@@ -2,7 +2,7 @@
 // The heaps, towers and storms are bodies of their own: painted once, as in the side view, and then moved in every picture. As we drive they come nearer round the point we drive to, grow, rise and part to both sides; the wind carries them; at the end of their way they melt.
 // So three layers: the sheet with the light, the stars and the high veils; the clouds; the far mountains.      SkyPaint makes them (in the worker), Sky shows them.
 import { drawRoad } from '../roadview.js'; import { heavenOf } from '../clouds.js';
-const DOWN = .24;
+const DOWN = .24, TOP = .66;
 const wrap = d => d - 2 * Math.PI * Math.round(d / 2 / Math.PI), GO = 22, WAY = 700, SOON = 8, EDGE = .5;      // seconds and metres until the maker is asked again, never sooner than SOON; how far the sheet reaches beyond the picture, radians
 const lifeOf = p => soft(p / .16) * soft((1 - p) / .2), soft = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 export class SkyPaint {
@@ -26,7 +26,11 @@ export class SkyPaint {
 export class Sky {      // DOWN: from a pass one looks down into the valley, so the far mountains go on well below the horizon
   constructor(ask) { this.ask = ask; this.k = [null, null]; this.t = 1; this.age = 0; this.n = 0; this.over = 14; this.fresh = true; }
   reset() { this.sofar = 0; this.raw = null; this.flock = null; this.k = [null, null]; this.t = 1; this.age = 0; this.fresh = true; this.due = 0; }
-  size(w, h, f, dpr) { const half = Math.atan(w / 2 / f) + EDGE, q = Math.min(dpr, 2, 2048 / (2 * half * f)), W = Math.round(2 * half * f * q), H = Math.round(Math.min(1500, (h * 1.12 + 26 + DOWN * f) * q)), F = f * q; if (Math.abs(this.W - W) < W * .1 && Math.abs(this.H - H) < H * .1 && Math.abs(this.F - F) < F * .2) return; this.W = W; this.H = H; this.F = F; this.redo = true; }
+  // The sheet is made for the widest the lens ever gets (at speed) and reaches over the top edge of the picture with the horizon as low as it can lie (TOP of the height) and the road falling by a quarter. So it stays the same one whatever the view does, and never ends inside the picture (rule 395). How fine: by its area, so an upright phone costs what one on its side does
+  size(w, h, f, dpr) {
+    const f1 = this.base || (w > h ? h * .86 : w * .76), wide = Math.min(f, f1 * .85), up = TOP * h / wide + .27, half = Math.atan(w / 2 / wide) + EDGE, B = 2 * half * f1, A = (up + DOWN) * f1, q = Math.min(dpr, 2, 2048 / B, Math.sqrt(2.7e6 / (A * B))), W = Math.round(B * q), H = Math.round(A * q), F = f1 * q;
+    if (this.W && Math.abs(this.W - W) < W * .1 && Math.abs(this.F - F) < F * .2 && this.H / this.F - DOWN > up - .1 && this.H < H * 1.2) return; this.W = W; this.H = H; this.F = F; this.redo = true;
+  }
   // has come from the worker
   got(n, q) { if (n === this.due) { this.raw = q; this.row = 0; } }
   // the sheet is made finer than 256 steps (gl.js calm), a strip in every picture; only then it is shown. Before anything of the picture itself is drawn. all: at once

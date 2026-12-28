@@ -6,15 +6,15 @@ import { hash, clamp, mix, ease, STOP, slip, dockAt } from './road.js';
 import { kindOf, pick } from './roadcars.js';
 import { figure } from './figure.js'; import { outfit } from './moonsuit.js';
 import { drawRoom } from './stationroom.js';
-import { YARD, KEEP, tarmac, tight, inLane, into, opens, slope, lat, look, drive, need, fixed, bodyOf, box as body, hits, width } from './roadyard.js';
+import { YARD, KEEP, tarmac, tight, inLane, into, opens, slope, lat, inner, gravel, look, drive, need, fixed, bodyOf, box as body, hits, width } from './roadyard.js';
 export const AT = { shop: 25, pumps: 18.2, roof: 14.3, walk: 23.4 };
 const hx = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), laneZ = (d, off) => 30 - lat(d, off);
 
 // ---- the ground ----
 export function shopBack(K, i) {
   const { c, world, css, mixc, L, PX, PY, X0, X1, line, white } = K, a = Math.max(i.s - STOP.from - 30, X0), b = Math.min(i.s + STOP.from + 30, X1); if (b <= a) return; const XS = K.along(a, b, 3), n = XS.length - 1;
-  const near = X => tarmac(X - i.s), far = X => { const d = Math.abs(X - i.s); return mix(25.3, Math.min(28.1, laneZ(d, STOP.off) + 2.1), ease(d, 54, 74)); }, trace = (z, back) => { for (let q = 0; q <= n; q++) { const X = XS[back ? n - q : q], Z = z(X); c.lineTo(PX(X, Z), PY(world.height(X), Z)); } };
-  const tar = mixc(L.paint(K.world.land.station?.ground || [104, 106, 107]), K.L.line, .08); c.beginPath(); trace(near); trace(far, true); c.closePath(); c.fillStyle = css(white > .3 ? mixc(tar, L.paint([180, 188, 196]), .25 * white) : tar); c.fill();
+  const near = X => tarmac(X - i.s), far = X => { const d = Math.abs(X - i.s); return mix(25.3, Math.min(28.1, laneZ(d, STOP.off) + inner(d)), ease(d, 54, 74)); }, trace = (z, back) => { for (let q = 0; q <= n; q++) { const X = XS[back ? n - q : q], Z = z(X); c.lineTo(PX(X, Z), PY(world.height(X), Z)); } };
+  gravel(K, i, XS); const tar = mixc(L.paint(K.world.land.station?.ground || [104, 106, 107]), K.L.line, .08); c.beginPath(); trace(near); trace(far, true); c.closePath(); c.fillStyle = css(white > .3 ? mixc(tar, L.paint([180, 188, 196]), .25 * white) : tar); c.fill();
   if (K.here.wet > .05) { c.fillStyle = css(mixc(L.hor, [233, 237, 239], .1), .24 * K.here.wet); c.fill(); }
   const mark = mixc(L.line, [233, 237, 239], .4), run = (z, al, w) => { c.beginPath(); for (let q = 0; q <= n; q++) { const X = XS[q], Z = z(X); c[q ? 'lineTo' : 'moveTo'](PX(X, Z), PY(world.height(X), Z)); } c.strokeStyle = css(mark, al); c.lineWidth = w; c.stroke(); };
   run(X => near(X) + .25, .75, 1.4); run(X => far(X) - .2, .45, 1);

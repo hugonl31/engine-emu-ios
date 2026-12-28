@@ -40,7 +40,7 @@ export class Crowd {
 
   // ---- settings and place ------------------------------------------------------------------------------------
   // volume 0..1.4; involved 0..1: how often they react, 0 is nobody at all; wild 0..1: polite applause to a 90s arcade
-  // level 0..3 sets both at once, for the four words in the settings; mic: 0 outside, 1 engine bay, 2 cabin
+  // level 0..3 sets both at once, for the four words in the settings; mic: 0 outside, 1 engine view (on the bonnet, so the same as outside: rule 406), 2 cabin
   set({ volume, level, involved = LEVEL[level]?.involved, wild = LEVEL[level]?.wild, mic } = {}) {
     if (volume != null) this.volume = lim(+volume, 0, 1.5); if (involved != null) this.involved = lim(+involved); if (wild != null) this.wild = lim(+wild); if (mic != null) this.mic = mic | 0;
     if (!this.awake()) this.hush();
@@ -306,11 +306,11 @@ export class Crowd {
   mix(t, dt) {
     if (!this.ctxOk() || this.h.ctx.state !== 'running') return; this.chain(); const here = this.here(), S = this.seats, c = this.ctx, a = c.currentTime;
     // the stand is near the start; far down the track it is further away, duller, but never gone. Inside the car it is muffled. It gives way to the loudspeakers and to a car at full noise
-    const x = Math.max(0, Math.abs((t.pos || 0) - 90) - 150) / 170, near = Math.max(.42, 1 / (1 + x * x)), loud = t.running ? lim((t.rpm || 0) / (t.redline || 7000)) * (.3 + .7 * lim(t.throttle || 0)) : 0, talk = (t.talk || 0) > 0, open = [1, .6, .5][this.mic] ?? 1;
+    const x = Math.max(0, Math.abs((t.pos || 0) - 90) - 150) / 170, near = Math.max(.42, 1 / (1 + x * x)), loud = t.running ? lim((t.rpm || 0) / (t.redline || 7000)) * (.3 + .7 * lim(t.throttle || 0)) : 0, talk = (t.talk || 0) > 0, open = this.mic === 2 ? .5 : 1;
     if ((this.mixed = (this.mixed || 0) + dt) < .05) return; this.mixed = 0;
     // the wind carries them closer and away again: gusts of three to eight seconds, first of all in the high notes (rule 390)
     this.windAt = (this.windAt ?? 0) - .05; if (this.windAt <= 0) { this.windAt = 1.5 + 3 * Math.random(); this.windTo = Math.random() * 2 - 1; } this.gust = (this.gust || 0) + ((this.windTo || 0) - (this.gust || 0)) * .035; const w = this.gust;
-    this.out.gain.setTargetAtTime(this.volume * open * (.35 + .65 * near) * (talk ? .62 : 1) * (1 - .65 * loud) * 1.4 * db(2.6 * w), a, .12); this.tone.frequency.setTargetAtTime((this.mic === 2 ? 1100 : this.mic === 1 ? 2600 : 6800) * (.3 + .7 * near) * (1 + .3 * w), a, .15);
+    this.out.gain.setTargetAtTime(this.volume * open * (.35 + .65 * near) * (talk ? .62 : 1) * (1 - .65 * loud) * 1.4 * db(2.6 * w), a, .12); this.tone.frequency.setTargetAtTime((this.mic === 2 ? 1100 : 6800) * (.3 + .7 * near) * (1 + .3 * w), a, .15);
     const kind = here ? ['', 'club', 'half', 'pack'][S] : ''; if ((this.bed?.kind || '') !== kind || this.bed?.dead) { if (this.bed) { this.fade(this.bed, 0, 2, true); if (this.bed.dead) this.badUntil = this.t + 20; this.bed = null; } if (kind && !this.making && this.t > (this.badUntil || 0)) { this.making = true; this.loop(kind).then(b => { this.bed = b; this.making = false; }); } }
     const want = this.beds(); if (this.bed?.gain) this.bed.gain.gain.setTargetAtTime(want.bed, a, this.shock > .9 ? .12 : this.tension ? .5 : .6);
     for (const k in LAYER) {                                               // the other moods of the same people, each fetched when it is near and let go when it has been silent for a while

@@ -148,7 +148,7 @@ export default {
       // the side windows seen edge on; the hatch: its seam, a flat pane with a black border
       P.b(shut('77.4,87! 61.4,121! 60,120.6! 75.4,86.6!'), 'black', .6); P.lb(run('67.4,85.6! 65.8,91 55.4,121.6!'), .5, 'ink', .8);
       pane(P, half('0,91! 58,91.2 62.4,92.6 62.6,96 54.2,119.4 51.4,122.6 0,123.6'), half('0,93! 56.6,93.2 59.8,94.4 59.8,97 52,118.4 49.6,120.8 0,121.8'), 93, 122); P.g(half('0,118! 53,118! 51.4,122.6 0,123.6'), 118, 123.6, [[0, 'black', 0], [1, 'black', .7]]);
-      P.f(shut('-46,95.4! -44,97.2! 2,97.4! 2.4,95.8! z'), 'black', .9); P.l('M20.6,91.4 L0,96 L-22,96.8', 1.2, 'black'); P.f(ov(20.8, 91, 2.5, 2.1), 'black'); P.f(half('0,86.4! 1.6,87 2.4,89.6! 0,90.2!'), 'silver'); P.f(half('0,87.2! 1,87.6 1.6,89.2! 0,89.6!'), [40, 66, 120]);
+      P.f(shut('-46,95.4! -44,97.2! 2,97.4! 2.4,95.8!'), 'black', .9); P.l('M20.6,91.4 L0,96 L-22,96.8', 1.2, 'black'); P.f(ov(20.8, 91, 2.5, 2.1), 'black'); P.f(half('0,86.4! 1.6,87 2.4,89.6! 0,90.2!'), 'silver'); P.f(half('0,87.2! 1,87.6 1.6,89.2! 0,89.6!'), [40, 66, 120]);
       // the wing on the roof: a flat blade on two feet, dark air under it
       P.b(shut('49,119! 57.6,117! 58.6,121.4! 54,124.6!'), 'dark'); P.b(shut('57.6,117! 58.6,121.4! 57,122.4! 56,117.6!'), 'black', .4); P.f(half('0,123.4! 52,122.2! 56,122.6! 56,125! 0,126!'), 'black', .75); const W = half('0,125.4! 50,124.2 57.4,122.6! 59.6,124.2! 59,131.4! 52,132.8 0,133.6'); P.f(W); P.g(W, 122.6, 133.6, [[0, 'dark', .45], [.45, 'dark', .1], [.8, 'light', .25], [1, 'light', .7]]); P.l(W, .4, 'ink', .7);
       // flat lid: a fold right across above the lamps, the hollow for the plate with a clear lamp at either end, the black grip

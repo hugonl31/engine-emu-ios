@@ -7,16 +7,23 @@ export const F = (px, w = 500) => `${w} ${px}px "Barlow Condensed", "Arial Narro
 const fix = (v, d) => { const s = v.toFixed(d); return /^-0\.?0*$/.test(s) ? s.slice(1) : s; };
 const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
 
-// How fine a large picture is painted (rule 376): as fine as the screen as long as the phone keeps up, else a little less fine, never fewer pictures. After a quiet while it tries the finer one again, and waits longer each time that was too much
+// How fine a large picture is painted (rules 376, 400): as fine as the screen while it stands still; on the move `roll` points to a point at most, where the eye cannot tell and the phone paints less than half as much.
+// Then it watches: pictures that come late again and again make it a little less fine, already when it is one in twenty, for in the view from the side the eye catches every single one. Does that not help, the fineness was not the reason, and it goes back to where it was for a minute.
+// After a quiet while it tries the finer one again, and waits longer each time that was too much. Never fewer pictures.
+const LATE = 21.5, FEW = .05;
 export class Pace {
-  constructor(most = 3, least = 1.7) { this.least = least; this.top = this.most = most; this.slow = 0; this.calm = 0; this.wait = 8; this.mean = 16; this.low = 0; this.up = 1e9; this.last = 0; this.capped = false; }
-  // now: milliseconds. true: the fineness has changed
-  step(now) {
-    const dt = now - this.last; this.last = now; if (!(dt > 0 && dt < 100)) return false; const k = Math.min(.05, dt / 900), was = this.most; this.mean += (dt - this.mean) * k; this.slow += ((dt > 21.5 ? 1 : 0) - this.slow) * k; this.up += dt / 1000;
-    if (this.capped) { if (this.slow < .5) this.capped = false; return false; }
-    if (this.slow > .5) { this.calm = 0; if (this.up < 6) { this.wait = Math.min(240, this.wait * 2.5); this.up = 1e9; } if (this.most > this.least) { this.most *= .84; this.slow = .1; this.low = 0; } else if ((this.low += dt / 1000) > 5) { this.low = 0; if (this.mean > 31.5 && this.mean < 35.2) { this.capped = true; this.most = this.top; } } }      // even at the coarsest exactly every second picture: the phone saves its battery and shows no more than that. Then at least fine ones
-    else if (this.slow < .06) { if (this.most < this.top && (this.calm += dt / 1000) > this.wait) { this.calm = 0; this.up = 0; this.most = Math.min(this.top, this.most / .84); } } else this.calm = Math.max(0, this.calm - dt / 1000);
-    return this.most !== was;
+  constructor(most = 3, least = 1.7, roll = most) { this.top = most; this.least = least; this.roll = roll; this.most = most; this.k = 1; this.slow = 0; this.few = 0; this.calm = 0; this.wait = 8; this.mean = 16; this.low = 0; this.up = 1e9; this.last = 0; this.capped = false; this.goes = false; this.rest = 0; this.age = 0; this.was = null; this.vain = 0; this.late = 0; this.n = 0; }
+  finer() { const cap = this.goes ? this.roll : this.top; return this.capped ? cap : Math.max(Math.min(cap, this.least), cap * this.k); }
+  // now: milliseconds; v: how fast the world goes by, m/s. true: the fineness has changed
+  step(now, v = 30) {
+    const dt = now - this.last, was = this.most; this.last = now; if (!(dt > 0 && dt < 250)) return false; const s = dt / 1000, late = dt > LATE ? 1 : 0; this.n++; this.late += late;
+    if (Math.abs(v) > .6) { this.rest = 0; this.goes = true; } else if ((this.rest += s) > 1.5) this.goes = false;
+    if (dt < 100) { const k = Math.min(.05, dt / 900); this.mean += (dt - this.mean) * k; this.slow += (late - this.slow) * k; } this.few += (late - this.few) * Math.min(.05, dt / 4000); this.up += s; this.age += s; this.vain -= s;
+    if (this.capped) { if (this.slow < .5) this.capped = false; }
+    else if (this.slow > .5) { this.calm = 0; if (this.up < 6) { this.wait = Math.min(240, this.wait * 2.5); this.up = 1e9; } if (this.finer() > this.least) { this.k *= .84; this.slow = .1; this.low = 0; this.age = 0; this.was = null; } else if ((this.low += s) > 5) { this.low = 0; if (this.mean > 31.5 && this.mean < 35.2) { this.capped = true; this.k = 1; } } }      // even at the coarsest exactly every second picture: the phone saves its battery and shows no more than that. Then at least fine ones
+    else if (this.goes && this.few > FEW && this.vain <= 0) { this.calm = 0; if (this.age > 5) { if (this.was && this.few > this.was.few * .75 && this.was.n >= 1) { this.k = this.was.k; this.was = null; this.vain = 60; } else if (this.finer() > this.least) { this.was = { few: this.was ? this.was.few : this.few, k: this.was ? this.was.k : this.k, n: (this.was?.n ?? -1) + 1 }; this.k *= .88; } this.age = 0; if (this.up < 12) { this.wait = Math.min(240, this.wait * 2); this.up = 1e9; } } }
+    else if (this.few < FEW * .4) { this.was = null; if (this.k < 1 && (this.calm += s) > this.wait) { this.calm = 0; this.up = 0; this.k = Math.min(1, this.k / .88); } } else this.calm = Math.max(0, this.calm - s);
+    this.most = this.finer(); return this.most !== was;
   }
 }
 // Where a message stands on a screen held sideways: the end of its last line at spot.y of the canvas el, between spot.x and spot.x + spot.w. null: where the layout has it (upright, under the picture)

@@ -12,8 +12,8 @@ export const SONGS = {
 };
 // what is said between the songs (core/station/radio_lines.py: invented station, invented shops, computer voices)
 export const LINES = { tray: -11.2, tune: -11.2, dial: -10.3, tyres: -10.9, socket: -10.8, mounts: -9.5, gearbox: -10.6, paint: -10, goose: -9.4, project: -9.7, parked: -10 }, GAP = 1.6, LEVEL = -29;
-// where one listens: how much of it arrives and up to which height. Outside; under the bonnet; in the cabin, through glass and carpet; under a helmet (3, only here)
-const PLACE = [[1, 16000], [.3, 500], [.60, 900], [.85, 1700]];
+// where one listens: how much of it arrives and up to which height. Outside; the engine view, which looks from the bonnet and hears the same (rule 406); in the cabin, through glass and carpet; under a helmet (3, only here)
+const PLACE = [[1, 16000], [1, 16000], [.60, 900], [.85, 1700]];
 const LATE = 1;      // a line that comes late from the net is still said from its first word: so much room it has at its end
 const db = v => 10 ** (v / 20), lim = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (l, rnd) => { l = [...l]; for (let i = l.length; i > 1;) { const j = rnd() * i-- | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };

@@ -1,0 +1,35 @@
+wait 4000
+mark 1_start
+tap [data-way=garage]
+wait 3000
+mark 2_garage
+tap [data-way=drive]
+wait 1500
+hold 2 #key
+wait 1500
+let 2 #key
+wait 2500
+hold 1 #gas
+wait 2500
+mark 3_dyno
+let 1 #gas
+tap [data-way=road]
+wait 3000
+hold 1 #gas
+wait 8000
+mark 4_road
+tap #three
+wait 25000
+mark 5_road3d
+html #build
+let 1 #gas
+tap [data-way=strip]
+wait 6000
+mark 6_strip3d
+tap #three
+wait 3000
+mark 7_strip
+tap [data-way=career]
+wait 4000
+mark 8_career
+state

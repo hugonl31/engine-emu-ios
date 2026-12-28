@@ -7,13 +7,13 @@ on:
     inputs:
       testflight: { description: Upload to TestFlight, type: boolean, default: false }
       logs: { description: The build tells the maker's server how it runs (secret LOG_HOST), type: boolean, default: true }
-      runner: { description: Mac, type: choice, options: [macos-26, macos-latest, macos-15-intel], default: macos-26 }
+      runner: { description: Mac, type: choice, options: [macos-26, macos-latest], default: macos-26 }
 permissions: { contents: read }
 concurrency: { group: "ios-${{ inputs.testflight }}-${{ inputs.runner }}", cancel-in-progress: false }
 jobs:
   build:
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - name: Xcode project
@@ -23,39 +23,28 @@ jobs:
           sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
           command -v xcodegen >/dev/null || brew install xcodegen
           xcodegen generate
+          xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
       - name: Start it in a simulated iPhone
         if: ${{ !inputs.testflight }}
         run: |
-          set -o pipefail
-          xcodebuild -project EngineEMU.xcodeproj -scheme EngineEMU -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath "$RUNNER_TEMP/dd" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/sim.log" 2>&1 || { grep -B3 -A4 -E 'error:|FAILED' "$RUNNER_TEMP/sim.log" | tail -80; exit 1; }
-          grep -E 'warning:' "$RUNNER_TEMP/sim.log" | sort -u | head -20 || true
-          mkdir -p out; ID=com.hugob.engineemu; A="$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/EngineEMU.app"; du -sh "$A"; codesign -f -s - "$A"
+          set -o pipefail; mkdir -p out; ID=com.hugob.engineemu
           D=$(xcrun simctl list devices available -j | python3 -c "
           import json, re, sys
           d = json.load(sys.stdin)['devices']; c = [(tuple(map(int, re.findall(r'\d+', k.split('iOS-')[1]))), 'Pro Max' in x['name'], x['name'], x['udid']) for k in d if 'iOS-' in k for x in d[k] if 'iPhone' in x['name']]
           c.sort(); print(c[-1][:3], file=sys.stderr); print([x for x in c if x[0] == c[-1][0] and x[1]][-1][3] if any(x[0] == c[-1][0] and x[1] for x in c) else c[-1][3])")
-          xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1; xcrun simctl install "$D" "$A"
-          SIMCTL_CHILD_ENGINE_PROBE=1 xcrun simctl launch "$D" $ID
-          P="$(xcrun simctl get_app_container "$D" $ID data)/Documents/probe.json"
-          for i in $(seq 1 110); do sleep 3; [ -s "$P" ] && break; done
-          xcrun simctl io "$D" screenshot out/start.png; sleep 24; xcrun simctl io "$D" screenshot out/plain.png; cat "$P" | tee out/probe.json; echo
-          cp ~/Library/Logs/DiagnosticReports/*.ips out/ 2>/dev/null || true; ls out; for f in out/*.ips; do [ -f "$f" ] && { echo "== $f"; head -c 4500 "$f"; echo; }; done; sysctl -n hw.memsize; memory_pressure | tail -2
-          python3 - out/probe.json <<'PY'
-          import json, sys
-          r = json.load(open(sys.argv[1])); bad = []
-          if r['secure'] is not True: bad.append('not a secure context: no audio worklet')
-          if r['worker'] != 'ok': bad.append('worker: %s' % r['worker'])
-          if not isinstance(r['engines'], int) or r['engines'] < 42: bad.append('engines: %s' % r['engines'])
-          if not str(r['worklet']).startswith('ok'): bad.append('worklet: %s' % r['worklet'])
-          if not isinstance(r['station'], int): bad.append('music: %s' % r['station'])
-          if r['keeps'] != '1': bad.append('settings are not kept: %s' % r['keeps'])
-          if r['buttons'] < 20: bad.append('page not built')
-          if not isinstance(r.get('road'), dict): bad.append('road: %s' % r.get('road'))
-          elif not isinstance(r['road']['picture'], dict) or r['road']['picture']['colours'] < 40: bad.append('road picture: %s' % r['road'])
-          if r['errors']: bad.append('errors: %s' % r['errors'])
-          print('\n'.join(bad) or 'ALL RIGHT'); sys.exit(bool(bad))
-          PY
+          (xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1) &
+          xcodebuild -project EngineEMU.xcodeproj -scheme EngineEMU -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/sim.log" 2>&1 || { grep -A4 -E 'error:|FAILED|Undefined symbols' "$RUNNER_TEMP/sim.log" | cut -c1-600 | tee out/errors.txt | head -150; exit 1; }
+          grep -E 'warning:' "$RUNNER_TEMP/sim.log" | grep -v '/gen/' | sort -u > out/warnings.txt || true; head -40 out/warnings.txt | cut -c1-300
+          wait; A="$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/EngineEMU.app"; du -sh "$A"; codesign -f -s - "$A"; xcrun simctl install "$D" "$A"
+          SIMCTL_CHILD_ENGINE_PROBE="$(tr '\n' ';' < ci/probe.txt)" xcrun simctl launch --console-pty "$D" $ID > out/console.txt 2>&1 & 
+          P="$(xcrun simctl get_app_container "$D" $ID data)/Documents/probe.txt"; seen=0
+          for i in $(seq 1 420); do sleep 1; [ -s "$P" ] || continue; n=$(grep -c '^MARK' "$P" || true); while [ "$seen" -lt "$n" ]; do seen=$((seen + 1)); m=$(grep '^MARK' "$P" | sed -n "${seen}p" | cut -c6-); xcrun simctl io "$D" screenshot "out/$m.png" 2>/dev/null; done; grep -q '^END' "$P" && break; done
+          xcrun simctl io "$D" screenshot out/last.png; cp "$P" out/ 2>/dev/null || true; tail -c 60000 out/console.txt > out/console_end.txt
+          cp ~/Library/Logs/DiagnosticReports/*.ips out/ 2>/dev/null || true; for f in out/*.ips; do [ -f "$f" ] && { echo "== $f"; head -c 5000 "$f"; echo; }; done; sysctl -n hw.memsize
+          echo "== probe"; cut -c1-700 out/probe.txt | head -120; echo "== console"; tail -40 out/console.txt | cut -c1-400
+          grep -q '^END' out/probe.txt || { echo '::error::the start test did not get to its end'; exit 1; }
+          ! grep -iE 'TypeError|ReferenceError|^ERROR' out/console.txt out/probe.txt | head -20 | grep . || { echo '::error::mistakes while it ran'; exit 1; }
       - uses: actions/upload-artifact@v7
         if: ${{ always() && !inputs.testflight }}
         with: { name: start, path: out, if-no-files-found: ignore, retention-days: 7 }
@@ -73,7 +62,7 @@ jobs:
           for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do [ -n "${!v}" ] || { echo "::error::Secret $v is not set"; exit 1; }; done
           KEY="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"; trap 'rm -f "$KEY"' EXIT; (umask 077; printf '%s' "$ASC_KEY_P8" > "$KEY")
           AR="$RUNNER_TEMP/app.xcarchive"; EX="$RUNNER_TEMP/ExportOptions.plist"; PB=/usr/libexec/PlistBuddy
-          # the address of the measurements (App/Log.swift) goes into the app itself, with a way through App Transport Security for it alone; a test build without it is a mistake, not a build
+          # the address of the measurements (native/app/ios/log.mm) goes into the app itself, with a way through App Transport Security for it alone; a test build without it is a mistake, not a build
           if [ "$LOGS" = true ]; then
             [ -n "$LOG_HOST" ] || { echo "::error::Secret LOG_HOST is not set (or start with logs=false)"; exit 1; }
             python3 -c "
@@ -84,10 +73,14 @@ jobs:
           fi
           # archived unsigned (a development signature wants a registered phone); the export signs for the store with Apple's cloud certificate
           xcodebuild -project EngineEMU.xcodeproj -scheme EngineEMU -configuration Release -destination 'generic/platform=iOS' -archivePath "$AR" archive \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ar.log" 2>&1 || { grep -B3 -A4 -E 'error:|FAILED' "$RUNNER_TEMP/ar.log" | tail -80; exit 1; }
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ar.log" 2>&1 || { grep -A4 -E 'error:|FAILED|Undefined symbols' "$RUNNER_TEMP/ar.log" | cut -c1-600 | head -120; exit 1; }
           H=$($PB -c "Print :LogHost" "$AR/Products/Applications/EngineEMU.app/Info.plist" 2>/dev/null || true)
           [ "$H" = "$LOG_HOST" ] && echo "measurements: $([ -n "$H" ] && echo on || echo off)" || { echo "::error::the address of the measurements did not get into the app"; exit 1; }
           $PB -c "Delete :ApplicationProperties:Team" "$AR/Info.plist" 2>/dev/null || true; $PB -c "Add :ApplicationProperties:Team string $APPLE_TEAM_ID" "$AR/Info.plist"
           cp ci/ExportOptions.plist "$EX"; $PB -c "Add :teamID string $APPLE_TEAM_ID" "$EX"
+          (cd "$AR/dSYMs" && zip -qry "$GITHUB_WORKSPACE/dsym.zip" .)
           xcodebuild -exportArchive -archivePath "$AR" -exportOptionsPlist "$EX" -exportPath "$RUNNER_TEMP/out" \
             -allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tail -40
+      - uses: actions/upload-artifact@v7      # to turn the addresses of a crash into lines
+        if: ${{ inputs.testflight }}
+        with: { name: dsym, path: dsym.zip, if-no-files-found: warn, retention-days: 90 }

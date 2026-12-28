@@ -6,14 +6,14 @@
 //   b5o   a dent: the hollow behind a door handle, a gill                                  b5h   a bump: a handle in the colour of the car
 //   /a3   only a stroke of the drawing: in the garage it is not there
 export const KIND = {
-  0: 'b1o b0h /s7 /s8 /s9 /a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /b2 /b3 /b4 /b5 /b6 /b7 /b8 /b9 /b10 /b11 /s11',
+  0: 'b1o b0h /s7 /s8 /s9 /a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /b2 /b3 /b4 /b5 /b6 /b7 /b8 /b9 /b10 /b11',
   1: '/a0 /a1 /a2 /b0 /b2',
   2: 'b2h /a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /b0 /b3 /b4 /b5 /b6 /b7 /b8 /b9 /b10 /b11 /s3 /s5 /s6',
   3: 'b0o /a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /b2 /b3 /s3 /s4 /s5',
   4: '/a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /a8',
   5: '/a0 /a1 /a2 /b0 /b1 /b2 /b3 /b4 /b5 /b6',
   6: '/a0 /a1 /a2 /b0 /b1 /b3 /b4 /b5 /b6 /b7 /b8 /b9 /b10 /b11 /b12 /b13 /s6',
-  7: 'b2o /a3 /a4 /a5 /a6 /a7 /a8 /b0 /b3 /s4 /s5',
+  7: 'b2h /a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /a8 /b0 /b3 /s4 /s5',
   8: '/a0 /a1 /a3 /a4 /a6 /a7 /b1 /b3 /b4 /b5',
   9: 'a0*3.2 a2 /a1 /a3 /a4 /a5 /a6 /b0 /b1 /b2 /b3 /b4 /b5 /b6 /b7 /b9',
   10: 'a0*1.8 a1*1.8 a2*1.8 b0o b1o /b12 /a3 /a4 /a5 /a6 /a7 /a8 /a9 /a10 /b2 /b5 /b6 /b7 /b8 /b9 /b10',
@@ -27,19 +27,19 @@ export const KIND = {
   26: '/a0 /a2 /a5 /a6 /a7 /a8 /b0 /b1 /b4',
   27: '/a0 /b0 /b1 /b2 /b5 /b6',
   28: '/a0 /a2 /a3 /a4 /a5 /a6 /b0 /b1 /b3 /b6',
-  29: '/a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /b0 /b1 /b2 /b3',
-  30: 'b0*.5 /a0 /a1 /a2 /a3 /a8 /b1 /b2 /b3 /b5',
+  29: '/a0 /a1 /a2 /a3 /a4 /a5 /a6 /a7 /b0 /b1 /b2 /b3 /s4',
+  30: 'b0*.5 /a0 /a1 /a2 /a3 /a8 /b1 /b2 /b3 /b5 /s4',
   31: 'a0 /a1 /b0 /b1 /b2 /b4 /b5 /b6 /b7 /b8 /b9 /b10 /b12',
-  32: 'a0*.9 b5o b6o /a1 /a2 /a3 /a4 /b0 /b1 /b2 /b3 /b4 /b7 /b8 /b9 /b10 /b12 /b13 /b16 /b17 /b18 /b19 /b22 /b23',
+  32: 'a0*.9 b5o b6o /a1 /a2 /a3 /a4 /a5 /b0 /b1 /b2 /b3 /b4 /b7 /b8 /b9 /b10 /b12 /b13 /b16 /b17 /b18 /b19 /b22 /b23',
   33: '/a0 /a1 /a2',
   34: 'a0*.9 /a3 /a4 /b0 /b1 /b2 /b6 /b7',
   35: 'a0*.6 /a1 /a2 /a3 /a4 /b0 /b1 /b2 /b3 /b4',
   56: '/a0 /a1 /a2 /a3 /a4 /a5 /b2 /b3 /b4 /b5 /b6 /s1 /s3',
   57: 'a0*.6 a1*.6 /a2 /a3 /a4 /b0 /b1 /b2 /b3 /b4 /b5 /b6',
   58: '/a0 /a1 /a2 /a3 /b2 /b3 /b4 /b5 /b6 /b7 /b8 /b9',
-  59: '/a0 /a4 /a5 /a7 /b1 /b3 /b5 /b9 /b11 /b12',
-  60: 's11o /a1 /b0 /b1 /b2 /b3 /b4 /b5 /b6',
-  61: '/a0 /a1 /a2 /a3 /b0 /b1 /b2 /b3 /b4 /b5 /b6 /b7 /b8 /b9',
+  59: '/a0 /a4 /a5 /a6 /a7 /b1 /b3 /b5 /b9 /b11 /b12',
+  60: 's11o /s5 /s6 /s7 /s8 /s9 /s14 /a1 /b0 /b1 /b2 /b3 /b4 /b5 /b6',
+  61: '/a0 /a1 /a2 /a3 /b0 /b1 /b2 /b3 /b4 /b5 /b6 /b7 /b8 /b9 /s0',
 };
 const kinds = {};
 // { s0: { kind: 'fold' | 'dent' | 'bump' | 'none', k: strength with its sign, arch } }

@@ -2,7 +2,7 @@
 // with tables, a small house with toilets, lamps, a loudspeaker, a board, bins and trees of the land. Turning in: roaddock.js. The people: stationlife.js, stationrest.js.
 // Distances from the lens as in roadstop.js: 15.9 our place, 18.4 the open lane between the rows (rule 271), 21 the second row, 22.4 trucks and campers, 23.4 the kerb, 25.2 the tables, 25 the front of the little house.
 import { hash, clamp, mix, ease, STOP, slip } from './road.js';
-import { tarmac } from './roadyard.js'; import { boxes, lampOn, solid, lanes } from './roadstop.js'; import { workOf } from './leafwork.js';
+import { tarmac } from './roadyard.js'; import { boxes, lampOn, lanes } from './roadstop.js'; import { workOf } from './leafwork.js';
 export const TABLES = [-8.2, -2.6, 3], SEAT = .95, TZ = 25.2, WC = { a: 6.9, b: 12.7, door: 9, z: 25 }, LAMPS = [-5.4, 5.4], BIN = 4.9, BOARD = -13.6, SCOPE = -11.2;
 // wall, roof, kind of roof, wood of the tables, what it says over the doors, shade over the tables, a playground
 const LOOK = {
@@ -31,21 +31,23 @@ const mix3 = (a, b, u) => a.map((v, q) => v + (b[q] - v) * clamp(u));
 
 // ---- what stands there: pieces with their distance, for the row of everything that hides something else ----
 export function restFront(K, i) {
-  const { c, world, css, mixc, L, dz, line } = K, ink = css(mixc(line, [233, 237, 239], .2), .9), box = boxes(K, i, ink), out = [], look = { ...lookOf(world, i), snow: K.white, snowy: mixc(L.land, [214, 223, 231], .2 + .16 * L.moon + .64 * L.day) }, P = paintOf(K), r = n => hash(i.seed || 1, n), d = K.s - i.s, n = L.dark;
-  // driving past behind it on the road, what is tall turns to glass, as at the filling stations
-  const show = (z, x0, x1, draw, glass) => { const B = box(z); if (B.see(x0, x1)) out.push([z, () => { c.save(); if (glass) c.globalAlpha *= solid(d - (x0 + x1) / 2, dz); draw(B); c.restore(); }]); }, warm = (a = 1) => css([255, 196, 122], (.16 + .74 * n) * a);
-  show(WC.z, WC.a - 1, WC.b + 1, B => (look.house || house)(K, B, look, P, warm, i, WC), true);      // only the house is glass while the car drives by behind it; tables, trees and stones are what they are
-  TABLES.forEach((x, q) => { if (look.shade) show(TZ + .9, x - 2.4, x + 2.4, B => look.canopy ? look.canopy(K, B, look, P, x, 0) : shade(B, look, P, x, 0)); show(TZ - .02, x - 1.6, x + 1.6, B => table(B, look, P, x, r(20 + q))); if (look.shade) show(TZ - .8, x - 2.4, x + 2.4, B => look.canopy ? look.canopy(K, B, look, P, x, 1) : shade(B, look, P, x, 1)); });
+  const { c, world, css, mixc, L, dz, line } = K, ink = css(mixc(line, [233, 237, 239], .2), .9), box = boxes(K, i, ink), out = [], look = { ...lookOf(world, i), snow: K.white, snowy: mixc(L.land, [214, 223, 231], .2 + .16 * L.moon + .64 * L.day) }, P = paintOf(K), r = n => hash(i.seed || 1, n), n = L.dark;
+  // all of it is solid, also while we drive past behind it (rule 373)
+  const show = (z, x0, x1, draw) => { const B = box(z); if (B.see(x0, x1)) out.push([z, () => { c.save(); draw(B); c.restore(); }]); },
+    // what stands still is painted once and kept (stills.js); draw(K, B). up: metres that it reaches up, side: how far it reaches beyond x0 and x1
+    stay = (key, z, x0, x1, up, draw, side = .5) => { const B = box(z), x = (x0 + x1) / 2, w = (x1 - x0) / 2 + side; if (B.see(x0 - side, x1 + side)) out.push([z, () => { c.save(); K.keep(`rest${Math.round(i.s)}:${key}`, B.X(x), B.Y(0, x), B.m, [-w, up, w, 1.6], (K, B) => draw(K, B), K => boxes(K, i, ink)(z)); c.restore(); }]); }, warm = (a = 1) => css([255, 196, 122], (.16 + .74 * n) * a);
+  stay('house', WC.z, WC.a - 1, WC.b + 1, 8, (K, B) => (look.house || house)(K, B, look, P, warm, i, WC), 3.2);
+  TABLES.forEach((x, q) => { if (look.shade) stay('back' + q, TZ + .9, x - 2.4, x + 2.4, 6, (K, B) => look.canopy ? look.canopy(K, B, look, P, x, 0) : shade(B, look, P, x, 0)); stay('table' + q, TZ - .02, x - 1.6, x + 1.6, 2, (K, B) => table(B, look, P, x, r(20 + q))); if (look.shade) stay('front' + q, TZ - .8, x - 2.4, x + 2.4, 6, (K, B) => look.canopy ? look.canopy(K, B, look, P, x, 1) : shade(B, look, P, x, 1)); });
   LAMPS.forEach((x, q) => show(24.55, x - 1, x + 1, B => { const m = B.m; B.rect(x - .06, 0, .12, 4.3, P([92, 98, 102])); B.lines([[[x, 4.3], [x + (q ? .7 : -.7), 4.42]]], Math.max(1.4, .09 * m), 1, [92, 98, 102]); const xl = x + (q ? .75 : -.75), X = B.X(xl), Y = B.Y(4.42, xl); c.fillStyle = css(mixc(P([200, 200, 190]), [255, 230, 186], n)); c.fillRect(X - .24 * m, Y, .48 * m, .1 * m); if (n > .01) { const g = c.createRadialGradient(X, Y, 0, X, Y, 3 * m); g.addColorStop(0, css([255, 220, 166], .42 * n)); g.addColorStop(1, css([255, 220, 166], 0)); c.fillStyle = g; c.fillRect(X - 3 * m, Y - 3 * m, 6 * m, 6 * m); }
     if (q && look.mast) look.mast(K, B, P, x); else if (q) { B.poly([[x - .06, 3.2], [x - .62, 3.44], [x - .62, 2.94]], P([150, 156, 158])); B.rect(x - .12, 3.1, .22, .2, P([110, 116, 120])); } }));      // the loudspeaker of the place
   show(24.5, BIN - .4, BIN + 1.2, B => { for (const [x, col] of [[BIN - .3, [74, 96, 80]], [BIN + .2, [92, 98, 104]]]) { B.rect(x, 0, .42, .84, P(col)); B.poly([[x - .04, .84], [x + .04, 1], [x + .38, 1], [x + .46, .84]], P([58, 64, 66])); } });
-  show(25.4, BOARD - 1.4, BOARD + 1.4, B => board(K, B, look, P, r)); show(27.4, SCOPE - .6, SCOPE + .6, B => { B.rect(SCOPE - .06, 0, .12, 1.15, P([84, 104, 112])); B.poly([[SCOPE - .34, 1.16], [SCOPE - .34, 1.4], [SCOPE + .3, 1.46], [SCOPE + .3, 1.12]], P([96, 122, 132])); });
+  stay('board', 25.4, BOARD - 1.4, BOARD + 1.4, 4, (K, B) => board(K, B, look, P, r)); show(27.4, SCOPE - .6, SCOPE + .6, B => { B.rect(SCOPE - .06, 0, .12, 1.15, P([84, 104, 112])); B.poly([[SCOPE - .34, 1.16], [SCOPE - .34, 1.4], [SCOPE + .3, 1.46], [SCOPE + .3, 1.12]], P([96, 122, 132])); });
   if (look.play) show(26.6, -24.5, -17, B => playground(K, B, P, r));
   if (look.extra) show(26.6, -25, -16.8, B => look.extra(K, B, P, r));
   if (look.stone) show(27.6, -16, 6, B => { for (let q = 0; q < 14; q++) B.rect(-16 + q * 1.62, 0, .12, .95, P([126, 98, 70])); B.rect(-16, .8, 21.2, .12, P([138, 106, 76])); B.rect(-16, .42, 21.2, .1, P([138, 106, 76])); });
   // trees of the land, left and right of the view, never before it
   const kinds = look.trees ? look.trees.filter(q => K.SHAPES[q[0]]) : K.RG[K.ra]?.species ? [.12, .34, .55, .78, .95].map((q, e) => K.RG[K.ra].species((q + r(40)) % 1, 0, i.high ?? 200)).filter(q => q && q[2] >= 4.4 && K.SHAPES[q[0]] && !/rock|shard|boulder|bush|saguaro|ocotillo/.test(q[0])) : [];
-  if (kinds.length) [-28.6, -17.4, 14.4, 18.6, 25.5, 33].forEach((x, q) => { if (r(50 + q) < (look.few || .16)) return; const [name, lo, hi] = kinds[r(60 + q) * kinds.length | 0], h = clamp(mix(lo, hi, r(70 + q)), 4, 9.5), X = x + 1.6 * (r(80 + q) - .5), z = 27.2 - 1.2 * r(90 + q); show(z, X - h * .5, X + h * .5, B => tree(K, B, name, X, h, q + (i.seed || 0))); });
+  if (kinds.length) [-28.6, -17.4, 14.4, 18.6, 25.5, 33].forEach((x, q) => { if (r(50 + q) < (look.few || .16)) return; const [name, lo, hi] = kinds[r(60 + q) * kinds.length | 0], h = clamp(mix(lo, hi, r(70 + q)), 4, 9.5), X = x + 1.6 * (r(80 + q) - .5), z = 27.2 - 1.2 * r(90 + q); stay('tree' + q, z, X - h * .6, X + h * .6, h * 1.25, (K, B) => tree(K, B, name, X, h, q + (i.seed || 0))); });
   return out;
 }
 // A tree as it stands in the land (roadview.js, trees()): the finely cut shape when it is near, snow or frost on it, and boughs, clumps of leaves and bark inside the outline (leafwork.js, rule 279)

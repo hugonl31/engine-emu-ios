@@ -28,8 +28,6 @@ export function lanes(K, i, slab, mark, lines, arrows, reach = 46) {
   const { c, world, css, PX, PY, X0, X1 } = K; for (const [z, al] of lines) for (let X = i.s - reach; X < i.s + reach; X += 4.5) slab(X, X + 2.4, z - .06, z + .06, mark, .62 * al);
   for (const z of arrows) for (const x of [-22, -8, 10, 26]) { const X = i.s + x; if (X < X0 - 3 || X > X1 + 3) continue; const at = (a, b) => [PX(X + a, z + b), PY(world.height(X + a), z + b)]; c.beginPath(); [[-1.6, -.09], [.3, -.09], [.3, -.42], [1.5, 0], [.3, .42], [.3, .09], [-1.6, .09]].forEach(([a, b], q) => c[q ? 'lineTo' : 'moveTo'](...at(a, b))); c.closePath(); c.fillStyle = css(mark, .5); c.fill(); }
 }
-// How solid the building is: while we pass behind it on the road it is glass; once we have turned in it stands behind us and is solid
-export const solid = (d, off = 0) => 1 - .74 * ease(d, -17, -9) * (1 - ease(d, 14, 21)) * (1 - ease(off, .6, 3));
 // A pen in metres, x from the middle of the place, at a distance z from the lens
 export function boxes(K, i, ink) {
   const { c, world, css, mixc, PX, PY, f, dz, line } = K, H = X => world.height(X);
@@ -52,7 +50,7 @@ export function shopFront(K, i, me, live) {
   const box = boxes(K, i, ink);
   const look = world.land.station || {}, own = LOOK[i.look] || LOOK.station, P = q => { const o = mixc(L.paint(q), L.land, .12); return L.dark > .01 ? mixc(o, lampOn(q), .42 * L.dark) : o; }, T = { P, ink, glow: (al = 1) => css([255, 196, 122], (.14 + .74 * L.dark) * al), n: L.dark, r: n => hash(i.seed || 1, n), accent: (look.accents || ACCENT)[(i.seed || 0) % (look.accents || ACCENT).length] };
   T.live = live; T.room = B => { const R = roomOf(world, i); if (R) drawRoom(K, B, T, R, { seed: i.seed || 1, live: live?.room, people: live?.indoors() || [], box }); };
-  { const B = box(AT.shop); if (B.see(-14, 24)) out.push([AT.shop, () => { c.save(); c.globalAlpha = solid(K.s - i.s, dz); (look.shop || own.shop)(K, i, B, T); c.restore(); }]); }      // while we drive past behind it on the road the building turns to glass, so that nobody loses his car
+  { const B = box(AT.shop); if (B.see(-14, 24)) out.push([AT.shop, () => (look.shop || own.shop)(K, i, B, T)]); }      // a building is solid, also while we drive past behind it (rule 373)
   { const B = box(AT.pumps); if (B.see(-19, 19)) out.push([AT.pumps, () => pumps(K, i, B, T, look, me)]); }
   { const z = 26.3, B = box(z), x = -58; if (B.see(x - 3, x + 3)) out.push([z, () => (look.price || price)(K, i, B, T, x)]); }
   { const B = box(AT.roof); if (B.see(-20, 20)) out.push([AT.roof, () => (look.roof || own.roof)(K, i, B, T, box)]); }
@@ -68,7 +66,7 @@ function pumps(K, i, B, T, look, me) {
     if (look.pumpAt) { look.pumpAt(K, i, B, T, x, on, at); } else { B.rect(x - .45, .14, .9, 1.72, T.P(body)); B.rect(x - .45, 1.62, .9, .24, css(T.P(stripe)), false); B.rect(x - .3, 1.12, .6, .38, css(K.mixc([58, 72, 72], [190, 226, 210], L.on(.5, 2, -2, 1)), .9), false); B.rect(x - .32, .4, .26, .5, css(T.P([90, 94, 98])), false); B.rect(x + .06, .4, .26, .5, css(T.P([90, 94, 98])), false); }
     if (!look.pumpAt && (me && me.state !== 'fill' && me.state !== 'full' || !on)) B.lines([[[x + .42, 1.35], [x + .62, .5], [x + .56, 1]]], 1, .8);
     // the number over the pump: green when the car stands right
-    const shown = 1 - ease(K.st.near || 0, 1.5, 7); if (shown < .02) continue; c.save(); c.globalAlpha *= shown; c.beginPath(); c.arc(B.X(x), B.Y(2.32, x), .33 * m, 0, 7); c.fillStyle = at ? css([23, 166, 122]) : on ? css([240, 169, 43], .95) : css(K.mixc(L.land, [20, 24, 28], .5), .9); c.fill(); c.strokeStyle = T.ink; c.lineWidth = .9; c.stroke(); B.text(String(q + 1), x, 2.32 - .15, .5, css([233, 237, 239], .95), 700, 'center'); c.restore(); }      // once we stand and the camera has come closer nobody needs the number, and it hides the door
+    const shown = 1 - ease(K.st.near || 0, 1.5, 7); if (shown < .02) continue; c.save(); c.globalAlpha *= shown; c.beginPath(); c.arc(B.X(x), B.Y(2.32, x), .33 * m, 0, 7); c.fillStyle = at ? css([23, 166, 122]) : on ? css([240, 169, 43]) : css(K.mixc(L.land, [20, 24, 28], .5)); c.fill(); c.strokeStyle = T.ink; c.lineWidth = .9; c.stroke(); B.text(String(q + 1), x, 2.32 - .15, .5, css([233, 237, 239], .95), 700, 'center'); c.restore(); }      // once we stand and the camera has come closer nobody needs the number, and it hides the door
 }
 // the board with the price, seen before one turns in
 function price(K, i, B, T, x) { B.rect(x - 1.1, 0, .22, 5.6, T.P([150, 152, 152])); B.rect(x + .9, 0, .22, 5.6, T.P([150, 152, 152])); B.rect(x - 1.5, 2.6, 3, 3.2, T.P([44, 50, 56])); B.rect(x - 1.5, 5.2, 3, .6, K.css(T.P(T.accent)), false); const m = K.st.units === 'mph', l = [i.price, i.price + .09, i.price - .08]; l.forEach((p, n) => B.text(K.world.land.money?.(p) ?? (m ? p * 1.9 : p).toFixed(2), x, 4.55 - n * .72, .62, K.css(n ? [226, 214, 160] : [255, 205, 96], .95), 700, 'center')); }
@@ -88,6 +86,9 @@ const ROOMS = {
 };
 const made = new WeakMap();
 export const roomOf = (world, i) => { let R = made.get(i); if (R === undefined) { const s = world.land.station, q = s?.shop ? s.room?.(i) : ROOMS[i.look] || ROOMS.station; made.set(i, R = q ? { ...q } : null); } return R; };
+// How high the upper edge of the roof over the pumps is, x metres from the middle: there the birds sit, not before it and not in the air. front: in the view straight ahead (ahead/stop.js builds that one)
+const TOPS = { alps: 6, nevada: 5.35, asia: 6.1, florida: 6.2, japan: 5.95 }, OWN = { services: 5.75, station: 5.5, garage: 5.35 }, THATCH = [[-13.6, 4.15], [-8.6, 7.1], [0, 8], [8.6, 7.1], [13.6, 4.15]], AHEAD = { alps: 5.73, nevada: 5.37, africa: 5.37, japan: 6.15 };
+export const roofTop = (id, i, front) => x => { if (front) return AHEAD[id] ?? 5.35; if (id === 'africa') { const k = (i.seed || 0) % 3; if (k !== 1) return k ? 6 : 5.75; let n = 0; while (n < 3 && x > THATCH[n + 1][0]) n++; const [a, h] = THATCH[n], [b, j] = THATCH[n + 1]; return h + (j - h) * (x - a) / (b - a) - .08; } return TOPS[id] ?? (i.look === 'desert' ? 5.25 + x * .0136 : OWN[i.look] ?? OWN.station); };
 // Where the people go in and out, metres from the middle of the place
 export const doorOf = (world, i) => { const R = roomOf(world, i); return R ? R.door[0] + R.door[1] / 2 : world.land.station?.door ?? 3.2; };
 const LOOK = {
@@ -110,7 +111,7 @@ export class Guests {
   step(st) {
     this.now = st.now; const f = st.fuel, i = f?.station, dt = clamp(st.time - (this.time ?? st.time), 0, .5); this.time = st.time; if (!i || Math.abs(st.s - i.s) > 420) { this.l.length = 0; this.i = null; this.on = 0; return; } if (i !== this.i) { this.i = i; this.l.length = 0; this.on = 0; this.next = 0; this.n = Math.floor(st.time) % 9973; this.fixed = fixed(i.kind, i.s, this.w.land.id); if (i.kind === 'rest') this.park(); } this.dock = f.dock ?? -1;
     this.me = st.off > .8 ? { s: st.s, off: st.off, len: st.len || 4.5, wid: 1.9, v: st.v || 0, yaw: st.yaw || 0, me: true } : null; if (this.me) this.me.box = body(st.s, st.off, this.me.len, 1.9, this.me.yaw + slope(st.s - i.s, st.off / Math.max(.05, slip(st.s - i.s))));
-    if (st.here) { this.on += dt; if (!this.next) this.next = 4 + 5 * this.r(); if (this.on > this.next && this.l.length < (i.kind === 'rest' ? 6 : 5)) { this.next = this.on + 11 + 26 * this.r() ** 2; this.come(); } }
+    if (st.here) { this.on += dt; if (!this.next) this.next = 4 + 5 * this.r(); const here = this.l.filter(g => !g.parked).length; this.due = this.on > this.next && here < (this.most || 5); if (this.due && !this.hush) { this.due = false; this.next = this.on + (11 + 26 * this.r() ** 2) * (this.slow || 1); this.come(); } }      // slow, most, hush: how busy it is here (stationlife.js, direct)
     const walkers = (this.folk?.() || []).map(a => ({ box: body(a.s, 30 - a.z, .4, .4), soft: true, a: a.a }));
     for (const g of this.l) g.box = bodyOf(g, i.s); for (let q = 0, n = Math.max(1, Math.ceil(dt / .12)); q < n; q++) for (let q = this.l.length - 1; q >= 0; q--) this.move(this.l[q], i, st, f, dt / n, q, walkers);
   }
@@ -179,7 +180,7 @@ export class Guests {
   behind(g, i, things, m) { const b = this.rear(g, i, m); return !things.some(t => hits(b, t.box, .05, .05)); }
   // back onto the road: only when nobody comes there. false: wait at the end of the way out
   merge(g, i, dt) { if (g.clear || !this.road?.l) return true; g.held = (g.held || 0) + (g.v < .5 ? dt : 0); if (g.held > 25) return g.clear = true; for (const o of this.road.l) if (o.dir > 0 && (o.at ?? 0) < .7 && !o.still) { const m = i.s + STOP.from + 90, his = (m - o.s) / Math.max(4, o.v), mine = (m - g.s) / Math.max(9, g.v + 5); if (o.s < m && his < mine + 1.5 && o.s > g.s - 500) return false; } return g.s > i.s + 140 ? g.clear = true : true; }
-  pieces(K, i) { return this.l.map(g => { const z = laneZ(g.s - i.s, g.off), k = Math.cos(g.yaw || 0); g.glow = clamp((20 - Math.abs(g.s - i.s)) / 6) * clamp((g.off - 3) / 5); const ride = k > .998 ? () => K.ride(g, z) : () => { const X = K.PX(g.s, z); K.c.save(); K.c.translate(X, 0); K.c.scale(k, 1); K.c.translate(-X, 0); K.ride(g, z); K.c.restore(); };      /* turned to us or away from us a car looks shorter */ return [z, g.parked ? () => { K.c.save(); K.c.globalAlpha *= solid(K.s - g.s, K.dz); K.ride(g, z); K.c.restore(); } : ride]; }); }
+  pieces(K, i) { return this.l.map(g => { const z = laneZ(g.s - i.s, g.off), k = Math.cos(g.yaw || 0); g.glow = clamp((20 - Math.abs(g.s - i.s)) / 6) * clamp((g.off - 3) / 5); const ride = k > .998 ? () => K.ride(g, z) : () => { const X = K.PX(g.s, z); K.c.save(); K.c.translate(X, 0); K.c.scale(k, 1); K.c.translate(-X, 0); K.ride(g, z); K.c.restore(); };      /* turned to us or away from us a car looks shorter */ return [z, g.parked ? () => K.ride(g, z) : ride]; }); }
 }
 // Our own driver with the nozzle, and the hose to the car.
 export const DRIVER = { shirt: '#3a5068', legs: '#20262b', hair: '#4a3626', skin: '#b08f78', shoes: '#1c1e20' };      // our own little person

@@ -100,6 +100,17 @@ export function road(seed = 1, opt = {}) {
       x += len + (pin ? r.in(90, 260) : r.in(.2, 1.8) * len * R.straight / (1 - R.straight));
     }
     { const ramp = Math.min(300, tail / 4), len = tail - 100; arcs.push({ x: L - tail, len, ramp, k: (turn - psi) / (len - ramp), psi, rad: Math.abs((len - ramp) / (turn - psi || 1e-9)) }); }
+    // Out in the open the road swings as a real one does (rule 325): long soft curves one after the other, now and then a straight, each eased in and out by a clothoid as long as the steering wheel needs. How tight: what one can drive at the limit there without noticing, mountains tighter, motorways wider,
+    // deserts keep long straights. The dice of the older curves above are still thrown, because everything behind them on this road hangs on them; hairpins and the streets of a town stay as they are
+    if (!R.town && out.class !== 'town' && !arcs.some(o => o.pin)) {
+      const d = dice(seed, 9100 + c.i, c.j), hilly = !!(R.guard || R.pass) && !R.motor, vast = !hilly && R.straight >= .64, [lo, hi] = out.class === 'motorway' ? [1500, 4200] : hilly ? [640, 1500] : vast ? [1300, 3400] : [800, 2100], most = 1; arcs.length = 0; let x = d.in(120, 500), psi = 0, side = d.sign(), run = 0; const room = hilly ? .62 : .55;      // room: never further away from the general direction, or the far land of the next kilometres would come to lie over us
+      for (let n = 0; n < 400; n++) {
+        const rad = lo * (hi / lo) ** d(), err = turn * clamp(x / stop) - psi; side = Math.abs(err) > .3 ? Math.sign(err) : d.odds(.72) ? -side : side; if (room + side * err < .16) side = -side; const angle = Math.min(room + side * err, hilly ? d.in(.3, most) : d.in(.16, .34 + .5 * d()), 2100 / rad), ramp = clamp(rad / 6 + 45, Math.max(130, 80000 / rad), Math.max(330, 80000 / rad)), len = Math.max(angle * rad + ramp, 2.2 * ramp);
+        if (x + len > stop) break; arcs.push({ x, len, ramp, k: side / rad, psi, rad }); psi += side / rad * (len - ramp); if (run <= 0) run = 1 + Math.floor(d() * (vast ? 1.7 : 4.5));
+        x += len + (--run > 0 ? d.in(20, 170) : vast ? d.in(1200, 1200 + 22000 * Math.max(.1, R.straight - .6)) : d.in(150, 350 + 1100 * R.straight));
+      }
+      const from = Math.max(x > stop ? L - tail : x, stop - 1500), rest = L - from - 120, ramp = Math.min(320, rest / 4), len = rest; arcs.push({ x: from, len, ramp, k: (turn - psi) / (len - ramp), psi, rad: Math.abs((len - ramp) / (turn - psi || 1e-9)) });
+    }
     const bend = q => { let a = -1, b = arcs.length; while (b - a > 1) { const h = a + b >> 1; if (arcs[h].x <= q) a = h; else b = h; } if (a < 0) return [0, want[0]]; const o = arcs[a], u = q - o.x; if (u >= o.len) return [0, want[0] + o.psi + o.k * (o.len - o.ramp)];
       const end = u - (o.len - o.ramp), v = Math.min(u, o.len - o.ramp), into = v < o.ramp ? o.ramp * area(v / o.ramp) : v - o.ramp / 2, away = end > 0 ? end - o.ramp * area(end / o.ramp) : 0;
       return [o.k * (u < o.ramp ? S(u / o.ramp) : end > 0 ? 1 - S(end / o.ramp) : 1), want[0] + o.psi + o.k * (into + away)]; };
@@ -172,7 +183,7 @@ export function road(seed = 1, opt = {}) {
   const made = s => { const c = find(s), l = c.top_, x = s - c.s0; let i = l.length - 1; while (i > 0 && l[i].x > x) i--; return l[i].made || (l[i].name === 'gravel' ? 'gravel' : 'asphalt'); };
   const lanes = s => across(s).rail;                                                       // 1 = motorway, 0 = no barrier in the middle, in between where they join
   // nobody sees far enough here to overtake: tight curve, or a crest with less than 250 m of sight (eyes 1.1 m high). In steps of 20 m
-  const blind = s => { const c = find(s), k = Math.floor((s - c.s0) / 20), m = c.blind ||= new Map(); let v = m.get(k); if (v === undefined) { const x = clamp(k * 20 + 10, 0, c.L); m.set(k, v = Math.abs(c.bend(x)[0]) > 1 / 350 || c.high(x)[2] < -1 / 7100); } return v; };
+  const blind = s => { const c = find(s), k = Math.floor((s - c.s0) / 20), m = c.blind ||= new Map(); let v = m.get(k); if (v === undefined) { const x = clamp(k * 20 + 10, 0, c.L); m.set(k, v = Math.abs(c.bend(x)[0]) > 1 / 760 || c.high(x)[2] < -1 / 7100); } return v; };
   const of = (s, f) => { const [a, b, t] = blend(s); return t ? mix(f(REG[a], a), f(REG[b], b), t) : f(REG[a], a); };
 
   // ---- weather: moves slowly over the country and through the hours ----

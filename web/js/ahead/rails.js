@@ -56,7 +56,7 @@ export class Trains {
   // A: the view; returns the number of points painted. Called while the land is being painted: the wagons are made of the same stuff
   draw(A, K, s, time) {
     const M = new Map(); for (const q of A.mir.near.values()) for (const i of q.items) if (i?.live?.rail) { let e = M.get(i.live.s); if (!e) M.set(i.live.s, e = { l: i.live, h: new Map() }); e.h.set(q.k, i.live.h); } if (!M.size) return 0;
-    const L = this.L, T = A.track, E = A.eye; L.n = 0; this.lamps = []; this.dark = ease(K.L.dark, .15, .7);
+    const L = this.L, T = A.track, E = A.eye; L.n = 0; this.eye = [...E]; this.lamps = []; this.dark = ease(K.L.dark, .15, .7);
     for (const { l, h } of M.values()) {
       const t = trainAt(l, time); if (!t) continue; const r = (n, i = 0) => hash(l.seed, n, i), len = t.pitch - .8, o = l.lat + (l.wide > 4 ? t.dir * l.wide * .46 : 0), end = l.half - 6, place = X => { const k = Math.floor(X / 100), H = h.get(k); if (!H || Math.abs(X - l.s) > end) return null; const u = (X - k * 100) / PACE, i = Math.min(H.length - 2, Math.floor(u)), p = T.at(X, {}), b = bow({ ...p, ...T.inside(X, {}) }, o); return [p.x + Math.cos(p.a) * b - E[0], mix(H[i], H[i + 1], u - i) + .16 - E[1], p.z + Math.sin(p.a) * b - E[2]]; };
       for (let j = 0; j < t.n; j++) { const X = t.x - t.dir * (j + .5) * t.pitch; if (X < s - 160 || X > s + 2500 || Math.abs(X - l.s) > end) continue; const f = place(X + t.dir * len / 2), b = place(X - t.dir * len / 2); if (!f || !b) continue; this.wagon(l.what, j, t.n, f, b, r, X - s, l.seed); }

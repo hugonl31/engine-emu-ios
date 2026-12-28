@@ -43,9 +43,9 @@ export class Room {
 
   // ---- those who are here anyway ----
   *begin(S) {
-    const p = this.p, N = S.now, k = S.put({ ...S.who(S.pick('boss', 'woman', 'man', 'cook')), has: undefined, hat: S.pick(0, 0, 1), shades: 0, shorts: 0, pack: 0, apron: S.pick('#a83a32', '#2f6a58', '#c8c2b0', '#34506a'), k: 1 }, p.staff, IN.till); k.in = true; k.dir = -p.s; this.keeper = k; S.also(this.keep(S, k)); const wide = this.spec.b - this.spec.a > 12.5, most = () => (N0() ? 1 : wide ? 4 : 2), N0 = () => S.now.dark > .6;
-    const inside = () => S.l.filter(a => a !== k && !a.gone).length; for (let i = 0, n = N0() ? S.pick(0, 1) : wide ? S.pick(2, 3) : S.pick(1, 2); i < n; i++) S.also(this.guest(S, true, i)); if (wide) S.also(this.hand(S));
-    for (; ;) { yield* S.wait(S.n(N0() ? 50 : 18, N0() ? 140 : 60)); if (inside() < most() && !this.scared && this.life.quiet()) S.also(this.guest(S, false)); }
+    const p = this.p, N = S.now, k = S.put({ ...S.who(S.pick('boss', 'woman', 'man', 'cook')), has: undefined, hat: S.pick(0, 0, 1), shades: 0, shorts: 0, pack: 0, apron: S.pick('#a83a32', '#2f6a58', '#c8c2b0', '#34506a'), k: 1 }, p.staff, IN.till); k.in = true; k.dir = -p.s; this.keeper = k; S.also(this.keep(S, k)); const wide = this.spec.b - this.spec.a > 12.5, most = () => (N0() ? 1 : wide ? 3 : 2), N0 = () => S.now.dark > .6;
+    const inside = () => S.l.filter(a => a !== k && !a.gone).length; for (let i = 0, n = N0() ? S.pick(0, 0, 1) : wide ? S.pick(1, 2, 2) : S.pick(0, 1, 1); i < n; i++) S.also(this.guest(S, true, i)); if (wide) S.also(this.hand(S));
+    for (; ;) { yield* S.wait(S.n(40, 120) / Math.sqrt(this.life.pace)); if (inside() < most() && !this.scared && this.life.quiet()) S.also(this.guest(S, false)); }
   }
   *keep(S, k) {
     const p = this.p; for (; ;) {
@@ -61,7 +61,7 @@ export class Room {
   // comes in (or is already there when we arrive), shops, perhaps sits down, and goes
   *guest(S, there, i = 0) {
     const p = this.p; let a; if (there) { a = S.put(S.who('any'), p.D + (i & 1 ? -.6 : .6), IN.front); a.in = true; if (a.has === 'cane') a.has = undefined; if (p.T != null && (i === 0 || S.p(.35)) && this.table.includes(null)) { a.x = p.T + (this.table[0] ? .62 : -.62); a.z = IN.front + .3; yield* this.sit(a, S.n(20, 80)); } else { const q = this.spot(S); a.x = q.x; a.z = q.z; yield* a.do(S.pick('low', 'scratch', 'hips'), S.n(1, 5)); } } else a = S.enter('any', S.pick('left', 'right'), 23.7);
-    if (!there) { yield* a.go(p.D, 24.2); S.snd('shop', -20, a); } yield* this.visit(a, S.n(9, 38)); if (!there && S.p(.45)) yield* this.sit(a, S.n(25, 100)); yield* a.go(p.D, 24.2); S.snd('shop', -22, a); if (S.p(.25)) yield* a.do(S.pick('drink', 'phone', 'eat', 'stretch'), S.n(3, 9), { has: S.pick('cup', 'phone', 'bread') }); yield* a.out(0, { z: 23.7 });
+    if (!there) { yield* a.go(p.D, 24.2); S.snd('shop', -20, a); } yield* this.visit(a, S.n(9, 38)); if (!there && S.p(.6)) yield* this.sit(a, S.n(40, 150)); yield* a.go(p.D, 24.2); S.snd('shop', -22, a); if (S.p(.25)) yield* a.do(S.pick('drink', 'phone', 'eat', 'stretch'), S.n(3, 9), { has: S.pick('cup', 'phone', 'bread') }); yield* a.out(0, { z: 23.7 });
   }
 }
 

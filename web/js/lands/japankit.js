@@ -1,7 +1,7 @@
 // Tools for Japan: the calendar of the land, its plants, its roofs, the lettering, Mount Fuji, rice fields and tea. How the land is put together: japan.js and work/road.md, "Japan".
 // All our own drawings, no brand, no emblem. Paths are in metres, x to the right, y up. pen, glow, tube and so on come from asiaview.js.
 import { hash, noise, clamp, mix, ease } from '../noise.js'; import { stream } from '../flow.js'; import { plain } from '../form.js'; import { roughOf } from '../waterface.js';
-import { pen as pen0, glow, tube, lampRow, near, set, many, stick, blob, mid, sheen } from './asiaview.js';
+import { alive } from '../stills.js'; import { pen as pen0, glow, tube, lampRow, near, set, many, stick, blob, mid, sheen } from './asiaview.js';
 export const TAU = Math.PI * 2, WHITE = [240, 242, 240], WARM = [255, 196, 122], COOL = [214, 232, 255], BLACK = [10, 12, 16], RED = [255, 72, 58], VERM = [206, 66, 40], ROWS = [30000, 15000, 7500, 3600, 1800, 900, 480, 260, 150, 95, 68, 53];
 export const BAND = [[232, 60, 48], [46, 148, 84], [36, 102, 186], [240, 150, 40], [236, 196, 52], [226, 78, 140], [110, 74, 170], [40, 168, 170], [240, 238, 228], [30, 32, 38]];
 export const dayOf = K => (K.world.day0 + K.st.t / 24) % 365, hourOf = K => (K.st.t % 24 + 24) % 24;
@@ -81,7 +81,8 @@ export const rope = (K, P, a, b, y, sag, y2 = y) => { const f = near(K); P.curve
 // a paper lantern: red with black rings at both ends, or white; words down its belly
 export const chochin = (K, P, x, y, w, h, t, q = [216, 48, 40], ink = [30, 20, 20], on = 1) => { const n = eve(K) * on; if (n > .02) glow(K, P.X(x), P.Y(y), Math.max(w, h) * 1.5 * P.m, [255, 120, 70], .34 * n); const { c } = K; c.beginPath(); c.ellipse(P.X(x), P.Y(y), w / 2 * P.m, h / 2 * P.m, 0, 0, TAU); c.fillStyle = lit(K, K.mixc(q, [255, 170, 90], .28 * n), on); c.fill(); if (w * P.m > 5) { c.strokeStyle = shade(K, .3); c.stroke(); } if (h * P.m > 12) P.lines([.3, .1, -.1, -.3].map(u => [[x - w * .5 * Math.sqrt(1 - 4 * u * u * .9), y + u * h], [x + w * .5 * Math.sqrt(1 - 4 * u * u * .9), y + u * h]]), shade(K, .16), .6); for (const d of [-1, 1]) P.box(x - w * .3, y + d * h * .48 - h * .04, w * .6, h * .08, near(K)([38, 34, 34]), false); if (t) down(K, P, t, x, y + [...t].length * h * .13 + .02, h * .24, K.css(ink, .92)); };
 // a curtain over the door: the shop is open
-export const noren = (K, P, a, y, w, h, q, t) => { const f = near(K), n = Math.max(2, Math.round(w / .5)), sw = i => .05 * Math.sin(K.time * 1.3 + i * .8 + a); P.lines([[[a - .1, y], [a + w + .1, y]]], f([112, 88, 66]), Math.max(1, .06 * P.m)); for (let i = 0; i < n; i++) P.area([[a + w * i / n + .02, y], [a + w * (i + 1) / n - .02, y], [a + w * (i + 1) / n - .03 + sw(i), y - h], [a + w * i / n + .03 + sw(i), y - h]], f(q), false); if (t && h * P.m > 5) P.text(t, a + w / 2, y - h * .82, Math.min(h * .72, w * .9 / [...t].length), K.css(K.L.paint([240, 238, 228]))); };
+export const noren = (K, P, ...o) => alive(K, P, (K, P) => curtain(K, P, ...o));
+const curtain = (K, P, a, y, w, h, q, t) => { const f = near(K), n = Math.max(2, Math.round(w / .5)), sw = i => .05 * Math.sin(K.time * 1.3 + i * .8 + a); P.lines([[[a - .1, y], [a + w + .1, y]]], f([112, 88, 66]), Math.max(1, .06 * P.m)); for (let i = 0; i < n; i++) P.area([[a + w * i / n + .02, y], [a + w * (i + 1) / n - .02, y], [a + w * (i + 1) / n - .03 + sw(i), y - h], [a + w * i / n + .03 + sw(i), y - h]], f(q), false); if (t && h * P.m > 5) P.text(t, a + w / 2, y - h * .82, Math.min(h * .72, w * .9 / [...t].length), K.css(K.L.paint([240, 238, 228]))); };
 
 // ---- plants, one unit high ----
 // a Japanese cedar: a straight stem and a narrow spire of dark clumps; many of them make the steep dark green hills

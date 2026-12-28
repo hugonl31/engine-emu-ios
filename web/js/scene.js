@@ -7,13 +7,12 @@
 //   front(ctx, view)    smoke, bits, flames, people on the near side
 //   wants()             { zoom, focus, at, tall }: the camera this moment deserves, already eased
 // view = { X(metres) -> px, y: the road line in px, k: px per metre, w, h }
+import { Loose, SM, NS, NM, NB, NK, BIT, blow, travel, tail, blaze, reseed, rnd, bi, between } from './loose.js'; export { SM, reseed };
 import { AIR } from './fluids.js';
 import { C } from './draw.js';
 import { drawCar, ART } from './carart.js'; import { DOORS } from './doors.js'; import { Heat } from './heat.js'; import { worn } from './paint.js'; import { bodyOf } from './swaps.js';
 const TAU = Math.PI * 2, D = Math.PI / 180, G = 9.81, INK = '#E9EDEF', FILL = '#13181C', VOID = '#050607', SUIT = '#1B2126';
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, f) => a + (b - a) * f, ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
-let seed = 0x1D872B41; const rnd = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }, bi = () => rnd() * 2 - 1, between = (a, b) => a + (b - a) * rnd();
-export const reseed = n => { seed = (Math.imul(n + 1, 2654435761) | 0) || 1; for (let i = 0; i < 8; i++) rnd(); };
 
 // ---- the cars: what the scene has to know beyond their outline (that comes from carart.js) -----------------------------
 // Metres from the rear axle. out: how the driver leaves: door, far (the door on the side we do not see), hatch (feet first through a small
@@ -253,33 +252,20 @@ export const people = { stride, foot, bone, LONG, RUNLONG, STAND, TH, SH, J, B: 
 
 // ---- smoke, sparks and bits ----------------------------------------------------------------------------------------------
 // colour, filled, size at birth and grown, buoyancy m/s2, drag 1/s, how visible
-export const SM = [
-  ['#C2CAD0', 0, .10, 1.05, .35, 1.1, .60],                           // 0 tyre
-  ['#C6D1D8', 0, .07, .90, 1.10, 1.6, .55],                           // 1 steam
-  ['#6B6258', 1, .10, 1.15, 1.00, 1.2, .80],                          // 2 soot
-  ['#8AA3B5', 0, .08, .95, .55, 1.3, .55],                            // 3 burnt oil
-  ['#7A93A3', 0, .05, .55, .15, 1.8, .42],                            // 4 two-stroke haze
-  ['#94846A', 0, .08, .80, -.05, 1.6, .50],                           // 5 dust
-  ['#DCD8C8', 0, .08, .85, -.20, 2.2, .65],                           // 6 powder
-  ['#A9B4BB', 0, .03, .22, .60, 2.4, .50],                            // 7 breath of a cold engine
-  ['#BCD6EC', 0, .08, .95, .50, 1.3, .70],                           // 8 oil burnt in the petrol: pale blue, and to be seen in poor light too
-];
 let BILLOWS = {}, held = 0; const billow = (ty, n, col = SM[ty][0]) => {      // col: the smoke in the light of the moment. By night it is as dark as everything else                              // one of four clouds of a kind: lobes round a middle, each soft at its edge, lighter above
   const kind = ty * 4 + n, key = kind + col; if (key in BILLOWS) return BILLOWS[key]; if (++held > 90) { BILLOWS = {}; held = 1; } if (typeof document === 'undefined') return BILLOWS[key] = null;
   const c = document.createElement('canvas'), g = c.getContext('2d'), h = parseInt(col.slice(1), 16), rgb = [h >> 16, h >> 8 & 255, h & 255]; c.width = c.height = 96; let q = kind * 7.13 + 1; const r = () => { q = Math.sin(q * 91.7 + 3.1) * 4375.5; return q -= Math.floor(q); };
   for (let i = 0; i < 9; i++) { const a = i * 2.4 + r(), d = i ? 12 + 13 * r() : 0, X = 48 + Math.cos(a) * d, Y = 48 + Math.sin(a) * d, R = i ? 13 + 9 * r() : 27, up = 1 + .14 * (r() - .5), G = g.createRadialGradient(X, Y, 0, X, Y, R), t = rgb.map(v => Math.min(255, v * up) | 0).join(); for (const [p, o] of [[0, .42], [.45, .30], [.8, .08], [1, 0]]) G.addColorStop(p, `rgba(${t},${o})`); g.fillStyle = G; g.fillRect(0, 0, 96, 96); }
   return BILLOWS[key] = c; };
 const SPARK = ['#FFF3CE', '#FFD07A', '#FF9A3A', '#D8531E'];
-const NS = 340, NK = 140, NB = 72, NM = 260, MARK = ['#4A555D', '#6E5A3A', '#39444B'], MARKR = ['#14171A', '#1D1810', '#8E979C'];                       // rubber, oil, scrape
 const flatDrop = (i, at) => { const w = ART[i].axles[at ? ART[i].axles.length - 1 : 0]; return Math.max(0, w.r - w.rim - .045); };      // how far a car sinks when it stands on the rags of a tyre
-const BIT = { glass: 0, panel: 1, bolt: 2, tyre: 3, rod: 4, piston: 5, strip: 6, cap: 7, bumper: 8, shaft: 9, wing: 10, cone: 11, blade: 12, chain: 13, gear: 14, wheel: 15 };
 const BITCOL = ['#BFD4DC', 0, '#8D989F', '#1B2024', '#AEB8BD', '#C3CCD1', '#15191C', '#C3CCD1', 0, '#7A858C', 0, 0, '#2B333A', '#9AA5AB', '#AEB8BD', '#171B1E'];
-const BOUNCE = [.25, .22, .45, .62, .35, .35, .15, .45, .25, .2, .2, .3, .2, .1, .3, .6], GRIP = [.6, .6, .5, .25, .6, .5, .8, .05, .55, .5, .6, .4, .6, .8, .06, .05];
 const RAILS = [.28, .4, .62, 1, .96, .6], TRUCK = [.1, .62, .1, .98, 3.4, .98, 3.4, 2.25, 4.7, 2.25, 5.25, 1.45, 6.15, 1.28, 6.25, .5, .3, .5], CANOPY = [-.55, 0, .55], LINES = [-1, -.5, 0, .5, 1], CG = { truck: 1.3, bus: .75, kart: .35, formula: .3, proto: .35, dragster: .6, car: .52 };
 
-export class Scene {
+const MARK = ['#4A555D', '#6E5A3A', '#39444B'], MARKR = ['#14171A', '#1D1810', '#8E979C'];                       // rubber, oil, scrape
+export class Scene extends Loose {
   constructor() {
-    this.level = 2; this.S = new Float32Array(NS * 9); this.K = new Float32Array(NK * 6); this.B = new Float32Array(NB * 11); this.M = new Float32Array(NM * 4); this.nm = 0; this.last = {}; this.people = []; this.acc = new Float32Array(12); this.cam = { zoom: 1, focus: 0, at: .36, tall: 0, off: 0 }; this.opt = {}; this.panel = new Float32Array(6); this.use = [0, 0];
+    super(); this.level = 2; this.last = {}; this.people = []; this.cam = { zoom: 1, focus: 0, at: .36, tall: 0, off: 0 }; this.opt = {}; this.panel = new Float32Array(6); this.use = [0, 0];
     this.heat = new Heat(); this.ps = { pitch: 0, heave: 0, lift: 0, wheelie: 0, roll: 0, free: 0, sag: 0, shake: 0, hop: 0, prop: 0, driver: true }; this.geo = null; this.nose = 0; this.v = 0; this.time = 0; this.wind = -.5; this.now = {}; this.lastPos = null; this.lastPhase = 0; this.reset();
   }
   options(o) { if (o.level !== undefined) { this.level = o.level; if (!this.level) this.skip(); } }
@@ -290,7 +276,7 @@ export class Scene {
   }
   wipe() { this.nm = 0; this.M.fill(0); }                              // a clean lane
   reset() {
-    this.S.fill(0); this.K.fill(0); this.B.fill(0); this.sp = this.kp = this.bp = 0; this.people.length = 0; this.acc.fill(0); this.crash = this.chute = this.blown = this.box = this.burst = this.fist = this.tow = this.man = this.hose = null;
+    this.clear(); this.people.length = 0; this.crash = this.chute = this.blown = this.box = this.burst = this.fist = this.tow = this.man = this.hose = null;
     this.turboT = -1; this.oil = this.dousing = this.burn = this.outT = this.spray = this.fire = this.flame = this.pop = this.purge = this.bov = this.doorA = this.doorTo = this.hood = this.hoodTo = this.dx = this.steam = this.stopT = this.clutchDust = this.wasGas = this.over = 0; this.gear = this.lost = -1; this.fallen = 0; this.loose = false; this.dry = this.told = this.best = this.won = this.open = false; this.capOn = true; this.stopped = 99; this.markR = this.markF = this.oilM = this.scr = this.brm = -1;
     const p = this.ps; p.pitch = p.vp = p.heave = p.vh = p.lift = p.wheelie = p.vw = p.sag = p.shake = p.hop = 0; p.driver = true;
   }
@@ -305,14 +291,6 @@ export class Scene {
   }
 
   // ---- things thrown into the world --------------------------------------------------------------------------------------
-  puff(type, x, y, vx, vy, life, size = 1) { const s = this.S, i = this.sp * 9; this.sp = (this.sp + 1) % NS; s[i] = x; s[i + 1] = y; s[i + 2] = vx; s[i + 3] = vy; s[i + 4] = life; s[i + 5] = 0; s[i + 6] = type; s[i + 7] = size; s[i + 8] = rnd() * TAU; }
-  flow(n, rate, dt) { const a = this.acc; a[n] += rate * dt; const k = a[n] | 0; a[n] -= k; return Math.min(k, 6); }
-  spark(x, y, vx, vy, life) { const s = this.K, i = this.kp * 6; this.kp = (this.kp + 1) % NK; s[i] = x; s[i + 1] = y; s[i + 2] = vx; s[i + 3] = vy; s[i + 4] = life; s[i + 5] = life; }
-  bit(type, x, y, vx, vy, a, b, spin = 0) { const s = this.B, i = this.bp * 11; this.bp = (this.bp + 1) % NB; s[i] = x; s[i + 1] = y; s[i + 2] = vx; s[i + 3] = vy; s[i + 4] = rnd() * TAU; s[i + 5] = spin || bi() * 14; s[i + 6] = a; s[i + 7] = b; s[i + 8] = type; s[i + 9] = 1; s[i + 10] = 0; return i; }
-  mark(n, x, dark, kind) {                                            // a line on the lane, stretched while it goes on
-    const M = this.M; if (n >= 0 && M[n * 4 + 3] === kind + 1 && Math.abs(M[n * 4 + 2] - dark) < .12 && x >= M[n * 4 + 1] - .3 && x - M[n * 4 + 1] < 6) { M[n * 4 + 1] = Math.max(M[n * 4 + 1], x); return n; }
-    const from = n >= 0 && M[n * 4 + 3] === kind + 1 && x - M[n * 4 + 1] < 6 ? M[n * 4 + 1] : x - .12; n = this.nm; this.nm = (this.nm + 1) % NM; M[n * 4] = from; M[n * 4 + 1] = x; M[n * 4 + 2] = dark; M[n * 4 + 3] = kind + 1; return n;
-  }
 
   // ---- what the simulation reports -------------------------------------------------------------------------------------------
   // The numbers are those of core/sim.cpp. Two more come from the page: 101 a new best time, 102 the race against the other lane is won.
@@ -344,20 +322,16 @@ export class Scene {
   // ---- the crash ---------------------------------------------------------------------------------------------------------------
   // The nose folds by an amount that grows with speed (8 km/h leaves nothing, 56 km/h folds 0.6 m); the barrier gives way for the rest.
   hit(kmh) {
-    if (this.end && Math.abs(this.end - this.nose) < 6) this.nose = this.end; const v = kmh / 3.6, bike = this.kind === 'bike', most = { car: 1.05, proto: .95, bus: .42, truck: .55, formula: .8, dragster: .45, bike: .2, kart: .15, plane: .2 }[this.kind], hard = clamp(kmh / 130, .08, 1.6);
-    const fold = clamp((kmh - 8) / 48 * .6, 0, most), mean = G * clamp(16 + (kmh - 56) * .075, 8, 32), all = Math.max(fold + .06, v * v / (2 * mean)), give = all - fold, T = Math.PI * all / (2 * v), e = clamp(.33 - fold * .9, .12, .33), back = Math.min(1.6, (v * e) ** 2 / (2 * .55 * G));
-    this.crash = { t: 0, v, kmh, hard, fold, give, all, T, back, e, lie: 0, f: 0, g: 0, seed: [bi(), bi(), bi(), bi(), bi(), bi()], bits: false, land: false, cap: -1, soft: bike || this.kind === 'kart', stay: give * (give > .9 ? .8 : .35), tier: kmh < 25 ? 0 : kmh < 70 ? 1 : 2 };
+    if (this.end && Math.abs(this.end - this.nose) < 6) this.nose = this.end; const bike = this.kind === 'bike'; this.crash = { ...blow(kmh, this.kind), lie: 0, seed: [bi(), bi(), bi(), bi(), bi(), bi()], bits: false, down: false, cap: -1, soft: bike || this.kind === 'kart' };
     if (bike && this.crash.tier) this.riderFlies();
   }
   settles(kmh, h) { return h > .35 && Math.sin(kmh * 1.1 + 1) > -.35 && !['bike', 'kart', 'plane'].includes(this.kind) ? 1.65 + .65 * Math.sin(kmh * 1.7) + .2 * Math.min(1, h) : -1; }      // the wreck gives once more and drops: the same line as settleAt in core/crash.hpp
   crashStep(dt, t) {
     const c = this.crash, g = this.geo, old = c.t, h = c.hard, ps = this.ps, k = this.kind, bike = k === 'bike'; c.t += dt; const u = c.t;
-    if (u < c.T) { const s = Math.sin(u / c.T * Math.PI / 2); this.dx = c.all * s; c.f = c.fold * s; c.g = c.give * s; }                                    // stopping
-    else { const w = u - c.T, vb = c.v * c.e, q = Math.min(w, Math.sqrt(2 * c.back / (.55 * G))), tb = Math.sqrt(2 * c.back / (.55 * G)); void vb; c.f = c.fold * .93; c.g = mix(c.give, c.stay, 1 - Math.exp(-w * 5)); this.dx = c.all - .55 * G * (tb * q - q * q / 2); }     // and springing back
+    this.dx = travel(c, u).dx;
     if (!c.bits && u > c.T * .3) { c.bits = true; this.fly(c); }
     // the tail goes up and comes down when the sound of it does: a throw that ends 0.55 + 0.2 x hardness seconds after the hit
-    const land = .55 + .2 * h, up = c.T * .4, fl = Math.max(.12, land - up), top = k === 'truck' || k === 'bus' ? .4 : k === 'plane' ? 3.2 : 1;
-    if (!bike) { if (u > up && u < land) { const q = u - up; ps.lift = Math.atan2(clamp(h * 1.6 - .25) * top * (G / 2) * q * (fl - q), this.wb); } else if (u >= land && !c.land) { c.land = true; ps.lift = 0; ps.vh = -.9 * Math.min(1, h); ps.vp += .5 * h; for (let n = 0; n < 6 * h + 1; n++) this.puff(5, this.x0 + bi() * .4, .05, this.wind + bi() * 1.4, .3 + rnd() * .5, 1.6); } }
+    if (!bike) { if (u < c.land) ps.lift = tail(c, u, k, this.wb); else if (!c.down) { c.down = true; ps.lift = 0; ps.vh = -.9 * Math.min(1, h); ps.vp += .5 * h; for (let n = 0; n < 6 * h + 1; n++) this.puff(5, this.x0 + bi() * .4, .05, this.wind + bi() * 1.4, .3 + rnd() * .5, 1.6); } }
     if (c.sinks === undefined) c.sinks = this.settles(c.kmh, h); if (c.sinks > 0 && old < c.sinks && u >= c.sinks) { ps.vh = -.42 * Math.min(1, h); ps.vp -= .3 * Math.min(1, h); for (let n = 0; n < 4 * h + 1; n++) this.puff(5, this.x0 + g.front + bi() * .5, .05, this.wind + bi(), .2 + rnd() * .3, 1.3); }
     if (bike) { ps.lift = u < .85 ? Math.sin(clamp(u / .85) * Math.PI) * clamp(h * 1.3, .08, .75) * .75 : 0; if (c.tier) { c.lie = ease((u - .75) / .45); if (old < 1.2 && u >= 1.2) for (let n = 0; n < 5; n++) this.puff(5, this.x0 + rnd() * 1.5, .05, bi(), .3, 1.2); } }     // a bike stands on its nose, then lies down on its side
     if (this.capOn && h > .35 && u > .12 + c.T && k === 'car') { this.capOn = false; c.cap = this.bit(BIT.cap, this.x0 + g.front - .2, .34, -between(1.9, 3) - h, between(.8, 2), .19, .19, 1); }
@@ -365,18 +339,6 @@ export class Scene {
     if (!this.told && t.phase >= 4 && u > (t.fire > 0 || this.burns(t) ? 1.15 : c.tier === 0 ? 1 : c.tier === 1 ? 1.5 : 2.1)) { this.told = true; this.leaves('crash', t); }
   }
   burns(t) { return !!this.crash && this.crash.hard > .55 && (t.fuelL ?? 5) > .05; }
-  fly(c) {                                                            // bits: how many and how fast follows from the speed
-    const g = this.geo, X = this.nose + this.dx - c.f * .3, h = c.hard, k = this.kind, v = c.v, many = Math.min(1, h), boxy = k === 'bus' || k === 'truck';
-    if (c.kmh > 35 && (k === 'car' || boxy || k === 'dragster' || k === 'proto')) for (let n = 0; n < 16 * many + 4; n++) this.bit(BIT.glass, X - 1.2 + bi() * .4, g.high * between(.65, .95), between(-.06, .34) * v, between(.5, 4.5), between(.025, .06), .02);
-    if (c.kmh > 12) for (let n = 0; n < 9 * many + 1; n++) this.bit(BIT.panel, X - .1 - rnd() * .5, between(.2, .8), between(-.13, .22) * v, between(1, 3 + 4 * many), between(.06, .26), between(.03, .10));
-    for (let n = 0; n < 5 * many; n++) this.bit(BIT.bolt, X - .2, between(.2, .6), between(-.4, .1) * v, between(.5, 5), between(.02, .05), .03);
-    if (h > .3 && (k === 'car' || boxy)) this.bit(BIT.bumper, X - .1, .45, -.07 * v - .5, 2.2 + 2 * many, k === 'truck' ? 1.2 : .9, .10, -4);
-    if (k === 'formula' && c.kmh > 20) { this.bit(BIT.cone, X - .1, .3, -.10 * v, 3 + 2 * many, .75, .16, 5); this.bit(BIT.wing, X - .1, .2, -.16 * v, 4 + 2 * many, .5, .05, 9); }
-    if (k === 'plane') for (let n = 0; n < 3; n++) this.bit(BIT.blade, X - .1, 1.9 + bi() * .6, bi() * 7, between(3, 9), .7, .09, bi() * 16);
-    if (c.tier === 2 && k === 'car' && rnd() < .55) { this.lost = 1; this.bit(BIT.wheel, this.x0 + g.front, g.rf + .1, -between(3, 6.5), between(1.5, 3.2), g.rf, g.rf, 1); }      // a front wheel goes its own way
-    if (h > .75 && !c.soft) for (let n = 0; n < 3; n++) this.bit(BIT.tyre, X + .6 + n * .5, 1.1, between(.05, .22) * v, between(2.5, 6), .31, .1, bi() * 6);
-    for (let n = 0; n < 12 * many + 3; n++) this.puff(5, X - rnd(), .1 + rnd() * .5, bi() * 3 - 1, rnd() * 2.2, between(1.2, 2.6), 1.1); for (let n = 0; n < 16 * many; n++) this.spark(X - .1, between(.15, .7), -between(.05, .35) * v, between(0, 5), between(.2, .6));
-  }
   riderFlies() {                                                      // he lets go, the air cushion catches him, he slides down it and sits
     const c = this.crash, X = this.end || this.nose, S = this.seat[1], l = this.c.lean, x = X - this.geo.nose + this.seat[0], a = this.driver(x, 1), deep = clamp(c.v * c.v / (2 * 11 * G), .25, 1.9), T = Math.max(.12, 2 * (1.2 + deep) / Math.max(3, c.v)), land = X + deep - .25, sit = X - .35, W = this.c.reach;
     this.ps.driver = false; this.told = true;
@@ -526,20 +488,6 @@ export class Scene {
   }
 
   // ---- movement of everything loose ------------------------------------------------------------------------------------------------------------------
-  move(dt) {
-    const S = this.S, K = this.K, B = this.B, wind = this.wind;
-    for (let i = 0; i < S.length; i += 9) if (S[i + 4] > 0) { if ((S[i + 5] += dt) >= S[i + 4]) { S[i + 4] = 0; continue; } const m = SM[S[i + 6]], d = Math.exp(-m[5] * dt); S[i + 2] = wind + (S[i + 2] - wind) * d; S[i + 3] = S[i + 3] * d + m[4] * dt; S[i] += S[i + 2] * dt; S[i + 1] = Math.max(.03, S[i + 1] + S[i + 3] * dt); }
-    for (let i = 0; i < K.length; i += 6) if (K[i + 4] > 0) { K[i + 4] -= dt; { const q = Math.exp(-1.6 * dt); K[i + 2] *= q; K[i + 3] = K[i + 3] * q - G * dt; } K[i] += K[i + 2] * dt; K[i + 1] += K[i + 3] * dt; if (K[i + 1] < 0) { K[i + 1] = 0; K[i + 3] *= -.35; K[i + 2] *= .7; } }
-    for (let i = 0; i < B.length; i += 11) if (B[i + 9] > 0 && B[i + 9] < 3) {
-      const ty = B[i + 8], cap = ty === BIT.cap || ty === BIT.gear || ty === BIT.wheel, round = cap || ty === BIT.tyre;
-      if (B[i + 9] === 2) { B[i + 10] += dt; const left = 2.3 - B[i + 10]; B[i] += B[i + 2] * dt; B[i + 2] *= Math.exp(-dt * 2.2); if (left < .02) { B[i + 9] = 3; B[i + 1] = .03; } else B[i + 4] += 5.2 * Math.pow(left / 2.3, -.42) * TAU * dt; continue; }     // the wheel trim spins down on its rim: faster and faster, then still
-      const air = ty === BIT.strip || ty === BIT.panel || ty === BIT.wing ? .5 : .08, V = Math.hypot(B[i + 2], B[i + 3]), dr = Math.exp(-air * V * dt * .12); B[i + 2] *= dr; B[i + 3] = B[i + 3] * dr - G * dt; B[i] += B[i + 2] * dt; if (this.indoor && B[i] < (this.cups ?? this.geo.tail - 1.2) - .1 && B[i + 2] < 0) B[i + 2] *= -.25; B[i + 1] += B[i + 3] * dt; B[i + 4] += B[i + 5] * dt;
-      const low = round ? B[i + 6] : Math.max(.015, Math.abs(Math.sin(B[i + 4])) * B[i + 6] * .5 + B[i + 7] * .5); if (B[i + 1] >= low) continue; B[i + 1] = low; const vy = B[i + 3];
-      if (vy < -.35) { B[i + 3] = -vy * BOUNCE[ty]; B[i + 2] *= 1 - GRIP[ty] * .4; B[i + 5] = round ? -B[i + 2] / B[i + 6] : B[i + 5] * .6 + bi() * 2; continue; }
-      B[i + 3] = 0; const f = GRIP[ty] * G * (cap ? .35 : ty === BIT.tyre ? .4 : 1) * dt; B[i + 2] = Math.abs(B[i + 2]) <= f ? 0 : B[i + 2] - Math.sign(B[i + 2]) * f; if (round) B[i + 5] = -B[i + 2] / B[i + 6]; else { const flat = Math.round(B[i + 4] / Math.PI) * Math.PI; B[i + 4] += (flat - B[i + 4]) * Math.min(1, dt * 14); B[i + 5] *= Math.exp(-dt * 12); }
-      if (cap) { if ((!this.crash || this.crash.t > .9) && Math.abs(B[i + 2]) < .45) { B[i + 9] = 2; B[i + 10] = 0; B[i + 4] = 0; } } else if (B[i + 2] === 0 && Math.abs(B[i + 5]) < .2) { B[i + 9] = 3; if (!round) { B[i + 4] = Math.round(B[i + 4] / Math.PI) * Math.PI; B[i + 1] = B[i + 7] * .5; } }
-    }
-  }
 
   // ---- the camera a moment deserves -----------------------------------------------------------------------------------------------------------------------
   camera(t, dt) {
@@ -706,11 +654,5 @@ export class Scene {
       const a = S[i + 8] + f * 1.3, R = r * 1.45; x.translate(X, Y); x.rotate(a); x.drawImage(pic, -R, -R, 2 * R, 2 * R); x.rotate(-a); x.translate(-X, -Y); }
     x.globalAlpha = 1;
   }
-  flames(x, v) {                                                      // three skins of one fire, hottest inside, rooted where the engine is; loose tongues tear off and go out
-    const f = this.fire, g = this.geo, k = v.k, base = v.X(this.x0 + this.c.eng), y = v.y - (this.crash ? .55 - .3 * this.crash.lie : .62) * g.high * k, w = (.32 + .8 * f) * k, n = 5 + (f * 5 | 0), T = this.time, tall = (.5 + 1.35 * f) * k, flick = i => .62 + .2 * Math.sin(T * (6.1 + i % 3 * 1.7) + i * 2.7) + .18 * Math.sin(T * (11.3 + i % 2 * 2.9) + i * 4.1), lean = this.wind * .35; x.save();
-    const G = x.createRadialGradient(base, y - tall * .3, 0, base, y - tall * .3, tall * 1.5 + w); G.addColorStop(0, `rgba(255,150,60,${.42 * clamp(f * 3)})`); G.addColorStop(1, 'rgba(255,110,30,0)'); x.globalCompositeOperation = 'lighter'; x.fillStyle = G; x.fillRect(base - 3 * k, y - 4 * k, 6 * k, 5 * k); x.globalCompositeOperation = 'source-over';
-    for (let c = 0; c < 3; c++) { const s = [1, .72, .42][c], W = w * [1, .82, .6][c]; x.fillStyle = ['#D8431A', '#F6941F', '#FFE7A0'][c]; x.globalAlpha = [.82, .9, .95][c]; x.beginPath(); x.moveTo(base - W, y);
-      for (let i = 0; i < n; i++) { const a = base - W + i * 2 * W / n, b = a + 2 * W / n, m = (a + b) / 2, u = (m - base) / Math.max(1, W), H = tall * s * (1 - .55 * u * u) * flick(i + c * .37), tx = m + lean * H + Math.sin(T * 5.3 + i * 1.9 + c * .4) * .07 * k, dip = i < n - 1 ? H * .22 : 0; x.bezierCurveTo(a - .02 * k, y - H * .45, tx - .05 * k, y - H * .55, tx, y - H); x.bezierCurveTo(tx + .02 * k, y - H * .62, b + .04 * k, y - H * .5, b, y - dip); } x.quadraticCurveTo(base, y + .10 * k, base - W, y); x.fill(); }
-    for (let i = 0; i < 4; i++) { const u = (T * (1.1 + i * .17) + i * .31) % 1, a = base + Math.sin(i * 5.1 + Math.floor(T * (1.1 + i * .17) + i * .31) * 2.3) * w * .7 + lean * tall * u * 1.2, b = y - tall * (.75 + .75 * u), r = (.09 + .05 * f) * k * (1 - u); x.globalAlpha = .85 * (1 - u); x.fillStyle = i % 2 ? '#F6941F' : '#E05A1C'; x.beginPath(); x.moveTo(a, b - r * 2.2); x.quadraticCurveTo(a + r * 1.3, b, a, b + r * .7); x.quadraticCurveTo(a - r * 1.3, b, a, b - r * 2.2); x.fill(); } x.restore();
-  }
+  flames(x, v) { blaze(x, v.X(this.x0 + this.c.eng), v.y - (this.crash ? .55 - .3 * this.crash.lie : .62) * this.geo.high * v.k, v.k, this.fire, this.time, this.wind * .35, 1, this.v || 0); }
 }

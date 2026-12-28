@@ -32,7 +32,7 @@ export class Fast {
   }
   // ---- beside us: he looks over, stays, joins in; after 6 to 10 seconds two short friendly honks; some kilometres later he pulls ahead or falls back ----
   beside(dt, s, v, here, off) {
-    const T = this.T, me = Math.max(0, T.out); for (const o of T.l) if (o.dir > 0 && !o.siren && !o.still && !o.hunted && (o.fast || o.voice && T.w.land.free && v > 45)) {
+    const T = this.T, me = Math.max(0, T.over(T.out)); for (const o of T.l) if (o.dir > 0 && !o.siren && !o.still && !o.hunted && (o.fast || o.voice && T.w.land.free && v > 45)) {
       const d = o.s - s, by = Math.abs(d) < 15 && v > 25 && !off && Math.abs(o.at - me) > .45; o.with = by ? (o.with || 0) + dt : Math.max(0, (o.with || 0) - dt * 2); if (this.race || o.raced || off || T.time < this.quiet || v < 25 || Math.abs(d) > 35 || Math.abs(o.v - v) > 9 || this.chase) continue;
       const may = here.limit === 0 || !T.w.land.free && o.fast === 'speeder'; if (!may || !(this.acc > .5 && o.age > 2 || o.with > 1.5) || o.goalV < 1e8 && o.goalV < v - 3) continue; this.race = { o, left: this.in(2000, 6000), need: this.in(6, 10), said: false, t: 0, away: 0, side: 0, v }; o.snd ||= o.voice; this.count.race++;
     }
@@ -64,7 +64,7 @@ export class Fast {
   }
   // some minutes later: the speeder on the shoulder, police behind him, an officer at his window
   plan(s, v, c) {
-    const T = this.T, w = T.w; for (let x = s + Math.max(1900, v * this.in(55, 100)), n = 0; n < 60; n++, x += 130) { let ok = true; for (const a of [-60, 0, 60]) { const q = T.way.at(x + a); if (q.town || q.tunnel || q.curve > 1 / 420 || Math.abs(q.grade) > .045 || q.road === 'pass' || q.moto !== T.way.at(x).moto) ok = false; } if (!ok || w.list(x - 420, x + 420).some(i => ['fuel', 'bridge', 'tunnel', 'pass', 'pin', 'rest', 'view', 'town'].includes(i.kind) && i.s < x + 330 && (i.end ?? i.s) > x - 330)) continue; this.scene = { s: x, cars: c.l, l: null }; return; }
+    const T = this.T, w = T.w; for (let x = s + Math.max(1900, v * this.in(55, 100)), n = 0; n < 60; n++, x += 130) { let ok = true; for (const a of [-60, 0, 60]) { const q = T.way.at(x + a); if (q.town || q.tunnel || q.curve > 1 / 420 || Math.abs(q.grade) > .045 || q.road === 'pass' || q.moto !== T.way.at(x).moto) ok = false; } if (ok && T.beds) for (const a of [-45, -20, 0, 15]) if (T.beds.rail(x + a, 1) || T.beds.shut(x + a, 1) || T.beds.verge(x + a, 1) < 1.2) ok = false;      /* they stand on the verge: not where a rail, a ditch or a bank is */ if (!ok || w.list(x - 420, x + 420).some(i => ['fuel', 'bridge', 'tunnel', 'pass', 'pin', 'rest', 'view', 'town'].includes(i.kind) && i.s < x + 330 && (i.end ?? i.s) > x - 330)) continue; this.scene = { s: x, cars: c.l, l: null }; return; }
   }
   end(s, st) {
     const T = this.T, q = this.scene, d = q.s - s; if (d < -1000 || d > 14000) { this.scene = null; return; } if (q.l || d > 950 || d < 420) { if (!q.l && d < 420) this.scene = null; return; } void st;

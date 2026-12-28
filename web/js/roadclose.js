@@ -2,7 +2,7 @@
 // who is on the half of the others when somebody comes goes back at once if there is room, and if there is none three go abreast: the two outer ones with their outer wheels on to the verge, the middle one between them.
 // Nobody ever crashes, and nothing here ever stops the drive. Times and distances: work/lanes.md, chapter 2.
 //   l = place in lanes counted from one's own right lane, for both directions: 0 the own lane, 1 the one to the left of it, .5 on the line between, -.5 half a car on the verge
-import { clamp } from './noise.js'; import { lightAt } from './roadshape.js';
+import { clamp } from './noise.js'; import { lightAt, oursAt } from './roadshape.js';
 export const EVERY = [14, 9, 6, 4, 2.5];                                    // minutes of country road from one close call to the next, by level (Rental, Street, Track Day, Pro, Outlaw); the traffic slider makes them more or less
 const FAR = 112, LEFT = .5, OUT = -.5, SELF = -.8;                      // beyond FAR metres nobody sees a car come or go. SELF: our own place on the verge (our car counts 2.4 m a lane to the right, see traffic.js)
 export class Close {
@@ -23,12 +23,12 @@ export class Close {
     const open = N === 1 && !here.town && !here.tunnel && !st.off && v > 13 && !T.fast.chase && !T.herds.length; if (this.next === null) { this.next = this.every(st) * (.3 + .7 * this.rnd()); this.rare = this.every(st, 2.2); } if (open && T.busy > .02) { this.next -= dt; this.rare -= dt; }
     if (N === 1 && !st.off && !T.hand.on) this.ahead(dt, s, v, st, open, time); else this.sc = null;
     // we have come to a stand in the lane of the others: whoever comes slows down and goes round us by the verge
-    if (N === 1 && !st.off && v <= 3 && T.out > .3) for (const o of l) if (o.dir < 0 && !o.still) { const d = o.s - s; if (d > -(o.len + T.len) / 2 - 1 && d < 40 + o.v * 3.2) { this.slip(o, -.72, .5, true); if (o.v > 6 && d > 0) o.care = Math.max(o.care || 0, .2); } }
+    if (N === 1 && !st.off && !T.hand.on && v <= 3 && T.out > .3) for (const o of l) if (o.dir < 0 && !o.still) { const d = o.s - s; if (d > -(o.len + T.len) / 2 - 1 && d < 40 + o.v * 3.2) { this.slip(o, -.72, .5, true); if (o.v > 6 && d > 0) o.care = Math.max(o.care || 0, .2); } }
     // everybody who is on the other half, and we. In the locks of the Moon nobody makes room for one who only creeps past: it would keep the other side waiting before the gates
-    for (const o of l) if (!o.still && (o.v > 4 || !T.w.land.halts) && (o.dir > 0 ? o.q.n : o.q.m) < 1.5 && this.lane(o) > .22) this.solve(o, dt, st, s, v); if (N === 1 && !st.off && !T.hand.on && v > 3 && (T.out > .15 || T.goal > .3)) this.solve(T, dt, st, s, v); if (was && !this.force && was.at < 0) this.force = (was.left = (was.left ?? .5) - dt) > 0 ? was : null;
+    for (const o of l) if (!o.still && (o.fled === undefined || o.homing > time && this.lane(o) < 1.15) && (o.v > 4 || !T.w.land.halts) && (o.dir > 0 ? o.q.n : o.q.m) < 1.5 && this.lane(o) > .22) this.solve(o, dt, st, s, v); if (N === 1 && !st.off && !T.hand.on && v > 3 && (T.out > .15 || T.goal > .3)) this.solve(T, dt, st, s, v); if (was && !this.force && was.at < 0) this.force = (was.left = (was.left ?? .5) - dt) > 0 ? was : null;
     if (this.three && (this.three.t -= dt) < 0) this.three = null; for (const [o, e] of this.told) if (!l.includes(o) || time - e.t > 30) this.told.delete(o);
     // how far the outer wheels are off the asphalt, metres: 0 on the road. Half a track is .85 m
-    for (const o of l) if (!o.still) { const z = T.w.z(o.s, o.at, o.dir); o.verge = clamp(o.dir > 0 ? T.nearOf(o.q) - z + .85 : z + .85 - T.farOf(o.q), 0, 1.8); } const z = 30 + (T.out >= 0 ? 3.7 : 2.4) * T.out; this.verge = st.off || v < 2 ? 0 : clamp(T.nearOf(q) - z + .85, 0, 1.8);
+    for (const o of l) if (!o.still) { const z = T.w.z(o.s, o.at, o.dir); o.verge = clamp(o.dir > 0 ? T.nearOf(o.q) - z + .85 : z + .85 - T.farOf(o.q), 0, 1.8); } const z = 30 + oursAt(q, T.out); this.verge = st.off || v < 2 ? 0 : clamp(Math.max(T.nearOf(q) - z, z - T.farOf(q)) + .85, 0, 1.8);
   }
   // Out of sight it is decided whether somebody comes. Too many close calls would be a nuisance: when none is due, whoever would meet us is not there
   ahead(dt, s, v, st, open, time) {
@@ -41,15 +41,16 @@ export class Close {
     } else if (open && this.rare < 0 && T.out < .1 && T.out > -.1 && !l.some(o => !o.still && o.s > s - 30 && o.s - s < FAR + v * 9 && (o.dir > 0 ? o.s - s < v * 9 : o.s - s > 0))) this.oncoming(s, v, st);
   }
   same(a, b, limit) { for (let x = a; x < b; x += 40) if (this.T.way.at(x).limit !== limit) return false; return true; }      // nobody is sent through a village at the speed of the open road
+  roomy(a, b) { const E = this.T.beds; if (E) for (let x = a; x < b; x += 20) if (E.verge(x, 1) < 1 || E.verge(x, -1) < 1) return false; return true; }      // and nobody plays such a game where a rail, a wall or a bridge leaves no verge
   // somebody comes just when we pass: either we are back a moment before he is there, or not
   stage(s, v, st, hit, tail, three) {
-    const T = this.T, l = T.l, P = T.way.at(s + 200), top = P.limit ? P.limit / 3.6 * T.T.over[0] : 99, u = Math.min(top, T.usual(P) * (.9 + .15 * this.rnd())), at = tail * (three ? .55 : 1) + (three ? 0 : .7), tm = Math.max(at, (FAR + 6) / (v + u)); if (tm > tail + (three ? -.4 : 1.1) || l.some(o => o.dir < 0 && !o.still && o.s > s && o.s - s < FAR + v * .3)) return false; const x = s + tm * (v + u) + 5; if (!this.same(s, x + 60, P.limit)) return false; if (T.w.list(x - 60, x + 60).some(i => i.kind === 'fuel' || i.kind === 'rest' || i.kind === 'pin')) return false;
+    const T = this.T, l = T.l, P = T.way.at(s + 200), top = P.limit ? P.limit / 3.6 * T.T.over[0] : 99, u = Math.min(top, T.usual(P) * (.9 + .15 * this.rnd())), at = tail * (three ? .55 : 1) + (three ? 0 : .7), tm = Math.max(at, (FAR + 6) / (v + u)); if (tm > tail + (three ? -.4 : 1.1) || l.some(o => o.dir < 0 && !o.still && o.s > s && o.s - s < FAR + v * .3)) return false; const x = s + tm * (v + u) + 5; if (!this.same(s, x + 60, P.limit)) return false; if (!this.roomy(s, x + 60) || T.w.list(x - 60, x + 60).some(i => i.kind === 'fuel' || i.kind === 'rest' || i.kind === 'pin')) return false;
     for (let i = l.length - 1; i >= 0; i--) if (l[i].dir < 0 && !l[i].still && l[i].s > s && l[i].s < x + 90) l.splice(i, 1); const o = T.add(x, -1, T.w.at(x, 0), 0, st.art, null, o => { o.cap = Math.max(o.cap, u); }); if (!o || u < 11) { if (o) l.splice(l.indexOf(o), 1); return false; } if (/cyclist|tractor|farm|tuk|cow/.test(o.k)) { l.splice(l.indexOf(o), 1); return false; }
     o.v = u; this.sc = { o, hit, t0: T.time + tm, v: u, three, top }; this.count.close++; this.next = this.every(st); return true;
   }
   // and the other way round: two come towards us side by side, one of them on our half. He has misjudged it
   oncoming(s, v, st) {
-    const T = this.T, l = T.l, dv = 5 + 3 * this.rnd(), P = T.way.at(s + 200), top = P.limit ? P.limit / 3.6 * T.T.over[0] : 99, u = Math.min(top - dv, T.usual(P) * .8), tm = Math.max(3.4, (FAR + 25) / (v + u)), x = s + tm * (v + u) + 6; if (u < 11 || !this.same(s, x + dv * tm + 60, P.limit)) return; for (const a of [60, 200, 400]) { const p = T.way.at(s + a); if (p.curve > 1 / 380 || p.tunnel || p.town || p.n > 1 || p.mm > 1) return; } if (l.some(o => !o.still && o.s > s && o.s < x + 120) || T.w.list(s, x + 60).some(i => i.kind === 'fuel' || i.kind === 'rest' || i.kind === 'pin' || i.kind === 'bridge')) return;
+    const T = this.T, l = T.l, dv = 5 + 3 * this.rnd(), P = T.way.at(s + 200), top = P.limit ? P.limit / 3.6 * T.T.over[0] : 99, u = Math.min(top - dv, T.usual(P) * .8), tm = Math.max(3.4, (FAR + 25) / (v + u)), x = s + tm * (v + u) + 6; if (u < 11 || !this.same(s, x + dv * tm + 60, P.limit) || !this.roomy(s, x + dv * tm + 60)) return; for (const a of [60, 200, 400]) { const p = T.way.at(s + a); if (p.curve > 1 / 380 || p.tunnel || p.town || p.n > 1 || p.mm > 1) return; } if (l.some(o => !o.still && o.s > s && o.s < x + 120) || T.w.list(s, x + 60).some(i => i.kind === 'fuel' || i.kind === 'rest' || i.kind === 'pin' || i.kind === 'bridge')) return;
     const calm = o => { o.cap = Math.max(o.cap, u + dv); }, a = T.add(x, -1, T.w.at(x, 0), 0, st.art, null, calm); if (!a) return; if (/cyclist|tractor|farm|tuk|cow|moto|scooter/.test(a.k)) { l.splice(l.indexOf(a), 1); return; } const b = T.add(x + dv * tm, -1, T.w.at(x, 0), 0, st.art, null, calm); if (!b || b.heavy) { for (const o of [a, b]) if (o) l.splice(l.indexOf(o), 1); return; }
     a.v = u; b.v = u + dv; b.lane = 1; b.at = 1 - b.q.m; b.rash = 1; this.sc = { o: a, pair: b, dv, hit: null, t0: T.time + tm, v: u, top: top - dv }; this.count.meet++; this.rare = this.every(st, 2.2);
   }
@@ -59,7 +60,7 @@ export class Close {
     if (!E || tm > 3.6) return; const near = o => (o.len + M.len) / 2;
     // who is beside him now, or will be when the two meet; the player counts
     let by = null, soon = null, ahead = null; const ma = Math.max(0, tm); for (const o of all) { if (o === M || o.dir !== dir || o.still || o === T && T.out < -.9 && v < 2 || this.lane(o) > .62) continue; const d = (o.s - sm) * dir, rel = Math.max(0, o.v) - vm; if (Math.abs(d) < near(o) + 1.2) by = o; else if (d > 0 && (!ahead || d < (ahead.s - sm) * dir)) ahead = o; if (Math.abs(d + rel * ma) < near(o) + 2.4 || d > 0 && d + rel * ma < near(o)) soon = o; }
-    if (E !== T) { E.lit = Math.max(E.lit || 0, tm < 3.5 ? .12 : 0); if (me && tm < 3.5) E.warned = true; }
+    if (E !== T) { const f = me ? T.patience(E, tm) : tm < 2.4; E.lit = Math.max(E.lit || 0, f ? .12 : 0); if (me && f) E.warned = true; }
     const clear = !by && !soon, B = by || soon, tail = B ? (near(B) + 1.6 + (B.s - sm) * dir) / Math.max(.5, vm - Math.max(0, B.v)) : 0;
     if (clear) { if (tm < 3.4 || me && T.goal < .3) { if (tm < 2.6) this.back(M, tm); } if (tm < 1.3) this.thin(E, tm); this.horn(M, E, tm, st); return; }      // room before or behind the slower one: back there
     this.horn(M, E, tm, st); if (B && tail + .55 < tm) return;            // still beside him, but there is time to finish

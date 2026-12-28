@@ -4,7 +4,7 @@ import { clean } from './leaf.js'; import { clamp, mix, ease, noise } from './no
 const WHITE = [255, 255, 255], TAU = Math.PI * 2, GW = 120, GH = 80, PW = GW, PH = 24, STEPS = 22;
 // how much of the cover is made of single heaps: between them the sky stays blue
 export const openOf = a => { if (!a) return 0; const heaps = .55 * a.cu + a.med + .8 * a.tow + .6 * a.cb + .4 * a.cas + .3 * a.ac + .25 * a.cc, shut = a.st + a.as + a.deck + .8 * a.band + .7 * a.sc + .5 * a.cs + a.mam; return heaps / (heaps + 1.2 * shut + .12); };
-const place = K => { let d = K.sky.sun.az - K.view; d -= TAU * Math.round(d / TAU); const q = clamp(d, -1.25, 1.25); return { d, X: K.box.x + (K.right - K.box.x) / 2 + K.f * Math.tan(q), Y: K.yh - K.f * Math.tan(clamp(K.sky.sun.el, -.1, 1.3)) / Math.cos(q), near: 1 - ease(Math.abs(d), .8, 1.35) }; };
+const place = K => { let d = K.sky.sun.az - K.view; d -= TAU * Math.round(d / TAU); const q = clamp(d, -1.25, 1.25), round = K.st.round; return { d, X: K.box.x + (K.right - K.box.x) / 2 + K.f * (round ? d : Math.tan(q)), Y: K.yh - K.f * Math.tan(clamp(K.sky.sun.el, -.1, 1.3)) / (round ? 1 : Math.cos(q)), near: 1 - ease(Math.abs(d), .8, 1.35) }; };
 // what lies over a deck: bright sky, brightest round the sun. The deck is painted on it and is a little transparent where it is thin
 export function above(K, on, rain) {
   if (on < .02) return; const { c, css, mixc, L, box, right, yh } = K, el = L.el, P = place(K), up = ease(el, -5, 6), low = ease(el, -5, 0) * (1 - ease(el, 7, 17)), w = right - box.x, dim = 1 - .55 * rain;

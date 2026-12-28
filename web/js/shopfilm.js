@@ -23,22 +23,25 @@ export class Film extends Shop {
   }
   // the act begins as soon as the picture has its size
   begin() { if (this.run || !this.q || this.done) return !!this.run; if (!this.plan) { if (!this.w) { this.s?.begin(); } if (!this.w) return false; this.layout(this.w, this.h); } const a = this.q.play({ ...this.ctx(), room: this.room, q: this.q }); this.run = { big: 1, cut: [0, a.len], lines: [], cues: [], ...a, from: 0, to: a.len, u: 0, o: { engine: on => this.cue.engine?.(on) }, go: () => { this.run = null; this.done = 1; this.cue.done?.(); } }; if (a.view) Object.assign(this.cam, this.frame(this.view), { still: true }); return true; }
+  // what is heard in one shot, by name, before it is played: so that only that is fetched
+  static sounds(q, info) { const f = new Film(null), l = new Set(q.room === 'rudy' ? ['comp', 'compoff', 'hiss'] : []); try { f.show({ ...q, info }); f.layout(440, 330); for (const c of q.play({ ...f.ctx(), room: q.room, q: f.q }).cues || []) l.add(c[1]); } catch (e) { console.warn('film', e); } return l; }
   step(dt) { if (!this.begin()) return; const r = this.run, a = r.u; super.step(dt); if (r.stop && a < r.stop && r.u >= r.stop) this.cue.engine?.(false); }
   ends() { this.run.go(); }
   frame([m, y, z]) { const V = this.V, X = V.X(m), Y = V.y - y * V.k; z = Math.min(z, V.w / V.k / .7); return { z, x: clamp(X, V.w / 2 / z, V.w - V.w / 2 / z), y: clamp(Y, V.h / 2 / z, V.h - V.h / 2 / z) }; }      // a film may go as close as a hand
 }
 export class FilmView {
-  // app: see Career
-  constructor(app, el) {
-    this.app = app; this.el = el; const b = this.box = document.createElement('section'); b.className = 'k-film'; b.innerHTML = '<h2></h2><div><canvas></canvas></div><p role="status"></p><button type="button">Skip</button>'; this.says = b.querySelector('p');
-    this.film = new Film(b.querySelector('canvas'), { now: () => this.now, sound: (k, dB, at) => app.sound?.(k, dB, at * 1.4 - .7) }); this.film.spoken = id => { this.says.textContent = BY[id]?.[3] || ''; app.talk?.(this.film, id); }; b.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('button') || e.target.closest('div')) this.close(); });
+  // app: see Career; snd: the sounds of the workshops (shopview.js), a film uses the same
+  constructor(app, el, snd) {
+    this.app = app; this.el = el; this.snd = snd; const b = this.box = document.createElement('section'); b.className = 'k-film'; b.innerHTML = '<h2></h2><div><canvas></canvas></div><p role="status"></p><button type="button">Skip</button>'; this.says = b.querySelector('p');
+    this.film = new Film(b.querySelector('canvas'), { now: () => this.now, sound: (...q) => snd?.play(...q), hold: (...q) => snd?.hold(...q), tick: l => snd?.tick(l) }); this.film.spoken = id => { this.says.textContent = BY[id]?.[3] || ''; app.talk?.(this.film, id); }; b.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('button') || e.target.closest('div')) this.close(); });
   }
   // f: { id, d }; done: what comes after it, also when it is skipped
   open(f, done) {
-    const F = FILMS[f?.id]?.(f.d); if (!F || !(this.app.anim?.() ?? 2)) { done?.(); return false; } this.after = done; this.shots = F.shots.slice(); this.f = f; this.on = true; this.box.querySelector('h2').textContent = F.title; this.box.setAttribute('aria-label', F.title); this.says.textContent = F.text || ''; this.el.classList.add('film'); this.el.append(this.box); this.box.querySelector('button').focus({ preventScroll: true }); this.next(); return true;
+    const F = FILMS[f?.id]?.(f.d); if (!F || !(this.app.anim?.() ?? 2)) { done?.(); return false; } this.after = done; this.snd?.silence(); this.shots = F.shots.slice(); this.need = this.shots.map(q => Film.sounds(q, this.car(q))); this.asked = -1; this.f = f; this.on = true; this.box.querySelector('h2').textContent = F.title; this.box.setAttribute('aria-label', F.title); this.says.textContent = F.text || ''; this.el.classList.add('film'); this.el.append(this.box); this.box.querySelector('button').focus({ preventScroll: true }); this.next(); return true;
   }
-  next() { const q = this.shots.shift(); if (!q) return this.close(); this.app.voices?.(q.room); this.now = dateOf(q); this.film.done = 0; const I = q.i; this.film.show({ info: this.app.cars.find(c => c.i === I) || this.app.swaps?.find(c => c.i === I), ...q }, { done: () => this.next(), engine: on => { this.ran = this.ran || on; this.app.hear?.(on ? q.sim?.() || this.f.sim || null : null); } }); }
-  close() { if (!this.on) return; this.on = false; if (this.film.run) this.app.quiet?.(); if (this.ran) { this.ran = false; this.app.hear?.(null); } this.film.run = null; this.film.said = null; this.el.classList.remove('film'); this.box.remove(); const d = this.after; this.after = null; d?.(); }
+  car(q) { return this.app.cars.find(c => c.i === q.i) || this.app.swaps?.find(c => c.i === q.i); }
+  next() { const q = this.shots.shift(); if (!q) return this.close(); this.asked++; this.app.voices?.(q.room); this.snd?.open(q.room, this.need[this.asked]); if (this.shots.length) this.snd?.open(this.shots[0].room, this.need[this.asked + 1]); if (this.snd) this.snd.room = q.room; this.now = dateOf(q); this.film.done = 0; this.film.show({ info: this.car(q), ...q }, { done: () => this.next(), engine: on => { this.ran = this.ran || on; this.app.hear?.(on ? q.sim?.() || this.f.sim || null : null); } }); }
+  close() { if (!this.on) return; this.on = false; if (this.film.run) this.app.quiet?.(); this.snd?.silence(); if (this.ran) { this.ran = false; this.app.hear?.(null); } this.film.run = null; this.film.said = null; this.el.classList.remove('film'); this.box.remove(); const d = this.after; this.after = null; d?.(); }
   frame(dt) { if (!this.on || document.hidden || this.app.covered?.()) return; const w = this.wait = (this.wait || 0) + dt; if (w < .012) return; this.wait = 0; this.film.step(w); if (this.on && this.film.run) this.film.draw(); }
 }
 export const dateOf = q => { const d = new Date(2026, 5, 12, Math.floor(q.hour ?? 14), Math.round(((q.hour ?? 14) % 1) * 60), 20); return d; };

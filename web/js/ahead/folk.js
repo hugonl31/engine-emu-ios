@@ -17,13 +17,14 @@ export class Folk {
     for (const q of l) { if (n > 6 * 95) break; for (const [u, v] of [[-1, -1], [-1, 1], [1, 1], [-1, -1], [1, 1], [1, -1]]) P(q.X + u * q.r, q.o + v * q.deep, u, v, q.c, q.a); }
     const cull = g.isEnabled(g.CULL_FACE); g.disable(g.CULL_FACE); g.depthMask(false); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_COLOR); gl.use('glow'); g.uniform3f(gl.p.glow.u.at[0], 0, 0, 0); gl.live('glow', F, n * 9); g.depthMask(true); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); if (cull) g.enable(g.CULL_FACE); gl.use('card');
   }
-  // the sun lays everybody's outline on the ground
-  shadows(A, l) {
-    const S = this.s ||= new Float32Array(54 * MOST), gl = this.gl, w = A.w; let j = 0; for (const p of l) { if (p.far > 160 || p.far < 1.4 || p.f === undefined) continue; const e = A.track.at(p.X, {}), g = Math.max(-.2, Math.min(.2, (w.height(p.X + 3) - w.height(p.X - 3)) / 6)), u0 = (p.f + .02) / COLS, u1 = (p.f + .98) / COLS;
-      for (const [u, v] of [[0, 1], [1, 1], [1, 0], [0, 1], [1, 0], [0, 0]]) { S[j++] = p.x; S[j++] = p.y; S[j++] = p.w; S[j++] = (u ? 1 : 0) === (p.flip > 0 ? 1 : 0) ? u1 : u0; S[j++] = (p.n + (v ? .96 : 0)) / KINDS; S[j++] = (u - .5) * WIDE; S[j++] = v ? 0 : HIGH * (1 - 5 / H); S[j++] = Math.sin(e.a) * g; S[j++] = -Math.cos(e.a) * g; } }
-    gl.set('at', [0, 0, 0]); gl.pick(this.t); gl.live('shade', S, j);
+  // everybody's outline between the sun and the ground (sunmap.js), as they stood in the last picture
+  outline(A, l) {
+    const S = this.s ||= new Float32Array(54 * MOST); let j = 0; for (const p of l) { if (p.far > 160 || p.far < 1.4 || p.f === undefined) continue; const u0 = (p.f + .02) / COLS, u1 = (p.f + .98) / COLS;
+      for (const [u, v] of [[0, 1], [1, 1], [1, 0], [0, 1], [1, 0], [0, 0]]) { S[j++] = p.x; S[j++] = p.y; S[j++] = p.w; S[j++] = (u ? 1 : 0) === (p.flip > 0 ? 1 : 0) ? u1 : u0; S[j++] = (p.n + (v ? .96 : 0)) / KINDS; S[j++] = (u - .5) * WIDE; S[j++] = v ? 0 : HIGH * (1 - 5 / H); S[j++] = 0; S[j++] = 0; } }
+    this.sn = j; this.se = [...A.eye];
   }
-  draw(A, K, st, s) { this.pools(A, K, s);
+  throws(eye) { if (!this.sn || !this.t) return; const { gl } = this; gl.set('at', this.se.map((v, i) => v - eye[i])); gl.pick(this.t); gl.live('shade', this.s, this.sn); }
+  draw(A, K, st, s) { this.sn = 0; this.pools(A, K, s);
     const { gl, w } = this.gl && { gl: this.gl, w: A.w }, here = K.here, q = { hour: st.t, rain: here.rain || 0, temp: here.temp, ours: 1 }, l = A.moon ? moonFolk(w, s + 1, s + FAR, st.time, st.t) : folkIn(w, s + 1, s + FAR, st.time, q); if (!l.length) { if (this.t && ++this.idle > 1200) this.drop(); return 0; } this.idle = 0;
     const key = w.land.id + (q.temp > 21 ? 'h' : q.temp < 8 ? 'c' : '') + (q.rain > .25 ? 'r' : ''); if (!this.t) { this.t = gl.tex(W * COLS, H * KINDS); this.n = 0; this.key = key; } if (key !== this.key && this.n >= KINDS * 2) { this.key = key; this.n = 0; this.again = 1; } if (this.n < KINDS) { this.row(w.land, this.n++, q); if (this.n === KINDS) { this.n = KINDS * 2; this.again = 0; } } if (this.n < KINDS && !this.again) return 0;
     const { track: T, eye } = A, d = this.d; for (const p of l) { const e = T.at(p.X, {}); p.x = e.x + Math.cos(e.a) * p.o - eye[0]; p.y = w.height(p.X) - eye[1]; p.w = e.z + Math.sin(e.a) * p.o - eye[2]; p.far = Math.hypot(p.x, p.w); p.fx = Math.sin(e.a) * p.dir; p.fz = -Math.cos(e.a) * p.dir; } l.sort((a, b) => b.far - a.far); let j = 0; if (l.length > MOST) l.splice(0, l.length - MOST);      // too many: those far away stay out
@@ -33,6 +34,6 @@ export class Folk {
       p.f = f; p.flip = flip; const u0 = (f + .02) / COLS, u1 = (f + .98) / COLS, v0 = p.n / KINDS, v1 = (p.n + 1) / KINDS, x0 = -WIDE / 2, x1 = WIDE / 2, y0 = -5 / H * HIGH, y1 = HIGH - 5 / H * HIGH;
       for (const [u, v] of [[0, 1], [1, 1], [1, 0], [0, 1], [1, 0], [0, 0]]) { const X = u ? x1 : x0; d[j++] = p.x + cx * X; d[j++] = p.y + (v ? y0 : y1); d[j++] = p.w + cz * X; d[j++] = (u ? 1 : 0) === (flip > 0 ? 1 : 0) ? u1 : u0; d[j++] = v ? v1 : v0; }
     }
-    if (!j) return 0; if (A.dim(true)) { this.shadows(A, l); A.dim(false); gl.use('card'); } gl.set('at', [0, 0, 0]); const D = gl.shared?.dayWhite || [1, 1, 1], g = glowOf(w, s) * (K.L.dark || 0); gl.set('was', A.moon ? A.moon.white(s) : [D[0] + .40 * g, D[1] + .335 * g, D[2] + .25 * g]); gl.set('how', [0, 0, FAR, 0]); gl.pick(this.t); gl.live('card', d, j); return l.length;
+    if (!j) return 0; this.outline(A, l); gl.set('at', [0, 0, 0]); const D = gl.shared?.dayWhite || [1, 1, 1], g = glowOf(w, s) * (K.L.dark || 0); gl.set('was', A.moon ? A.moon.white(s) : [D[0] + .40 * g, D[1] + .335 * g, D[2] + .25 * g]); gl.set('how', [0, 0, FAR, 0]); gl.pick(this.t); gl.live('card', d, j); return l.length;
   }
 }

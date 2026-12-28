@@ -31,6 +31,7 @@ body.racing #clock{opacity:1}#clock b{font-size:30px;font-weight:600;line-height
 #strip,#road{grid-area:strip}#road{display:none}body[data-view=road] #road{display:block}body[data-view=road] :is(#strip,#race,#again,#tabs){display:none!important}#tach{grid-area:tach}#chan{grid-area:chan}#side{grid-area:side;min-height:0;min-width:0}#tabs{grid-area:tabs}#mid{grid-area:mid}#left{grid-area:left}#right{grid-area:right}
 #mid{display:flex;flex-direction:column;gap:8px;justify-content:flex-end;min-width:0}
 #prompt{min-height:22px;line-height:22px;text-align:center;font-size:17px;font-weight:500;color:var(--text)}
+#prompt span{display:inline-block;white-space:pre-wrap}#prompt.exit::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 7px -4px 0;border-radius:4px;background:#1C5FB8 center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23fff' d='M2.5 1.5h5a1 1 0 0 1 1 1v10h-7v-10a1 1 0 0 1 1-1zM3 3v2.6h4V3z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.1' d='M8.7 7h1.3v3.6a1 1 0 0 0 2 0V5L10.300 3.200'/%3E%3C/svg%3E")}#prompt.exit.rest::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' d='M4.600 12.500V2.600h3a2.700 2.700 0 0 1 0 5.400h-3'/%3E%3C/svg%3E")}
 #prompt.good{color:#4FD3A6}#prompt.warn{color:#F0A92B}#prompt.bad{color:var(--red)}
 #acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 #acts button{height:38px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;color:var(--soft);font-size:14.5px;white-space:nowrap}
@@ -82,11 +83,11 @@ body[data-view=strip] #side{grid-template-rows:1.7fr 1fr}body[data-view=strip] #
 /* phone on its side */
 @media(max-height:520px){
  #bar{height:36px;padding:0 12px}#load{display:none}#clock{height:36px}#clock b{font-size:24px}
- #deck,body[data-view=drive] #deck{padding:6px 10px;gap:4px 12px;grid-template:"left car car right" 36px "left tach strip right" minmax(0,1fr) "left tach mid right" auto / clamp(96px,14vw,130px) minmax(0,.8fr) minmax(0,1fr) clamp(96px,14vw,130px)}
- body[data-view=drive] #deck{grid-template:"left car tabs right" 36px "left tach chan right" minmax(0,1fr) "left tach mid right" auto / clamp(96px,14vw,130px) minmax(0,1fr) minmax(0,1fr) clamp(96px,14vw,130px)}
+ #deck,body[data-view=drive] #deck{padding:6px 10px;gap:4px 12px;grid-template:"left car car right" 36px "left tach strip right" minmax(0,1fr) "left tach mid right" auto / var(--col) minmax(0,.8fr) minmax(0,1fr) var(--col)}
+ body[data-view=drive] #deck{grid-template:"left car tabs right" 36px "left tach chan right" minmax(0,1fr) "left tach mid right" auto / var(--col) minmax(0,1fr) minmax(0,1fr) var(--col)}
  body[data-view=strip] :is(#chan,#side){display:none}body[data-view=drive] #tabs{display:flex}body[data-view=drive] #side{display:contents}.pane{display:none;grid-area:chan}
  body[data-view=drive][data-tab=stage] #stage,body[data-view=drive][data-tab=chan] #chan,body[data-view=drive][data-tab=traces] #traces,body[data-view=drive][data-tab=cyl] #cyl,body[data-view=drive][data-tab=curve] #curve{display:block}
- body[data-view=road] #deck{grid-template:"left car car right" 36px "left tach strip right" minmax(0,1fr) "left tach mid right" auto / clamp(96px,14vw,130px) minmax(0,.72fr) minmax(0,1fr) clamp(96px,14vw,130px)}body[data-view=road] :is(#chan,#side){display:none}
+ body[data-view=road] #deck{grid-template:"left car car right" 36px "left tach strip right" minmax(0,1fr) "left tach mid right" auto / var(--col) minmax(0,.72fr) minmax(0,1fr) var(--col)}body[data-view=road] :is(#chan,#side){display:none}
  #prompt{font-size:15px;min-height:20px}#acts{flex-wrap:nowrap}#acts button{height:32px;padding:0 4px;font-size:13.5px;flex:1 1 auto;overflow:hidden}body[data-view=road] #acts button{height:40px}.slot{height:38px;font-size:15px}.paddle{min-height:44px}.pedal{min-height:60px}
  #name b{white-space:nowrap}#name{display:flex;gap:8px;justify-content:center;align-items:baseline}#car>button{height:34px}
 }
@@ -133,7 +134,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--edg
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-10px;background:var(--text);border:4px solid var(--bg);border-width:0 4px;border-radius:0}input[type=range]::-moz-range-thumb{width:4px;height:22px;background:var(--text);border:0;border-radius:0}
 .hues{display:flex;align-items:center;gap:0;max-width:460px;margin:-4px 0 2px -7px;min-height:44px}.hues button{width:40px;height:44px;display:grid;place-items:center;flex:none}.hues i{display:block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 5px 6px -3px rgba(255,255,255,.35)}.hues .on i{outline:2px solid var(--text);outline-offset:2px}.hues span{margin-left:8px;color:var(--soft);font-size:15px;line-height:1.1}
 #list h4{margin:12px 10px 3px;font-size:13px;font-weight:600;color:var(--dim)}#list .sort{display:flex;gap:4px;padding:2px 2px 4px}#list .sort button{display:block;width:auto;flex:1;text-align:center;padding:7px 6px;font-size:14px;color:var(--dim)}#list .sort button.on{color:var(--text)}
-@media(max-width:760px){#garage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#list{display:flex;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;padding:6px}#list button{flex:none;width:auto;max-width:190px;white-space:nowrap}#tune{padding:12px 14px 24px}#list h4{flex:none;margin:0 2px 0 8px;display:grid;place-items:center;border-left:1px solid var(--line);padding-left:8px}#list h4 span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;font-size:12.5px}#list .sort{flex:none;flex-direction:column;justify-content:center;gap:0;padding:0 4px 0 0}#list .sort button{flex:none;padding:8px 10px;text-align:left;font-size:13.5px}}
+@media(max-width:760px){#garage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#list{display:flex;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;padding:6px}#list button{flex:none;width:auto;max-width:206px;white-space:nowrap}#tune{padding:12px 14px 24px}#list h4{flex:none;margin:0 2px 0 8px;display:grid;place-items:center;border-left:1px solid var(--line);padding-left:8px}#list h4 span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;font-size:12.5px}#list .sort{flex:none;flex-direction:column;justify-content:center;gap:0;padding:0 4px 0 0}#list .sort button{flex:none;padding:8px 10px;text-align:left;font-size:13.5px}}
 /* first screen */
 #start{position:fixed;inset:0;z-index:20;display:grid;place-items:safe center;overflow:auto;background:rgba(12,14,16,.96);text-align:center;padding:24px}#start h1{font-size:44px;font-weight:600;line-height:1}#start p{color:var(--soft);font-size:18px;margin:10px 0 24px}#start .fine a{display:inline-block;padding:9px 3px;margin:-3px 0;color:var(--soft)}#start .fine{font-size:14.5px;color:var(--dim);margin:18px 0 0}
 #ways{display:grid;gap:9px;width:min(400px,100%);margin:0 auto;text-align:left}#ways button{position:relative;text-align:left;padding:12px 44px 12px 16px;border:1px solid var(--edge);border-radius:6px;background:var(--bg)}#ways b{display:block;font-size:22px;font-weight:600;line-height:1.15}#ways span{display:block;font-size:16px;color:var(--soft);line-height:1.25}
@@ -196,7 +197,7 @@ body.racing #sheet :is(.all,[data-p=reset]){display:none}body.racing #sheet{padd
 @media(max-height:520px){
  body:not([data-view=drive]) :is(#road,#strip){position:fixed;inset:0;width:100vw;height:100dvh;z-index:0}body:not([data-view=drive]) :is(#bar,#clock){z-index:3}body:not([data-view=drive]) #bar{border-color:transparent;position:relative}
  body:not([data-view=drive]) #deck>:not(#road,#strip){position:relative;z-index:2}body:not([data-view=drive]) :is(#bar,#car,#clock){text-shadow:0 1px 3px #000A}
- body:not([data-view=drive]) #deck{grid-template:"left car car right" 34px "left strip strip right" minmax(0,1.22fr) "left tach mid right" minmax(0,1fr) / clamp(96px,14vw,130px) minmax(0,.66fr) minmax(0,1fr) clamp(96px,14vw,130px)}
+ body:not([data-view=drive]) #deck{grid-template:"left car car right" 34px "left strip strip right" minmax(0,1.22fr) "left tach mid right" minmax(0,1fr) / var(--col) minmax(0,.66fr) minmax(0,1fr) var(--col)}
  body:not([data-view=drive]) #mid{justify-content:flex-end}body:not([data-view=drive]) :is(.slot,.paddle,.pedal,#acts button),body.live:not([data-view=drive]) #right #slotB{background:#0E1215A8}
 }
 /* the light button beside the horn: blue while the lamps are lit, bright while it flashes */
@@ -211,10 +212,17 @@ body[data-view=road] #name span{padding:6px 10px;margin:-6px -10px}body[data-vie
 body.racing.peek #more{visibility:hidden}      /* the menu above has the same button */
 @media(max-height:520px){body.racing:not([data-view=drive],.peek) #name{transform:translateY(-35px)}body.racing:not([data-view=drive],.peek) #name span{display:none}body:not([data-view=drive]) #prompt{margin-bottom:46px;text-shadow:0 0 3px #000C,0 1px 6px #000B}}      /* a message stands above the figures, never on them (rule 290) */
 body.walk #left,body.walk #right,body.walk #acts button:not(#fill){opacity:.32;pointer-events:none;transition:opacity .5s}
+body.noname:not(.named,.peek):is([data-view=strip],[data-view=road]):not(.inrace:not(.racing)) #name{opacity:0;pointer-events:none;transition:opacity .5s}      /* the sky stays clear (rule 361) */
 body.walk :is(#land,#name,#prev,#next){opacity:0;pointer-events:none;transition:opacity .5s}
 #land{transition:opacity .5s}body.racing:not(.peek) #land{opacity:0;pointer-events:none}
 /* where we listen from, for a moment after switching */
-#place{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translate(-50%,-6px);display:flex;gap:4px;padding:5px;border-radius:8px;background:#0B0E10E0;border:1px solid var(--edge);font-size:16px;line-height:1;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:40;transition:opacity .18s,transform .18s,visibility 0s .18s}#place.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .1s,transform .1s}#place span{padding:9px 13px;border-radius:5px;color:var(--soft)}#place .on{background:var(--speed);color:#fff;font-weight:600}@media(prefers-reduced-motion:reduce){#place,#place.show{transform:translate(-50%,0)}}
+/* which eye: one small word under the name of the car (rule 328) */
+#place{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);font-size:14px;font-weight:500;line-height:1.2;color:var(--soft);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:40;text-shadow:0 0 3px #000C,0 1px 6px #000A;transition:opacity .25s,visibility 0s .25s}#place.show{opacity:1;visibility:visible;transition:opacity .1s}body:is(.peek,:not(.racing)) #place{top:calc(env(safe-area-inset-top,0px) + 80px)}@media(max-height:520px){body.racing:not(.peek) #place{top:19px;font-size:13px}}
+/* 3D is being built (rule 348): plain words and a thin bar of what is really there, in the place of the camera word. --k: the share, set by main.js */
+#build{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);display:grid;gap:4px;justify-items:center;font-size:14px;font-weight:500;line-height:1.2;color:var(--soft);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:40;text-shadow:0 0 3px #000C,0 1px 6px #000A;transition:opacity .25s,visibility 0s .25s}#build.show{opacity:1;visibility:visible;transition:opacity .1s}#build.show~#place,body.building #place{opacity:0!important}body.building #prompt,body:has(#place.show):is([data-view=road],[data-view=strip]) #prompt{visibility:hidden}
+#build i{width:150px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--text) var(--k,0%),#FFFFFF40 0);box-shadow:0 0 3px #0009}#build.fail i{display:none}body:is(.peek,:not(.racing)) #build{top:calc(env(safe-area-inset-top,0px) + 80px)}@media(max-height:520px){body.racing:not(.peek) #build{top:19px;font-size:13px}}
+@media(min-height:521px){body:is(.peek,:not(.racing)) #build{top:calc(env(safe-area-inset-top,0px) + 71px)}}      /* upright it stands where the words under the name are: below begins the way to the finish */
+:is(#three,#three2)[data-load] i:last-child{color:var(--text)!important;background:linear-gradient(90deg,#FFFFFF66 var(--k,0%),#FFFFFF1F 0)}
 
 /* with a controller in the hands (rule 286): no buttons, the world as large as it goes. Gas and brake stay as two slim bars beside the dial */
 body.hands :is(#left,#right){grid-area:tach!important;position:relative;z-index:3;width:6px;height:auto;margin:22px 0 20px!important;pointer-events:none;display:flex}
@@ -222,7 +230,6 @@ body.hands #left,body.hands.lefty #right{justify-self:start}body.hands #right,bo
 body.hands :is(#left,#right)>:not(.pedal),body.hands .pedal span,body.hands #acts{display:none!important}
 body.hands .pedal{flex:1;min-height:0;border:0;border-radius:3px;background:#20262BCC}body.hands .pedal::after{content:none!important}body.hands .pedal u{opacity:1;border-top-width:0}body.hands .pedal s{height:2px;opacity:1}
 body.hands :is(#tach,#mini){width:calc(100% - 24px);margin:0 12px}
-body.hands:is(.peek,.broken) #acts{display:flex!important;position:fixed;z-index:6;left:calc(var(--l) + 12px);right:calc(var(--r) + 12px);bottom:calc(var(--b) + 8px)}body.hands #acts button{background:#0E1215F2;height:44px}
 @media(max-width:760px) and (min-height:521px){
  body.hands[data-view] #deck{grid-template:"car car" 40px "strip strip" minmax(0,1fr) "say say" auto "tach tach" clamp(170px,27dvh,250px) / minmax(0,1fr) minmax(0,1fr)}
  body.hands[data-view=strip] #strip{width:calc(100% + 24px + var(--l) + var(--r));margin-left:calc(-12px - var(--l))}
@@ -287,7 +294,7 @@ body:is([data-view=road],[data-view=strip]) #three{display:flex}body.racing #thr
 #lanes{grid-area:strip;position:relative;z-index:2;pointer-events:none;display:flex;justify-content:space-between;align-items:center;margin:0 -8px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}#lanes[hidden]{display:none}
 #lanes button{pointer-events:auto;width:58px;height:112px;display:flex;align-items:center;justify-content:center;color:#F2F6F8;opacity:.62;background:none!important;border:0!important;box-shadow:none!important;touch-action:none;filter:drop-shadow(0 1px 3px #000A)}#lanes button:active{opacity:1}
 body.hands #lanes{display:none}
-@media(max-height:520px){body.incab:is([data-view=road],[data-view=strip]) #tach{visibility:hidden}}
+/* the dial stays in every view, the cabin too (rule 335) */
 /* sideways these are only 32 to 34 high: the finger gets the gap round them as well */
 @media(max-height:520px){#acts button,#keys button,#left :is(#hand,#slotA),#prev,#next{position:relative;overflow:visible}#acts button::before,#keys button::before,#left :is(#hand,#slotA)::before,#prev::before,#next::before{content:"";position:absolute;inset:-5px -3px}}
 /* the race sideways lies over the scene as the road does: the same shadow under the words */
@@ -302,3 +309,57 @@ body:has(#sheet:not([hidden])) #prompt{visibility:hidden}
 .alls{display:contents}@media(max-height:520px){.alls{display:flex;gap:8px;margin-bottom:-8px}#sheet .alls .all{flex:1;width:auto;min-height:40px;margin:0}#sheet .btn{height:40px}}
 /* the race straight ahead: as much picture as on the road (rule 311) */
 @media(max-width:760px) and (min-height:521px){body.ahead:not(.hands)[data-view=strip] #deck{grid-template:"car car" 40px "strip strip" minmax(0,1.25fr) "tach tach" minmax(0,1fr) "say say" auto "c c" auto "d d" auto / minmax(0,1fr) minmax(0,1fr);--ch:clamp(176px,24dvh,240px)}}
+
+/* in the cabin the dial is in the car (rule 346): the readings make one band, the picture gets the room */
+@media(max-width:760px),(max-height:520px){body.dialin #tach{display:none!important}}
+@media(max-width:760px) and (min-height:521px){body.dialin[data-view]:not(.hands) #deck{grid-template-rows:40px minmax(0,1fr) 152px auto auto auto!important}body.dialin.hands[data-view] #deck{grid-template-rows:40px minmax(0,1fr) auto 152px!important}}
+/* with a controller: small buttons for what has no button on it (rule 345), whenever the menu is there */
+#box i{display:none}body.hands #box i{display:inline;font-style:normal;font-weight:500;color:var(--dim);margin-right:6px}
+body.hands:is(.peek,.broken) #acts{display:flex!important;position:fixed;z-index:6;left:calc(var(--l) + 12px);right:auto;transform:none;width:max-content;max-width:64vw;gap:8px;top:calc(var(--t) + 96px);bottom:auto;flex-wrap:wrap;justify-content:flex-start}
+body.hands #acts button{height:38px!important;min-width:0;padding:0 12px!important;font-size:14px!important;flex:0 0 auto!important;background:#0E1215E6!important;position:relative;overflow:visible}body.hands #acts button::before{content:"";position:absolute;inset:-4px -4px}
+body.hands:not(.broken) #acts button.mapped{display:none!important}body.hands #acts #box{display:block!important}
+@media(max-width:760px) and (min-height:521px){body.hands[data-view=strip]:is(.peek,.broken) #acts{top:calc(var(--t) + 168px)}body.hands[data-view=drive]:is(.peek,.broken) #acts{top:auto;bottom:calc(var(--b) + clamp(170px,29dvh,260px) + 44px)}}
+@media(max-height:520px){body.hands[data-view=drive]:is(.peek,.broken) #acts{left:auto;right:calc(var(--r) + 64px);top:calc(var(--t) + 3px);max-width:44vw;flex-wrap:nowrap}}
+/* sideways the top belongs to the way ahead: time, both cars, gap in one line (rules 349, 350). During a run the dial grows, for that is where we look */
+@media(max-height:520px){
+ body.racing:is([data-view=strip],[data-view=road]):not(.peek) #name{visibility:hidden}
+ body.hands[data-view=strip] #deck{grid-template-columns:minmax(0,clamp(380px,43vw,410px)) minmax(0,1fr)}
+ body[data-view=strip]:not(.hands) #deck{grid-template-columns:var(--col) minmax(0,.82fr) minmax(0,1fr) var(--col)}
+ /* in the cabin (rules 355, 356) the camera sits beside the wheel: two columns of figures stand on the far side, over the glove box, and messages in the sky, so that nothing lies over the clocks of the car. offside: wheel on the right */
+ body.dialin:is([data-view=road],[data-view=strip]) #mini{margin-top:-16px}
+ body.hands.dialin:is([data-view=road],[data-view=strip]) #deck{grid-template-areas:"car car" "strip strip" "mid tach";grid-template-columns:minmax(0,1fr) minmax(0,clamp(166px,18.6vw,180px))}
+ body.hands.dialin.offside:is([data-view=road],[data-view=strip]) #deck{grid-template-areas:"car car" "strip strip" "tach mid";grid-template-columns:minmax(0,clamp(166px,18.6vw,180px)) minmax(0,1fr)}
+ body.dialin:not(.hands,.offside):is([data-view=road],[data-view=strip]) #deck{grid-template-areas:"left car car right" "left strip tach right" "left mid tach right";grid-template-columns:var(--col) minmax(0,1fr) minmax(0,clamp(150px,18.6vw,180px)) var(--col)}
+ body.dialin.offside:not(.hands):is([data-view=road],[data-view=strip]) #deck{grid-template-columns:var(--col) minmax(0,clamp(150px,18.6vw,180px)) minmax(0,1fr) var(--col)}
+ body.dialin:not(.hands):is([data-view=road],[data-view=strip]) #lanes{grid-column:2/4}
+ /* every message right above the road ahead or the figures, never in the sky (rule 377); the place comes from draw.js, speak() */
+ body.spot:is([data-view=road],[data-view=strip]) #prompt{position:fixed!important;left:var(--sx)!important;right:auto!important;top:auto!important;width:var(--sw);bottom:var(--sy)!important;margin:0!important;padding:0!important;min-height:0;font-size:15px;line-height:1.15;white-space:normal!important;text-wrap:balance;z-index:3;pointer-events:none;text-shadow:0 0 3px #000D,0 1px 6px #000B}
+ body.runs.ahead:not(.dialin) #tach{height:calc(100% + 40px);margin-top:-40px!important}
+}
+/* How much stands on the screen (rule 360). data-hud: 0 full, 1 less, 2 minimal, 3 off. data-touch: 0 full, 1 thin lines, 2 hidden (class bare). Hidden they still work: only their looks go, and only while one drives */
+body{--col:calc(clamp(96px,14vw,130px)*var(--wz,1))}
+#much{display:none;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;font-size:14px;font-weight:600;color:var(--text);padding:0 2px}body:is([data-view=road],[data-view=strip]) #much{display:flex}
+body[data-hud="3"] :is(#tach,#mini){visibility:hidden;pointer-events:none}
+body.racing:is([data-hud="2"],[data-hud="3"]):not(.peek) :is(#clock b,#clock span){opacity:0}
+body.rolls[data-hud="2"]:not(.peek) #prompt:not(.warn,.bad),body.rolls[data-hud="3"]:not(.peek) #prompt{visibility:hidden}
+:is(#left,#right,#lanes){transition:opacity .3s}
+body[data-touch="1"] :is(.slot,.paddle,.pedal,#acts button){background:none!important;border-color:#FFFFFF52!important;color:#FFFFFFB8!important;text-shadow:0 0 3px #000C,0 1px 5px #000A;backdrop-filter:none!important}body[data-touch="1"] .pedal u{opacity:.22!important}body[data-touch="1"] .pedal s{opacity:.3!important}
+body.bare :is(.slot,.paddle,.pedal,#acts button){background:#0E121599!important;text-shadow:0 0 3px #000C}
+body.bare.racing:not(.peek) :is(#left,#right,#lanes){opacity:0}body.bare.racing:not(.peek) #acts{visibility:hidden}body.bare.racing:not(.peek) #key{pointer-events:none}      /* nobody switches the engine off with a button he cannot see */
+@media(max-height:520px){body[data-size="0"]:is([data-view=road],[data-view=strip]):not(.hands) :is(#left,#right){height:80%;align-self:end}}
+@media(max-width:760px) and (min-height:521px){
+ body[data-wide="0"]:not(.hands) #left,body[data-wide="0"].lefty:not(.hands) #right{width:80%;justify-self:start}body[data-wide="0"]:not(.hands) #right,body[data-wide="0"].lefty:not(.hands) #left{width:80%;justify-self:end}
+ /* hidden and upright: the world and the dial take the room, the thumbs lie over them */
+ body.bare[data-view]:not(.hands) #deck{grid-template:"car car" 40px "strip strip" minmax(0,1fr) "say say" auto "tach tach" clamp(170px,27dvh,250px) / minmax(0,1fr) minmax(0,1fr)!important}
+ body.bare.dialin[data-view]:not(.hands) #deck{grid-template-rows:40px minmax(0,1fr) auto 152px!important}
+ body.bare[data-view=strip] #strip{width:calc(100% + 24px + var(--l) + var(--r));margin-left:calc(-12px - var(--l))}
+ body.bare:not(.hands) :is(#left,#right){position:fixed;z-index:4;width:calc(50vw - 18px);bottom:calc(var(--b) + 58px);margin:0}body.bare[data-wide="0"]:not(.hands) :is(#left,#right){width:40vw}
+ body.bare:not(.hands) #left,body.bare.lefty:not(.hands) #right{left:12px;right:auto}body.bare:not(.hands) #right,body.bare.lefty:not(.hands) #left{right:12px;left:auto}
+ body.bare:not(.hands) #acts{position:fixed;z-index:4;left:12px;right:12px;bottom:calc(var(--b) + 8px)}
+ body[data-hud="1"].dialin[data-view].hands #deck,body[data-hud="2"].dialin[data-view].hands #deck,body[data-hud="1"].dialin.bare[data-view] #deck,body[data-hud="2"].dialin.bare[data-view] #deck{grid-template-rows:40px minmax(0,1fr) auto 44px!important}
+ body[data-hud="1"].dialin[data-view]:not(.hands,.bare) #deck,body[data-hud="2"].dialin[data-view]:not(.hands,.bare) #deck{grid-template-rows:40px minmax(0,1fr) 44px auto auto auto!important}
+ body[data-hud="3"][data-view]:is(.bare,.hands) #deck,body[data-hud="3"].dialin[data-view][data-touch]:is(.bare,.hands) #deck{grid-template:"car car" 40px "strip strip" minmax(0,1fr) "say say" auto "tach tach" 0px / minmax(0,1fr) minmax(0,1fr)!important;row-gap:0;padding-bottom:0!important}
+ body[data-hud="3"][data-view=road]:is(.bare,.hands) #road{height:calc(100% + var(--up) + var(--b))}body[data-hud="3"][data-view=strip]:is(.bare,.hands) #strip{height:calc(100% + var(--b))}
+ body[data-hud="3"]:is(.bare,.hands) #prompt{position:fixed;left:12px;right:12px;bottom:calc(var(--b) + 66px + var(--ch)*var(--pz,1));z-index:3;text-shadow:0 0 3px #000C}
+}
+body:is([data-hud="1"],[data-hud="2"],[data-hud="3"]).hands :is(#left,#right){display:none}

@@ -15,6 +15,6 @@ const DRAW = { japan: overCity }, Z = [30000, 15000, 7500, 3600, 1800, 900, 480,
 export const backsOf = (land, R) => LANDS[land.id]?.(R) || [];
 // K: the tools of the side view; i: the piece; X: its middle in the side view
 export function paintBack(K0, i, X) {
-  const land = K0.world.land, zr = i.zr, z = i.z, m = K0.f / (z + K0.dz), x = K0.PX(X, z), r = (i.W / 2 + 70) * m, K = { ...K0, only: i.only, other: i.side > 0, box: { ...K0.box, x: x - r, w: 2 * r }, right: x + r }, dx = K.STEP * zr / K.f, i0 = Math.floor((X - i.W) / dx) - 1, N = Math.ceil(2 * i.W / dx) + 4, Y = new Float32Array(N + 2);
+  const land = K0.world.land, zr = i.zr, z = i.z, m = K0.f / (z + K0.dz), x = K0.PX(X, z), r = (i.W / 2 + 70) * m, K = { ...K0, only: i.only, alone: true /* the great houses stand there by themselves (scene.js) */, other: i.side > 0, box: { ...K0.box, x: x - r, w: 2 * r }, right: x + r }, dx = K.STEP * zr / K.f, i0 = Math.floor((X - i.W) / dx) - 1, N = Math.ceil(2 * i.W / dx) + 4, Y = new Float32Array(N + 2);
   for (let e = 0; e < N + 2; e++) Y[e] = K.PY(K.land.at((i0 + e) * dx, zr), zr); (DRAW[land.id] || land.over)(K, Z.indexOf(zr), zr, i0, N, K.PX(i0 * dx, zr), dx, K.STEP * zr / (zr + K.dz), Y);
 }

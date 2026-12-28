@@ -5,3 +5,4 @@ export const hash = (a, b = 0, c = 0, d = 0) => {                     // four wh
   h = Math.imul(h ^ h >>> 15, 0x2C1B3C6D); h = Math.imul(h ^ h >>> 12, 0x297A2D39); h = Math.imul(h ^ h >>> 15, 0x5BD1E995); return ((h ^ h >>> 14) >>> 0) / 4294967296;
 };
 export const noise = (seed, k, x) => { const i = Math.floor(x); return mix(hash(seed, k, i), hash(seed, k, i + 1), S(x - i)) * 2 - 1; };        // smooth, -1..1
+export const GRAIN = (() => { const g = new Float32Array(8192); let q = 1234567; for (let i = 0; i < 8192; i++) { q = Math.imul(q ^ q >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0; g[i] = ((q ^ q >>> 13) >>> 0) / 4294967296; } return g; })();      // fine noise of less than one step: it is added before a colour is rounded to whole steps, so that a slow change of colour never shows as bands

@@ -1,7 +1,7 @@
 // Animals on the road, one way of doing it for every land. Which animals: land.herds = { region: [[kind, weight, when(e)], ...] }, how often: the region's `cross` = chance for each 6 km.
 // A sign warns 250 m before, the line under the picture earlier still, early enough to brake from any speed. The herd steps out while we are far away, stands about, and walks off by itself
 // some time after we have stopped; much sooner when we honk. Nobody is ever hurt: whoever does not brake sees them leap clear. The other cars brake for them too: herds(a, b), asked by the traffic.
-import { hash, clamp, ease } from './noise.js'; import { BEASTS } from './roadbeasts.js'; import { WILD } from './lands/africabeasts.js';
+import { hash, clamp, ease } from './noise.js'; import { BEASTS } from './roadbeasts.js'; import { STRIDE } from './fauna.js'; import { WILD } from './lands/africabeasts.js';
 export const CELL = 6000, OURS = 30, THEIRS = 33.7, SIGN = 250, CLEAR = 2.3, MID = 31.85;      // m; where the two lanes lie before the lens; the sign's distance; how far from the middle of a lane an animal is safe
 // n: how many; walk, run: m/s; gap: metres between them; calm: how long they take to make up their mind; name: for the line under the picture; keep: somebody who walks behind them
 export const KIND = {
@@ -26,7 +26,8 @@ export class Herds {
     return g;
   }
   // s, v: our car; cars: the traffic (s, v, dir, len, at); alarm: moment of the last honk on the clock `time`
-  step({ s, v, time, len = 4.6, dark = 0, here, doy, cars = [], alarm = -99 }) {
+  step({ s, v, time, len = 4.6, dark = 0, here, doy, cars = [], alarm = -99, over = false }) {      // over: we drive on the half of the others
+    this.over = over;
     const dt = this.t == null ? 0 : clamp(time - this.t, 0, .25), jump = this.t == null || Math.abs(s - this.s) > 400; this.t = time; this.s = s; this.v = v; this.dark = dark; this.here = here; this.doy = doy; if (!this.w.land.herds) return;
     const R = this.reach, a = Math.floor((s - 900) / CELL), b = Math.floor((s + R) / CELL);
     for (let n = a; n <= b; n++) { const p = this.spot(n); if (!p || this.live.has(n) || this.done.has(n)) continue; const d = p.s - s; if (d > R || d < -60 && !jump) continue; if (d < Math.min(400, R * .6)) { this.done.set(n, 1); continue; } const g = this.begin(p); if (g) this.live.set(n, g); else this.done.set(n, 1); }
@@ -36,7 +37,7 @@ export class Herds {
   herd(g, dt, s, v, len, cars, honk) {
     g.t += dt; const { K } = g, d = g.s - g.half - (s + len / 2); if (Math.abs(d) < 60 && Math.abs(v) < 4 || g.t > 150) g.met = true; if (honk && Math.abs(g.s - s) < 160) g.met = g.hurry = true; if (g.met) g.clock += dt * (g.hurry && honk ? 3 : g.hurry ? 1.6 : 1);
     // the soonest anybody who will not stop in time reaches an animal at X in this lane: seconds
-    const soon = (X, own) => { let t = 99; const see = (gap, v, L) => { if (gap < -L - .8 || v < .3) return; if (gap < .6) { t = 0; return; } const q = gap / v; if (v * v / (2 * gap) > 6.5 || q < .8) t = Math.min(t, q); }; if (own) see((X - s) * Math.sign(v || 1) - len / 2 - 1.2, Math.abs(v), len); for (const o of cars) if (!o.still && (o.dir > 0 && (o.at || 0) > -.5) === own && Math.abs(o.s - X) < 420) see((X - o.s) * o.dir - o.len / 2 - 1.2, o.v, o.len); return t; };
+    const soon = (X, own) => { let t = 99; const see = (gap, v, L) => { if (gap < -L - .8 || v < .3) return; if (gap < .6) { t = 0; return; } const q = gap / v; if (v * v / (2 * gap) > 6.5 || q < .8) t = Math.min(t, q); }; if (own !== this.over) see((X - s) * Math.sign(v || 1) - len / 2 - 1.2, Math.abs(v), len); for (const o of cars) if (!o.still && (o.dir > 0 && (o.at || 0) > -.5) === own && Math.abs(o.s - X) < 420) see((X - o.s) * o.dir - o.len / 2 - 1.2, o.v, o.len); return t; };
     let left = 0, ours = false, other = false; const all = g.l;
     for (const q of all) {
       const want = q.mode === 'verge' ? q.z : q.mode === 'out' || q.mode === 'off' ? q.out : q.post, lane = Math.abs(q.z - OURS) < CLEAR ? 1 : Math.abs(q.z - THEIRS) < CLEAR ? 2 : 0; let fast = K.walk * (q.mode === 'out' && g.hurry ? 2.1 : 1), goal = want;
@@ -67,7 +68,7 @@ export class Herds {
 }
 export const herdsman = (m, K) => ({ ...K.looks(m.look), has: 'stick', hat: 2, hatcol: '#c8b088', dir: 1, walk: m.on ? m.m / .72 * Math.PI : undefined });
 // how one of the herd stands or walks just now: { k: which drawing, o: what the painter of animals wants to know, B: the drawing }
-export function pose(g, q, K) { const T = g.K, B = K.world.land.beasts?.[q.k] || BEASTS[q.k], wild = WILD[q.k], still = !q.on && !q.fear, sit = T.sits && q.mode === 'stand' && q.eat < .6 && still, r = Math.sin(K.time * (.13 + .1 * q.eat) + q.j * 2.1), hide = HIDES[q.k]?.[Math.floor(q.eat * HIDES[q.k].length)], hop = q.up && T.leap ? T.leap * Math.abs(Math.sin(q.m * .9)) : 0; if (!B) return null; return { B, k: sit ? T.sits : q.k, o: { dir: q.dir, walk: still ? undefined : wild ? q.m : q.m * 2 * Math.PI / (.8 * B.high), run: !!q.run && !!q.on, pronk: wild && hop ? hop : undefined, eat: still && q.mode !== 'come' && !g.hurry ? ease(r, .25, .6) * .8 : 0, wag: K.time * 1.4 + q.j * 2, k: q.size, coat: q.k === 'nguni' ? COATS[Math.floor(q.eat * COATS.length)] : undefined, patch: q.k === 'nguni' ? q.j % 4 : undefined, hornless: q.k === 'impala' ? q.j % 5 > 0 : undefined, col: hide?.[0], mark: hide?.[1], bell: T.bell, spread: q.k === 'elephant' ? (q.fear || g.hurry ? .9 : .3 + .3 * r) : undefined } }; }
+export function pose(g, q, K) { const T = g.K, B = K.world.land.beasts?.[q.k] || BEASTS[q.k], wild = WILD[q.k], still = !q.on && !q.fear, sit = T.sits && q.mode === 'stand' && q.eat < .6 && still, r = Math.sin(K.time * (.13 + .1 * q.eat) + q.j * 2.1), hide = HIDES[q.k]?.[Math.floor(q.eat * HIDES[q.k].length)], hop = q.up && T.leap ? T.leap * Math.abs(Math.sin(q.m * .9)) : 0; if (!B) return null; return { B, k: sit ? T.sits : q.k, o: { dir: q.dir, walk: still ? undefined : wild ? q.m : q.m * 2 * Math.PI / (STRIDE(q.k, !!q.run && !!q.on, q.size) || .8 * B.high), id: g.n * 31 + q.j, run: !!q.run && !!q.on, pronk: wild && hop ? hop : undefined, eat: still && q.mode !== 'come' && !g.hurry ? ease(r, .25, .6) * .8 : 0, wag: K.time * 1.4 + q.j * 2, k: q.size, coat: q.k === 'nguni' ? COATS[Math.floor(q.eat * COATS.length)] : undefined, patch: q.k === 'nguni' ? q.j % 4 : undefined, hornless: q.k === 'impala' ? q.j % 5 > 0 : undefined, col: hide?.[0], mark: hide?.[1], bell: T.bell, spread: q.k === 'elephant' ? (q.fear || g.hurry ? .9 : .3 + .3 * r) : undefined } }; }
 // the warning sign: a red triangle with the animal itself on it; a yellow diamond where such signs are used (land.people = america)
 export function board(K, X, g) {
   const { c, css, mixc, L, f, dz, WHITE, BLACK, land, world } = K, z = 36.9, m = f / (z + dz), x = K.PX(X, z), y = K.PY(world.height(X), z), up = 2.5 * m, R = 12.5, lit = .5 + .5 * (1 - L.night), usa = world.land.traffic?.continent === 'america'; if (x < K.box.x - 30 || x > K.right + 30) return; void land;

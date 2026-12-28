@@ -67,7 +67,7 @@ export class Career {
   constructor(el, app) {
     this.el = el; this.app = app; K.useCars(app.all || app.cars, app.swaps); K.useNames(given); fetch(new URL('../data/horns.json', import.meta.url)).then(r => r.ok ? r.json() : null).then(l => l && K.useHorns(l)).catch(() => 0); this.at = ['week']; this.fold = {};
     if (!document.getElementById('k-css')) { const s = document.createElement('style'); s.id = 'k-css'; s.textContent = CSS + ROOMS + FILM; document.head.append(s); }
-    this.shop = new ShopView(app); this.film = new FilmView(app, el); el.classList.add('wide'); el.addEventListener('click', e => this.click(e)); addEventListener('resize', () => !el.hidden && this.pics());
+    this.shop = new ShopView(app); this.film = new FilmView(app, el, this.shop.snd); el.classList.add('wide'); el.addEventListener('click', e => this.click(e)); addEventListener('resize', () => !el.hidden && this.pics());
     for (const n of ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, e => { const b = e.target.closest?.('[data-blip]'); if (b || n !== 'pointerdown') app.blip?.(n === 'pointerdown'); const o = e.target.closest?.('[data-horn]'); if (o || n !== 'pointerdown') Runs.now?.honk(n === 'pointerdown' ? +o.dataset.horn : 0); }, true);
   }
   // The driver may have changed since last time, so nothing is kept from before.
@@ -106,6 +106,7 @@ export class Career {
     if (d.begin != null) { this.begin = d.begin; return this.draw(true); } if (d.start != null) { this.s = K.newCareer(Math.floor(Math.random() * 1e9), { begin: this.begin, level: this.app.level?.() ?? 2 }); this.save(); return this.goto('week'); }
     if (d.fresh != null) { if (this.sure !== 'fresh') { this.sure = 'fresh'; return this.draw(true); } this.app.newDriver?.(); return this.open(); }
     if (d.hear != null) { this.on = +d.hear; const l = this.s.lot.find(x => x.id === this.on); if (l) { this.s = K.act(this.s, 'hear', l.id); this.save(); } const own = l ? null : this.s.cars.find(c => c.id === this.on); this.app.hear?.(K.simOf(this.s, own || l.car), own?.doom ? () => { if (this.on === own.id) { this.quiet(); this.do(['idle', own.id]); } } : null); return this.draw(true); }
+    if (d.shift != null) { this.app.shift?.(+d.shift); return this.draw(true); }
     if (d.race != null) return this.race(); if (d.stage != null) { const a = ['stage']; if (this.dial) a.push(this.dial); return this.do(a); }
     if (d.n != null) { const c = this.list[+d.n]; if (!c) return; if (c.to) return this.goto(...c.to); if (c.road != null) return this.out(c); const key = JSON.stringify(c.do); if (SURE[c.do[0]] && this.sure !== key) { this.sure = key; return this.draw(true); } return this.do(c.do); }
   }
@@ -179,8 +180,10 @@ export class Career {
   line(v) {
     const r = v.run, t = r.them, me = r.car.i, side = ({ i, coat, by }, name, dial, wait, note) => `<div>${pic({ i, coat, by })}<b>${h(name)}</b><span>${h(note)}</span>${dial && r.bracket ? `<strong>${dial.toFixed(2)}</strong>` : ''}<span>${h(wait)}</span></div>`;
     const lead = t ? r.wait.you - r.wait.them : 0, w = (x, y) => x > y ? 'leaves last' : x < y ? `leaves ${Math.abs(lead).toFixed(2)} s first` : 'leaves together with you';
-    const help = !t && !this.known(); return { title: t ? 'To the line' : help ? 'Your first run' : 'On your own', sub: this.s.event.name, body: `${help ? '' : this.hint()}${t ? `<div class="k-vs">${side(r.car, 'You', r.dial, lead > 0 ? `wait ${lead.toFixed(2)} s for your green` : lead < 0 ? `go ${(-lead).toFixed(2)} s before them` : 'same green for both', r.car.name)}${side({ i: t.i, by: t.name }, t.name, t.dial, w(r.wait.them, r.wait.you), K.carName(t.i))}</div>` : help ? `<div class="k-first"><div class="k-pic">${pic(r.car)}</div>${this.steps(r)}<p class="k-say">${h(K.briefing(this.s, r))}</p></div>` : `<div class="k-pic big">${pic(r.car)}</div>`}${help ? '' : `<p class="k-say">${h(K.briefing(this.s, r))}</p>`}`, foot: '<button class="main" data-race>Drive</button>' };
+    const help = !t && !this.known(); return { title: t ? 'To the line' : help ? 'Your first run' : 'On your own', sub: this.s.event.name, body: `${help ? '' : this.hint()}${t ? `<div class="k-vs">${side(r.car, 'You', r.dial, lead > 0 ? `wait ${lead.toFixed(2)} s for your green` : lead < 0 ? `go ${(-lead).toFixed(2)} s before them` : 'same green for both', r.car.name)}${side({ i: t.i, by: t.name }, t.name, t.dial, w(r.wait.them, r.wait.you), K.carName(t.i))}</div>` : help ? `<div class="k-first"><div class="k-pic">${pic(r.car)}</div>${this.steps(r)}<p class="k-say">${h(K.briefing(this.s, r))}</p></div>` : `<div class="k-pic big">${pic(r.car)}</div>`}${help ? '' : `<p class="k-say">${h(K.briefing(this.s, r))}</p>`}${t ? this.shifting() : ''}`, foot: '<button class="main" data-race>Drive</button>' };
   }
+  // paddles or clutch, chosen before the lights: the clutch is harder and pays more (rule 336)
+  shifting() { const b = this.app.controls?.().box || 1; return `<div class="pick" style="margin-top:10px">${[[1, 'Paddles'], [2, 'Clutch, prizes +50%']].map(([v, n]) => `<button data-shift="${v}" class="${v === b ? 'on' : ''}" aria-pressed="${v === b}">${n}</button>`).join('')}</div>`; }
   known() { return this.s.log.runs > 0; }
   // Before the very first run: what to do, in four steps, each with the place under your thumbs.
   steps(r) {

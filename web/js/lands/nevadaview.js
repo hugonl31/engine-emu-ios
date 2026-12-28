@@ -18,7 +18,7 @@ const glow = (K, x, y, r, col, a) => { if (a < .02) return; const { c } = K, g =
 // neon: a glass tube, dull by day, at night a bright core in a soft halo. on = 0..1 for tubes that flicker
 const tube = (K, P, l, col, w = 1.3, on = 1) => { const n = K.L.dark * on, b = ease(n, .02, .4); if (n > .02) P.lines(l, K.css(col, .26 * n), w * 3.4); P.lines(l, K.css(K.mixc(K.mixc(K.L.paint(col), K.L.land, .28), K.mixc(col, WHITE, .35), b), 1 - b * .65 * (1 - n)), w); };
 const neonText = (K, P, t, a, b, h, col, on = 1, al = 'center') => { const n = K.L.dark * on, { c } = K; if (h * P.m < 3.4) return; c.font = K.F(h * P.m, 700); c.textAlign = al; const q = ease(n, .02, .4); if (n > .02) { c.strokeStyle = K.css(col, .3 * n); c.lineWidth = 3; c.strokeText(t, P.X(a), P.Y(b)); } c.fillStyle = K.css(K.mixc(K.mixc(K.L.paint(K.mixc(col, WHITE, .3)), K.L.land, .15), K.mixc(col, WHITE, .45), q), 1 - q * .7 * (1 - n)); c.fillText(t, P.X(a), P.Y(b)); c.textAlign = 'left'; c.lineWidth = 1; };
-const flick = (K, id) => { const t = K.time * 1.1 + id * 7, n = Math.floor(t * 9); return hash(id, 3) < .3 && noise(id, 5, t * .4) > .12 && hash(id, 6, n) < .4 ? .2 : 1; };        // one sign in three has a tired tube
+const flick = (K, id) => { if (hash(id, 3) >= .3) return 1; const t = K.time * 1.1 + id * 7, n = Math.floor(t * 9); return noise(id, 5, t * .4) > .12 && hash(id, 6, n) < .4 ? .2 : 1; };        // one sign in three has a tired tube
 
 // ---- plants, outlines one unit high ----
 const set = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1)), many = l => Object.assign([[0, 0]], { many: l });

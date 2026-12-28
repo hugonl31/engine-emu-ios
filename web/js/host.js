@@ -22,9 +22,10 @@ export class Host {
     this.off = this.off === null || Math.abs(est - this.off) > 100 ? est : this.off + (est - this.off) * 0.04;
     if (d.trace) this.trace = d.trace; if (d.cpu !== null) this.cpu = d.cpu; this.under = d.under; this.target = d.target;
   }
-  frame() {                                                       // call once per screen refresh
+  // call once per screen refresh; now: the even time of the display (beat.js). How far the clock of the simulation is from ours is measured with every message and wobbles; the picture follows it slowly
+  frame(now = performance.now()) {
     const s = this.snaps; if (!s.length || this.off === null) return this.now;
-    const at = (performance.timeOrigin + performance.now() + this.off - this.latency) / (256 / 48);
+    const lag = this.off - this.latency; this.lag = this.lag === undefined || Math.abs(lag - this.lag) > 40 ? lag : this.lag + (lag - this.lag) * .04; const at = (performance.timeOrigin + now + this.lag) / (256 / 48);
     while (s.length > 2 && s[1][0] <= at) { s.shift(); this.onEach?.(s[0][1], this.idx, s[0][0]); }     // onEach sees every step, also those between two pictures
     const a = s[0], b = s[1] || a, f = Math.max(0, Math.min(1, (at - a[0]) / Math.max(1, b[0] - a[0]))), o = this.now;
     for (let i = 0; i < this.names.length; i++) o[this.names[i]] = this.step[i] ? a[1][i] : a[1][i] + (b[1][i] - a[1][i]) * f;

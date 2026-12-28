@@ -1,6 +1,6 @@
 // The workshop on the page of a car in the career (rule 208): the room above, the choices underneath. This file is only the frame round shop.js:
 // which room, which car, what was pressed, how much of it is shown, and the memory of this driver. career.js knows nothing of it.
-import { Shop, ROOM, SHORT, HOST, actFor } from './shop.js'; import { whoFor } from './shopacts.js'; import { BY, about } from './shoplines.js'; import { KITS, bodyOf, engineOf } from './swaps.js'; import * as K from './career.js'; import { homeOf } from './shophome.js';
+import { Shop, ROOM, SHORT, HOST, actFor } from './shop.js'; import { whoFor } from './shopacts.js'; import { BY, about } from './shoplines.js'; import { KITS, bodyOf, engineOf } from './swaps.js'; import * as K from './career.js'; import { homeOf } from './shophome.js'; import { ShopSound } from './shopsound.js';
 export const CSS = `
 .k-shop{flex:none;position:relative;width:100%;aspect-ratio:440/255;max-height:36vh;overflow:hidden;background:#0C0E10;border-bottom:1px solid var(--line)}
 .k-shop button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;touch-action:manipulation}.k-shop canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.k-shop button:focus-visible{outline:2px solid var(--speed);outline-offset:-3px}
@@ -12,10 +12,10 @@ export const CSS = `
 `;
 const loose = c => c?.faults?.filter(f => f.f === 'loose').length || 0;
 export class ShopView {
-  // app: see Career; besides that anim() 0 off, 1 short, 2 full; sound(name, dB, pan); covered() true while a sheet lies over the page
+  // app: see Career; besides that anim() 0 off, 1 short, 2 full; station: whose sliders and loudspeaker the sounds go through; covered() true while a sheet lies over the page
   constructor(app) {
     this.app = app; const box = this.box = document.createElement('div'); box.className = 'k-shop'; box.innerHTML = '<button type="button"><canvas></canvas></button><i aria-hidden="true">Tap to skip</i><p role="status"></p>'; this.btn = box.querySelector('button'); this.says = box.querySelector('p'); this.c = box.querySelector('canvas');
-    this.shop = new Shop(this.c, { load: () => app.store.get('shop', {}), save: m => app.store.set('shop', m), engineOf: k => KITS[k]?.engine, sound: (k, dB, at) => app.sound?.(k, dB, at * 1.4 - .7) }); globalThis.document?.fonts?.addEventListener?.('loadingdone', () => { this.shop.pics = {}; }); this.shop.spoken = id => { const l = BY[id]; if (l) this.says.textContent = l[3]; app.talk?.(this.shop, id); }; this.shop.host.quiet = () => app.quiet?.();
+    const snd = this.snd = new ShopSound(app.station); this.shop = new Shop(this.c, { load: () => app.store.get('shop', {}), save: m => app.store.set('shop', m), engineOf: k => KITS[k]?.engine, sound: (...q) => snd.play(...q), hold: (...q) => snd.hold(...q), tick: l => snd.tick(l) }); globalThis.document?.fonts?.addEventListener?.('loadingdone', () => { this.shop.pics = {}; }); this.shop.spoken = id => { const l = BY[id]; if (l) this.says.textContent = l[3]; app.talk?.(this.shop, id); }; this.shop.host.quiet = () => app.quiet?.();
     this.btn.addEventListener('click', e => { e.stopPropagation(); if (e.detail) { const r = this.c.getBoundingClientRect(); this.shop.tap(e.clientX - r.left, e.clientY - r.top); } else this.shop.next(); this.fresh = true; this.label(); });
   }
   static shows(v) { return (v?.screen === 'garage' || v?.room) && v.i != null; }
@@ -48,7 +48,7 @@ export class ShopView {
     const whole = step === 'back' ? b.i !== c.i : !!build.eng.kit?.all, room = this.at(who), last = K.jobShow(next); return this.play(next, id, room, act, { half: act === 'swap' && !whole, i1: step === 'back' ? engineOf(b.i) : bodyOf(b.i), i2: step === 'back' ? bodyOf(b.i) : kit.engine, hand: HOST(room) === who ? null : who, left: who === 'rudy' && !!last?.botched, engine: on => this.app.hear?.(on ? K.simOf(next, c) : null) });
   }
   label() { const run = !!this.shop.run; this.box.classList.toggle('busy', run); this.btn.setAttribute('aria-label', run ? 'Skip' : `${ROOM[this.shop.room] || 'The workshop'}: look closer`); }
-  leave() { if (this.shop.key != null) this.app.quiet?.(); if (this.shop.run) this.shop.skip(); this.shop.key = null; }
+  leave() { if (this.shop.key != null) this.app.quiet?.(); if (this.shop.run) this.shop.skip(); this.shop.key = null; this.snd.silence(); }
   // at rest thirty pictures a second are plenty; when somebody works or talks every picture up to 60
-  frame(dt) { const s = this.shop, n = this.app.anim?.() ?? 2; if (!this.box.isConnected || document.hidden || this.app.covered?.()) return; if (n !== s.anim) { s.anim = n; this.fresh = true; } if (!n) { const at = [this.c.clientWidth, this.c.clientHeight].join(); if (!this.fresh && at === this.size) return; this.size = at; s.step(1e-6); s.settle(); s.draw(); this.fresh = false; return; } const wait = this.wait = (this.wait || 0) + dt; if (!this.fresh && wait < (s.run || s.tell || s.said || !s.cam.still ? .012 : .03)) return; this.wait = 0; this.fresh = false; s.step(wait); s.draw(); if (!!s.run !== this.box.classList.contains('busy')) this.label(); }
+  frame(dt) { const s = this.shop, n = this.app.anim?.() ?? 2; if (!this.box.isConnected || document.hidden || this.app.covered?.()) return; this.snd.open(s.room); if (n !== s.anim) { s.anim = n; this.fresh = true; } if (!n) { const at = [this.c.clientWidth, this.c.clientHeight].join(); if (!this.fresh && at === this.size) return; this.size = at; s.step(1e-6); s.settle(); s.draw(); this.fresh = false; return; } const wait = this.wait = (this.wait || 0) + dt; if (!this.fresh && wait < (s.run || s.tell || s.said || !s.cam.still ? .012 : .03)) return; this.wait = 0; this.fresh = false; s.step(wait); s.draw(); if (!!s.run !== this.box.classList.contains('busy')) this.label(); }
 }

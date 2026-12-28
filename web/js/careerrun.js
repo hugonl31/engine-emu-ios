@@ -78,7 +78,7 @@ export class Runs {
     const c = cars[t.i], tr = track(t.i), car = { ...describe(t.i, 'strip') }, g = calm(c.ghost), end = tr.finish + tr.shutdown, go = g.findIndex(p => p > .305), t0 = go > 0 ? (go - (g[go] - .305) / Math.max(1e-6, g[go] - g[go - 1])) / 10 : 0, base = crossing(g, tr.finish) - t0, et = t.et ?? t.dial ?? base, k = base / et, pos = [];
     for (let n = 0; n < 1800; n++) { const p = along(g, Math.max(0, t0 + (n / 10 - t.rt) * k) * 10); pos.push(p); if (p >= (t.et == null ? tr.finish * .4 : tr.finish)) break; }
     const all = t.et == null ? untilStop(pos, tr.finish * .4, end) : untilStop(pos, tr.finish, end), own = { ...car, ratio: c.strip.ratio, opt: c.opt }, v = voice(own, own.opt, c.launch, all, tr.finish), d = this.wait(run), x = t.et == null ? null : crossing(all, tr.finish) + d;
-    return { name: t.name, pos: all, i: t.i, wait: d, cross: x, send: { i: t.i, launch: own.idle + c.launch * (own.redline - own.idle), pos: all, rpm: v.rpm, gas: v.gas, wait: d } };
+    return { name: t.name, pos: all, i: t.i, wait: d, cross: x, broke: t.et == null ? tr.finish * .4 : undefined, send: { i: t.i, launch: own.idle + c.launch * (own.redline - own.idle), pos: all, rpm: v.rpm, gas: v.gas, wait: d } };
   }
   // ---- words during the run
   title() { const r = this.app.S.race; return r.road ? r.more?.title ? `${r.more.title}. ${U.s('road', r.more.km, 1)}, then tap Career` : 'Out for a drive. Stop, then tap Career to go home' : r.run.them ? `against ${r.run.them.name}${r.run.soft ? this.first(r.run) : r.run.dial ? `. Your dial ${r.run.dial.toFixed(2)}` : ''}` : dayOf({ event: { kind: r.run.kind } }) + ', on your own'; }
@@ -87,7 +87,7 @@ export class Runs {
     return on ? 'Now' : d < -.6 && t.green < 0 && t.green >= d ? `${run.them.name} has gone. Wait for your own lights` : run.tree === 'pro' ? 'Gas and brake. Let go as soon as the yellows light' : 'Gas and brake. Let go on the last yellow';
   }
   // ---- what came of it
-  result(t) { const { S } = this.app, r = S.run, left = r.et != null || r.splits.length > 0 || t.pos > .4; return { et: r.et ?? null, trap: r.trap ?? null, rt: left || t.foul > 0 ? t.rt : 0, engine: t.engine, gearbox: t.gearbox, tyres: t.tyres, turbo: t.turbo > 0 ? 1 : 0, burst: t.burst > 0, crash: r.crash || 0, nos: Math.max(0, 1 - t.bottle / 100), fuel: S.race.burnt, missed: S.race.missed }; }
+  result(t) { const { S } = this.app, r = S.run, left = r.et != null || r.splits.length > 0 || t.pos > .4; return { et: r.et ?? null, trap: r.trap ?? null, rt: left || t.foul > 0 ? t.rt : 0, engine: t.engine, gearbox: t.gearbox, tyres: t.tyres, turbo: t.turbo > 0 ? 1 : 0, burst: t.burst > 0, crash: r.crash || 0, nos: Math.max(0, 1 - t.bottle / 100), fuel: S.race.burnt, missed: S.race.missed, box: this.app.boxNow() }; }
   won(res) { const run = this.run; return run?.them ? decide({ rt: res.rt, et: res.et, dial: run.dial }, run.them, { bracket: run.bracket, lead: run.lead, soft: run.soft }) : null; }
   slip(el, t) {
     const { S } = this.app, r = S.race, run = r.run, res = this.result(t), o = this.won(res), th = run.them, y = run.bracket && !run.soft && run.dial, w = o && WHY[o.why][o.win ? 0 : 1], off = (e, d) => e == null ? '–' : `${e < d ? '−' : '+'}${Math.abs(e - d).toFixed(3)}`, row = (n, a, b) => `<tr><td>${n}</td><td>${a}</td>${th ? `<td>${b}</td>` : ''}</tr>`;

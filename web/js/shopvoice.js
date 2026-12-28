@@ -7,11 +7,11 @@ const LEVEL = 1, lim = (v, a, b) => Math.max(a, Math.min(b, v));
 // who can be met where: this much is fetched when the place is opened, anybody else when he first speaks
 export const HERE = { rudy: ['rudy', 'guest'], marta: ['marta', 'kid', 'guest'], ollie: ['ollie'], home: ['neighbour'], shed: ['cousin', 'rick'], track: ['rick'], ditch: ['rick', 'guest'], drive: ['deal', 'guest', 'cousin', 'rick', 'neighbour'] };
 const SAME = { home: 'rudy', ollie: 'rudy', shed: 'rudy' }, AS = { guest: '', guest2: '.2', guest3: '.3' };
-// The places in metres: length, width, height, where he stands and where one listens. wall: what a bounce leaves; rt: seconds until the room is 60 dB down, high notes sooner (dull); wet: how loud the tail is beside the voice
+// The places in metres: length, width, height, where he stands and where one listens. wall: what a bounce leaves; rt: seconds until the room is 60 dB down, high notes sooner (dull); wet: how loud the tail is beside the voice (a real garage has still more of it at this distance, but then nobody follows the words). tone: dB of the deep and the high notes, a mouth three metres away has not the chest of one at the microphone
 export const ROOMS = {
-  rudy: { size: [7.2, 5.4, 2.9], from: [2.4, 2.1, 1.6], ear: [4.6, 3.6, 1.6], wall: .82, rt: .55, dull: .30, wet: .30, early: .55 },             // bare brick and concrete, low, but full of junk
-  marta: { size: [15, 10.5, 4.6], from: [5.5, 4.2, 1.55], ear: [9.2, 6.4, 1.6], wall: .88, rt: 1.05, dull: .5, wet: .20, early: .5 },          // tiles and glass, twice as high and hardly anything in it
-  yard: { size: [60, 30, 0], from: [6, 5, 1.6], ear: [9, 7, 1.6], wall: .6, rt: 0, dull: 0, wet: 0, early: .5 },                                 // open air: the ground, the wall of the shed, nothing else
+  rudy: { size: [7.2, 5.4, 2.9], from: [2.4, 2.1, 1.6], ear: [4.6, 3.6, 1.6], wall: .82, rt: .55, dull: .30, wet: .5, early: .75, tone: [-5, -3] },             // bare brick and concrete, low, but full of junk
+  marta: { size: [15, 10.5, 4.6], from: [5.5, 4.2, 1.55], ear: [9.2, 6.4, 1.6], wall: .88, rt: 1.05, dull: .5, wet: .42, early: .75, tone: [-5, -3] },          // tiles and glass, twice as high and hardly anything in it
+  yard: { size: [60, 30, 0], from: [6, 5, 1.6], ear: [9, 7, 1.6], wall: .6, rt: 0, dull: 0, wet: 0, early: .8, tone: [-7, -4] },                                 // open air: the ground, the wall of the shed, nothing else
 };
 // Where the echoes come from: mirror pictures of the speaker in the walls (first and second bounce), then a tail that dies away. Two ears, left and right, never the same tail
 export function impulse(kind, rate, rnd = seeded(7)) {
@@ -24,6 +24,8 @@ export function impulse(kind, rate, rnd = seeded(7)) {
   if (R.wet) for (const o of out) { const start = 2.2 * Math.cbrt(L * W * H) / c; let low = 0, sum = 0; const tail = new Float32Array(n); for (let i = Math.floor(start * rate); i < n; i++) { const t = i / rate, a = 10 ** (-3 * t / R.rt), k = lim(.75 * 10 ** (-3 * t * (1 / R.dull - 1 / R.rt) / 3), .12, 1); low += ((rnd() * 2 - 1) - low) * k; const v = low / Math.sqrt(k / (2 - k)) * a * Math.min(1, (t - start) / .012); tail[i] = v; sum += v * v; } const g = R.wet / Math.sqrt(sum); for (let i = 0; i < n; i++) o[i] += tail[i] * g; }
   return out;
 }
+export const echoOf = kind => ROOMS[kind] ? kind : SAME[kind] || 'yard';      // the rooms of shop.js and the places of the films that have no echo of their own
+const tone = room => (ROOMS[room] || ROOMS[SAME[room]] || ROOMS.yard).tone;
 function seeded(s) { return () => { s = s * 16807 % 2147483647; return s / 2147483647; }; }
 export class ShopVoice {
   constructor(base = new URL('../voice/', import.meta.url), rnd = Math.random) { this.base = base; this.rnd = rnd; this.level = 1; this.volume = 1; this.pcm = []; this.busy = {}; this.on = new Map(); this.last = {}; this.rooms = {}; this.bad = 0; }
@@ -53,13 +55,13 @@ export class ShopVoice {
     if (!x || x.state !== 'running' || !g || !(gain > 0) || !this.has(k)) return 0;
     try {
       const [at, len, , , , part = 0] = this.map.clips[k], P = this.pcm[part], a = Math.max(0, Math.round((at + P.shift) * P.rate)), n = Math.min(Math.ceil(len * P.rate), P.pcm.length - a); if (n < 100) return 0; const b = x.createBuffer(1, n, P.rate), f = b.getChannelData(0); for (let i = 0; i < n; i++) f[i] = P.pcm[a + i] / 32768;
-      const who = this.map.clips[k][6] || id[0]; this.hush(who); const s = x.createBufferSource(), v = x.createGain(); s.buffer = b; v.gain.value = lim(gain, 0, 2) * (1 - .35 * lim(behind, 0, 1)); let e = s; if (behind > 0) { const l = x.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = 7000 * (1 - lim(behind, 0, 1)) + 1300; s.connect(l); e = l; } e.connect(v);      // a car between us takes the top first
+      const who = this.map.clips[k][6] || id[0]; this.hush(who); const s = x.createBufferSource(), v = x.createGain(); s.buffer = b; v.gain.value = lim(gain, 0, 2) * (1 - .35 * lim(behind, 0, 1)); let e = s; if (behind > 0) { const l = x.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = 7000 * (1 - lim(behind, 0, 1)) + 1300; s.connect(l); e = l; } for (const [type, f, db] of [['lowshelf', 220, tone(room)[0]], ['highshelf', 4500, tone(room)[1]]]) if (x.createBiquadFilter) { const l = x.createBiquadFilter(); l.type = type; l.frequency.value = f; if (l.gain) l.gain.value = db; e.connect(l); e = l; } e.connect(v);      // a car between us takes the top first
       const to = this.room(room); if (x.createStereoPanner) { const p = x.createStereoPanner(); p.pan.value = lim(pan, -1, 1) * .7; v.connect(p); p.connect(this.mix); } else v.connect(this.mix); v.connect(to); const q = { s, v }; this.on.set(who, q); s.onended = () => { if (this.on.get(who) === q) this.on.delete(who); try { v.disconnect(); } catch {} }; s.start(wait > 0 ? x.currentTime + wait : 0); return len;
     } catch (e) { console.warn('voice', id, e); return 0; }
   }
   // Speech is soft with high peaks: held together as in a film, before the sliders; the browser gives the lost level back by itself
   room(kind) {
-    const x = this.ctx; if (!this.out) { this.out = x.createGain(); this.out.gain.value = this.gain(); this.out.connect(x.destination); this.mix = this.out; if (x.createDynamicsCompressor) { const m = this.mix = x.createDynamicsCompressor(); m.threshold.value = -16; m.knee.value = 8; m.ratio.value = 4; m.attack.value = .004; m.release.value = .16; m.connect(this.out); } } kind = ROOMS[kind] ? kind : SAME[kind] || 'yard';      // the rooms of shop.js and the places of the films that have no echo of their own
+    const x = this.ctx; if (!this.out) { this.out = x.createGain(); this.out.gain.value = this.gain(); this.out.connect(x.destination); this.mix = this.out; if (x.createDynamicsCompressor) { const m = this.mix = x.createDynamicsCompressor(); m.threshold.value = -16; m.knee.value = 8; m.ratio.value = 4; m.attack.value = .004; m.release.value = .16; m.connect(this.out); } } kind = echoOf(kind);
     return this.rooms[kind] ||= (() => { const c = x.createConvolver(), h = impulse(kind, x.sampleRate), b = x.createBuffer(2, h[0].length, x.sampleRate); h.forEach((v, i) => b.getChannelData(i).set(v)); c.normalize = false; c.buffer = b; const l = x.createBiquadFilter(); l.type = 'highpass'; l.frequency.value = 160; l.connect(c); c.connect(this.mix); return l; })();
   }
   hush(who) { const q = this.on.get(who); if (!q) return; this.on.delete(who); try { const t = this.ctx.currentTime; q.v.gain.setTargetAtTime(0, t, .02); q.s.stop(t + .12); } catch {} }

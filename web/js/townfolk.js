@@ -17,7 +17,12 @@ export function folkIn(w, a, b, time, q = {}) {
     const s0 = f * FIELD; if (s0 < 0) continue; const c = w.chapter(s0), R = c.R; if (!R?.town) continue; const n0 = 1.6 * (MANY[c.type] ?? 2.8) * busy(q.hour ?? 13, LATE.has(c.type)) * (1 - .6 * (q.rain || 0)) * ((q.temp ?? 15) < -2 ? .6 : 1);
     for (const side of q.ours ? [-1, 1] : [-1]) { const e = side > 0 ? 40 : 0, h0 = hash(w.seed, 5200 + e, f), n = Math.floor(n0 * (.35 + 1.3 * h0) + hash(w.seed, 5201 + e, f)); for (let j = 0; j < n; j++) one(w, c, f, j, side, time, a, b, q, out); }
   }
-  return out;
+  return q.plain ? out : apart(out);
+}
+// Who meets somebody on the pavement goes a little to the side, in time, and back again behind him: a pure function of where they all are, so nothing jumps
+const ROOM = .5, SOON = 3.4; export function apart(l) {
+  l.sort((p, q) => p.X - q.X || p.i - q.i); for (const p of l) p.z0 = p.z; for (let k = 0; k < 3; k++) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length && l[j].X - l[i].X < SOON; j++) { const p = l[i], q = l[j]; if (p.side !== q.side || Math.floor(p.i) === Math.floor(q.i)) continue; const e = q.z0 - p.z0, g = Math.abs(e) > 1e-6 ? Math.sign(e) : p.i < q.i ? 1 : -1, d = (q.z - p.z) * g, need = ROOM * ease(SOON - Math.abs(q.X - p.X), 0, SOON - .6); if (d >= need) continue; const m = (need - d) * g, a = p.walk === undefined ? 0 : q.walk === undefined ? 1 : .5; p.z -= m * a; p.o -= p.side * m * a; q.z += m * (1 - a); q.o += q.side * m * (1 - a); }
+  return l;
 }
 const towns = new WeakMap(), townOf = c => { let t = towns.get(c); if (t === undefined) towns.set(c, t = c.items?.find(i => i.kind === 'town') || null); return t; };
 function one(w, c, f, j, side, time, a, b, q, out) {

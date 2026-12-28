@@ -15,7 +15,7 @@ export class Honking {
   constructor(traffic) { this.T = traffic; this.Q = traffic.T.honk; this.last = ''; this.quiet = 0; this.tired = 0; this.blinks = 0; this.hold = 0; this.later = []; this.count = {}; this.speedIn = this.friendIn = this.closeIn = null; }
   rnd() { return this.T.rnd(); }
   wait(q) { return q.least - (q.mean || q.least) * .9 * Math.log(1 - .97 * this.rnd()); }
-  side(o) { const T = this.T; if (o.z !== undefined) return o.z - 30 + T.shift; return T.w.z(o.s, o.at, o.dir) - 30 + T.shift - (T.out >= 0 ? 3.7 : 2.4) * T.out; }        // + = on the far side, seen from the lens
+  side(o) { const T = this.T; if (o.z !== undefined) return o.z - 30 + T.shift; return T.w.z(o.s, o.at, o.dir) - 30 + T.shift - (T.out > 0 ? 3.7 * T.over(T.out) : 2.4 * T.out); }        // + = on the far side, seen from the lens
   // he honks: never the horn we heard last; returns false when he keeps still after all
   quick(how) { return how === LONG && !this.Q.ways[LONG] ? this.rnd() < .5 ? DOUBLE : SHORT : how; }         // where nobody ever leans on the horn (Asia) it is short or twice short
   honk(o, how, why) {
@@ -54,7 +54,7 @@ export class Honking {
   // Who is before us in our lane, and asked by horn or lamps to let us by: most do at the first sign, some at the second or third, a few never. In the fast lane he goes over to the right as soon as there is room;
   // in the right one he keeps to the very edge and eases off
   ask(slow) {
-    const T = this.T, s = T.s, me = Math.max(0, T.out, T.goal), o = T.l.filter(o => o.dir > 0 && !o.still && !o.siren && !o.hunted && o.s > s + 3 && o.s - s < 70 + Math.max(0, T.v) * 1.6 && Math.abs(o.at - me) < .6).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
+    const T = this.T, s = T.s, me = T.over(Math.max(0, T.out, T.goal)), o = T.l.filter(o => o.dir > 0 && !o.still && !o.siren && !o.hunted && o.s > s + 3 && o.s - s < 70 + Math.max(0, T.v) * 1.6 && Math.abs(o.at - me) < .6).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
     o.heed ??= [1, 1, 1, 1, 1, 1, 2, 2, 3, 9][Math.floor(this.rnd() * 10)]; if (T.time - (o.askedAt ?? -9) < .7) return o; o.askedAt = T.time; o.signs = (o.signs || 0) + 1; if (o.signs < o.heed) return o; const n = 6 + 4 * this.rnd();
     this.later.push({ o, t: slow ? .9 + 1.4 * this.rnd() : .4 + .8 * this.rnd(), do: q => { q.give = n; q.linger = 0; if (T.moto && q.lane === 0 && !T.way.at(q.s).tunnel) q.aside = n; } }); return o;
   }

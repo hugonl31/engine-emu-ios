@@ -1,0 +1,36 @@
+The workshops of the career
+
+Parts of these recordings, cleaned of background noise, some made duller, and brought to one level. Read on 26 December 2026.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/   CC BY 3.0: https://creativecommons.org/licenses/by/3.0/   CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+booth: "heavy duty industrial fan.aif" by Tomlija, CC BY 3.0, https://freesound.org/people/Tomlija/sounds/105416/, sha256 646da61c3cd2c472aa9db78ca6d82f60cc14ac7d50b95bddb65cc1668a5fab05
+broom1, broom2, broom3: "broom-sweep.wav" by FreqMan, CC BY 4.0, https://freesound.org/people/FreqMan/sounds/20286/, sha256 fbe35deb801ed4b56e199d0844f38650b84de6372d8428fa6a6a5416cd994552
+case1, case2: "tool box closing.wav" by semccab, CC0 1.0, https://freesound.org/people/semccab/sounds/154370/, sha256 5bbe63336dbf4e1f5eef2f14c34ebe17f9c325d61b8e2ad847966d01692fa424
+chain: "Chain pulley 750kg - Chain pull" by ldezem, CC0 1.0, https://freesound.org/people/ldezem/sounds/386174/, sha256 0943b0bf984bc733713d7526b5cd93cadcf50149f2c99512b56052432f1b009e
+click, torque1, torque2: "Torque wrench" by Flares.fr, CC0 1.0, https://freesound.org/people/Flares.fr/sounds/524264/, sha256 87b1211b3b268f918d0c92f4ae4adaab6bc83c318fcede72ab8dbefd5ddda06e
+comp, compoff: "15_Air_Compressor_On_Off.wav" by lmbubec, CC0 1.0, https://freesound.org/people/lmbubec/sounds/118804/, sha256 776b21da426181dd69dadd8fbc88b4c6a018230ab9320db2d49f24e6c25d7e47
+creeper: "Rolling lawnmower wheels on concrete.wav" by earthsounds, CC BY 3.0, https://freesound.org/people/earthsounds/sounds/101486/, sha256 f8982a4666c6d491eacbe4acef7640f18128561c58788d309bb084b671a64a08
+disc: "Steel - Angle ring drop" by ldezem, CC0 1.0, https://freesound.org/people/ldezem/sounds/386216/, sha256 d32064c901541d12b47ed0f5b99ab18a35378a8199598024c7036b7c4a89ae5f
+drain: "water_into_plastic_bucket_slower.wav" by elonen, CC0 1.0, https://freesound.org/people/elonen/sounds/21070/, sha256 2d116c8b18eed4b70190c798c5c07bebbf1287908a23d6d2d3a82d1e2eebade4
+glug: "Oil Canister Pouring Out into Glass Bottle" by PhilllChabbb, CC0 1.0, https://freesound.org/people/PhilllChabbb/sounds/264455/, sha256 712b69dd87419fa8ef80bf3c1e2786722e15a0a6589b10e14503d9779d0a2565
+grind: "Angle Grinder Grinding.wav" by Benboncan, CC BY 4.0, https://freesound.org/people/Benboncan/sounds/82933/, sha256 45dce9482508345e532ec2282044a777775de8cc94ad431f0591d937b7fffb66
+gun1, gun2, gun3, gun4, gun5, gunend, tight1, tight2, tight3, tight4: "Air Impact Wrench" by sevenbsb, CC0 1.0, https://freesound.org/people/sevenbsb/sounds/349398/, sha256 12cae7322021ded0b6b236c9ee5222ce5a66d1dcf4b331a0f1e383cd17bd665a
+hiss, liftdown: "Car tire inflate.wav" by prnkys, CC BY 3.0, https://freesound.org/people/prnkys/sounds/437206/, sha256 e82a0689fef02bc2238dbbdb641043bc9733f1949db91abdca9988d27112a95c
+hoodopen, hoodshut1: "Classic Car Ford Mustang Bonnet Open And Close.wav" by mincedbeats, CC0 1.0, https://freesound.org/people/mincedbeats/sounds/630546/, sha256 455491ed32ef509db47de9bbfbb21a9ebe594d41d9b2ff9f523ac621c2ed3a5c
+hoodshut2: "car hood close" by soundman9826, CC0 1.0, https://freesound.org/people/soundman9826/sounds/410134/, sha256 5df177cdc3088d93266127b516135a883056b37b733db1728a5e042ef4558b44
+liftup: "Hydraulic Lift_Raising_Auto Shop.wav" by Cell31_Sound_Productions, CC BY 4.0, https://freesound.org/people/Cell31_Sound_Productions/sounds/371943/, sha256 cc79c20d7e529f00f59051bb15b9464bfd5fd748cf286577e12958b7b2f380d4
+pads1, pads2, tin1, tin2: "Sheet metal knocking.WAV" by cribbler, CC0 1.0, https://freesound.org/people/cribbler/sounds/370882/, sha256 4501f114ecdb91ac087dcec7797ef3c62b9102933c0260fe58755ddfe81635f7
+panel1, panel2, panel3: "hammering on metal.wav" by Fenodyrie, CC0 1.0, https://freesound.org/people/Fenodyrie/sounds/588259/, sha256 563d926874814cb093d0706de5bce3f0a41378af96432ea786f64c12ee1535a6
+paper: "Straightening Newspaper.wav" by CodyGudmundsen, CC BY 4.0, https://freesound.org/people/CodyGudmundsen/sounds/179021/, sha256 7d732dff9f97e0bde85a6dde01422d7c8bd0c4ae7cbd62b8b995bc3c511be3d0
+pump1, pump2, pump3: "Pallet Jack" by Ruski62, CC BY 4.0, https://freesound.org/people/Ruski62/sounds/215286/, sha256 f1f449442c4fb717d50fb364700306277cd0076c29f1b5fd738cf988b6b51470
+ratchet1, ratchet2, ratchet3, ratchet4: "Socket set Attach socket and tighten" by jameswrowles, CC0 1.0, https://freesound.org/people/jameswrowles/sounds/516581/, sha256 17bef7a3de53c5749ffbb8c0389413175cd175d00912358ce655db4b2e2272ce
+rub: "Sanding on the car" by Mehdiikazemi, CC0 1.0, https://freesound.org/people/Mehdiikazemi/sounds/412253/, sha256 2b1da65f0cde9fc86483457df78a8c290ebf2746353284e4f72e63d5366d118d
+sp13, sp17: "wrenches_thrown_or_dropped.wav" by vibe_crc, CC0 1.0, https://freesound.org/people/vibe_crc/sounds/59323/, sha256 0d4f147c2296b43c8645d88af1e769683fa085b73ff54057b4add9c9d0281c94
+spray1, spray2: "spray gun.wav" by bruno.auzet, CC0 1.0, https://freesound.org/people/bruno.auzet/sounds/525083/, sha256 e83937232219d477ec6aa942386fd51b459ecad0ab313ef7dcb6c28c8585613a
+tape1, tape2, tape3, tape4: "Masking Tape Roll.wav" by forestclay, CC0 1.0, https://freesound.org/people/forestclay/sounds/178495/, sha256 aace9e10d42ef49918b0df6ccffcc8929983ced4d5b6bcea77ef4235a367fc65
+tvon: "tv on hum off.wav" by ERH, CC BY 4.0, https://freesound.org/people/ERH/sounds/30950/, sha256 cdfce781190869fafb5bd8107bf51ce763b6aebb1dbfc5877a1c6e35083bd3b1
+tyreroll: "Tire Roll.mp3" by JuandreSound, CC0 1.0, https://freesound.org/people/JuandreSound/sounds/490905/, sha256 6d9bc9679f89269a0baf609fb89123641202a5054ab44a6969c24162ffcc50aa
+weld1, weld2: "Welding_MIG_metal_light.wav" by markpSFX, CC BY 3.0, https://freesound.org/people/markpSFX/sounds/262189/, sha256 e8a7f57eb450c2c3c8c628f0d4ebfbea86eb80d8ead258a80f6a9deaa218520f
+wheeldrop: "file0545 bouncing tire.mp3" by smokeyvw, CC BY 4.0, https://freesound.org/people/smokeyvw/sounds/85298/, sha256 c484840ecbda54f494991c3391f60b27625778057bc09b00b3fd37642f7d2ca9
+wheels: "Office chair rolling on ground" by DelonOW, CC BY 4.0, https://freesound.org/people/DelonOW/sounds/491074/, sha256 3965b88f465db8e65d7f48317e5e51317cdde36a541fab1252f23ce96bd063f4
+wheelthud1, wheelthud2: "tire_thump.wav" by ChemiCatz, CC0 1.0, https://freesound.org/people/ChemiCatz/sounds/267921/, sha256 211366a34c5231f951520c4da06a2d5868620d0acfc7c78f96f4c3c304b036bb

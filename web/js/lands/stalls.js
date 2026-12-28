@@ -1,6 +1,6 @@
 // Markets on the edge of the street: rows of stalls between road and houses, for every land that has them (africa, asia). Each land gives its own list of stalls;
 // here stands what all of them share: the row, the cloth against the sun, tables, heaps, sacks, and people who sell and buy. Places are fixed by the number of the stall: nothing jumps, nothing repeats in a row.
-import { lone } from '../flow.js'; import { puff } from '../puff.js'; import { hash, noise, clamp, ease } from '../noise.js'; import { pen, near, glow } from './nevadaview.js';
+import { alive } from '../stills.js'; import { lone } from '../flow.js'; import { puff } from '../puff.js'; import { hash, noise, clamp, ease } from '../noise.js'; import { pen, near, glow } from './nevadaview.js';
 export const TAU = Math.PI * 2, WARM = [255, 206, 138], WHITE = [250, 248, 240], BLACK = [24, 22, 24];
 export const PLASTIC = [[206, 62, 54], [58, 104, 170], [236, 190, 62], [72, 142, 92], [222, 112, 148], [238, 232, 220]];
 export const CLOTHS = [[198, 72, 54], [226, 164, 60], [62, 124, 142], [92, 132, 80], [70, 98, 156], [212, 118, 82], [150, 74, 104], [230, 220, 196], [64, 110, 176], [240, 200, 90]];
@@ -19,7 +19,8 @@ export const onStreet = (g, w = 12, always = false, heap = null) => (K, i, T) =>
   c.fillStyle = mat([136, 130, 120]); c.fillRect(T.X - w * T.m, y, 2 * w * T.m, T.y - y + 2); c.fillStyle = mat([164, 158, 146]); c.fillRect(T.X - w * T.m, y, 2 * w * T.m, Math.max(1, .22 * T.m)); g(Q, i, { ...T, y });
 };
 // the same for the rows of houses: whoever stands before a door stands on the pavement, not a metre deep in it
-export const onPavement = K => { const { c } = K, Q = Object.create(K), up = (X, z, go) => { const d = z < 52 ? 0 : Math.min(0, K.PY(K.world.height(X), z) - K.PY(K.land.at(X, z), z)); if (d > -1) return go(); c.save(); c.translate(0, d); go(); c.restore(); }; Q.folk = (X, z, o) => up(X, z, () => K.folk(X, z, o)); Q.animal = (n, X, z, o) => up(X, z, () => K.animal(n, X, z, o)); return Q; };
+export const onPavement = K => { const Q = Object.create(K), up = (K, X, z, go) => { const { c } = K, d = z < 52 ? 0 : Math.min(0, K.PY(K.world.height(X), z) - K.PY(K.land.at(X, z), z)); if (d > -1) return go(); c.save(); c.translate(0, d); go(); c.restore(); }; Q.folk = (X, z, o) => alive(K, null, K => up(K, X, z, () => K.folk(X, z, o))); Q.animal = (n, X, z, o) => alive(K, null, K => up(K, X, z, () => K.animal(n, X, z, o)));
+  if (K.keep) Q.keep = (key, x, y, m, box, paint, mk) => K.keep(key, x, y, m, box, (k, P) => paint(onPavement(k), P), mk); return Q; };
 export const streetAll = (land, own = '') => { own = own.split(' '); for (const [k, f] of Object.entries(land.things)) { const b = land.bodies?.[k], w = b?.size?.[0] || 0, heap = b && w > 7 && w < 130 && b.at !== -1 && !own.includes(k); land.things[k] = onStreet(f, b?.foot || (w || 20) / 2 + 2.5, !!b?.level, () => heap && !land.afloat?.has(k) && !land.aloft?.has(k) && !land.roam?.[k]); } };
 // one stall: its pen, colours, chances and hours. open 1..0: the goods are out; people come and go with it
 export function stand(K, X, z, i, o = {}) {

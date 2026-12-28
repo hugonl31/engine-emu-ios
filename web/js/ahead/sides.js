@@ -2,8 +2,8 @@
 //   const h = sides(i, C, P, O)   null for a car without; h.clip(c, 'bonnet' | 'dash') before those are drawn, h.draw() after them
 // A car says: near, far (measures of the two walls, see room.js; far 'same': both alike), col (ground of the door), roll [colour, depth] of its rounded top, door(D, P, far) what is on it, mirror, sail [along, up, colour], post [u0, u1, v, w, colour] of a quarter pane,
 //   far things may differ: farMirror (0: none on that side), farSail, farPost;  also(P, near, far) for whatever else stands there;  bare: true, no pillar, felt and gap by themselves: all is told in door();  open: true, a car without walls, nothing is cut off
-import { Wall } from './sides/room.js'; import young from './sides/young.js'; import street from './sides/street.js'; import eight from './sides/eight.js'; import icons from './sides/icons.js';
-export const SIDES = { ...young, ...street, ...eight, ...icons };
+import { Wall } from './sides/room.js'; import young from './sides/young.js'; import street from './sides/street.js'; import eight from './sides/eight.js'; import icons from './sides/icons.js'; import cars2 from './sides/cars2.js';
+export const SIDES = { ...young, ...street, ...eight, ...icons, ...cars2 };
 const wall = (D, q, P, far) => {
   const m = far ? q.farMirror ?? q.mirror : q.mirror, sail = far ? q.farSail ?? q.sail : q.sail, post = far ? q.farPost ?? q.post : q.post; if (q.bare) return q.door(D, P, far); q.before?.(D, P, far); if (m) D.mirror(m); D.ground(q.col); const c = P.c; c.save(); c.clip(new Path2D(D.shape)); if (q.roll) D.roll(...q.roll); q.door?.(D, P, far); P.g(D.shape, -64, -44, [[0, 'black', 1], [.45, 'black', .5], [1, 'black', 0]]); c.restore(); D.felt(q.felt); D.gap(q.gap); if (D.bare) return q.after?.(D, P, far); /* upright no pillars (rule 356), sideways the driver's own (rule 364) */ if (post) D.post(...post); D.pillar(); if (sail) D.sail(...sail); q.after?.(D, P, far); };
 export function sides(i, C, P, O) {

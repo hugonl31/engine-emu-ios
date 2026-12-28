@@ -5,7 +5,7 @@ import { U } from './units.js';
 export const TALK = ['Off', 'Now and then', 'Normal', 'Non-stop'], WILD = ['Dry', 'Lively', 'Wild', 'Like the nineties'], WHO = ['Both', 'The deep one', 'The high one'];
 const CHANCE = [[0, 0, 0], [.22, .7, 1], [.62, 1, 1], [1, 1, 1]], REST = [1e9, 11, 4.5, 1.2], IDLE = [1e9, 55, 24, 9], LIMIT = [.25, .45, .65, 1];
 // what to say when a recording has no line of its own for a moment
-const ELSE = { winhair: 'win', winmile: 'win', losehair: 'lose', losemile: 'lose', lead: 'ahead', lost: 'behind', lane2: 'lane', out: 'crash', bump: 'near', backfire: 'nos', grind: 'miss', sixty: 'go', solo: 'staged', staged1: 'staged' };
+const ELSE = { winhair: 'win', winmile: 'win', losehair: 'lose', losemile: 'lose', lead: 'ahead', lost: 'behind', lane2: 'lane', out: 'crash', bump: 'near', backfire: 'nos', grind: 'miss', sixty: 'go', solo: 'staged', staged1: 'staged', car41: 'car28' };      // the two little turbo fours share their name
 // the little exchanges between the two, each after the one moment it is about
 const DUO = { welcome: [1], wait: [2, 3], rod: [4], win: [5], lose: [6], slow: [7], record: [8], burn: [10], home: [11], near: [12], start: [13], late: [14], crash: [15], bye: [16], cup: [17], intro18: [18] };
 const HOLD = 520;                                                         // seconds of extra lines kept in memory (48 kB each)

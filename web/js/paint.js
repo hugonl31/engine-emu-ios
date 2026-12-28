@@ -45,7 +45,7 @@ export const PAINTS = [
   [['Carmen red', '#9E1418', SILVER], ['Opalescent silver blue', '#7F97A8', SILVER], ['British racing green', '#1A3B2B', SILVER], ['Old English white', '#DDD6C2', SILVER], ['Opalescent dark blue', '#1D2F50', SILVER]],
   [['Scotia white', '#E3E6E6', WHITE, RED], ['Canal blue', '#1C4592', WHITE, RED], ['Satellite silver', '#A3AAAF', WHITE, RED], ['Pyrenees black', '#14171A', WHITE, RED], ['Passion red', '#B4171A', WHITE, RED]],
   [['Cream yellow', '#E3CF7E', DARK], ['Black stone', '#17191B', DARK], ['Dark olive', '#2F4038', DARK]],
-  [['Matt grey', '#6A7074', DARK, RED, { matt: 1 }], ['Modena yellow', '#E6BC14', DARK, '#1B1E20']],
+  [['Matt grey', '#6A7074', DARK, RED, { matt: 1 }], ['Modena yellow', '#E6BC14', DARK, '#1B1E20'], ['Officina red', '#B4161C', DARK, RED]],
   [['Dark silver', '#6F777C', SILVER], ['Magnesium silver', '#A7ACAE', SILVER], ['Papaya orange', '#DD6A1A', SILVER], ['Midnight blue', '#16233F', SILVER], ['Black', '#111315', SILVER]],
   [['White', '#E6E8E8', DARK, RED], ['Pearl red', '#A5161A', DARK, '#1B1E20'], ['Orange', '#D65A17', DARK, '#1B1E20'], ['Steel grey', '#5B6469', DARK, RED], ['Matt black', '#1B1E20', DARK, YEL, { matt: 1 }]],
   [['British racing green', '#1C4430', GOLD], ['Dark blue', '#182A52', GOLD]],

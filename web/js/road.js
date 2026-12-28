@@ -145,7 +145,7 @@ export function road(seed = 1, opt = {}) {
     out.top_ = []; for (let x = 0; x < L; x += r.in(3, 12) * KM) out.top_.push({ x, ...r.of(out.class === 'motorway' ? [ASPHALT, ASPHALT, CONCRETE] : R.broken ? [WORN, BROKEN, BROKEN] : R.worn ? [ASPHALT, WORN, WORN] : [ASPHALT, ASPHALT, WORN]) });
     if (R.gravel) out.top_.forEach((q, i) => { if (i && r.odds(R.gravel * .5)) Object.assign(q, GRAVEL); });      // never at the start: the tar goes on for a while behind every town. A dirt road is something special: half of what the land asks for
 
-    out.top_ = surfaces(out.top_, land, R, out.class, seed, id, L, items); out.cross = stretches(land, R, out.class, seed, id, L, items); if (R.lights) lights(out, put);
+    out.top_ = surfaces(out.top_, land, R, out.class, seed, id, L, items); for (const q of out.top_) if (q.x > 0) q.x = Math.round((c.s0 + q.x) / 10) * 10 - c.s0;      /* on whole ten metres of the world, as roadage.js has them */ out.cross = stretches(land, R, out.class, seed, id, L, items); if (R.lights) lights(out, put);
 
     // --- speed signs, km/h; 0 = no limit
     const tunnels = items.filter(i => i.kind === 'tunnel'), base = out.class === 'motorway' ? land.limit?.motorway ?? (r.odds(R.open ? .6 : .35) && land.free ? 0 : R.open ? 130 : 120) : out.class === 'town' ? land.limit?.town ?? 50 : R.limit ?? (out.class === 'pass' ? 80 : land.limit?.country ?? 100);
@@ -197,7 +197,7 @@ export function road(seed = 1, opt = {}) {
   const inside = (c, kind, s) => { for (const i of c.items) if (i.kind === kind && s >= i.s && s < i.end) return i; return null; };
   function at(s, t = 12) {
     const c = find(s), x = s - c.s0, [h, g, bend2] = c.high(x), [k, psi] = c.bend(x), w = sky(s, t), T = tempAt(s, h, t, w), p = pressure(h), [w10, dir] = windAt(s, t), tun = inside(c, 'tunnel', s), top = seek(c.top_, x), snow = w.rain > 0 && T < 1.2;
-    const o = { s, height: h, grade: g, bend: bend2, curve: k, heading: psi, region: c.type, regionName: c.R.name, road: c.class, limit: seek(c.limits, x).v, surface: tun ? 'asphalt' : top.name, seam: !tun && top.made === 'slabs' ? c.s0 + top.x : undefined, made: tun ? 'asphalt' : top.made || (top.name === 'gravel' ? 'dirt' : 'asphalt'), rough: top.rough, tunnel: tun, roof: inside(c, 'gallery', s), bridge: inside(c, 'bridge', s), town: inside(c, 'town', s),
+    const o = { s, height: h, grade: g, bend: bend2, curve: k, heading: psi, region: c.type, regionName: c.R.name, road: c.class, limit: seek(c.limits, x).v, surface: tun ? 'asphalt' : top.name, seam: !tun && top.made === 'slabs' ? Math.round((c.s0 + top.x) / 10) * 10 : undefined, made: tun ? 'asphalt' : top.made || (top.name === 'gravel' ? 'dirt' : 'asphalt'), rough: top.rough, tunnel: tun, roof: inside(c, 'gallery', s), bridge: inside(c, 'bridge', s), town: inside(c, 'town', s),
       temp: T, pressure: p, rho: p / (287.05 * (T + 273.15)), wet: tun ? 0 : w.wet, rain: tun ? 0 : w.rain, snow, cloud: w.cloud, haze: w.haze,
       wind: tun ? 0 : -w10 * .72 * Math.cos(dir - psi + PI), wind10: w10, visible: snow ? mix(9000, 2600, w.rain) : mix(42000 * Math.exp(-2.6 * w.haze * (land.hazy ?? 1)), 6500 - 3000 * w.haze, w.rain) };      // wind: along the road at the height of the car, + = from the front
     if (self.air) { o.rain0 = w.rain; o.rain0wet = w.wet; self.air(o, s, t); } land.tame?.(o, self, s, t); return o;      // weather.js: chosen weather goes over it

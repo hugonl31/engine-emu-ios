@@ -96,8 +96,9 @@ export class Runs {
   }
   // ---- listening to a car in somebody's drive: cold, with the starter, and the gas while you hold the button
   // broke: called once when it stops for good while one listens (a build that cannot last)
-  hear(car, broke) {
-    const { S, host } = this.app; if (!car) return this.quiet(); if (S.race) return; if (!this.kept) this.open({ road: true, car, listen: true }); S.race.car = car; S.i = car.i; S.loaded = undefined; S.mode = 'drive'; this.app.applyCar(); clearInterval(this.key); host.send('power', { v: true });
+  // hand: somebody else turns the key (firstevening.js), here it is only put in, and the engine is as cold as the barn, whatever the rules say
+  hear(car, broke, hand) {
+    const { S, host } = this.app; if (!car) return this.quiet(); if (S.race) return; if (!this.kept) this.open({ road: true, car, listen: true }); S.race.car = car; S.i = car.i; S.loaded = undefined; S.mode = 'drive'; if (hand) S.rules = { ...S.rules, warm: 2 }; this.app.applyCar(); clearInterval(this.key); host.send('power', { v: true }); if (hand) { host.send('set', { k: 72, v: 0 }); return true; }
     const t0 = performance.now(); host.send('set', { k: 72, v: 0 }); setTimeout(() => this.key && host.send('crank', { v: true }), 500); this.key = setInterval(() => { const t = host.now; if (performance.now() - t0 > 900 && t.running > 0 || performance.now() - t0 > 9000) { host.send('crank', { v: false }); clearInterval(this.key); if (broke) this.key = setInterval(() => { const t = host.now; if (S.loaded === car.i && (t.engine <= 0 || t.gearbox <= 0)) { clearInterval(this.key); setTimeout(() => S.race?.listen && broke(), 2600); } }, 200); } }, 60);
   }
   blip(on) { if (this.app.S.race?.listen) this.app.host.send('pedals', { g: on ? .55 : 0, b: 0, c: 0 }); }

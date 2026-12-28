@@ -1,7 +1,13 @@
-// The ends of the cabins of 56 to 61 (rule 342). How to read this: ../sides.js and room.js.
+// The ends of the cabins of 41 and 56 to 61 (rule 342). How to read this: ../sides.js and room.js.
 const speaker = (D, b, h, r, col = [16, 18, 19]) => { D.f(D.round(b, h, r), col); D.ring(D.round(b, h, r), .45, [90, 95, 99], .5); D.ring(D.round(b, h, r * .72), .3, 'black', .8); };
 const crank = (D, b, h, x, y, col = 'silver') => { D.f(D.round(b, h, 2.4), 'coal', 1, 1); D.ring(D.round(b, h, 2.4), .3, 'grey', .8, 1); D.l([[b, h], [b + x, h + y]], 1.7, col, 1, 3); D.l([[b - .3, h], [b + x - .3, h + y]], .3, 'white', .3, 3); D.f(D.round(b + x, h + y, 2), 'black', 1, 6); D.ring(D.round(b + x, h + y, 2), .3, 'grey', .7, 6); };
 export default {
+  // the two-seater of 2014, stripped: a thin black card with a sheet of carbon on it, a red loop to pull it shut, nothing to wind and nowhere to lean on
+  41: {
+    near: { foot: [47.4, -23.6], top: [67.4, 46], wide: [10, 14], pillar: [30, 32, 34], end: [59, -25], belt: -31.6 }, far: { foot: [70, -22.6], top: [95, 24], wide: [7, 10], pillar: [30, 32, 34], end: [82, -23.6], belt: -24, away: 126 },
+    col: [30, 32, 34], roll: [[78, 83, 87], 4.6], sail: [7, 8], mirror: { at: [77, -14.4], size: [15.4, 11.4], form: 'egg', col: [32, 35, 38], foot: '69,-23 73,-18! 75,-18! 75,-26! 69,-26!' }, farMirror: { at: [88, -12.6], size: [9, 7], form: 'egg', col: [32, 35, 38] }, farSail: [4, 5],
+    door(D) { D.l('-2,5! 60,5!', .4, 'black', .7); const I = '6,9 12,7.4! 60,7! 60,27! 20,28 8,22'; D.f(I, [40, 43, 46]); D.g(I, [[0, 'black', .35], [.5, 'white', .06], [1, 'black', .2]]); for (let b = 8; b < 60; b += 2.6) D.l([[b, 8], [b + 9, 27]], .3, [92, 98, 103], .16); D.ring(I, .4, 'black', .8); D.f(D.box(12, 10, 23, 14.6, 2.2), 'black'); D.f(D.box(13.6, 11.2, 21, 13.2, .9), 'silver', 1, 1.2); D.l('27,13! 30,17.6 36,18.6 42,17.4 45,13!', 2.4, [178, 32, 28], 1, 4); D.l('27.4,12.8! 30.4,17 36,18 41.6,16.8 44.6,12.8!', .4, [226, 96, 84], .7, 4); for (const b of [27, 45]) D.f(D.round(b, 12.8, .9), 'silver', 1, 3); D.ring('4,33! 60,32! 60,46! 10,46 5,42', .4, 'black', .7); },
+  },
   // the small open two-seater of 1989, wheel on the right: plain black door, a bright lever in an oval bowl, the pull that turns the corner, black post of the front pane
   56: {
     near: { foot: [50.4, -23.4], top: [70.4, 46], wide: [9, 13], pillar: [26, 28, 30], end: [60, -24.8], belt: -33.4 }, far: { foot: [71, -21], top: [96, 24], wide: [6, 9], pillar: [26, 28, 30], end: [82.6, -21.8], belt: -23, away: 126 },

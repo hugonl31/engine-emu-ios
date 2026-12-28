@@ -1114,7 +1114,7 @@ zip3: "zipper.mp3" by stephanielima, CC0 1.0, https://freesound.org/people/steph
 
 The voices of the land
 
-Parts of these recordings, cleaned of background noise, some mixed with others, made equally loud. Read on 25 December 2026.
+Parts of these recordings, cleaned of background noise, some mixed with others, made equally loud. Read on 25 and 28 December 2026.
 CC0: https://creativecommons.org/publicdomain/zero/1.0/  CC BY: https://creativecommons.org/licenses/by/3.0/ or /by/4.0/, as named.
 Animals: iNaturalist, observations of research grade (the species is confirmed there by others). Things: Freesound, in part by way of the collection FSD50K.
 
@@ -1128,12 +1128,15 @@ amagaeru: "Dryophytes leopardus" by 岸本年郎, CC BY 4.0, https://www.inatura
 amagaeru: "Dryophytes leopardus" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/228831126
 amagaeru: "Zhangixalus schlegelii" by Oscar Thomas, CC BY 4.0, https://www.inaturalist.org/observations/278574015
 aobazuku1: "Ninox japonica" by Andrew Bazdyrev, CC BY 4.0, https://www.inaturalist.org/observations/170678047
-aobazuku2: "Ninox japonica" by Gen Bon, CC BY 4.0, https://www.inaturalist.org/observations/291198412
+aobazuku2, hawkowlas2: "Ninox japonica" by Gen Bon, CC BY 4.0, https://www.inaturalist.org/observations/291198412
 aobazuku3: "Ninox japonica" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/78075690
 aobazuku4: "Ninox japonica" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/164987509
 baboon1: "Papio ursinus ursinus" by Christiaan Viljoen, CC BY 4.0, https://www.inaturalist.org/observations/156843772
 baboon2: "Papio ursinus griseipes" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295460525
 baboon3: "Papio ursinus" by jordaan, CC0 1.0, https://www.inaturalist.org/observations/156843805
+baldeagle1: "Haliaeetus leucocephalus" by Robert Brewer, CC BY 4.0, https://www.inaturalist.org/observations/339186324
+baldeagle2: "Haliaeetus leucocephalus" by Ben, CC0 1.0, https://www.inaturalist.org/observations/412485142
+baldeagle3: "Haliaeetus leucocephalus" by bluefeathers, CC BY 4.0, https://www.inaturalist.org/observations/391528241
 barbet1: "Psilopogon haemacephalus indicus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/190984477
 barbet2: "Psilopogon haemacephalus indicus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/194568786
 barbet3: "Psilopogon haemacephalus indicus" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/169886103
@@ -1142,17 +1145,37 @@ barkinggecko2: "Ptenopus maculatus" by Nogga_Eugene, CC0 1.0, https://www.inatur
 barredowl1: "Strix varia" by Andy, CC BY 4.0, https://www.inaturalist.org/observations/78440738
 barredowl2: "Strix varia" by Josiah Londerée, CC BY 4.0, https://www.inaturalist.org/observations/95857091
 barredowl3: "Strix varia" by Engers, CC BY 4.0, https://www.inaturalist.org/observations/342075263
+bittern1: "Botaurus stellaris" by Albert Rainbow, CC BY 4.0, https://www.inaturalist.org/observations/344237867
+bittern2: "Botaurus stellaris" by Bożydar Sekrecki, CC BY 4.0, https://www.inaturalist.org/observations/201770791
 blackbird1: "Turdus merula" by Norrland, CC0 1.0, https://www.inaturalist.org/observations/166053329
 blackbird2: "Turdus merula" by Paul Braun, CC0 1.0, https://www.inaturalist.org/observations/70494943
 blackbird3, blackbird4: "Turdus merula" by Thibaud, CC BY 4.0, https://www.inaturalist.org/observations/71058007
 blackbird5: "Turdus merula" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/152040379
 blackbird6: "Turdus merula" by Codrin Bucur, CC BY 4.0, https://www.inaturalist.org/observations/110684075
 blackbird7: "Turdus merula" by Damiano Oldoni, CC0 1.0, https://www.inaturalist.org/observations/55192031
+blackcap1: "Sylvia atricapilla" by tobijw, CC BY 4.0, https://www.inaturalist.org/observations/365842816
+blackcap2: "Sylvia atricapilla" by Attila Oláh, CC BY 4.0, https://www.inaturalist.org/observations/41992515
+blackcap3: "Sylvia atricapilla" by Attila Oláh, CC BY 4.0, https://www.inaturalist.org/observations/41992515
+blackcap4: "Sylvia atricapilla" by Attila Oláh, CC BY 4.0, https://www.inaturalist.org/observations/41992515
+blackgrouse1: "Lyrurus tetrix" by Michael Bakker Paiva, CC BY 4.0, https://www.inaturalist.org/observations/164160768
+blackgrouse2: "Lyrurus tetrix" by Michael Bakker Paiva, CC BY 4.0, https://www.inaturalist.org/observations/164160836
+blackredstart1: "Phoenicurus ochruros" by Thorsten Hackbarth, CC BY 4.0, https://www.inaturalist.org/observations/116219807
+blackredstart2: "Phoenicurus ochruros" by Mario Garofano, CC BY 4.0, https://www.inaturalist.org/observations/364546130
+blackredstart3: "Phoenicurus ochruros" by Mario Garofano, CC BY 4.0, https://www.inaturalist.org/observations/364546130
+blacksmith1: "Vanellus armatus" by Anna Stalcup, CC0 1.0, https://www.inaturalist.org/observations/127683401
+blacksmith2: "Vanellus armatus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/275488113
+blackwoodpecker1: "Dryocopus martius" by Christian Kahle, CC0 1.0, https://www.inaturalist.org/observations/260403543
+blackwoodpecker2: "Dryocopus martius" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/70624264
+bluejay1: "Cyanocitta cristata" by Lillie, CC BY 4.0, https://www.inaturalist.org/observations/69580188
+bluejay2: "Cyanocitta cristata" by Jonathan Gilmer, CC BY 4.0, https://www.inaturalist.org/observations/257491046
+bluejay3: "Cyanocitta cristata" by Aaron Stoll, CC0 1.0, https://www.inaturalist.org/observations/112933692
 boat1: "Diesel engine boat 4 loop 100307.wav" by LG, CC BY 3.0, https://freesound.org/people/LG/sounds/91533/
 boat2: "ferry_boat_engine_loop.wav" by suonidigenova, CC0 1.0, https://freesound.org/people/suonidigenova/sounds/55050/
 bokmakierie1: "Telophorus zeylonus" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/368900007
 bokmakierie2: "Telophorus zeylonus" by Robert Taylor, CC BY 4.0, https://www.inaturalist.org/observations/333298459
 bokmakierie3: "Telophorus zeylonus" by Adele SL, CC BY 4.0, https://www.inaturalist.org/observations/150385172
+boubou1, boubou2: "Laniarius ferrugineus" by Kim Gordon, CC BY 4.0, https://www.inaturalist.org/observations/327350136
+boubou3: "Laniarius ferrugineus ferrugineus" by Shaun Swanepoel, CC BY 4.0, https://www.inaturalist.org/observations/85889303
 bulbul1: "Rubigula flaviventris" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/190766349
 bulbul2: "Pycnonotus taivanus" by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/80770744
 bulbul3: "Pycnonotus taivanus" by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/80770744
@@ -1160,6 +1183,8 @@ bulbul4: "Pycnonotus zeylanicus" by Samuel Lee, CC BY 4.0, https://www.inaturali
 bullfrog1: "Kaloula pulchra" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/270193756
 bullfrog2: "Kaloula pulchra" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/173940401
 bullfrog3: "Kaloula pulchra" by Gijs Romijn, CC BY 4.0, https://www.inaturalist.org/observations/163887728
+bullfrogus1: "Lithobates catesbeianus" by familiarjumpingspider, CC BY 4.0, https://www.inaturalist.org/observations/349128529
+bullfrogus2: "Lithobates catesbeianus" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/125423621
 bushcricket: "Tettigonia viridissima" by trufniets, CC BY 4.0, https://www.inaturalist.org/observations/176658087
 bushcricket: "Tettigonia viridissima" by Sylvain Eichhorn, CC BY 4.0, https://www.inaturalist.org/observations/175278347
 bushcricket: "Tettigonia viridissima" by Lennart Hudel, CC BY 4.0, https://www.inaturalist.org/observations/238461630
@@ -1171,6 +1196,9 @@ cactuswren1, cactuswren2: "Campylorhynchus brunneicapillus" by Anna Caro, CC BY 
 cactuswren3: "Campylorhynchus brunneicapillus" by Annie Evankow, CC BY 4.0, https://www.inaturalist.org/observations/107803298
 cactuswren4: "Campylorhynchus brunneicapillus" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/176016816
 cactuswren5: "Campylorhynchus brunneicapillus" by Katie Halter, CC0 1.0, https://www.inaturalist.org/observations/21058794
+canyontreefrog1: "Dryophytes arenicolor" by gsexauer, CC0 1.0, https://www.inaturalist.org/observations/158652133
+canyontreefrog2: "Dryophytes arenicolor" by gsexauer, CC0 1.0, https://www.inaturalist.org/observations/160920045
+canyontreefrog3: "Dryophytes arenicolor" by Spencer Hurt, CC BY 4.0, https://www.inaturalist.org/observations/283811469
 canyonwren1: "Catherpes mexicanus" by Tyler Ekholm, CC BY 4.0, https://www.inaturalist.org/observations/162579053
 canyonwren2: "Catherpes mexicanus" by Bob Nieman, CC BY 4.0, https://www.inaturalist.org/observations/125537929
 canyonwren3: "Catherpes mexicanus" by Spencer Hurt, CC BY 4.0, https://www.inaturalist.org/observations/270181158
@@ -1178,6 +1206,10 @@ canyonwren4: "Catherpes mexicanus" by Cricket Raspet, CC BY 4.0, https://www.ina
 cardinal1: "Cardinalis cardinalis" by Lauren Gillett, CC BY 4.0, https://www.inaturalist.org/observations/51294797
 cardinal2: "Cardinalis cardinalis" by Karen Guin, CC BY 4.0, https://www.inaturalist.org/observations/275743724
 cardinal3: "Cardinalis cardinalis" by Lauren Gillett, CC BY 4.0, https://www.inaturalist.org/observations/51294797
+carolinawren1: "Thryothorus ludovicianus" by CJ Campbell, CC BY 4.0, https://www.inaturalist.org/observations/72817799
+carolinawren2: "Thryothorus ludovicianus" by Engers, CC BY 4.0, https://www.inaturalist.org/observations/408927964
+carolinawren3: "Thryothorus ludovicianus" by Engers, CC BY 4.0, https://www.inaturalist.org/observations/395906844
+carolinawren4: "Thryothorus ludovicianus" by Engers, CC BY 4.0, https://www.inaturalist.org/observations/388796169
 chaffinch1: "Fringilla coelebs" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/126596464
 chaffinch2: "Fringilla coelebs" by Vladimír Fuka, CC BY 4.0, https://www.inaturalist.org/observations/280853667
 chaffinch3: "Fringilla coelebs" by Kent P. McFarland, CC0 1.0, https://www.inaturalist.org/observations/13639116
@@ -1186,6 +1218,9 @@ chaffinch5: "Fringilla coelebs coelebs" by Svend Hansen, CC BY 4.0, https://www.
 chainsaw1, chainsaw2: "Chainsaw_cutting trees.wav" by Jedo, CC0 1.0, https://freesound.org/people/Jedo/sounds/396464/
 chainsaw3: "080320 Chainsaw start, branches falling and engine cut.wav" by BoilingSand, CC BY 3.0, https://freesound.org/people/BoilingSand/sounds/50667/
 chainsaw4: "Outside Sound" by KeeganRichard, CC0 1.0, https://freesound.org/people/KeeganRichard/sounds/328097/
+chickadee1: "Poecile gambeli" by danpatrick, CC BY 4.0, https://www.inaturalist.org/observations/125800090
+chickadee2: "Poecile gambeli" by Spencer Hurt, CC BY 4.0, https://www.inaturalist.org/observations/262765695
+chickadee3: "Poecile gambeli" by rosaceae_roberts, CC BY 4.0, https://www.inaturalist.org/observations/102752228
 chiffchaff1: "Phylloscopus collybita" by Vladimír Fuka, CC BY 4.0, https://www.inaturalist.org/observations/96519305
 chiffchaff2: "Phylloscopus collybita" by Susan Marley, CC BY 4.0, https://www.inaturalist.org/observations/270201007
 chiffchaff3: "Phylloscopus collybita" by Vladimír Fuka, CC BY 4.0, https://www.inaturalist.org/observations/163530176
@@ -1204,17 +1239,32 @@ cicadaaf: "Dyticopycna semiclara" by Christiaan Viljoen, CC BY 4.0, https://www.
 cicadaas: "Tacua speciosa" by JJ Jackson, CC BY 4.0, https://www.inaturalist.org/observations/171688498
 cicadaas: "Trombonia piceata" by Tero Linjama, CC BY 4.0, https://www.inaturalist.org/observations/147697333
 cicadaas: "Maua quadrituberculata" by T R Shankar Raman, CC BY 4.0, https://www.inaturalist.org/observations/34771161
+cicadamed: "Cicada orni" by Tim, CC BY 4.0, https://www.inaturalist.org/observations/254959423
+cicadamed: "Cicada orni" by Duarte Frade, CC BY 4.0, https://www.inaturalist.org/observations/84665249
+cicadamed: "Cicada orni" by Slaven Kljucanin, CC BY 4.0, https://www.inaturalist.org/observations/383311706
 cicadas: "Neocicada hieroglyphica" by Eric Knight, CC BY 4.0, https://www.inaturalist.org/observations/308165897
 cicadas: "Neotibicen robinsonianus" by Jeffrey Harris, CC BY 4.0, https://www.inaturalist.org/observations/230897220
 cicadas: "Neotibicen tibicen" by Jonathan Gilmer, CC BY 4.0, https://www.inaturalist.org/observations/304022430
+cisticola1: "Cisticola chiniana" by Alex Rebelo, CC BY 4.0, https://www.inaturalist.org/observations/262283664
+cisticola2: "Cisticola chiniana campestris" by Tommy Andriollo, CC BY 4.0, https://www.inaturalist.org/observations/44712087
+cisticola3: "Cisticola chiniana" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/328189857
 coaltit1, coaltit2: "Periparus ater" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/202511723
 coaltit3: "Periparus ater" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69805394
 coaltit4: "Periparus ater" by Alexis Tinker-Tsavalas, CC BY 4.0, https://www.inaturalist.org/observations/362270976
+collareddove1: "Streptopelia decaocto" by Alfie Felton, CC0 1.0, https://www.inaturalist.org/observations/278926072
+collareddove2: "Streptopelia decaocto" by Eric Davies, CC0 1.0, https://www.inaturalist.org/observations/345306479
+collareddove3: "Streptopelia decaocto" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/109282031
+coot1: "Fulica atra" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69154892
+coot2: "Fulica atra" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69154892
+coot3: "Fulica atra" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69154892
 corvusraven1: "Corvus corax" by Wouter Koch, CC0 1.0, https://www.inaturalist.org/observations/6040422
 corvusraven2: "Corvus corax" by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/334325951
 corvusraven3, corvusraven6: "Corvus corax" by siznax, CC0 1.0, https://www.inaturalist.org/observations/15337150
 corvusraven4: "Corvus corax tingitanus" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/265580118
 corvusraven5: "Corvus corax" by Hamilton Bioacoustics Research Project, CC BY 4.0, https://www.inaturalist.org/observations/20043057
+coucal1: "Centropus sinensis parroti" by Peggy Newman, CC BY 4.0, https://www.inaturalist.org/observations/121069614
+coucal2: "Centropus sinensis" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/213279229
+coucal3: "Centropus sinensis" by psubhashish, CC BY 4.0, https://www.inaturalist.org/observations/47466618
 cowbellsA1, cowbellsA2, cowbellsA3: "Cowbell" by stomachache, CC0 1.0, https://freesound.org/people/stomachache/sounds/231275/
 cowbellsB1, cowbellsB2, cowbellsB3: "cowbell.wav" by UncleSigmund, CC0 1.0, https://freesound.org/people/UncleSigmund/sounds/32324/
 cowbellsC1, cowbellsC2, cowbellsD1, cowbellsD2: "Cowbell - Multi 02.wav" by RP1312, CC0 1.0, https://freesound.org/people/RP1312/sounds/350704/
@@ -1236,6 +1286,8 @@ crow1, crow5: "Corvus corone" by Christoph Moning, CC BY 4.0, https://www.inatur
 crow2: "Corvus corone" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69297392
 crow3: "Corvus corone" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69297392
 crow4: "Corvus corone" by Charlie Farrell, CC0 1.0, https://www.inaturalist.org/observations/44871060
+crowned1: "Vanellus coronatus" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/250261967
+crowned2: "Vanellus coronatus" by le0p0ld_d, CC BY 4.0, https://www.inaturalist.org/observations/343125056
 cuckoo1, cuckoo4: "Cuculus canorus" by talum, CC BY 4.0, https://www.inaturalist.org/observations/114725698
 cuckoo2: "Cuculus canorus canorus" by Josie Rylands, CC0 1.0, https://www.inaturalist.org/observations/214251860
 cuckoo3: "Cuculus canorus" by Paulius Rupšas, CC BY 4.0, https://www.inaturalist.org/observations/217307055
@@ -1245,18 +1297,42 @@ curlew3: "Numenius arquata arquata" by Christoph Moning, CC BY 4.0, https://www.
 curlew4: "Numenius arquata" by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/327364884
 desertcicada: "Diceroprocta apache" by Will Pearce, CC BY 4.0, https://www.inaturalist.org/observations/335000294
 desertcicada: "Diceroprocta apache" by David Rankin, CC BY 4.0, https://www.inaturalist.org/observations/322089454
+didhedoit1: "Vanellus indicus atronuchalis" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/220894782
+didhedoit2: "Vanellus indicus" by René Heinrich, CC0 1.0, https://www.inaturalist.org/observations/305796962
+didhedoit3: "Vanellus indicus" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/279649648
+dipper1: "Cinclus cinclus" by Martin Scheuch, CC BY 4.0, https://www.inaturalist.org/observations/333772179
+dipper2: "Cinclus cinclus" by Paolo Zucca, CC BY 4.0, https://www.inaturalist.org/observations/148090827
 dogA1, dogA2, dogA3, dogA4: "Barking m dog.wav" by 14FPanskaZummer_Jakub, CC0 1.0, https://freesound.org/people/14FPanskaZummer_Jakub/sounds/418155/
 dogB1, dogB2, dogB3: "01_Barking b dog.wav" by 14FPanskaZummer_Jakub, CC0 1.0, https://freesound.org/people/14FPanskaZummer_Jakub/sounds/418156/
 dogC1, dogC2, dogC3, dogC4: "2011-03-09-dog-in-the-night.flac" by ayamahambho, CC BY 3.0, https://freesound.org/people/ayamahambho/sounds/116400/
 dogD1, dogD2, dogD3: "ladrido2.wav" by txispun, CC0 1.0, https://freesound.org/people/txispun/sounds/72538/
 dogE1, dogE2, dogE3, dogE4: "Barking s dog.wav" by 14FPanskaZummer_Jakub, CC0 1.0, https://freesound.org/people/14FPanskaZummer_Jakub/sounds/418154/
+drumming1, drumming2, drumming3: "Dendrocopos major" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/199291898
+eagleowl1: "Bubo bubo" by Céline, CC BY 4.0, https://www.inaturalist.org/observations/261889982
+eagleowl2, eagleowl3: "Bubo bubo" by carnifex, CC BY 4.0, https://www.inaturalist.org/observations/311567747
+eagleowlaf1: "Bubo africanus africanus" by Jeremy Gilmore, CC BY 4.0, https://www.inaturalist.org/observations/43411336
+eagleowlaf2: "Bubo africanus" by OhnaW, CC0 1.0, https://www.inaturalist.org/observations/376878096
+eagleowlaf3, eagleowlaf4: "Bubo africanus africanus" by Thomas Koffel, CC BY 4.0, https://www.inaturalist.org/observations/183944993
+egyptian1, egyptian2: "Alopochen aegyptiaca" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/363080408
 elephant1: "Loxodonta africana" by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/48825579
+elfowl1: "Micrathene whitneyi" by stevemerkley, CC BY 4.0, https://www.inaturalist.org/observations/279287963
+elfowl2: "Micrathene whitneyi" by Sam Kieschnick, CC BY 4.0, https://www.inaturalist.org/observations/74238928
+elfowl3: "Micrathene whitneyi" by Joseph Aubert, CC BY 4.0, https://www.inaturalist.org/observations/284975667
+elk1: "Cervus canadensis" by Ian Adams, CC BY 4.0, https://www.inaturalist.org/observations/126372345
+elk2: "Cervus canadensis canadensis" by Brian Henderson, CC BY 4.0, https://www.inaturalist.org/observations/340509352
+emeralddove1, ringdove4: "Turtur chalcospilos" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295112182
+emeralddove2: "Turtur chalcospilos" by Sunčana Bradley, CC BY 4.0, https://www.inaturalist.org/observations/127325786
+enmakorogi1: "Teleogryllus emma" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/412119509
+enmakorogi2: "Teleogryllus emma" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/189013919
+enmakorogi3: "Teleogryllus emma" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/244614321
 fieldcricket: "Gryllus campestris" by Brenda Black, CC BY 4.0, https://www.inaturalist.org/observations/363115396
 fieldcricket: "Gryllus campestris" by hanachyt, CC0 1.0, https://www.inaturalist.org/observations/279888359
 fieldcricket: "Gryllus campestris" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/123846283
 fieldcricket: "Gryllus campestris" by Antoine MARNAT, CC BY 4.0, https://www.inaturalist.org/observations/277650214
 fieldcricket: "Gryllus campestris" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/129294386
 fieldcricket: "Gryllus campestris" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/363095447
+firebellied1: "Bombina bombina" by Jan Ebr &amp; Ivana Ebrová, CC BY 4.0, https://www.inaturalist.org/observations/159122249
+firebellied2: "Bombina bombina" by Philipp Pavelka, CC BY 4.0, https://www.inaturalist.org/observations/120383066
 fishcrow1: "Corvus ossifragus" by CJ Campbell, CC BY 4.0, https://www.inaturalist.org/observations/72716495
 fishcrow2: "Corvus ossifragus" by Reanne ("Bean") Dunn, CC BY 4.0, https://www.inaturalist.org/observations/265998201
 fishcrow3: "Corvus ossifragus" by Kristi Zoebelein, CC0 1.0, https://www.inaturalist.org/observations/202810763
@@ -1264,16 +1340,22 @@ fisheagle1: "Icthyophaga vocifer" by zolf, CC0 1.0, https://www.inaturalist.org/
 fisheagle2: "Icthyophaga vocifer" by wang cai, CC BY 4.0, https://www.inaturalist.org/observations/135949369
 fisheagle3: "Icthyophaga vocifer" by Ben Costamagna, CC BY 4.0, https://www.inaturalist.org/observations/187914308
 fisheagle4: "Icthyophaga vocifer" by Sunčana Bradley, CC BY 4.0, https://www.inaturalist.org/observations/174246194
+fox1: "Vulpes vulpes" by Chris Taklis, CC BY 4.0, https://www.inaturalist.org/observations/169835233
+fox2: "Vulpes vulpes" by Tommy Andriollo, CC BY 4.0, https://www.inaturalist.org/observations/374451863
+fox3: "Vulpes vulpes" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/332507156
+francolin1, francolin2: "Ortygornis sephaena" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/393454714
 freight, trainfar: "Train Passing, A.wav" by InspectorJ, CC BY 3.0, https://freesound.org/people/InspectorJ/sounds/328114/
 freight, trainfar: "Train Pass By.wav" by DjangoAltona, CC0 1.0, https://freesound.org/people/DjangoAltona/sounds/103025/
 freight: "screeching train.wav" by cognito perceptu, CC0 1.0, https://freesound.org/people/cognito perceptu/sounds/95067/
-frogs: "Polypedates braueri" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/275545571
+frogs, treefrogas1: "Polypedates braueri" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/275545571
 frogs: "Polypedates braueri" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/273006433
 frogs: "Polypedates leucomystax" by David Weisenbeck, CC BY 4.0, https://www.inaturalist.org/observations/5638710
 frogs: "Polypedates megacephalus" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/370295724
 fukurou1: "Strix uralensis" by s_schizik, CC BY 4.0, https://www.inaturalist.org/observations/345619978
 fukurou2: "Strix uralensis" by Antti Latikka, CC BY 4.0, https://www.inaturalist.org/observations/134322641
 fukurou3: "Strix uralensis" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/70603370
+gallinule1: "Gallinula galeata" by Jill DeVito, PhD, CC0 1.0, https://www.inaturalist.org/observations/338312911
+gallinule2: "Gallinula galeata" by Brandon Corder, CC BY 4.0, https://www.inaturalist.org/observations/104410394
 geese1: "Anser anser" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/69460666
 geese2: "Anser albifrons" by Christian Kahle, CC0 1.0, https://www.inaturalist.org/observations/407091302
 gibbon1: "Hylobates agilis" by T R Shankar Raman, CC BY 4.0, https://www.inaturalist.org/observations/34771158
@@ -1292,6 +1374,14 @@ grackle1: "Quiscalus major westoni" by Mike Tilley, CC BY 4.0, https://www.inatu
 grackle2: "Quiscalus major" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/71666560
 grackle3: "Quiscalus major westoni" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/186630627
 grackle4: "Quiscalus major" by nebrooks, CC BY 4.0, https://www.inaturalist.org/observations/322108478
+grasshopper: "Chorthippus brunneus" by Kieran Roy Powell, CC BY 4.0, https://www.inaturalist.org/observations/232314606
+grasshopper: "Pseudochorthippus parallelus" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/125771049
+grasshopper: "Pseudochorthippus parallelus" by Kieran Roy Powell, CC BY 4.0, https://www.inaturalist.org/observations/236960492
+greatbarbet1: "Psilopogon incognitus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/196424814
+greatbarbet2: "Psilopogon duvaucelii" by JJ Jackson, CC BY 4.0, https://www.inaturalist.org/observations/171896184
+greatbarbet3: "Psilopogon pulcherrimus" by lunarjade, CC BY 4.0, https://www.inaturalist.org/observations/409839806
+greattailed1: "Quiscalus mexicanus" by jrsweet, CC BY 4.0, https://www.inaturalist.org/observations/71396494
+greattailed2: "Quiscalus mexicanus" by wonton_soup, CC BY 4.0, https://www.inaturalist.org/observations/272217710
 greattit1: "Parus major" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/350050256
 greattit2: "Parus major" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/341157869
 greattit3: "Parus major" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/154425936
@@ -1299,20 +1389,35 @@ greattit4: "Parus major" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inat
 greattit5: "Parus major" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/162511347
 greentreefrog1: "Dryophytes cinereus" by Dakota Parish, CC BY 4.0, https://www.inaturalist.org/observations/90957618
 greentreefrog2: "Dryophytes cinereus" by Jonathan Gilmer, CC BY 4.0, https://www.inaturalist.org/observations/369747926
+greenwoodpecker1: "Picus viridis" by oooooooooooo, CC BY 4.0, https://www.inaturalist.org/observations/208674514
+greenwoodpecker2: "Picus viridis" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/179792263
+greenwoodpecker3: "Picus viridis" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/265141088
 guineafowl1: "Numida meleagris" by Leslie W. Powrie CT ZA, CC0 1.0, https://www.inaturalist.org/observations/322580538
 guineafowl2: "Numida meleagris" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/393402594
 guineafowl3: "Numida meleagris" by Prince Molokomme, CC0 1.0, https://www.inaturalist.org/observations/169902863
 guineafowl4: "Numida meleagris" by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/44039124
+gutturaltoad1: "Sclerophrys gutturalis" by Shaun Swanepoel, CC BY 4.0, https://www.inaturalist.org/observations/63504346
+gutturaltoad2: "Sclerophrys gutturalis" by Jan Ebr &amp; Ivana Ebrová, CC BY 4.0, https://www.inaturalist.org/observations/115427963
+gutturaltoad3: "Sclerophrys gutturalis" by Ryan van Huyssteen, CC BY 4.0, https://www.inaturalist.org/observations/54937384
 hadeda1: "Bostrychia hagedash hagedash" by Shaun Swanepoel, CC BY 4.0, https://www.inaturalist.org/observations/246187043
 hadeda2: "Bostrychia hagedash" by Christiaan Viljoen, CC BY 4.0, https://www.inaturalist.org/observations/55026036
 hadeda3: "Bostrychia hagedash hagedash" by Dave Richardson, CC BY 4.0, https://www.inaturalist.org/observations/80111490
 hadeda4: "Bostrychia hagedash hagedash" by Shaun Swanepoel, CC BY 4.0, https://www.inaturalist.org/observations/339127342
+hakucho1: "Cygnus buccinator" by Mary Krieger, CC BY 4.0, https://www.inaturalist.org/observations/393835990
+hakucho2: "Cygnus columbianus" by Scott Harris, CC BY 4.0, https://www.inaturalist.org/observations/148659401
 halyard: "shipyard1" by timsc, CC0 1.0, https://freesound.org/people/timsc/sounds/179900/
 halyard: "shipyard3" by timsc, CC0 1.0, https://freesound.org/people/timsc/sounds/179898/
+hawkowlas1: "Ninox scutulata burmanica" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/136557676
+heron1: "Ardea cinerea" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/261360145
+heron2: "Ardea cinerea" by Konrad Kałużyński, CC BY 4.0, https://www.inaturalist.org/observations/127735736
+heron3: "Ardea cinerea" by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/265846568
 herringgull1: "Larus argentatus" by Susan Marley, CC BY 4.0, https://www.inaturalist.org/observations/411444715
 herringgull2: "Larus argentatus" by Codrin Bucur, CC BY 4.0, https://www.inaturalist.org/observations/196066033
 herringgull3: "Larus argentatus" by Steve Lawson, CC BY 4.0, https://www.inaturalist.org/observations/49965847
 herringgull4: "Larus argentatus" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/337691118
+hibari1: "Alauda arvensis" by Daniel J. Layton, CC BY 4.0, https://www.inaturalist.org/observations/262755732
+hibari2, skylark1: "Alauda arvensis" by palakpari, CC BY 4.0, https://www.inaturalist.org/observations/214843364
+hibari3, skylark2: "Alauda arvensis" by Ade., CC BY 4.0, https://www.inaturalist.org/observations/373871065
 higurashi1, higurashi3: "Tanna japonensis" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/303075754
 higurashi2: "Tanna japonensis" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/54034930
 hippo1: "Hippopotamus amphibius" by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/47189274
@@ -1321,6 +1426,9 @@ hiyodori2: "Hypsipetes amaurotis" by Kalvin Chan, CC0 1.0, https://www.inaturali
 hiyodori3: "Hypsipetes amaurotis" by Mateusz Bronikowski, CC BY 4.0, https://www.inaturalist.org/observations/412335801
 hiyodori4: "Hypsipetes amaurotis" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/244083705
 hiyodori5: "Hypsipetes amaurotis" by Lauren Ware, CC BY 4.0, https://www.inaturalist.org/observations/240841676
+hoopoe1: "Upupa epops" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/286615861
+hoopoe2: "Upupa epops" by Francesco Cecere, CC0 1.0, https://www.inaturalist.org/observations/38070809
+hoopoe3: "Upupa epops africana" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/406566774
 hornbill1: "Lophoceros nasutus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/16352900
 hornbill2: "Lophoceros nasutus" by Ben Costamagna, CC BY 4.0, https://www.inaturalist.org/observations/199219164
 hornbill3: "Lophoceros nasutus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/330939842
@@ -1330,9 +1438,14 @@ hornedowl2: "Bubo virginianus" by Bill Levine, CC BY 4.0, https://www.inaturalis
 hornedowl3: "Bubo virginianus" by Scott Loarie, CC0 1.0, https://www.inaturalist.org/observations/132499358
 hornedowl4: "Bubo virginianus" by Ken Kneidel, CC0 1.0, https://www.inaturalist.org/observations/67055570
 hornedowl5: "Bubo virginianus" by Sebastián de Jesús Herrera Buenfil, CC BY 4.0, https://www.inaturalist.org/observations/104913921
+hototogisu1, hototogisu2: "Cuculus poliocephalus" by Name, CC BY 4.0, https://www.inaturalist.org/observations/169735554
 hourbell1, peal1: "ChurchBellKonstanz.wav" by edsward, CC0 1.0, https://freesound.org/people/edsward/sounds/341866/
 hourbell2, peal1: "kirchenglocke-suedfriedhof-leipzig_96k@24bit.wav" by tomgrimmer, CC BY 3.0, https://freesound.org/people/tomgrimmer/sounds/369036/
 hourbell3, peal2: "enkhuizen catholic church.wav" by odilonmarcenaro, CC0 1.0, https://freesound.org/people/odilonmarcenaro/sounds/120833/
+housefinch1: "Haemorhous mexicanus" by J.R.Frey, CC BY 4.0, https://www.inaturalist.org/observations/223386564
+housefinch2: "Haemorhous mexicanus" by Anders Hastings, CC BY 4.0, https://www.inaturalist.org/observations/153734702
+housegecko1: "Hemidactylus frenatus" by Richard Fuller, CC0 1.0, https://www.inaturalist.org/observations/113926508
+housegecko2: "Hemidactylus frenatus" by Kalvin Chan, CC0 1.0, https://www.inaturalist.org/observations/201755516
 hyena1: "Crocuta crocuta" by Michael Bakker Paiva, CC BY 4.0, https://www.inaturalist.org/observations/191742990
 hyena2, hyena3: "Crocuta crocuta" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295627373
 hyena4: "Crocuta crocuta" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/414855903
@@ -1340,44 +1453,83 @@ hyena5: "Crocuta crocuta" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org
 insects: "Teleogryllus mitratus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/214385753
 insects: "Teleogryllus mitratus" by Tim Parker, CC BY 4.0, https://www.inaturalist.org/observations/212583489
 insects: "Velarifictorus aspersus" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/360498201
-insects: "Xenogryllus marmoratus" by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/62308223
+insects, matsumushi1: "Xenogryllus marmoratus" by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/62308223
 jackal1, jackal2: "Lupulella mesomelas" by David Thompson, CC BY 4.0, https://www.inaturalist.org/observations/183889507
+jay1: "Garrulus glandarius albipectus" by Matteo Bellucci, CC BY 4.0, https://www.inaturalist.org/observations/234145879
+jay2: "Garrulus glandarius" by Codrin Bucur, CC BY 4.0, https://www.inaturalist.org/observations/111205763
+jay3: "Garrulus glandarius" by bungus354, CC BY 4.0, https://www.inaturalist.org/observations/168806299
+junglefowl1: "Gallus gallus" by Gerard Chartier, CC BY 4.0, https://www.inaturalist.org/observations/261415686
+junglefowl2: "Gallus gallus" by Gerard Chartier, CC BY 4.0, https://www.inaturalist.org/observations/261416917
+junglefowl3: "Gallus gallus" by Gerard Chartier, CC BY 4.0, https://www.inaturalist.org/observations/217426466
+kajika1, kajika2: "Buergeria buergeri" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/73565871
+kajika3: "Buergeria buergeri" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/154039977
+kakko1: "Cuculus canorus" by ITÔ, Hiroki, CC BY 4.0, https://www.inaturalist.org/observations/218540875
+kakko2: "Cuculus canorus" by Andrew Bazdyrev, CC BY 4.0, https://www.inaturalist.org/observations/170292700
 karasu1: "Corvus macrorhynchos" by Daniel J. Layton, CC BY 4.0, https://www.inaturalist.org/observations/263451769
 karasu2: "Corvus macrorhynchos" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/299067680
 karasu3: "Corvus macrorhynchos" by Kalvin Chan, CC0 1.0, https://www.inaturalist.org/observations/188787162
 karasu4: "Corvus macrorhynchos" by jayjt, CC BY 4.0, https://www.inaturalist.org/observations/286234527
 karasu5: "Corvus macrorhynchos" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/402325286
 karasu6: "Corvus macrorhynchos" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/193455704
+kassina1, kassina2, kassina3, kassina4: "Kassina senegalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/262522303
 katydid: "Pterophylla camellifolia" by Vijay Barve, CC0 1.0, https://www.inaturalist.org/observations/49084479
 katydid: "Cycloptilum bidens" by Kevin Judge, CC BY 4.0, https://www.inaturalist.org/observations/9136363
 katydid: "Neoconocephalus triops" by Steve Collins, CC BY 4.0, https://www.inaturalist.org/observations/132897922
 kelpgull1: "Larus dominicanus" by Nicolas Olejnik, CC BY 4.0, https://www.inaturalist.org/observations/321310293
 kelpgull2: "Larus dominicanus" by Eric Schmidt, CC BY 4.0, https://www.inaturalist.org/observations/300943729
 kelpgull3: "Larus dominicanus" by Andreas De Beer, CC BY 4.0, https://www.inaturalist.org/observations/337203193
+kijibato1: "Streptopelia orientalis" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/239788599
+kijibato2: "Streptopelia orientalis" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/244082919
+kijibato3: "Streptopelia orientalis" by Andy, CC BY 4.0, https://www.inaturalist.org/observations/239685544
+killdeer1: "Charadrius vociferus" by Joshua, CC BY 4.0, https://www.inaturalist.org/observations/356784150
+killdeer2: "Charadrius vociferus" by William Sutton, CC BY 4.0, https://www.inaturalist.org/observations/118073888
+killdeer3: "Charadrius vociferus" by Mason Holum, CC BY 4.0, https://www.inaturalist.org/observations/254453423
+kingfisheras1: "Halcyon smyrnensis" by renjus box, CC BY 4.0, https://www.inaturalist.org/observations/277961727
+kingfisheras2: "Halcyon smyrnensis" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/161342970
+kingfisheras3: "Halcyon smyrnensis" by yelena_antipova, CC BY 4.0, https://www.inaturalist.org/observations/150222597
 koel1: "Eudynamys scolopaceus" by Heidi Meudt, CC BY 4.0, https://www.inaturalist.org/observations/178905091
 koel2: "Eudynamys scolopaceus" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/197349945
 koel3: "Eudynamys scolopaceus" by jzfu, CC BY 4.0, https://www.inaturalist.org/observations/202353420
 koel4: "Eudynamys scolopaceus" by Caleb Catto, CC BY 4.0, https://www.inaturalist.org/observations/129661357
+kojukei1: "Bambusicola fytchii" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/333724109
+kojukei2: "Bambusicola thoracicus" by Kōsuke Onoda, CC0 1.0, https://www.inaturalist.org/observations/109122329
+kumazemi: "Cryptotympana facialis" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/235883866
+kumazemi: "Cryptotympana facialis" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/304930149
+kumazemi: "Cryptotympana facialis" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/231400118
+lapwing1: "Vanellus vanellus" by bitsandbugs, CC0 1.0, https://www.inaturalist.org/observations/216078493
+lapwing2: "Vanellus vanellus" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/340300718
 laughingdove1: "Spilopelia senegalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/368877722
 laughingdove2: "Spilopelia senegalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/368872796
 laughingdove3: "Spilopelia senegalensis" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/368872796
 laughinggull1: "Leucophaeus atricilla" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/102377487
 laughinggull2: "Leucophaeus atricilla" by Luis Ángel Niño Barreat, CC BY 4.0, https://www.inaturalist.org/observations/381982704
 laughinggull3: "Leucophaeus atricilla" by William Sutton, CC BY 4.0, https://www.inaturalist.org/observations/253329775
+leasttern1, leasttern2: "Sternula antillarum" by Jonathan Gilmer, CC BY 4.0, https://www.inaturalist.org/observations/212570415
 limpkin1, limpkin3: "Aramus guarauna" by whatiseebydawne, CC BY 4.0, https://www.inaturalist.org/observations/69779877
 limpkin2: "Aramus guarauna" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/105528060
 lion1: "Panthera leo melanochaita" by Damien Wallace, CC0 1.0, https://www.inaturalist.org/observations/303066452
 lion2: "Panthera leo melanochaita" by Damien Wallace, CC0 1.0, https://www.inaturalist.org/observations/303066452
+littleowl1: "Athene noctua" by Paola Siligardi, CC0 1.0, https://www.inaturalist.org/observations/134755491
+littleowl2: "Athene noctua" by Paolo Zucca, CC BY 4.0, https://www.inaturalist.org/observations/132153395
+littleowl3: "Athene noctua" by Paolo Zucca, CC BY 4.0, https://www.inaturalist.org/observations/132153395
 loco: "train-engine_fade_hipass.wav" by drlids, CC0 1.0, https://freesound.org/people/drlids/sounds/330660/
 longtail1: "Bangkok Saphan Taksin Boat 2.WAV" by freesoundjon01, CC0 1.0, https://freesound.org/people/freesoundjon01/sounds/321255/
 longtail2: "Bangkok Saphan Taksin Boat 1.wav" by freesoundjon01, CC0 1.0, https://freesound.org/people/freesoundjon01/sounds/321256/
 magpierobin1: "Copsychus saularis saularis" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/193585829
 magpierobin2: "Copsychus saularis" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/216927849
 magpierobin3: "Copsychus saularis" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/208429029
+magpieus1: "Pica hudsonia" by ngoomie, CC0 1.0, https://www.inaturalist.org/observations/224426330
+magpieus2: "Pica hudsonia" by Michael, Antoni, Nihat and Saygin Hinczewski, CC BY 4.0, https://www.inaturalist.org/observations/130074902
+magpieus3: "Pica hudsonia" by Caleb Catto, CC BY 4.0, https://www.inaturalist.org/observations/349137686
+mallard1: "Anas platyrhynchos" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/95020219
+mallard2: "Anas platyrhynchos" by Pavel Borodin, CC BY 4.0, https://www.inaturalist.org/observations/185026410
+mallard3: "Anas platyrhynchos" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/265448345
 marmot1: "Marmota marmota" by krickard0505, CC BY 4.0, https://www.inaturalist.org/observations/388901210
 marmot2: "Marmota marmota" by Johannes S., CC BY 4.0, https://www.inaturalist.org/observations/380772986
 marmot3: "Marmota marmota" by Francesco R, CC BY 4.0, https://www.inaturalist.org/observations/178674633
 marmot4: "Marmota marmota" by frangp, CC BY 4.0, https://www.inaturalist.org/observations/234725423
+matsumushi2: "Xenogryllus marmoratus" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/132022217
+matsumushi3: "Xenogryllus marmoratus" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/401486324
 meadowlark1: "Sturnella neglecta" by Cecelia Alexander, CC0 1.0, https://www.inaturalist.org/observations/13001545
 meadowlark2: "Sturnella neglecta" by Cecelia Alexander, CC0 1.0, https://www.inaturalist.org/observations/13001545
 meadowlark3: "Sturnella neglecta" by Case, CC0 1.0, https://www.inaturalist.org/observations/269811512
@@ -1391,6 +1543,8 @@ mockingbird1: "Mimus polyglottos" by David Garza, CC BY 4.0, https://www.inatura
 mockingbird2: "Mimus polyglottos" by Alan Weakley, CC0 1.0, https://www.inaturalist.org/observations/265543280
 mockingbird3: "Mimus polyglottos" by Donna Bennett, CC BY 4.0, https://www.inaturalist.org/observations/315636305
 mockingbird4: "Mimus polyglottos" by Donna Bennett, CC BY 4.0, https://www.inaturalist.org/observations/315636305
+monkparakeet1: "Myiopsitta monachus monachus" by Naelin, CC BY 4.0, https://www.inaturalist.org/observations/264750246
+monkparakeet2: "Myiopsitta monachus" by Miriam Sokhet, CC BY 4.0, https://www.inaturalist.org/observations/105858602
 moped1: "scooter_pass-by4.wav" by buddhabeats, CC BY 3.0, https://freesound.org/people/buddhabeats/sounds/168480/
 moped2: "scooter_pass-by_speed up3.wav" by buddhabeats, CC BY 3.0, https://freesound.org/people/buddhabeats/sounds/168479/
 moped3: "scooter_pass-by2.wav" by buddhabeats, CC BY 3.0, https://freesound.org/people/buddhabeats/sounds/168481/
@@ -1398,12 +1552,18 @@ mourningdove1: "Zenaida macroura" by Bob Nieman, CC BY 4.0, https://www.inatural
 mourningdove2: "Zenaida macroura" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/188202691
 mourningdove3: "Zenaida macroura" by Bobby McCabe, CC BY 4.0, https://www.inaturalist.org/observations/125918963
 mourningdove4: "Zenaida macroura" by Daniel McNair, CC BY 4.0, https://www.inaturalist.org/observations/201207494
+mozu1: "Lanius bucephalus" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/306838473
+mozu2: "Lanius bucephalus" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/316230859
+mozu3: "Lanius bucephalus" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/97216398
 myna1: "Acridotheres tristis tristis" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/190878314
 myna2: "Acridotheres tristis tristis" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/207092347
 myna3: "Acridotheres tristis" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/144000691
 narrowmouth: "Gastrophryne carolinensis" by Claire Herzog, CC BY 4.0, https://www.inaturalist.org/observations/222354511
 narrowmouth: "Gastrophryne carolinensis" by Grant Foster, CC BY 4.0, https://www.inaturalist.org/observations/282362739
 narrowmouth: "Gastrophryne carolinensis" by Noah Frade, CC BY 4.0, https://www.inaturalist.org/observations/48964668
+natterjack1: "Epidalea calamita" by Lennart Hudel, CC BY 4.0, https://www.inaturalist.org/observations/345651309
+natterjack2: "Epidalea calamita" by Lennart Hudel, CC BY 4.0, https://www.inaturalist.org/observations/223847583
+natterjack3: "Epidalea calamita" by Jane Kirkegaard, CC0 1.0, https://www.inaturalist.org/observations/364250168
 nightaf: "Gryllus bimaculatus" by Emil Jantke, CC BY 4.0, https://www.inaturalist.org/observations/348553222
 nightaf: "Gryllus bimaculatus" by Liva Erkul, CC BY 4.0, https://www.inaturalist.org/observations/386990204
 nightaf: "Gryllus bimaculatus" by Paul Kirkland and Kay Taylor, CC BY 4.0, https://www.inaturalist.org/observations/186908402
@@ -1420,52 +1580,102 @@ nightjaraf2: "Caprimulgus pectoralis" by Shaun Swanepoel, CC BY 4.0, https://www
 nightjaraf3: "Caprimulgus pectoralis" by Christiaan Viljoen, CC BY 4.0, https://www.inaturalist.org/observations/98420270
 nightjaras1: "Caprimulgus macrurus" by lunarjade, CC BY 4.0, https://www.inaturalist.org/observations/330867961
 nightjaras2: "Caprimulgus macrurus" by Felix Puff, CC0 1.0, https://www.inaturalist.org/observations/346990149
+nightjareu1, nightjareu2: "Caprimulgus europaeus" by Stuart Fisher, CC BY 4.0, https://www.inaturalist.org/observations/75256106
+nightjareu3: "Caprimulgus europaeus" by Ollie Davis, CC BY 4.0, https://www.inaturalist.org/observations/165042611
 nutcracker1: "Nucifraga caryocatactes" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/126310531
 nutcracker2: "Nucifraga caryocatactes" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/137973880
 nutcracker3: "Nucifraga caryocatactes" by Antoine MARNAT, CC BY 4.0, https://www.inaturalist.org/observations/228397647
 nutcracker4: "Nucifraga caryocatactes" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/370337630
+oaktoad1: "Anaxyrus quercicus" by Andrew Durso, CC BY 4.0, https://www.inaturalist.org/observations/154617754
+oaktoad2: "Anaxyrus quercicus" by Jonathan Gilmer, CC BY 4.0, https://www.inaturalist.org/observations/375400205
+ohruri1: "Cyanoptila cyanomelana" by Timur Kalininsky, CC BY 4.0, https://www.inaturalist.org/observations/295591333
+ohruri2, ohruri3: "Cyanoptila cyanomelana" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/77829031
+ohruri4: "Cyanoptila cyanomelana" by Михаил Голомысов, CC BY 4.0, https://www.inaturalist.org/observations/223286272
+oriole1, oriole2: "Oriolus oriolus" by Ollie Davis, CC BY 4.0, https://www.inaturalist.org/observations/357803540
+orioleaf1: "Oriolus larvatus larvatus" by zolf, CC0 1.0, https://www.inaturalist.org/observations/410439019
+orioleaf2: "Oriolus larvatus" by Ben Costamagna, CC BY 4.0, https://www.inaturalist.org/observations/188529765
+orioleaf3: "Oriolus larvatus" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/249876980
 osprey1: "Pandion haliaetus carolinensis" by Lyndsey, CC BY 4.0, https://www.inaturalist.org/observations/38039050
 osprey2: "Pandion haliaetus" by Nonbinary-Naturalist, CC0 1.0, https://www.inaturalist.org/observations/116568982
 osprey3: "Pandion haliaetus" by Jade Fortnash, CC0 1.0, https://www.inaturalist.org/observations/191393214
 oystercatcher1: "Haematopus ostralegus" by Ollie Davis, CC BY 4.0, https://www.inaturalist.org/observations/233885787
 oystercatcher2: "Haematopus ostralegus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/399340474
 oystercatcher3: "Haematopus ostralegus" by bemma, CC BY 4.0, https://www.inaturalist.org/observations/123573323
+pacificfrog1: "Pseudacris regilla" by Mara Christensen, CC BY 4.0, https://www.inaturalist.org/observations/162049999
+pacificfrog2: "Pseudacris regilla" by Moe Meikle, CC BY 4.0, https://www.inaturalist.org/observations/337468501
+peafowl1: "Pavo cristatus" by Damien Wallace, CC0 1.0, https://www.inaturalist.org/observations/365289781
+peafowl2: "Pavo cristatus" by Ram Dayal Vaishnav, CC BY 4.0, https://www.inaturalist.org/observations/326637676
 peal1, peal2, quarterbell1: "sorana bells_uno_casa.wav" by dADDoiT, CC0 1.0, https://freesound.org/people/dADDoiT/sounds/57070/
+pearlowlet1: "Glaucidium perlatum" by Lukas Zangl, CC BY 4.0, https://www.inaturalist.org/observations/388811640
+pearlowlet2: "Glaucidium perlatum" by le0p0ld_d, CC BY 4.0, https://www.inaturalist.org/observations/343932480
+penguinaf1, penguinaf2: "Spheniscus demersus" by Ryan van Huyssteen, CC BY 4.0, https://www.inaturalist.org/observations/378392423
+pheasant1: "Phasianus colchicus" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/349196676
 piedcrow1: "Corvus albus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/354186360
 piedcrow2: "Corvus albus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/333825050
 piedcrow3: "Corvus albus" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/333824534
 piedcrow4: "Corvus albus" by Elliot Greiner, CC BY 4.0, https://www.inaturalist.org/observations/219975119
+piedhornbill1: "Anthracoceros albirostris albirostris" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/280179602
+piedhornbill2: "Anthracoceros albirostris" by Huey, CC BY 4.0, https://www.inaturalist.org/observations/330524688
+pigfrog1: "Lithobates grylio" by Charles Swift, CC BY 4.0, https://www.inaturalist.org/observations/24412968
+pigfrog2: "Lithobates grylio" by Philip Vanbergen, CC BY 4.0, https://www.inaturalist.org/observations/79347317
+pileated1: "Dryocopus pileatus" by Justine Anderson, CC BY 4.0, https://www.inaturalist.org/observations/236894570
+pileated2: "Dryocopus pileatus" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/97594332
+pinyonjay1: "Gymnorhinus cyanocephalus" by gsexauer, CC0 1.0, https://www.inaturalist.org/observations/259790935
+pinyonjay2: "Gymnorhinus cyanocephalus" by rdclark86, CC0 1.0, https://www.inaturalist.org/observations/195591289
+plaintive1: "Cacomantis merulinus querulus" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/274597772
+plaintive2: "Cacomantis merulinus" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/160241296
 poorwill1, poorwill2, poorwill6: "Phalaenoptilus nuttallii" by Bob Nieman, CC BY 4.0, https://www.inaturalist.org/observations/41880366
 poorwill3, poorwill4: "Phalaenoptilus nuttallii" by Craig Denson, CC BY 4.0, https://www.inaturalist.org/observations/269066236
 poorwill5: "Phalaenoptilus nuttallii" by Millie Basden, CC BY 4.0, https://www.inaturalist.org/observations/355927903
+pygmyowl1: "Glaucidium passerinum" by Aurelijus Narbutas, CC BY 4.0, https://www.inaturalist.org/observations/268415495
+pygmyowl2: "Glaucidium passerinum" by Aurelijus Narbutas, CC BY 4.0, https://www.inaturalist.org/observations/268415495
 quail1, quail2: "Callipepla gambelii" by Austin R. Kelly, CC BY 4.0, https://www.inaturalist.org/observations/349760959
 quail3: "Callipepla gambelii" by Zachary Dankowicz, CC BY 4.0, https://www.inaturalist.org/observations/266311268
 quail4: "Callipepla gambelii" by Jill DeVito, PhD, CC0 1.0, https://www.inaturalist.org/observations/202178949
 quail5: "Callipepla gambelii" by Elizabeth, CC0 1.0, https://www.inaturalist.org/observations/162083009
 quail6: "Callipepla gambelii" by Tero Linjama, CC BY 4.0, https://www.inaturalist.org/observations/250139553
+quaileu1, quaileu2, quaileu3: "Coturnix coturnix" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/125906453
 quarterbell2: "Church Bell" by CosmicEmbers, CC BY 3.0, https://freesound.org/people/CosmicEmbers/sounds/160689/
 quarterbell3: "Church Clock Strikes 1.wav" by JarredGibb, CC0 1.0, https://freesound.org/people/JarredGibb/sounds/219047/
+racketdrongo1: "Dicrurus paradiseus" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/193201068
+racketdrongo2: "Dicrurus paradiseus" by lunarjade, CC BY 4.0, https://www.inaturalist.org/observations/186658876
+redbellied1: "Melanerpes carolinus" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/286110408
+redbellied2: "Melanerpes carolinus" by David Emmanuel, CC0 1.0, https://www.inaturalist.org/observations/246426082
 redchested1: "Cuculus solitarius" by Lucia Phillips, CC BY 4.0, https://www.inaturalist.org/observations/417466869
 redchested2: "Cuculus solitarius" by Tommy Andriollo, CC BY 4.0, https://www.inaturalist.org/observations/44980797
 redchested3: "Cuculus solitarius" by bdhimes, CC0 1.0, https://www.inaturalist.org/observations/406362632
+redeyeddove1: "Streptopelia semitorquata" by Thomas Koffel, CC BY 4.0, https://www.inaturalist.org/observations/182791514
+redeyeddove2: "Streptopelia semitorquata" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/391105491
+redeyeddove3: "Streptopelia semitorquata" by rdodhia, CC BY 4.0, https://www.inaturalist.org/observations/135874680
+redkite1: "Milvus milvus" by Matteo Bellucci, CC BY 4.0, https://www.inaturalist.org/observations/216657458
+redkite2: "Milvus milvus" by Nick Kleinschmidt, CC BY 4.0, https://www.inaturalist.org/observations/133328604
+redspotted1: "Anaxyrus punctatus" by Bill Levine, CC BY 4.0, https://www.inaturalist.org/observations/129122856
+redspotted2: "Anaxyrus punctatus" by Matt Felperin, CC BY 4.0, https://www.inaturalist.org/observations/300062040
 redtail1, redtail2: "Buteo jamaicensis" by ayden, CC BY 4.0, https://www.inaturalist.org/observations/283049585
 redtail3: "Buteo jamaicensis" by Alan S, CC0 1.0, https://www.inaturalist.org/observations/309644816
 redtail4: "Buteo jamaicensis" by Michael A. Thaibinh, CC BY 4.0, https://www.inaturalist.org/observations/285748722
 redwing1: "Agelaius phoeniceus" by Nonbinary-Naturalist, CC0 1.0, https://www.inaturalist.org/observations/358308937
 redwing2: "Agelaius phoeniceus" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/71666239
 redwing3: "Agelaius phoeniceus" by Nonbinary-Naturalist, CC0 1.0, https://www.inaturalist.org/observations/151679312
+redwingstarling1, redwingstarling2, redwingstarling3: "Onychognathus morio" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/265371478
 reedfrog: "Hyperolius howelli" by Ryan van Huyssteen, CC BY 4.0, https://www.inaturalist.org/observations/200981933
 reedfrog: "Hyperolius microps" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/316926267
 reedfrog: "Hyperolius marmoratus" by Dave U, CC BY 4.0, https://www.inaturalist.org/observations/187139086
 reedfrog: "Hyperolius marginatus" by Marius Burger, CC0 1.0, https://www.inaturalist.org/observations/200883441
 reedfrog: "Hyperolius marmoratus taeniatus" by Kelly Abram, CC0 1.0, https://www.inaturalist.org/observations/352977656
+reedwarbler1: "Acrocephalus scirpaceus" by Mike Kerry, CC BY 4.0, https://www.inaturalist.org/observations/47876331
+reedwarbler2: "Acrocephalus scirpaceus" by Benjámin Gábor Balog, CC BY 4.0, https://www.inaturalist.org/observations/224113307
+reedwarbler3: "Acrocephalus scirpaceus" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/366639846
 ringdove1: "Streptopelia capicola" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/359457358
 ringdove2: "Streptopelia capicola" by Phindile Mboyi, CC0 1.0, https://www.inaturalist.org/observations/272885442
 ringdove3: "Streptopelia capicola" by Ian Webb, CC BY 4.0, https://www.inaturalist.org/observations/44459403
-ringdove4: "Streptopelia capicola" by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295113107
 ringouzel1, ringouzel2: "Turdus torquatus alpestris" by Jeremy Barker, CC0 1.0, https://www.inaturalist.org/observations/216827264
 ringouzel3: "Turdus torquatus" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/357427333
 ringouzel4: "Turdus torquatus" by Tim Leilich, CC BY 4.0, https://www.inaturalist.org/observations/277465968
+roadrunner1: "Geococcyx californianus" by Terry Johnson, CC0 1.0, https://www.inaturalist.org/observations/271560104
+robin1: "Erithacus rubecula" by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/339203221
+robin2: "Erithacus rubecula" by Tatiana Efremova, CC BY 4.0, https://www.inaturalist.org/observations/109134257
+robin3: "Erithacus rubecula rubecula" by Gianni Del Bufalo bygdb, CC BY 4.0, https://www.inaturalist.org/observations/245931380
 rockwren1, rockwren2: "Salpinctes obsoletus" by Tim Messick, CC BY 4.0, https://www.inaturalist.org/observations/211917425
 rockwren3, rockwren4: "Salpinctes obsoletus" by Dillon Alexander, CC0 1.0, https://www.inaturalist.org/observations/227999597
 rockwren5: "Salpinctes obsoletus" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/176016811
@@ -1479,12 +1689,39 @@ roosterB1, roosterB2: "Kukko kiekuu / A cock, rooster crows 4 x in a barnyard" b
 roosterD1, roosterE1, roosterF1: "161229-Four-Rooster-Calls-Bali.mp3" by Oxlaey, CC0 1.0, https://freesound.org/people/Oxlaey/sounds/371881/
 roosterG1: "Cock Rooster Cockerel Scream Sound.wav" by featherstar, CC0 1.0, https://freesound.org/people/featherstar/sounds/411424/
 roosterH1: "animals-hen-rooster-Blaafarveverket-090721.wav" by ra_gun, CC0 1.0, https://freesound.org/people/ra_gun/sounds/81270/
+royaltern1: "Thalasseus maximus" by Dakota Parish, CC BY 4.0, https://www.inaturalist.org/observations/138895529
+royaltern2: "Thalasseus maximus" by Dan Horowitz, CC0 1.0, https://www.inaturalist.org/observations/330062826
+sandhillcrane1: "Antigone canadensis" by Sean Frey, CC BY 4.0, https://www.inaturalist.org/observations/391288481
+sandhillcrane2: "Antigone canadensis" by Mason Holum, CC BY 4.0, https://www.inaturalist.org/observations/264985742
+scopsaf1: "Otus senegalensis" by danpatrick, CC BY 4.0, https://www.inaturalist.org/observations/142272490
+scopsaf2: "Otus senegalensis" by Jennifer Rycenga, CC BY 4.0, https://www.inaturalist.org/observations/27308039
+scopsaf3: "Otus senegalensis" by Ben Costamagna, CC BY 4.0, https://www.inaturalist.org/observations/198645170
+scopsas1: "Otus lettia" by Jiao Sun (孙娇), CC BY 4.0, https://www.inaturalist.org/observations/272230175
+scopsas2: "Otus lettia" by 古國順, CC BY 4.0, https://www.inaturalist.org/observations/258942009
+scopsowl1: "Otus scops" by Philipp Pavelka, CC BY 4.0, https://www.inaturalist.org/observations/88873369
+scopsowl2: "Otus scops" by David Delon, CC BY 4.0, https://www.inaturalist.org/observations/205292760
+scopsowl3: "Otus scops" by Fionn Ó Marcaigh, CC BY 4.0, https://www.inaturalist.org/observations/311415332
+screechowl1: "Megascops kennicottii" by J Straka, CC BY 4.0, https://www.inaturalist.org/observations/72704500
+screechowl2: "Megascops kennicottii" by Dan Riley, CC BY 4.0, https://www.inaturalist.org/observations/245003173
+screechowlfl1: "Megascops asio" by Laura Mae, CC BY 4.0, https://www.inaturalist.org/observations/37266974
+screechowlfl2: "Megascops asio" by Sara Piotter, CC BY 4.0, https://www.inaturalist.org/observations/105636977
+screechowlfl3: "Megascops asio" by Jacob Jenkins, CC0 1.0, https://www.inaturalist.org/observations/402082435
+shijukara1: "Parus cinereus" by bko, CC0 1.0, https://www.inaturalist.org/observations/367885458
+shijukara2: "Parus cinereus" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/348281449
+shijukara3: "Parus cinereus" by Elizabeth, CC0 1.0, https://www.inaturalist.org/observations/356867013
 shika1, shika2, shika3: "Cervus nippon" by orionid, CC0 1.0, https://www.inaturalist.org/observations/187777952
-skylark1: "Alauda arvensis" by palakpari, CC BY 4.0, https://www.inaturalist.org/observations/214843364
-skylark2: "Alauda arvensis" by Ade., CC BY 4.0, https://www.inaturalist.org/observations/373871065
 skylark3: "Alauda arvensis" by Jeremy Barker, CC0 1.0, https://www.inaturalist.org/observations/288437146
+socweaver1, socweaver2: "Philetairus socius" by Debbi Winterton, CC0 1.0, https://www.inaturalist.org/observations/305948580
+songthrush1: "Turdus philomelos" by Brenda Black, CC BY 4.0, https://www.inaturalist.org/observations/192840294
+songthrush2: "Turdus philomelos" by Paulius Rupšas, CC BY 4.0, https://www.inaturalist.org/observations/208478153
+songthrush3: "Turdus philomelos" by Tobias Schönberg, CC0 1.0, https://www.inaturalist.org/observations/47639256
+southerntoad1: "Anaxyrus terrestris" by Gold eagle Kroll, CC BY 4.0, https://www.inaturalist.org/observations/108915816
+southerntoad2: "Anaxyrus terrestris" by Gold eagle Kroll, CC BY 4.0, https://www.inaturalist.org/observations/108915816
 spadefoot1, spadefoot2: "Spea multiplicata" by Jodhan Fine, CC0 1.0, https://www.inaturalist.org/observations/122597567
 spadefoot3: "Spea multiplicata" by Dillon Alexander, CC0 1.0, https://www.inaturalist.org/observations/228166942
+sparrow1: "Passer domesticus" by Steve Lawson, CC BY 4.0, https://www.inaturalist.org/observations/73473928
+sparrow2: "Passer domesticus" by Rich Agar, CC BY 4.0, https://www.inaturalist.org/observations/246733529
+sparrow3: "Passer domesticus" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/163850194
 spotteddove1: "Spilopelia chinensis tigrina" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/194270206
 spotteddove2: "Spilopelia chinensis" by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/246548254
 spotteddove3: "Spilopelia chinensis tigrina" by Wich’yanan (Jay) Limparungpatthanakij, CC BY 4.0, https://www.inaturalist.org/observations/139342845
@@ -1496,18 +1733,27 @@ stag1, stag5: "Cervus elaphus" by Andrew Skotnicki, CC BY 4.0, https://www.inatu
 stag2: "Cervus elaphus" by pevel65, CC0 1.0, https://www.inaturalist.org/observations/402843933
 stag3: "Cervus elaphus" by Johannes S., CC BY 4.0, https://www.inaturalist.org/observations/316061376
 stag4: "Cervus elaphus" by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/403951557
+stellersjay1: "Cyanocitta stelleri" by Liam Steele, CC BY 4.0, https://www.inaturalist.org/observations/347046732
+stellersjay2: "Cyanocitta stelleri" by Anne Parsons, CC0 1.0, https://www.inaturalist.org/observations/156152871
+stork1: "Ciconia ciconia" by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/107577765
+stork2: "Ciconia ciconia" by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/107577758
 stream: "Bubble, murmur of small stream in Sweden, Spring (01)" by dankri2, CC0 1.0, https://freesound.org/people/dankri2/sounds/394304/
 stream: "Babbling Brook" by thedogryan420, CC0 1.0, https://freesound.org/people/thedogryan420/sounds/146008/
 stream: "water_forest_stream_03_l.wav" by teadrinker, CC0 1.0, https://freesound.org/people/teadrinker/sounds/403048/
+streamfrogaf1: "Strongylopus grayii" by Marius Burger, CC0 1.0, https://www.inaturalist.org/observations/72822111
+streamfrogaf2: "Strongylopus grayii" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/244087915
 surf: "20161230 Kijjaz - Pattaya Beach - Far 02" by kijjaz, CC0 1.0, https://freesound.org/people/kijjaz/sounds/372020/
 surf: "Ambience EXT day beach medium waves splash (estoril portugal).flac" by corkob, CC0 1.0, https://freesound.org/people/corkob/sounds/392647/
 surf: "Beach-15.wav" by SophronsineSoundDesign, CC BY 3.0, https://freesound.org/people/SophronsineSoundDesign/sounds/326022/
+suzume1, suzume2: "Passer montanus" by Elizabeth, CC0 1.0, https://www.inaturalist.org/observations/356654974
 suzumushi: "Meloimorpha japonica" by WATANABE Hitoshi 渡辺仁, CC BY 4.0, https://www.inaturalist.org/observations/56923124
 suzumushi: "Meloimorpha japonica" by 岸本年郎, CC BY 4.0, https://www.inaturalist.org/observations/179818658
 suzumushi: "Meloimorpha japonica japonica" by Yoshihiro Tokue, CC BY 4.0, https://www.inaturalist.org/observations/59041073
 swift1: "Apus apus" by Francesco R, CC BY 4.0, https://www.inaturalist.org/observations/167591704
 swift2: "Apus apus" by cigazze, CC BY 4.0, https://www.inaturalist.org/observations/229353536
 swift3: "Apus apus" by Paul Braun, CC0 1.0, https://www.inaturalist.org/observations/357156424
+tailorbird1: "Orthotomus sutorius" by renjus box, CC BY 4.0, https://www.inaturalist.org/observations/277962520
+tailorbird2: "Orthotomus sutorius" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/250898022
 tawnyowl1, tawnyowl4: "Strix aluco" by Albert Rainbow, CC BY 4.0, https://www.inaturalist.org/observations/338259278
 tawnyowl2: "Strix aluco" by Albert Rainbow, CC BY 4.0, https://www.inaturalist.org/observations/338259278
 tawnyowl3: "Strix aluco" by Albert Rainbow, CC BY 4.0, https://www.inaturalist.org/observations/338259278
@@ -1529,14 +1775,24 @@ treecricket: "Oecanthus rileyi" by Jared Shorma, CC BY 4.0, https://www.inatural
 treecricket: "Oecanthus rileyi" by August Frisk, CC0 1.0, https://www.inaturalist.org/observations/131535126
 treecricket: "Oecanthus rileyi" by David Rankin, CC BY 4.0, https://www.inaturalist.org/observations/87671368
 treecricket: "Oecanthus fultoni" by Konshau Duman, CC BY 4.0, https://www.inaturalist.org/observations/397715484
+treefrogas2: "Polypedates braueri" by 呂一起(Lyu yi-chi), CC BY 4.0, https://www.inaturalist.org/observations/362024022
+treefrogeu1: "Hyla arborea" by Alexis Tinker-Tsavalas, CC BY 4.0, https://www.inaturalist.org/observations/286390137
+treefrogeu2: "Hyla arborea" by Igor Balashov, CC BY 4.0, https://www.inaturalist.org/observations/168146835
+treefrogeu3: "Hyla arborea" by Daniel Linzbauer, CC BY 4.0, https://www.inaturalist.org/observations/120879039
+treehyrax1: "Dendrohyrax arboreus" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/391292267
+treehyrax2: "Dendrohyrax arboreus" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/392835150
+tsukutsuku1: "Sinfonia opalifera" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/310337526
 uguisu1: "Horornis diphone" by IMORI MIHO, CC BY 4.0, https://www.inaturalist.org/observations/358097987
 uguisu2: "Horornis diphone" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/268648651
 uguisu3: "Horornis diphone" by ITÔ, Hiroki, CC BY 4.0, https://www.inaturalist.org/observations/280170819
 uguisu4: "Horornis diphone" by mami_t_t, CC BY 4.0, https://www.inaturalist.org/observations/155690803
 uguisu5: "Horornis diphone" by ITÔ, Hiroki, CC BY 4.0, https://www.inaturalist.org/observations/350398030
+umineko1, umineko2: "Larus crassirostris" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/307839762
 vendor1: "Bicycle_Bell_from_BikeKitchen_Augsburg_02.wav" by geraldfiebig, CC0 1.0, https://freesound.org/people/geraldfiebig/sounds/323122/
 vendor2: "bicycle-bell_02.wav" by newagesoup, CC0 1.0, https://freesound.org/people/newagesoup/sounds/383595/
 vendor3: "timbre.wav" by melack, CC BY 3.0, https://freesound.org/people/melack/sounds/9218/
+vinecricket: "Oecanthus pellucens" by Ollie Davis, CC BY 4.0, https://www.inaturalist.org/observations/390108279
+vinecricket: "Oecanthus pellucens" by Lennart Hudel, CC BY 4.0, https://www.inaturalist.org/observations/131502279
 waterfall: "larger_waterfall.WAV" by snarkhart52, CC BY 3.0, https://freesound.org/people/snarkhart52/sounds/349441/
 waterfall: "15Y08M04-DIstantWaterfall02T10.WAV" by n_audioman, CC BY 3.0, https://freesound.org/people/n_audioman/sounds/319269/
 waterfrog1: "Pelophylax" by Laufey Hálldóttir, CC BY 4.0, https://www.inaturalist.org/observations/286089444
@@ -1544,23 +1800,50 @@ waterfrog2: "Pelophylax" by Patrick Hacker, CC BY 4.0, https://www.inaturalist.o
 waterfrog3: "Pelophylax" by Patrick Hacker, CC BY 4.0, https://www.inaturalist.org/observations/77956310
 waterfrog4: "Pelophylax ridibundus" by Donald Davesne, CC BY 4.0, https://www.inaturalist.org/observations/205355392
 waterfrog5: "Pelophylax ridibundus" by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/102294836
+waterhen1: "Amaurornis phoenicurus" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/219054823
+waterhen2: "Amaurornis phoenicurus" by Cheryl Stinchcomb, CC BY 4.0, https://www.inaturalist.org/observations/219054823
 waterpipit1: "Anthus spinoletta" by Stuart Fisher, CC BY 4.0, https://www.inaturalist.org/observations/72644935
 waterpipit2: "Anthus spinoletta" by Pia Stermann, CC0 1.0, https://www.inaturalist.org/observations/223780389
 waterpipit3: "Anthus spinoletta" by E. A., CC BY 4.0, https://www.inaturalist.org/observations/170713952
+weaver1: "Ploceus velatus" by galpinmd, CC0 1.0, https://www.inaturalist.org/observations/359462339
+weaver2: "Ploceus capensis" by Jacobus Retief, CC BY 4.0, https://www.inaturalist.org/observations/122658987
+whitecrowned1: "Zonotrichia leucophrys" by Alan Weakley, CC0 1.0, https://www.inaturalist.org/observations/201747463
+whitecrowned2: "Zonotrichia leucophrys" by Mike Tilley, CC BY 4.0, https://www.inaturalist.org/observations/250847411
+whitesparrow1: "Peucaea aestivalis" by steve b, CC0 1.0, https://www.inaturalist.org/observations/342511630
+whitesparrow2: "Peucaea aestivalis" by steve b, CC0 1.0, https://www.inaturalist.org/observations/342511630
+whitesparrow3: "Peucaea aestivalis" by steve b, CC0 1.0, https://www.inaturalist.org/observations/72499892
 whitewing1: "Zenaida asiatica" by Cecelia Alexander, CC0 1.0, https://www.inaturalist.org/observations/12169700
 whitewing2: "Zenaida asiatica" by Tero Linjama, CC BY 4.0, https://www.inaturalist.org/observations/249284198
 whitewing3: "Zenaida asiatica" by Tayyab Mahmood, CC0 1.0, https://www.inaturalist.org/observations/207684300
 whitewing4: "Zenaida asiatica" by William Harmon, CC BY 4.0, https://www.inaturalist.org/observations/363962920
+wildebeest1, wildebeest2: "Connochaetes taurinus mearnsi" by Jono, CC BY 4.0, https://www.inaturalist.org/observations/391056098
+willet1: "Tringa semipalmata" by Noah Frade, CC BY 4.0, https://www.inaturalist.org/observations/10415514
+willet2: "Tringa semipalmata" by Tom Norton, CC BY 4.0, https://www.inaturalist.org/observations/225284815
+wolf1: "Canis familiaris" by Patrascu Lucian-Marius, CC0 1.0, https://www.inaturalist.org/observations/248369496
+wolf2: "Canis lupus" by Konshau Duman, CC BY 4.0, https://www.inaturalist.org/observations/136490057
+woodlandkf1: "Halcyon senegalensis" by spellecchias, CC0 1.0, https://www.inaturalist.org/observations/231233755
+woodlandkf2: "Halcyon senegalensis" by Cole Wolf, CC BY 4.0, https://www.inaturalist.org/observations/258325228
+woodowlaf1: "Strix woodfordii" by Alex Rebelo, CC BY 4.0, https://www.inaturalist.org/observations/266743004
+woodowlaf2: "Strix woodfordii" by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/190678751
+woodowlaf3: "Strix woodfordii" by Tristan Jobin, CC BY 4.0, https://www.inaturalist.org/observations/356975996
 woodpigeon1: "Columba palumbus" by Jeremy Barker, CC0 1.0, https://www.inaturalist.org/observations/350228513
 woodpigeon2: "Columba palumbus" by Anton D., CC BY 4.0, https://www.inaturalist.org/observations/365153990
 woodpigeon3: "Columba palumbus palumbus" by rowan_m, CC BY 4.0, https://www.inaturalist.org/observations/46116999
 woodpigeon4: "Columba palumbus" by Fu, Xinjie 傅新杰, CC0 1.0, https://www.inaturalist.org/observations/347251623
+wren1: "Nannus troglodytes" by luluchouette, CC BY 4.0, https://www.inaturalist.org/observations/275541242
+wren2: "Nannus troglodytes" by alexjwarks, CC0 1.0, https://www.inaturalist.org/observations/206775398
+wren3: "Nannus troglodytes" by Steve Lawson, CC BY 4.0, https://www.inaturalist.org/observations/83157894
 yellowhammer1: "Emberiza citrinella" by Patrick Meurin, CC BY 4.0, https://www.inaturalist.org/observations/120350793
 yellowhammer2: "Emberiza citrinella" by Nico, CC0 1.0, https://www.inaturalist.org/observations/175903260
 yellowhammer3: "Emberiza citrinella" by Christian Pietzsch, CC0 1.0, https://www.inaturalist.org/observations/368863866
 yellowhammer4: "Emberiza citrinella" by Jenn Wren, CC BY 4.0, https://www.inaturalist.org/observations/275948675
+yellowheaded1: "Xanthocephalus xanthocephalus" by Kalvin Chan, CC0 1.0, https://www.inaturalist.org/observations/156699172
+yellowheaded2: "Xanthocephalus xanthocephalus" by Kate, CC BY 4.0, https://www.inaturalist.org/observations/159519218
 yotaka1: "Caprimulgus jotaka" by りなべる, CC BY 4.0, https://www.inaturalist.org/observations/377779926
 yotaka2: "Caprimulgus jotaka" by Andrew Bazdyrev, CC BY 4.0, https://www.inaturalist.org/observations/170395723
 yotaka3: "Caprimulgus jotaka jotaka" by Stuart Fisher, CC BY 4.0, https://www.inaturalist.org/observations/73105699
 zebra1: "Equus quagga" by Christine Stone, CC0 1.0, https://www.inaturalist.org/observations/293825875
-alphorn1, alphorn2, alphorn3, avalanche1, avalanche2, bonsho1, bonsho2, bonsho3, crossbell, footchick, footcuckoo, furin1, furin2, furin3, neon, turbine: computed
+zebradove1: "Geopelia striata" by Gerard Chartier, CC BY 4.0, https://www.inaturalist.org/observations/261419400
+zebradove2: "Geopelia striata" by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/192626511
+airboat1, airboat2, aircon, axe1, axe2, axe3, axe4, bees, blast1, blast2, brassband1, brassband2, buffalobell1, buffalobell2, buffalobell3, buffalobell4, cavedrip1, cavedrip2, cavedrip3, cavedrip4, chairlift, circsaw1, circsaw2, combine1, drill1, drill2, drip, excavator, fireworks1, fireworks2, fireworks3, fireworks4, fireworks5, foghorn1, foghorn2, fountain, garden1, garden2, garden3, generator, golf1, golf2, handpump1, handpump2, handpump3, hullgroan1, hullgroan2, jackhammer1, jackhammer2, jazz1, jazz2, lapping, market, millet1, millet2, millet3, moonhall, mower1, mower2, palms1, palms2, piano1, piano2, pinewind1, pinewind2, plane1, plane2, pod1, pod2, portboom1, portboom2, rocket1, rollershutter1, rollershutter2, roofer1, roofer2, roofer3, roofer4, roofer5, roofer6, sawmill1, sawmill2, schoolyard1, schoolyard2, screendoor1, screendoor2, scythe1, scythe2, scythe3, shiphorn1, shiphorn2, smock, snowslide1, snowslide2, snowslide3, stadium1, stadium2, steamvent, steelsite1, steelsite2, steelsite3, steelsite4, steelworks, taiko1, taiko2, terrace, tram1, tram2, wheatwind1, wheatwind2, wires1, wires2: own sounds, generated on 28 December 2026 with ElevenLabs text to sound v3 under a paid plan, cut and treated here; no recordings of real animals or people
+alphorn1, alphorn2, alphorn3, avalanche1, avalanche2, bamboo1, bamboo2, bamboo3, bonsho1, bonsho2, bonsho3, cityhum, cooling1, cooling2, crossbell, evening, footchick, footcuckoo, furin1, furin2, furin3, hallchime, hullticks1, hullticks2, icecream, lakeice1, lakeice2, lakeice3, moonquake, neon, pagodabell1, pagodabell2, pagodabell3, puttput1, puttput2, quindar, reversing, schoolchime, sprinkler, tractor1, tractor2, treecreak1, treecreak2, treecreak3, turbine, windchimes1, windchimes2, windchimes3: computed

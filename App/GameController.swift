@@ -100,7 +100,12 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     #if targetEnvironment(simulator)
     // the build machine asks: does the game run in here, and can it make sound?
     private func probe() async {
-        try? await Task.sleep(nanoseconds: 25_000_000_000)
+        // a slow machine needs minutes before the page is there: wait for the page, not for the clock
+        for _ in 0..<60 {
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            if let ok = try? await web.callAsyncJavaScript("return document.readyState === 'complete' && !!window.app", contentWorld: .page) as? Bool, ok { break }
+        }
+        try? await Task.sleep(nanoseconds: 6_000_000_000)
         let js = """
         const r = { ready: document.readyState, secure: isSecureContext, size: [innerWidth, innerHeight], title: document.title, buttons: document.querySelectorAll('button').length };
         try { const w = new Worker(new URL('js/dyno.worker.js', location.href), { type: 'module' }); r.worker = await new Promise(q => { w.onerror = e => q('error ' + e.message); setTimeout(() => q('ok'), 2500); }); w.terminate(); } catch (e) { r.worker = String(e); }

@@ -68,6 +68,10 @@ export const FORMS = {
     'light .22 9 4 .25 .25: 38,40 35.4,52 26,64.4 12,71.4 0,73 -13,70.8 -26,63.6 -34.6,51.4',
     'light .22 9 4 .25 .25: 298,42 296,53 287.4,64.6 274.6,71.4 262,73 249.4,71.4 236,64 227,52 224.6,40',
     'light .14 22 6 .01 .01: -68,34! 35,34! 226,34! 343,30!' ],
+  47: [      // 914 (Wikimedia Commons, silver 1.7 of 1973 from both ends; form 3004 of the FIA): flat sides that turn in softly at the waist, a narrow lip round each arch, the sill a black board of plastic, no crease anywhere
+    'light .2 7 2.4 .1 .1: 276,71.4 262,76.4 230,78.6 180,79 90,78 28,80.4 -25,78 -58,70',
+    'shade .16 16 3 .05 .05: 40,46! 206,46!',
+    'light .3 2.2 .5 .02 .02: 37.4,35 36.2,45.2 20.6,61.2 4.8,63.5 -15.6,62.6 -36.2,41.2 -36.9,35', 'light .3 2.2 .5 .02 .02: 280.8,35 272,57 248.7,68.1 232.8,67.3 211.6,50.4 207.4,35' ],
   56: [      // MX-5 (work/ref/56_1.jpg, 56_2.jpg): one narrow groove at half height from wheel to wheel, along the rear bumper and round the nose, a bright edge above the black sill, else smooth
     'shade .28 18 .4 .02 .02: 28,45.4! 199,45.4!', 'shade .5 .6 .2 .01 .01: 199,45.6! 28,45.6!', 'light .5 .7 .2 .01 .01: 28,45.6! 199,45.6!',
     'shade .26 14 .4 .02 .02: -90,46.6! -24,46.6!', 'shade .5 .6 .2 .02 .01: -24,46.8! -90,46.8!', 'light .5 .7 .2 .02 .01: -90,46.8! -24,46.8!',
@@ -75,6 +79,12 @@ export const FORMS = {
     'light .5 1.6 .3 .06 .12: 186,25.2! 36,25.4!',
     'light .16 9 4 .3 .3: 32,44 25.5,54.5 14,61.5 0,64.5 -14,61.5 -25.5,54.5 -33,44',
     'light .16 9 4 .3 .3: 259,44 252,54.5 240.5,61.5 226.5,64.5 212.5,61.5 201,54.5 194.5,44' ],
+  41: [      // 695 Biposto (Wikimedia Commons, Geneva 2014, from behind and from the side; two others at an angle): glued-on arches with a sharp edge all round, one soft fold from lamp to lamp under the windows, a door that curves in at its foot over a dark step, the sill in the colour of the car
+    'own .45 .55: 0,0 1,1',
+    'light .26 7 .4 .06 .1: -28,61! -6,72.4 9.9,72.6 31.2,62 44.6,36.4!', 'shade .16 6 .8 .1 .1: 44.6,36.4! 31.2,62 9.9,72.6 -6,72.4 -28,61!',
+    'light .26 7 .4 .1 .06: 186.6,30.6! 192,49.7 210.1,68.7 222.6,72.8 238,71 256,63.6!', 'shade .16 6 .8 .1 .1: 256,63.6! 238,71 222.6,72.8 210.1,68.7 192,49.7 186.6,30.6!',
+    'light .14 22 9 .03 .03: 72,56! 187,56!',
+    'dim .6 .3: 83,33! 88.4,31 101,29.8 141,29.4 184.6,28.8! 185.4,26.4! 141,26.8 96,27.4 81,31.4! z', 'light .3 5 .5 .04 .04: 46,29! 82,30.6! 96,27 186,25.8!' ],
   57: [      // Golf III (work/ref/57_1.jpg, 57_3.jpg, 57_4.jpg): one soft edge at the height of the handle from lamp to lamp, strip, arches and sill of grey plastic, else smooth
     'light .12 16 5 .01 .01: -68,40! 40,34! 208,32! 330,34!',
     'light .14 8 4 .3 .3: 33,57 24,64.4 12,70 0,71.6 -12,70 -24,64.4',

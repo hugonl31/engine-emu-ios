@@ -3,7 +3,7 @@
 //   open()                reads the driver's career afresh, every time
 import { U } from './units.js'; import * as K from './career.js';
 import { own as given } from './names.js'; import { portrait } from './garage.js'; import { Runs } from './careerrun.js';
-import { ShopView, CSS as ROOMS } from './shopview.js'; import { FilmView, CSS as FILM, filmsFor, walkRound, keep, kept } from './shopfilm.js'; import { C } from './draw.js'; import { paintOf, other, idOf } from './paint.js';
+import { ShopView, CSS as ROOMS } from './shopview.js'; import { FilmView, CSS as FILM, filmsFor, walkRound, keep, kept } from './shopfilm.js'; import { FirstEvening, CSS as EVENING } from './firstevening.js'; import { Tin, slipsOf, CSS as TINS } from './tin.js'; import { C } from './draw.js'; import { paintOf, other, idOf } from './paint.js';
 // a car on a page: g has i, and coat (its own colour) or by (whose it is: always the same colour for the same person)
 const pic = g => `<canvas data-i="${g.i}" ${g.by ? `data-by="${idOf(g.by)}"` : `data-coat="${g.coat ?? 0}"`}></canvas>`, coatIn = v => /^\d+$/.test(v) ? +v : v;
 export const summary = K.summary;
@@ -66,25 +66,26 @@ const low = v => v <= 0 ? 'out' : v < 20 ? 'out' : v < 40 ? 'low' : '', bars = c
 export class Career {
   constructor(el, app) {
     this.el = el; this.app = app; K.useCars(app.all || app.cars, app.swaps); K.useNames(given); fetch(new URL('../data/horns.json', import.meta.url)).then(r => r.ok ? r.json() : null).then(l => l && K.useHorns(l)).catch(() => 0); this.at = ['week']; this.fold = {};
-    if (!document.getElementById('k-css')) { const s = document.createElement('style'); s.id = 'k-css'; s.textContent = CSS + ROOMS + FILM; document.head.append(s); }
-    this.shop = new ShopView(app); this.film = new FilmView(app, el, this.shop.snd); el.classList.add('wide'); el.addEventListener('click', e => this.click(e)); addEventListener('resize', () => !el.hidden && this.pics());
+    if (!document.getElementById('k-css')) { const s = document.createElement('style'); s.id = 'k-css'; s.textContent = CSS + ROOMS + FILM + EVENING + TINS; document.head.append(s); }
+    this.shop = new ShopView(app); this.film = new FilmView(app, el, this.shop.snd); this.eve = new FirstEvening({ ...app, words: h, snd: this.shop.snd }, id => { this.s = this.deal(id); this.save(); this.goto('week'); }); this.tin = new Tin({ ...app, snd: this.shop.snd, count: v => { const b = el.querySelector('.k-purse b'); if (b) { b.textContent = $$(v); b.classList.toggle('neg', v < 0); } } }); el.classList.add('wide'); el.addEventListener('click', e => this.click(e)); addEventListener('resize', () => !el.hidden && this.pics());
     for (const n of ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, e => { const b = e.target.closest?.('[data-blip]'); if (b || n !== 'pointerdown') app.blip?.(n === 'pointerdown'); const o = e.target.closest?.('[data-horn]'); if (o || n !== 'pointerdown') Runs.now?.honk(n === 'pointerdown' ? +o.dataset.horn : 0); }, true);
   }
   // The driver may have changed since last time, so nothing is kept from before.
-  open() { this.s = this.app.store.get('career', null); if (this.s && this.s.v !== K.VERSION) this.s = K.upgrade(this.s); if (this.s) K.without(this.s); this.lands(); this.at = ['week']; if (this.s?.event?.under) { delete this.s.event.under; this.s = K.settle(this.s, { et: null, rt: 0 }); this.save(); this.word = 'You left while the run was on. That counts as not finished.'; } this.begin = 'uncle'; this.sure = null; this.quiet(); if (this.film.on) this.film.close(); this.draw(); }
+  open() { this.s = this.app.store.get('career', null); if (this.s && this.s.v !== K.VERSION) this.s = K.upgrade(this.s); if (this.s) K.without(this.s); this.lands(); this.at = ['week']; if (this.s?.event?.under) { delete this.s.event.under; this.s = K.settle(this.s, { et: null, rt: 0 }); this.save(); this.word = 'You left while the run was on. That counts as not finished.'; } this.sure = null; this.quiet(); this.eve.leave(); if (!this.s) this.evening(); if (this.film.on) this.film.close(); this.draw(); }
+  leave() { this.eve.leave(); }      // another page: the rain on the kitchen window and the diesel stop
   lands() { const r = Runs.now; if (r) K.useLands(r.lands, r.land); }
   save() { this.app.store.set('career', this.s); }
   tell(was) { const g = K.callAfter(was, this.s); if (g) this.app.tell?.(g); }
   quiet() { if (this.on) { this.on = null; this.app.hear?.(null); } }
-  back() { if (this.film.on) { this.film.close(); return true; } const b = this.el.querySelector('.bk'); b?.click(); return !!b; }                // a controller's back button; false on the first page
+  back() { if (this.film.on) { this.film.close(); return true; } if (!this.s && this.eve.sleep()) return true; const b = this.el.querySelector('.bk'); b?.click(); return !!b; }                // a controller's back button; false on the first page
   goto(...at) { this.quiet(); this.lands(); this.at = at; this.sure = null; this.draw(); }
   // One press on a choice: the rules do it, or say why not.
   do(a) {
     let next; try { next = K.act(this.s, ...a); } catch (e) { this.word = e.message; return this.draw(true); }
-    const was = this.s; this.s = next; this.save(); this.tell(was); let show = this.shop.job(a, was, next); if (this.seen(a[0], was, next, show).length) show = null; this.word = null; this.sure = null; const n = a[0], id = +a[1];
+    const was = this.s; this.s = next; this.save(); this.tell(was); let show = this.shop.job(a, was, next); if (this.seen(a[0], was, next, show).length) show = null; this.word = null; this.sure = null; this.brought = null; const n = a[0], id = +a[1];
     if (['buy', 'finance'].includes(n)) return this.goto('week');
     if (n === 'trial' && this.known()) return this.race();
-    if (n === 'week' && !next.over) this.word = K.movesText(next.moves);
+    if (n === 'week' && !next.over && next.moves?.length) this.brought = { key: `week ${next.year} ${next.week} ${next.seed}`, moves: next.moves, week: next.week };
     if (['sell', 'week', 'enter', 'home', 'on', 'winter', 'rent', 'no', 'broke', 'order'].includes(n)) return this.goto('week');
     if (n === 'haggle' && !next.lot.some(l => l.id === id)) { this.goto('market'); this.word = next.diary.at(-1).t; return this.draw(true); }
     if (n === 'haggle') { const x = was.lot.find(l => l.id === id).ask - next.lot.find(l => l.id === id).ask; this.word = x > 0 ? `${$$(x)} off.` : 'He shakes his head.'; }
@@ -101,9 +102,10 @@ export class Career {
     const b = e.target.closest('button'); if (!b || b.disabled || !this.el.contains(b)) return; const d = b.dataset;
     if (d.horn != null) { if (!e.detail) { Runs.now?.honk(+d.horn); setTimeout(() => Runs.now?.honk(0), 700); } return; }
     if (d.blip != null) { if (!e.detail) { this.app.blip?.(true); setTimeout(() => this.app.blip?.(false), 350); } return; }      // from a controller or the keyboard: one short push
+    if (b === this.tin.box) { if (this.tin.skip() || !d.go) return; }
     if (d.room != null) { this.shop.into(d.room); return this.draw(true); } if (d.film != null) { this.quiet(); const f = d.film === 'round' ? walkRound(this.s, this.at[1]) : this.films[+d.film]; if (d.film === 'round' && f) { const l = this.s.lot.find(l => l.id === +this.at[1]); if (l) { l.saw = Object.keys(f.d.m).filter(k => f.d.m[k] === true || f.d.m[k] > .08); this.save(); } } if (f) this.film.open(f, () => this.draw(true)); return; } if (d.go != null) { e.stopPropagation(); return this.goto(...JSON.parse(d.go)); } if (d.fold != null) { this.fold[d.fold] = !this.fold[d.fold]; return this.draw(true); }
     if (d.dial != null) { this.dial = Math.round((this.dial + +d.dial) * 100) / 100; return this.draw(true); } if (d.set != null) { this.dial = +d.set; return this.draw(true); }
-    if (d.begin != null) { this.begin = d.begin; return this.draw(true); } if (d.start != null) { this.s = K.newCareer(Math.floor(Math.random() * 1e9), { begin: this.begin, level: this.app.level?.() ?? 2 }); this.save(); return this.goto('week'); }
+    
     if (d.fresh != null) { if (this.sure !== 'fresh') { this.sure = 'fresh'; return this.draw(true); } this.app.newDriver?.(); return this.open(); }
     if (d.hear != null) { this.on = +d.hear; const l = this.s.lot.find(x => x.id === this.on); if (l) { this.s = K.act(this.s, 'hear', l.id); this.save(); } const own = l ? null : this.s.cars.find(c => c.id === this.on); this.app.hear?.(K.simOf(this.s, own || l.car), own?.doom ? () => { if (this.on === own.id) { this.quiet(); this.do(['idle', own.id]); } } : null); return this.draw(true); }
     if (d.shift != null) { this.app.shift?.(+d.shift); return this.draw(true); }
@@ -123,14 +125,19 @@ export class Career {
   // ---- drawing
   draw(stay) {
     const y = stay ? this.el.querySelector('.k-body')?.scrollTop : 0; this.list = []; const s = this.s; let p;
-    if (!s) p = this.first(); else { const v = this.v = K.view(s, ...this.at); if (v.screen !== 'pits') this.dial = null; p = (this[{ week: 'home', event: 'event', pits: 'pits', line: 'line', slip: 'slip', season: 'season', diary: 'diary', table: 'table' }[v.screen]] || this.plain).call(this, v); }
+    if (!s) { this.word = null; this.shop.leave(); this.el.classList.remove('shop'); this.el.classList.add('eve'); if (!this.eve.box.isConnected) this.el.replaceChildren(this.eve.box); if (this.film.on) this.el.append(this.film.box); return; } this.el.classList.remove('eve'); { const v = this.v = K.view(s, ...this.at); if (v.screen !== 'pits') this.dial = null; p = (this[{ week: 'home', event: 'event', pits: 'pits', line: 'line', slip: 'slip', season: 'season', diary: 'diary', table: 'table' }[v.screen]] || this.plain).call(this, v); }
     const word = this.word ? `<p class="k-hint" role="status">${h(this.word)}</p>` : ''; this.word = null;
     this.el.innerHTML = `<div class="k-top ${p.back ? '' : 'home'}">${p.back ? `<button class="bk" aria-label="Back" data-go='${JSON.stringify(p.back)}'>‹</button>` : ''}<h2>${p.struck ? `<s>${h(p.title)}</s>` : h(p.title)}${p.sub ? `<small>${h(p.sub)}</small>` : ''}</h2>${s ? this.purse() : ''}</div><div class="k-body"><div class="k-cols">${word}${p.body}</div></div>${p.foot ? `<div class="k-foot">${p.foot}</div>` : ''}`;
-    if (this.film.on) this.el.append(this.film.box); if (p.shop) this.el.querySelector('.k-top').after(this.shop.box); else this.shop.leave(); this.el.classList.toggle('shop', !!p.shop); this.el.querySelector('.k-body').scrollTop = y || 0; this.pics(); if (this.next) this.play();
+    { const t = this.el.querySelector('[data-tin]'); if (t) { t.replaceWith(this.tin.box); this.tin.count(true); } } if (this.film.on) this.el.append(this.film.box); if (p.shop) this.el.querySelector('.k-top').after(this.shop.box); else this.shop.leave(); this.el.classList.toggle('shop', !!p.shop); this.el.querySelector('.k-body').scrollTop = y || 0; this.pics(); if (this.next) this.play();
   }
-  frame(dt) { if (this.el.hidden) return; if (this.film.on) this.film.frame(dt); else this.shop.frame(dt); }
+  frame(dt) { if (this.el.hidden) return; if (this.film.on) this.film.frame(dt); else if (!this.s) this.eve.frame(dt); else { this.tin.frame(dt); this.shop.frame(dt); } }
   pics() { this.el.querySelectorAll('canvas[data-i]').forEach(c => { const i = +c.dataset.i, d = c.dataset; portrait(c, i, { line: C.text, paint: d.by ? other(i, +d.by, null) : paintOf(i, coatIn(d.coat || '0')) }); }); }
   purse() { const s = this.s; return `<div class="k-purse"><b class="${s.money < 0 ? 'neg' : ''}">${$$(s.money)}</b><span aria-label="${s.evenings} evenings left">Evenings<span class="pips" style="display:inline-flex">${Array.from({ length: K.EVENINGS }, (_, k) => `<i class="${k < s.evenings ? 'on' : ''}"></i>`).join('')}</span></span></div>`; }
+  // the money tin on the shelf (tin.js): what a week or a race day brought or cost. to: the page one more tap leads to
+  shelf(key, moves, to) {
+    const s = this.s, car = s.cars.find(c => !c.doom) || s.cars[0], l = Object.entries((moves || []).reduce((o, [k, v]) => (o[k] = (o[k] || 0) + v, o), {})).filter(q => q[1]), b = this.tin.box; if (to) b.dataset.go = JSON.stringify(to); else delete b.dataset.go; b.setAttribute('role', to ? 'button' : 'img');
+    this.tin.put({ key, now: s.money, from: s.money - l.reduce((a, q) => a + q[1], 0), moves: l, owe: s.loan?.left || 0, car: car && { i: car.i, coat: K.coatOf(car) }, words: k => k[0].toUpperCase() + k.slice(1), money: $$ }); return '<div data-tin></div>';
+  }
   hint() { const t = K.hint(this.s, ...this.at); return t ? `<p class="k-hint">${h(t)}</p>` : ''; }
   // a row that does something: name, what it costs, one line of consequence, or why it cannot be done
   row(c) {
@@ -146,11 +153,14 @@ export class Career {
   main(c, small = '') { if (!c) return ''; const n = this.list.push(c) - 1; return `<button class="main" data-n="${n}" ${c.off ? 'disabled' : ''}>${h(c.label)}${sum(c) ? ` <span class="k-sum">${sum(c)}</span>` : ''}${c.off || small ? `<small>${h(c.off || small)}</small>` : ''}</button>`; }
   facts(l) { return `<div class="k-facts">${l.map(([a, b]) => `<div>${h(a)}<b>${h(b)}</b></div>`).join('')}</div>`; }
 
-  first() {
-    return { title: 'A racing career', sub: 'Little money, an old car, twenty weeks', body: `<div class="k-pic big"><canvas data-i="${{ cash: 14, uncle: 19, loan: 9 }[this.begin]}"></canvas></div><div class="k-h">How do you begin?</div><div class="k-box">${K.STARTS.map(x => `<button class="k-row" data-begin="${x.id}" aria-pressed="${this.begin === x.id}" style="${this.begin === x.id ? 'box-shadow:inset 3px 0 0 var(--speed)' : ''}"><b>${h(x.name)}</b><em>${h(x.tag)}</em><small>${h(x.text)}</small></button>`).join('')}</div>`, foot: '<button class="main" data-start>Begin</button>' };
+  // the first evening (firstevening.js). The number this career grows from is drawn when the page opens, so the cars behind the window are the ones it will have: the uncle's in its colour, the first market in the car lot
+  deal(id) { return K.newCareer(this.seed, { begin: id, level: this.app.level?.() ?? 2 }); }
+  evening() {
+    this.seed = Math.floor(Math.random() * 1e9); const u = this.deal('uncle'), l = this.deal('cash').lot, look = c => ({ i: c.i, coat: K.coatOf(c) }), own = u.cars[0], quick = l.find(q => q.car.i === 9)?.car, all = this.app.all || this.app.cars;
+    this.eve.put({ starts: K.STARTS, uncle: { ...look(own), sim: K.simOf(u, own) }, lot: l.map(q => ({ ...look(q.car), price: $$(q.ask) })), loan: quick ? look(quick) : { i: 9, coat: 0 }, info: i => all.find(c => c.i === i) });
   }
   home(v) {
-    const s = this.s, now = K.today(s), car = now.car, out = [this.hint()];
+    const s = this.s, now = K.today(s), car = now.car, q = this.brought, out = [q && q.week === s.week ? this.shelf(q.key, q.moves, ['bank']) : '', this.hint()];
     if (car) out.push(`<button class="k-card" data-go='["garage",${car.id}]'><b>${h(K.ours(car.i))}</b>${pic({ i: car.i, coat: K.coatOf(car) })}<span>${h(now.state)}${car.rented || car.feel == null || !K.roadable(car.i) ? '' : ` ${h(K.FEEL[K.feelAt(car)].name)}.`}</span>${bars(car)}</button>`); else out.push(`<button class="k-card" data-go='["market"]'><b>No car</b><canvas></canvas><span>${s.cars.length ? 'Nothing that runs.' : 'An empty garage and a stain on the floor.'}</span></button>`);
     if (s.cars.length > 1) out.push(`<div class="k-chips">${s.cars.filter(c => c !== car).map(c => `<button data-go='["garage",${c.id}]'>${h(K.ours(c.i))}</button>`).join('')}</div>`);
     for (const g of now.asks) out.push(g.kind === 'sit' ? `<div class="k-box"><h3>${h(g.title)}</h3><p>${h(g.text)}</p><div class="k-two">${g.choices.map(c => `<button data-n="${this.list.push(c) - 1}" ${c.off ? 'disabled' : ''}>${h(c.label)}${sum(c) ? ` <span class="k-sum">${sum(c)}</span>` : ''}<small>${h(c.off || c.note)}</small></button>`).join('')}</div></div>` : this.folded('offer', g.title, '', 'One of them. Break the promise and people hear about it.', () => g.choices.map(c => this.row(c)).join('')));
@@ -204,19 +214,21 @@ export class Career {
     const n = K.feelAt({ feel: f.v }), l = K.FEEL[n], x = K.FEEL[n + 1], up = f.was == null ? 0 : Math.floor(f.v) - Math.floor(f.was);
     return `<div class="k-feel" role="group" aria-label="How well you know it"><div><b>How well you know it</b><em>${up > 0 ? `<small>+${up}</small>` : ''}<i>${Math.floor(f.v)} of 100</i> ${h(l.step)}</em></div><u><i class="${f.was == null ? '' : 'new'}" style="width:${f.v}%"></i>${f.was == null ? '' : `<i style="width:${f.was}%"></i>`}${K.FEEL.slice(1).map(q => `<s style="left:${q.at}%"></s>`).join('')}</u><p>${h(l.gives)}</p>${x ? `<p>From ${x.at} on: ${h(x.gives[0].toLowerCase() + x.gives.slice(1))}</p>` : ''}</div>`;
   }
+  // the money of a slip: in the picture, or as figures when not everything fits on the line
+  gained(v) { const p = this.s.slip, m = p.moves || []; if (!m.length) return ['', v.facts]; const all = slipsOf(m).length === m.length, own = new Set(m.map(q => q[0])); return [this.shelf(`slip ${this.s.year} ${this.s.week} ${this.s.seed} ${p.name} ${this.s.diary.length}`, m), all ? v.facts.filter(f => !own.has(f[0].toLowerCase()) || !/^[+−]\$/.test(f[1])) : v.facts]; }
   back_(v) {
-    const p = this.s.slip; return { title: v.title, sub: K.ours(p.i), body: `${p.deed ? `<p class="k-say"><b>${h(p.deed.t)}</b></p>` : ''}${v.feel ? this.feel(v.feel) : ''}${p.news.map(x => `<p class="k-new ${x.named ? 'named' : ''}">${h(x.t)}</p>`).join('')}${p.lines.map(x => `<p class="k-say">${h(x)}</p>`).join('')}${this.facts(v.facts)}${p.feel == null ? '' : `<div class="k-h">What you did with it</div>${this.chips(v.did)}${p.did.length < 6 ? '<p class="k-h" style="padding:0">Each one teaches you something else about the car.</p>' : ''}`}`, foot: this.main(v.groups[0].choices[0]) };
+    const p = this.s.slip, [tin, facts] = this.gained(v); return { title: v.title, sub: K.ours(p.i), body: `${p.deed ? `<p class="k-say"><b>${h(p.deed.t)}</b></p>` : ''}${v.feel ? this.feel(v.feel) : ''}${p.news.map(x => `<p class="k-new ${x.named ? 'named' : ''}">${h(x.t)}</p>`).join('')}${tin}${p.lines.map(x => `<p class="k-say">${h(x)}</p>`).join('')}${this.facts(facts)}${p.feel == null ? '' : `<div class="k-h">What you did with it</div>${this.chips(v.did)}${p.did.length < 6 ? '<p class="k-h" style="padding:0">Each one teaches you something else about the car.</p>' : ''}`}`, foot: this.main(v.groups[0].choices[0]) };
   }
   chips(l) { return `<div class="k-did">${l.map(([n, y]) => `<span class="${y ? 'on' : ''}">${h(n)}</span>`).join('')}</div>`; }
   slip(v) {
-    if (this.s.slip.road) return this.back_(v); const p = this.s.slip, sum = v.groups[0]; return { title: p.name, sub: p.champ ? 'Won' : '', body: `<div class="k-big ${p.champ ? 'good' : ''}">${p.head ? p.head : p.champ ? 'Won it' : p.won ? `${p.won} round${p.won > 1 ? 's' : ''} won` : p.log.some(l => l.mode === 'race') ? 'Out early' : 'Done'}</div>${v.facts.length ? this.facts(v.facts) : ''}<p class="k-say">${h(v.text)}</p>${p.log.length ? `<div class="k-box"><table class="k-tab">${p.log.map((l, k) => `<tr><td>${k + 1}</td><td>${l.mode === 'trial' ? 'Practice' : 'Race'}${l.dial ? `, dial ${l.dial.toFixed(2)}` : ''}${l.rt < 0 ? ', red light' : ''}</td><td>${l.et == null ? '–' : l.et.toFixed(3)}</td></tr>`).join('')}</table></div>` : ''}<div class="k-h">In the diary</div><p class="k-say">${h(sum.text)}</p>`, foot: this.main(sum.choices[0]) };
+    if (this.s.slip.road) return this.back_(v); const p = this.s.slip, sum = v.groups[0], [tin, facts] = this.gained(v); return { title: p.name, sub: p.champ ? 'Won' : '', body: `<div class="k-big ${p.champ ? 'good' : ''}">${p.head ? p.head : p.champ ? 'Won it' : p.won ? `${p.won} round${p.won > 1 ? 's' : ''} won` : p.log.some(l => l.mode === 'race') ? 'Out early' : 'Done'}</div>${tin}${facts.length ? this.facts(facts) : ''}<p class="k-say">${h(v.text)}</p>${p.log.length ? `<div class="k-box"><table class="k-tab">${p.log.map((l, k) => `<tr><td>${k + 1}</td><td>${l.mode === 'trial' ? 'Practice' : 'Race'}${l.dial ? `, dial ${l.dial.toFixed(2)}` : ''}${l.rt < 0 ? ', red light' : ''}</td><td>${l.et == null ? '–' : l.et.toFixed(3)}</td></tr>`).join('')}</table></div>` : ''}<div class="k-h">In the diary</div><p class="k-say">${h(sum.text)}</p>`, foot: this.main(sum.choices[0]) };
   }
   season(v) { const g = v.groups[0], main = g.choices.find(c => c.main); return { title: v.title, sub: 'Twenty weeks', body: `${v.head ? `<div class="k-big good">${v.head}</div>` : ''}<p class="k-say"><b>${h(v.text)}</b></p>${this.box(g, g.choices.filter(c => c !== main))}<div class="k-box"><table class="k-tab">${v.facts.map(([a, b]) => `<tr class="${a === 'The year' ? 'me' : ''}"><td colspan="2" style="text-align:left;color:inherit;width:auto">${h(a)}</td><td style="text-align:right;width:auto">${h(b)}</td></tr>`).join('')}</table></div>`, foot: main ? this.main(main, main.note) : '' }; }
   diary(v) { let y = 0; this.films = []; return { title: 'Diary', back: ['week'], body: [...v.lines].reverse().map(l => `${l.y !== y && (y = l.y) ? `<div class="k-h">Year ${l.y}</div>` : ''}<div class="k-day ${l.k}"><time>Wk ${l.w}</time><p>${h(l.t)}${kept(this.app.store, this.s, l).map(f => `<button class="k-see" data-film="${this.films.push(f) - 1}">See it again</button>`).join('')}</p></div>`).join('') }; }
   table(v) { return { title: 'Standings', back: ['week'], body: `<p class="k-say">${h(v.text)}</p>${v.tables.map(t => `<div class="k-box"><h3>${h(t.title)}</h3>${t.rows.length ? `<table class="k-tab">${t.rows.map(r => `<tr class="${r[3] ? 'me' : ''}"><td>${r[0]}</td><td>${h(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</table>` : '<p>No races yet.</p>'}</div>`).join('')}${v.groups.map(g => this.box(g)).join('')}` }; }
   // garage, market, people, money: a picture, the figures, and groups; big groups open when asked
   plain(v) {
-    const s = this.s, out = [this.hint()], main = v.groups.flatMap(g => g.choices).find(c => c.main); const shop = ShopView.shows(v) && this.shop.put(s, this.at[1], this.shop.box.isConnected); if (shop) out.push(this.shop.rooms()); else if (v.i != null) out.push(`<div class="k-pic">${pic(v)}</div>`); if (v.text && v.screen !== 'road') out.push(`<p class="k-say">${h(v.text)}</p>`); if (v.feel && v.screen === 'road') out.push(this.feel(v.feel));
+    const s = this.s, out = [this.hint()], main = v.groups.flatMap(g => g.choices).find(c => c.main); const shop = ShopView.shows(v) && this.shop.put(s, this.at[1], this.shop.box.isConnected); if (shop) out.push(this.shop.rooms()); else if (v.i != null) out.push(`<div class="k-pic">${pic(v)}</div>`); if (v.screen === 'bank') out.push(this.shelf(`bank ${s.money} ${s.loan?.left}`, [])); if (v.text && v.screen !== 'road') out.push(`<p class="k-say">${h(v.text)}</p>`); if (v.feel && v.screen === 'road') out.push(this.feel(v.feel));
     if (v.facts?.length && !v.tabs) out.push(this.facts(v.facts.filter(f => f[0] !== 'Money')));
     if (v.listen && v.hearId != null) out.push(this.on === v.hearId ? `<div class="k-two" style="padding:0"><button data-blip>Hold to blip</button><button data-go='${JSON.stringify(this.at)}'>Switch it off</button></div>` : `<div class="k-box"><button class="k-row" data-hear="${v.hearId}"><b>Start it and listen</b><em></em><small>${h(v.hearNote || '')}</small></button></div>`);
     if (v.hearId != null && this.app.anim?.() !== 0) out.push('<div class="k-box"><button class="k-row" data-film="round"><b>Walk round it</b><em></em><small>Free. Nobody says you may not look.</small></button></div>');

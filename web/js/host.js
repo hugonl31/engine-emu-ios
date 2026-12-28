@@ -33,8 +33,15 @@ export class Host {
     while (this.evs.length && this.evs[0][0] <= at) { const e = this.evs.shift(); this.onEvent(e[1], e[2], e[3]); }
     return o;
   }
+  // The engine stands outside in the rain and one listens in a room (rule 390): the pane and forty steps take the top, the yard gives something back. echo: two sides of an impulse (shopvoice.js), or null: as always
+  behind(echo) { this.outside = echo; this.wire(); }
+  // the engine to the loudspeaker, straight or through the pane. While a new sound chain is being built the old node waits for nothing: the new one is wired as soon as it is there
+  wire() {
+    const c = this.ctx, n = this.node, echo = this.outside; if (!c || n?.context !== c) return; try { n.disconnect(); for (const q of this.far || []) q.disconnect(); } catch {} this.far = null; if (!echo) { n.connect(c.destination); return; }
+    const a = c.createBiquadFilter(), b = c.createBiquadFilter(), g = c.createGain(), v = c.createConvolver(), r = c.createBuffer(2, echo[0].length, c.sampleRate); echo.forEach((e, i) => r.getChannelData(i).set(e)); v.normalize = false; v.buffer = r; a.type = b.type = 'lowpass'; a.frequency.value = 1500; b.frequency.value = 3200; a.Q.value = b.Q.value = .5; g.gain.value = .5; n.connect(a); a.connect(b); b.connect(g); b.connect(v); v.connect(g); g.connect(c.destination); this.far = [a, b, v, g];
+  }
   // iOS can take the sound away while another app is open. Then the old sound chain is thrown away and a new one built.
-  revive() { const old = this.ctx; this.ctx = null; this.pending = null; try { old?.close(); } catch {} this.startSound(); }
+  revive() { const old = this.ctx; this.far = null; this.ctx = null; this.pending = null; try { old?.close(); } catch {} this.startSound(); }
   async startSound() {
     this.wanted = true; const turn = this.turn = (this.turn || 0) + 1;
     try {
@@ -45,11 +52,11 @@ export class Host {
       if (ctx.audioWorklet) {
         await ctx.audioWorklet.addModule(new URL('./worklet.js', import.meta.url));
         const node = new AudioWorkletNode(ctx, 'engine-player', { numberOfInputs: 0, outputChannelCount: [2] }); node.port.postMessage(ch.port1, [ch.port1]); node.connect(ctx.destination);
-        this.sound = 'worklet'; this.node = node;
+        this.sound = 'worklet'; if (turn === this.turn) { this.node = node; if (this.outside) this.wire(); }
       } else {                                                    // plain http: browsers keep the better way for https
         const { Player } = await import('./player.js'); const p = new Player(ch.port1, ctx.sampleRate), node = ctx.createScriptProcessor(1024, 0, 2);
         node.onaudioprocess = e => p.pull(e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1)); node.connect(ctx.destination);
-        this.sound = 'basic'; this.node = node; target = 4096;
+        this.sound = 'basic'; if (turn === this.turn) { this.node = node; if (this.outside) this.wire(); } target = 4096;
       }
       if (turn !== this.turn) return;
       const ok = await Promise.race([resumed.then(() => true), new Promise(r => setTimeout(() => r(false), 1000))]);

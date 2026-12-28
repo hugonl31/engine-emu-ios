@@ -8,11 +8,13 @@
 [hidden]{display:none!important}
 html{touch-action:manipulation;color-scheme:dark;scrollbar-color:var(--edge) transparent;scrollbar-width:thin}
 html,body{height:100%;background:var(--bg);color:var(--text);font:500 15px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{display:flex;flex-direction:column;height:100dvh;padding:var(--t) var(--r) var(--b) var(--l);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{display:block;--bar:44px;height:100dvh;padding:var(--t) var(--r) var(--b) var(--l);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* the height is worked out here, not shared out by a flex column or a grid: there older iPhones (iOS 26) gave every picture with a height in % the height of all the controls instead of its own row */
+#deck,#garage,#career{height:calc(100dvh - var(--t) - var(--b) - var(--bar))}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,.pedal:focus-visible{outline:2px solid var(--speed);outline-offset:2px}
 canvas{display:block;width:100%;height:100%;min-width:0;min-height:0}canvas[data-on]{display:none}body[data-view=road] canvas[data-on=road],body[data-view=strip] canvas[data-on=strip]{display:block}
-#bar{display:flex;align-items:center;gap:18px;height:44px;flex:none;padding:0 14px;border-bottom:1px solid var(--line);transition:opacity .2s}
+#bar{display:flex;align-items:center;gap:18px;height:var(--bar);padding:0 14px;border-bottom:1px solid var(--line);transition:opacity .2s}
 #bar b{font-weight:600;font-size:17px}
 #bar nav{display:flex;gap:4px;height:100%}
 #bar nav button{padding:0 12px;color:var(--dim);font-size:16px;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -24,7 +26,7 @@ body.racing #bar{opacity:0;pointer-events:none}
 #clock{position:absolute;top:var(--t);left:var(--l);right:var(--r);height:44px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;opacity:0;pointer-events:none;transition:opacity .2s;font-variant-numeric:tabular-nums}
 body.racing #clock{opacity:1}#clock b{font-size:30px;font-weight:600;line-height:1}#clock span{font-size:17px;color:var(--soft)}
 #mini{grid-area:mini;display:none}
-#deck{flex:1;min-height:0;position:relative;display:grid;gap:10px 14px;padding:10px 14px}
+#deck{position:relative;display:grid;gap:10px 14px;padding:10px 14px}
 #car{grid-area:car;display:flex;align-items:center;min-width:0}
 #car>button{height:40px}#prev,#next{width:40px;font-size:26px;line-height:1;color:var(--dim)}
 #name{flex:1;min-width:0;text-align:center;line-height:1.15}#name b{display:block;font-size:19px;font-weight:600}#name span{display:block;color:var(--dim);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -82,7 +84,7 @@ body[data-view=strip] #side{grid-template-rows:1.7fr 1fr}body[data-view=strip] #
 }
 /* phone on its side */
 @media(max-height:520px){
- #bar{height:36px;padding:0 12px}#load{display:none}#clock{height:36px}#clock b{font-size:24px}
+ body{--bar:36px}#bar{padding:0 12px}#load{display:none}#clock{height:36px}#clock b{font-size:24px}
  #deck,body[data-view=drive] #deck{padding:6px 10px;gap:4px 12px;grid-template:"left car car right" 36px "left tach strip right" minmax(0,1fr) "left tach mid right" auto / var(--col) minmax(0,.8fr) minmax(0,1fr) var(--col)}
  body[data-view=drive] #deck{grid-template:"left car tabs right" 36px "left tach chan right" minmax(0,1fr) "left tach mid right" auto / var(--col) minmax(0,1fr) minmax(0,1fr) var(--col)}
  body[data-view=strip] :is(#chan,#side){display:none}body[data-view=drive] #tabs{display:flex}body[data-view=drive] #side{display:contents}.pane{display:none;grid-area:chan}
@@ -114,14 +116,14 @@ body.notips .pedal s{display:none}body.lefty #left{grid-area:right}body.lefty #r
 .btn:disabled{opacity:.35}#sheet .all{flex:none;width:100%;min-height:36px;margin:6px 0 -8px;color:var(--soft);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--edge)}
 @media(max-height:520px){#sheet .all{min-height:28px;margin:2px 0 -6px}}
 body:has(#career:not([hidden])) #lvl{display:none}body.inrace :is(#prev,#next,#race,#again,#fix,#lvl),body.inrace[data-view=strip] #fill{visibility:hidden}
-#career{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 16px 24px}
+#career{overflow:auto;overscroll-behavior:contain;padding:14px 16px 24px}
 .binds{display:grid;grid-template-columns:1fr 1fr;gap:6px}.binds button{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:38px;padding:4px 10px;border:1px solid var(--edge);border-radius:4px;text-align:left;font-size:14.5px;line-height:1.1}.binds span{color:var(--soft)}.binds b{font-weight:600;text-align:right}.binds button.on{border-color:var(--speed);background:#12243B}
 .pad{outline:2px solid var(--speed)!important;outline-offset:2px}#list .pad,.pages .pad{outline-offset:-2px!important}
 .padded :is(#up,#slotA,#slotB,.pedal){position:relative}.padded :is(#up,#slotA,#slotB,.pedal)::after{content:attr(data-pad);position:absolute;right:8px;top:6px;font-size:12px;font-weight:500;line-height:1;color:var(--dim)}
 #fill.booked{animation:indicate .76s steps(1) infinite}@keyframes indicate{0%{border-color:#FFB02A;color:#FFB02A;background:#33260E}50%{border-color:#7A5A20;color:var(--text);background:#1A1710}}#fill.live{border-color:var(--speed);color:var(--text);background:#12243B}
 /* garage */
 #list canvas{display:block;width:104px;height:38px;grid-column:1/-1;margin:0 0 3px}#turn{position:relative;overflow:hidden;width:100%;max-width:460px;height:clamp(170px,28dvh,230px);margin:0 auto 6px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#tune #turn canvas{position:absolute;inset:0 auto auto 0;display:block;width:100%;height:100%}
-#garage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);overflow:hidden}
+#garage{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);overflow:hidden}
 #list{overflow:auto;border-right:1px solid var(--line);padding:8px}#list button{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:7px 10px;border-radius:4px;font-size:16px;gap:0 10px}#list small{color:var(--dim);font-size:13px}#list button.on{background:var(--line)}#list em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}#list small:last-child{text-align:right}
 #tune{overflow:auto;padding:16px 20px 24px;user-select:none}#tune h2{font-size:26px;font-weight:600;line-height:1.1}#tune h3{font-size:17px;font-weight:600;margin:0 0 6px}#tune>p{color:var(--dim);margin-bottom:14px}#tune>p b{font-weight:600;color:var(--soft)}.called button{display:flex;align-items:center;gap:9px;max-width:100%;min-height:44px;margin:-6px 0 -4px;text-align:left;font:inherit;color:inherit}#list button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list button em,#list button small{white-space:nowrap}.called span{overflow:hidden;text-overflow:ellipsis}.called svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--dim);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.called input{display:block;width:100%;max-width:420px;height:44px;margin:-8px 0 6px;padding:0 10px;border:1px solid var(--edge);border-radius:5px;background:var(--bg);color:var(--text);font:600 24px "Barlow Condensed","Arial Narrow",sans-serif;user-select:text;-webkit-user-select:text}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 32px}

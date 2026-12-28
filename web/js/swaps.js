@@ -4,7 +4,7 @@
 //   bodyOf(place), engineOf(place)   any place, also an ordinary one
 //   alias(table)                     lets a table that is kept by place answer for the swapped cars with their body's entry
 // Another swap: a row in data/swaps.sheet.json, its place here, then an entry in KITS (a real one) or DOOMED (rule 207).
-export const ROWS = { '-11': [22, 10], '-12': [11, 23], '-13': [19, 5], '-14': [30, 15], '-15': [22, 10], '-16': [11, 23], '-17': [22, 16], '-18': [24, 17], '-19': [61, 18], '-20': [22, 16], '-21': [24, 17], '-22': [61, 18], '-23': [45, 62], '-24': [45, 62], '-25': [35, 9], '-26': [35, 9], '-27': [56, 0], '-28': [56, 0], '-29': [47, 6], '-30': [47, 6], '-31': [60, 7], '-32': [60, 7], '-33': [55, 11], '-34': [55, 11] };
+export const ROWS = { '-11': [22, 10], '-12': [11, 23], '-13': [19, 5], '-14': [30, 15], '-15': [22, 10], '-16': [11, 23], '-17': [22, 16], '-18': [24, 17], '-19': [61, 18], '-20': [22, 16], '-21': [24, 17], '-22': [61, 18], '-23': [45, 62], '-24': [45, 62], '-25': [35, 9], '-26': [35, 9], '-27': [56, 0], '-28': [56, 0], '-29': [47, 6], '-30': [47, 6], '-31': [60, 7], '-32': [60, 7], '-33': [55, 11], '-34': [55, 11], '-35': [61, 16], '-36': [22, 1] };
 export const bodyOf = i => i < -10 && ROWS[i] ? ROWS[i][0] : i, engineOf = i => i < -10 && ROWS[i] ? ROWS[i][1] : i, mixed = i => i < -10 && !!ROWS[i];
 export const alias = t => { for (const i in ROWS) if (t[ROWS[i][0]] !== undefined) Object.defineProperty(t, i, { value: t[ROWS[i][0]], enumerable: false, configurable: true, writable: true }); return t; };
 
@@ -268,10 +268,10 @@ export const KITS = {
 
 // ---- swaps to burn your fingers on (rule 207) -------------------------------------------------------------------------------
 // ask: 'Ask about it'. no: the three refusals, each with a true technical reason. offer, shed: what the bearer of good news says, and what there is to see (signs).
-// price: what he wants. usual: what such an engine costs elsewhere. fall: how it ends, by where. truth: where it came from. beater: the car he makes up for it with. thing: the souvenir. later: what they say about it for ever.
+// ends: which part is finished then, engine or gearbox. says: what they say aloud when nothing was recorded for this one. price: what he wants. usual: what such an engine costs elsewhere. fall: how it ends, by where. truth: where it came from. beater: the car he makes up for it with. thing: the souvenir. later: what they say about it for ever.
 export const DOOMED = {
   v10: {
-    body: 19, engine: 5, place: -13, name: 'A Grand Prix V10', short: 'the V10', by: 'cousin',
+    body: 19, engine: 5, place: -13, name: 'A Grand Prix V10', short: 'the V10', by: 'cousin', ends: 'engine',
     ask: 'Ten cylinders, three litres, 835 hp, 18,000 revs. In a diesel hatchback. You have thought about it in bed. It weighs less than the engine that is in there now.',
     no: {
       rudy: '“Where do you plug the heater in? They pump hot water and hot oil through that thing for two hours before anybody turns it. Then it wants a starter on a trolley and a laptop. You have a key.”',
@@ -295,7 +295,7 @@ export const DOOMED = {
     yes: 'ran for as long as it takes to say “listen to that”',
   },
   truck: {
-    body: 30, engine: 15, place: -14, name: 'The diesel of a truck', short: 'the truck diesel', by: 'rick',
+    body: 30, engine: 15, place: -14, name: 'The diesel of a truck', short: 'the truck diesel', by: 'rick', ends: 'gearbox', part: 'front axle',
     ask: 'Thirteen litres and 2,200 Nm, in a car with 40. Uphill you would never change down again. You would never change at all.',
     no: {
       rudy: '“I had one of those on a trestle once. The trestle is over there, it is the flat one. The engine weighs eleven hundred kilos. Your whole car does not weigh six hundred.”',
@@ -317,6 +317,54 @@ export const DOOMED = {
     thing: ['A drive shaft from the Flat Twin', 'Twisted like liquorice. It was a very strong engine.'],
     later: ['Big Len asked if I still have the cheese. He asks everybody this now, about everything.', 'Somebody has leaned two bent teaspoons against my garage door.', 'Nils wanted to know if it is true about the cow. I said ask the man at the dyno.'],
     yes: 'stood on its own wheels for almost a whole evening',
+  },
+  aero: {
+    body: 61, engine: 16, place: -35, name: 'The radial of a warplane', short: 'the warplane radial', by: 'cousin', ends: 'engine', says: { rudy: 'r51', ollie: 'o02', marta: 'm47' },
+    ask: 'Nine cylinders, thirty litres, 1,200 hp. In a car with 26. No radiator, no hoses, no water pump, just like yours. It is almost the same engine, only more of it.',
+    no: {
+      rudy: '“It is a metre and thirty-eight across. Your car is a metre and a half, with the door handles. You would not have a bonnet, you would have a brim. And where do you look out? Between cylinder one and cylinder nine?”',
+      ollie: '“Three thousand seven hundred newton metres, into a gearbox that was made for fifty-four. And it is done at two and a half thousand revs, so top gear ends at sixty. You would be the strongest car in town and the last one home.”',
+      marta: '“It has no water and no fan. It is cooled by a propeller, and by flying at three hundred. You want to stand at a traffic light with it. In a minute the heads are hotter than the oil can bear, and then the pistons hold on to the cylinders. No.”' },
+    price: 800, usual: 'Overhauled, one costs about $48,000.',
+    offer: '“Rick can do it”, he says. “He has the engine too. Nine cylinders, from an aeroplane, think of the quality.” Two evenings, $800, no invoice. An aeroplane lands with its engine on, normally. Where is this one from? “A man I know. He has a field.”',
+    shed: 'It stands on its edge between two blocks of wood, because no pallet in there is big enough. Between the lower fins there is earth, and out of the earth something is growing. “Farmer”, says Rick. The bolts are of four kinds, the new gaskets sit on scratched metal, and a number has gone under paint. Where the propeller sat, the shaft is a little bent. “Aerodynamics”, says Rick.',
+    back: 'The little car stood on the drive this morning, and it has a different face. The bonnet is tied to the roof with string. The note says: “Look out of the side window. R.”',
+    now: 'It starts on the key, one cylinder after the other. All nine have an opinion.', hear: 'On the key. Stand to one side.',
+    fall: {
+      strip: 'It pulled, and it smoked its front tyres, and the pits cheered. Then it smelled of hot metal, and of something else, and nine pistons took hold of nine cylinders. It needs the wind of three hundred km/h. It had seen sixty. Marta looked at the sky, where such engines live.',
+      dyno: 'The man at the desk put the big fan in front of it. It looked like a hairdryer in front of a barn. Halfway through the first pull the pistons seized. He says it was the finest half of a pull he has ever had, and that the room smells of chips.',
+      road: 'I got as far as the houses, looking out of the side window. No propeller, no wind, no cooling, as Marta had said. It turned blue at the edges, it smelled like a kitchen, and it stopped with a grunt. People came out with forks. I do not know why.',
+      idle: 'It stood on the drive and ran. After half a minute it smelled of baked potato. Then it smelled of hot metal, and then it stood still, and ticked. No propeller, no wind, seized. One of the potatoes between the fins was done. It wanted salt.' },
+    broke: 'The radial cooked itself. Seized, all nine.',
+    tells: 'Rick tells it now', truth: 'It was an air show. An old warplane came round to land and its wheels stayed in. So the pilot put it down on its belly in a potato field, straight between two rows. He climbed out, waved, and asked the farmer what he owed him for the potatoes. Rick had the trailer there anyway. He put the engine back together himself, “mostly”. The manual was for a ceiling fan. Four parts were left over, and he has brought them.',
+    sorry: 'He is very sorry. There is a diesel hatchback on your drive, with a ribbon round the mirror and a sack of potatoes next to it. “The clutch is a bit shy”, he says, “and the smoke is only in the morning.” He does not say what else. The potatoes are good.',
+    thing: ['A piston from the radial', 'As wide as a saucer. It has a saucer on it now.'],
+    later: ['Walt asked how I like my potatoes. He has asked this four times now.', 'Somebody has stuck a small windmill in the hedge by my garage. It turns.', 'Big Len says he saw it land. He was at the dentist that day, his wife says.'],
+    yes: 'smelled of dinner before it was out of the gate',
+  },
+  blown: {
+    body: 22, engine: 1, place: -36, name: 'The blown V8 of a drag car', short: 'the blown V8', by: 'rick', ends: 'gearbox', says: { rudy: 'r71', ollie: 'o02', marta: 'm47' },
+    ask: 'Eight cylinders, a blower the size of a bread bin, 900 hp. In a bus with 47. You could take nine people to the shops in one go, and they would never ask again.',
+    no: {
+      rudy: '“Where is the radiator? It has none. That thing gets water poured into the block, does its run, and somebody tows it home and pours it out again. You would need a tap at every crossing.”',
+      ollie: '“The pinion in there is as big as an egg cup. It was made for a hundred newton metres, and it is not proud of that. Eleven hundred. The teeth will not wear out. They will not be there long enough.”',
+      marta: '“In a bus the engine hangs on the gearbox. Four bolts, and a case of light metal. It was cast to hold a hundred and ten kilos, and you hang three hundred and eighty on it that jump. It will break off like a biscuit. You need not even drive.”' },
+    price: 700, usual: 'A new one of this kind starts at about $16,000.',
+    offer: 'Rick stands in the door. He has heard. He has just the thing, he says: American, eight cylinders, hardly used, a quarter of a mile at a time. Two evenings, $700. A bill? He looks behind him, as if a bill had come in. It comes from a man he knows, who does not need it before spring.',
+    shed: 'It sits on two tyres and shines. In the scoop on top there is sand. “Track dust”, says Rick. A piece of orange net hangs in the belt of the blower, tied in a neat bow, as if it belonged there. The bolts are of four kinds, the new gasket sits on a scratched head, and the number is under fresh paint.',
+    back: 'Rick brought the bus back at night. The lid at the back does not shut any more, because the engine is still outside. There is a fire extinguisher on the seat, and it is not mine. It is empty. The note says: “Let the clutch out like a gentleman. R.”',
+    now: 'It starts on the key. The windows of the bus hum along, and so do those next door.', hear: 'On the key. Mind the flames.',
+    fall: {
+      strip: 'The lights went green, and nine hundred horses left all at once. They were together for about five seconds. Then there was a crack, and the gearbox lay on the strip with the engine still bolted to it, and the bus went on alone. Marta gave me a biscuit. She had it with her.',
+      dyno: 'They tied the bus down, very well. They did not tie the gearbox down. At the first touch of the pedal it broke off and lay behind the bus with the engine on top. The rollers never turned. The sheet says zero, twice.',
+      road: 'I let the clutch out like a gentleman. We got as far as the houses. Then it went quiet in the bus and loud behind it. In the mirror I saw a gearbox and an engine, lying in the road and getting smaller. The bus rolls very well without them.',
+      idle: 'It stood on the drive and shook, and I did not touch it. After a minute there was a crack, like a biscuit. The back of the bus went up, and the gearbox lay on the drive with the engine on it. Four bolts and a light metal case, Marta had said. The bolts are fine.' },
+    broke: 'The gearbox broke off. The engine went with it.',
+    tells: 'Rick tells it now', truth: 'It was the last run of the evening at a strip up north. Eight seconds, a very good run. Only the parachute stayed in its bag. The catch net held the car, and the engine went on for a bit. The driver climbed out, had a coffee, and asked for his time. Rick had the trailer there anyway. He put it back together himself, “mostly”. The manual was for a leaf blower. It has a blower, he says.',
+    sorry: 'He is very sorry. There is a diesel hatchback on your drive, and on the seat lies a parachute, in its bag. “As good as new”, he says, “never been out.” The car pulls to the left, but so does he. He says nothing about the rest.',
+    thing: ['A pinion from the bus', 'It had eight teeth. Five of them are still on the road.'],
+    later: ['Nils brought biscuits. He broke one in half, looked at me, and went away.', 'Dot asked if the bus is a front engine now, or none. She was only asking.', 'Somebody has drawn a line on the road by the houses and written “gearbox” next to it.'],
+    yes: 'was in two places at once for a while',
   },
 };
 export const kitOf = place => Object.keys(KITS).find(k => KITS[k].place === place || KITS[k].kept === place) || '', doomOf = place => Object.keys(DOOMED).find(k => DOOMED[k].place === place) || '';

@@ -2,6 +2,7 @@
 // A film is a list of shots; a shot is one place (a room of shop.js, or a set of shoprooms.js) and one act, a pure function of time, as everywhere. The career is decided before a film begins: it only shows it.
 //   FILMS[id](d) -> { title, shots: [{ room, place, i, coat, hour, week, stamp, wet, play(c) -> act }] }      d: plain data, so that it can be kept and shown again from the diary
 import { Shop } from './shop.js'; import { SETS } from './shoprooms.js'; import { weeks } from './shoplife.js'; import { BY } from './shoplines.js'; import * as SHED from './shopshed.js'; import * as DEAL from './shopdeal.js'; import * as BIG from './shopbig.js'; import { homeOf } from './shophome.js'; import { coatOf, simOf, SELLER, CLASSES } from './career.js';
+Shop.standing = SHED.standing;      // a doomed swap looks out of its car in the rooms too
 export const FILMS = { ...SHED.FILMS, ...DEAL.FILMS, ...BIG.FILMS };
 export const CSS = `
 #career.film>:not(.k-film){display:none!important}

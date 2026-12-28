@@ -1,5 +1,5 @@
 // The colours of our own vehicles. Each has the few colours such a car really left the factory (or the race shop) in: [name, body, wheels, brakes, more].
-// Wheels: colour of the rims. more: top = a second colour above the waist, matt = no gloss, low = the second colour of the panels a drawing marks with Q, trim = saddle and boots (T), camo = the patches over it (key camo of the drawing). The first one is what it comes in.
+// Wheels: colour of the rims. more: top = a second colour above the waist, matt = no gloss, low = the second colour of the panels a drawing marks with Q, trim = saddle and boots (T), camo = the patches over it (key camo of the drawing), pin = stripes where two colours meet (keys split and pin0, pin1 of the drawing). The first one is what it comes in.
 // WILD: what the paint shop in the career can do as well, for money. Those are painted once onto a picture the size of the car and laid under the shading.
 const SILVER = '#A9B2B8', DARK = '#4A5359', GOLD = '#B8923E', BLACKR = '#23292D', WHITE = '#D9DDDE', GREY = '#8D979E', CREAM = '#D8D0B8', RED = '#B3241E', YEL = '#D9A514';
 import { alias } from './swaps.js';
@@ -48,12 +48,12 @@ export const PAINTS = [
   [['Matt grey', '#6A7074', DARK, RED, { matt: 1 }], ['Modena yellow', '#E6BC14', DARK, '#1B1E20'], ['Officina red', '#B4161C', DARK, RED]],
   [['Dark silver', '#6F777C', SILVER], ['Magnesium silver', '#A7ACAE', SILVER], ['Papaya orange', '#DD6A1A', SILVER], ['Midnight blue', '#16233F', SILVER], ['Black', '#111315', SILVER]],
   [['White', '#E6E8E8', DARK, RED], ['Pearl red', '#A5161A', DARK, '#1B1E20'], ['Orange', '#D65A17', DARK, '#1B1E20'], ['Steel grey', '#5B6469', DARK, RED], ['Matt black', '#1B1E20', DARK, YEL, { matt: 1 }]],
-  [['British racing green', '#1C4430', GOLD], ['Dark blue', '#182A52', GOLD]],
+  [['Racing green and yellow', '#1C4430', SILVER, undefined, { top: '#E8C41C' }], ['Dark blue and white', '#182A52', SILVER, undefined, { top: '#E2E5E5' }]],
   [['Ardent red', '#B51A19', SILVER], ['Chrome orange', '#D9651C', SILVER], ['Krypton green', '#8CBF2A', SILVER], ['Racing green', '#1C4030', SILVER], ['Arctic silver', '#A9B1B5', SILVER], ['Saffron yellow', '#E4B418', SILVER]],
   [['Suzuka grey', '#B9BFC1', DARK], ['Ibis white', '#E3E6E6', DARK], ['Brilliant red', '#B31818', DARK], ['Phantom black', '#14171A', SILVER], ['Sepang blue', '#1B468E', DARK]],
   [['Signal orange', '#CF5A1B', SILVER], ['Canary yellow', '#E2BF20', SILVER], ['Irish green', '#2F6B45', SILVER], ['Adriatic blue', '#1F6C93', SILVER], ['Light ivory', '#DDD5BC', SILVER]],
   [['Silver rose', '#A08F8E', SILVER], ['Guards red', '#C11A17', SILVER], ['Alpine white', '#E0E3E1', SILVER], ['Black', '#131619', SILVER]],
-  [['Works white and blue', '#1A2F70', GREY, '#626C73', { top: '#E4E7E8' }], ['White', '#E2E5E5', GREY], ['Yellow and black', '#E4BE14', GREY]],
+  [['Works white and blue', '#1A2F70', WHITE, '#626C73', { top: '#E4E7E8', pin: ['#B8352B', '#BE9A4E'] }], ['White', '#E2E5E5', GREY], ['Yellow and black', '#E4BE14', GREY]],
   [['Silver arrow', '#AEB5B9', GREY], ['Dark blue', '#1A2746', GREY]],
   [['Rosso corsa', '#C2160F', SILVER], ['Yellow', '#E6BA10', SILVER], ['Black', '#111417', SILVER]],
   [['Red', '#B9150F', GOLD], ['White', '#E2E4E3', GOLD], ['Black', '#111417', GOLD], ['Yellow', '#E6BC12', SILVER], ['Silver', '#A8AFB3', SILVER]],

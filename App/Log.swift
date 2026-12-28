@@ -10,7 +10,7 @@ final class Log: NSObject, WKScriptMessageHandler, MXMetricManagerSubscriber {
     private let work = DispatchQueue(label: "log", qos: .utility)
     private let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("log", isDirectory: true)
     private var sid = "n" + String(UInt32.random(in: 0..<2_000_000_000), radix: 36), text = "", since = Date(), busy = false, wait = Date.distantPast, fails = 0
-    private var ticks: [UInt32] = [], timer: Timer?, on = true
+    private var born = Date(), ticks: [UInt32] = [], timer: Timer?, on = true
     private static let most = 40_000_000, part = 400_000
 
     override init() {
@@ -43,7 +43,7 @@ final class Log: NSObject, WKScriptMessageHandler, MXMetricManagerSubscriber {
         guard Log.host != nil, let j = try? JSONSerialization.data(withJSONObject: ["k": kind, "t": Int(Date().timeIntervalSince1970 * 1000), "d": d]) else { return }
         add(String(decoding: j, as: UTF8.self) + "\n")
     }
-    private func add(_ t: String) { guard on else { return }; work.async { self.text += t; if self.text.utf8.count > 60_000 || Date().timeIntervalSince(self.since) > 9 { self.flush() } } }
+    private func add(_ t: String) { guard on else { return }; work.async { self.text += t; if self.text.utf8.count > 60_000 || Date().timeIntervalSince(self.since) > 4 { self.flush() } } }
     private func flush() {
         guard !text.isEmpty else { return }; let f = dir.appendingPathComponent(String(format: "%.0f", Date().timeIntervalSince1970 * 1000) + "-" + sid + ".txt")
         try? text.write(to: f, atomically: true, encoding: .utf8); text = ""; since = Date()
@@ -51,6 +51,12 @@ final class Log: NSObject, WKScriptMessageHandler, MXMetricManagerSubscriber {
     }
     private func files() -> [(URL, Int)] {
         ((try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.fileSizeKey])) ?? []).filter { $0.pathExtension == "txt" }.sorted { $0.lastPathComponent < $1.lastPathComponent }.map { ($0, (try? $0.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) }
+    }
+
+    /// iOS has thrown the page away (nearly always: too much memory) and the game begins anew. How often, how long after the last time, how much was free, how warm; what the page did last stands in the lines before. Written down at once
+    func pageLost(_ n: Int) {
+        let up = Int(Date().timeIntervalSince(born)); born = Date(); let p = ProcessInfo.processInfo
+        note("pagelost", ["n": n, "after": up, "free": free(), "shell": mine(), "heat": ["cool", "fair", "serious", "critical"][min(3, p.thermalState.rawValue)], "state": UIApplication.shared.applicationState == .active ? "playing" : "away"]); work.async { self.flush() }; go()
     }
 
     // ---- the phone ----
@@ -85,7 +91,7 @@ final class Log: NSObject, WKScriptMessageHandler, MXMetricManagerSubscriber {
     // ---- to the server ----
     private func go() {
         work.async {
-            if Date().timeIntervalSince(self.since) > 9 { self.flush() }; guard !self.busy, Date() > self.wait, let h = Log.host, let u = URL(string: "http://\(h)/log"), let f = self.files().first else { return }
+            if Date().timeIntervalSince(self.since) > 4 { self.flush() }; guard !self.busy, Date() > self.wait, let h = Log.host, let u = URL(string: "http://\(h)/log"), let f = self.files().first else { return }
             guard let d = try? Data(contentsOf: f.0), !d.isEmpty else { try? FileManager.default.removeItem(at: f.0); return }
             self.busy = true; var r = URLRequest(url: u, timeoutInterval: 8); r.httpMethod = "POST"; r.setValue("text/plain", forHTTPHeaderField: "Content-Type"); r.setValue(f.0.deletingPathExtension().lastPathComponent.split(separator: "-").last.map(String.init) ?? "none", forHTTPHeaderField: "x-engine")
             URLSession.shared.uploadTask(with: r, from: d) { _, a, _ in self.work.async {

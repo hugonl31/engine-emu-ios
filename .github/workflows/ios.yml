@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       testflight: { description: Upload to TestFlight, type: boolean, default: false }
+      logs: { description: The build tells the maker's server how it runs (secret LOG_HOST), type: boolean, default: true }
       runner: { description: Mac, type: choice, options: [macos-26, macos-latest, macos-15-intel], default: macos-26 }
 permissions: { contents: read }
 concurrency: { group: "ios-${{ inputs.testflight }}-${{ inputs.runner }}", cancel-in-progress: false }
@@ -65,14 +66,27 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          LOG_HOST: ${{ inputs.logs && secrets.LOG_HOST || '' }}
+          LOGS: ${{ inputs.logs }}
         run: |
           set -eo pipefail
           for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do [ -n "${!v}" ] || { echo "::error::Secret $v is not set"; exit 1; }; done
           KEY="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"; trap 'rm -f "$KEY"' EXIT; (umask 077; printf '%s' "$ASC_KEY_P8" > "$KEY")
           AR="$RUNNER_TEMP/app.xcarchive"; EX="$RUNNER_TEMP/ExportOptions.plist"; PB=/usr/libexec/PlistBuddy
+          # the address of the measurements (App/Log.swift) goes into the app itself, with a way through App Transport Security for it alone; a test build without it is a mistake, not a build
+          if [ "$LOGS" = true ]; then
+            [ -n "$LOG_HOST" ] || { echo "::error::Secret LOG_HOST is not set (or start with logs=false)"; exit 1; }
+            python3 -c "
+          import os, plistlib
+          p = 'App/Info.plist'; d = plistlib.load(open(p, 'rb')); h = os.environ['LOG_HOST'].strip(); d['LogHost'] = h
+          d['NSAppTransportSecurity'].setdefault('NSExceptionDomains', {})[h.split(':')[0]] = {'NSExceptionAllowsInsecureHTTPLoads': True}
+          plistlib.dump(d, open(p, 'wb'))"
+          fi
           # archived unsigned (a development signature wants a registered phone); the export signs for the store with Apple's cloud certificate
           xcodebuild -project EngineEMU.xcodeproj -scheme EngineEMU -configuration Release -destination 'generic/platform=iOS' -archivePath "$AR" archive \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ar.log" 2>&1 || { grep -B3 -A4 -E 'error:|FAILED' "$RUNNER_TEMP/ar.log" | tail -80; exit 1; }
+          H=$($PB -c "Print :LogHost" "$AR/Products/Applications/EngineEMU.app/Info.plist" 2>/dev/null || true)
+          [ "$H" = "$LOG_HOST" ] && echo "measurements: $([ -n "$H" ] && echo on || echo off)" || { echo "::error::the address of the measurements did not get into the app"; exit 1; }
           $PB -c "Delete :ApplicationProperties:Team" "$AR/Info.plist" 2>/dev/null || true; $PB -c "Add :ApplicationProperties:Team string $APPLE_TEAM_ID" "$AR/Info.plist"
           cp ci/ExportOptions.plist "$EX"; $PB -c "Add :teamID string $APPLE_TEAM_ID" "$EX"
           xcodebuild -exportArchive -archivePath "$AR" -exportOptionsPlist "$EX" -exportPath "$RUNNER_TEMP/out" \

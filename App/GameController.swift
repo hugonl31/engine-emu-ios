@@ -75,7 +75,7 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     // Steering by tilt: the player has switched it on in the settings of the game, the pages are its own
     func webView(_ webView: WKWebView, requestDeviceOrientationAndMotionPermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, decisionHandler: @escaping (WKPermissionDecision) -> Void) { decisionHandler(.grant) }
     private var lost = 0
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { lost += 1; log.note("pagelost", [:]); webView.load(URLRequest(url: start)) }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { lost += 1; log.pageLost(lost); webView.load(URLRequest(url: start)) }
 
     // licences: a sheet one can pull away; as a page there would be no way back
     private func show(_ url: URL) {

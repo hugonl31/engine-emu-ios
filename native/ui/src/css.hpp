@@ -2,6 +2,7 @@
 #pragma once
 #include "pen.hpp"
 #include <memory>
+#include <set>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -29,6 +30,7 @@ struct Simple { enum K : uint8_t { Tag, Id, Class, Attr, Is, Not, Has, First, La
 struct Compound { char comb = 0; std::vector<Simple> s; };                               // comb: how it hangs on the one before: ' ' > + ~
 enum Pseudo : uint8_t { P_none, P_before, P_after, P_track, P_thumb, P_other };
 struct Complex { std::vector<Compound> c; uint32_t spec = 0; Pseudo pseudo = P_none; };
+std::set<std::string>& strange();      // selectors nobody here knows: a rule with one never holds. The play test counts each as a mistake
 std::vector<Complex> selectors(std::string_view); bool matches(const Element*, const Complex&, const Element* scope = nullptr);
 
 enum Prop : uint16_t;

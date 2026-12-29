@@ -31,6 +31,8 @@ struct RoadNoise {
     // the ground under all wheels; joints of concrete slabs: front and rear axle each strike for themselves; the outer wheels beside the asphalt; how hard the tyres are pushed sideways, m/s^2
     int ground = 0, vergeKind = 0; double slab = 0, slabX = 0, verge = 0, vergeTo = 0, groundK = 0, pushC[3] = {}, pushD[3] = {}, bump = 0, bumpZ = 0, comb = 0, combAt = 0, ribs = 0; int lastGround = 1; Rng dice{0x51A9D00Du}; Biquad belt[2]; double blow[2] = {}; bool slabs = false; int loose = 0;
     void nextJoint(double m) { if (slab > 0) { const double x = slab - m, d = x - std::fmod(slabX, slab); slabX += d > slab / 2 ? d - slab : d < -slab / 2 ? d + slab : d; if (slabX < 0) slabX += 1000 * slab; } }      // the picture says how far the next joint is
+    double loneF = -1, loneB = -1, loneH = 0, loneT = 0;                            // a single joint or hollow whose place is known: metres to it for the front and the rear axle, how hard
+    void knock(double h) { hard = h; since[0] = 0; since[1] = -c->axle[0]; since[2] = c->axle[1] > 0 ? -c->axle[1] : 1e9; next = std::max(next, 40.0); loneF = 0; loneB = c->axle[0]; loneH = h; loneT = 1.5; }
     static double faulted(long long n) { uint32_t h = static_cast<uint32_t>(n) * 2654435761u; h ^= h >> 15; h *= 2246822519u; h ^= h >> 13; const double u = (h & 0xFFFF) / 65535.0; return 0.55 + 0.45 * u * u + (u > 0.93 ? 0.35 : 0); }      // old slabs do not lie equally high: the interval is regular, the blow is not
     RoadNoise() {
         for (int k = 0; k < N; ++k) {
@@ -39,7 +41,7 @@ struct RoadNoise {
         }
         for (auto& m : metal) m.lowpass(1500, 0.7071, FS);
     }
-    void fit(int car, bool onStrip) { c = car < 0 ? nullptr : &ROADS[car < static_cast<int>(sizeof(ROADS) / sizeof(ROADS[0])) ? car : 6];      /* cars without a row of their own yet: the old flat-six coupe */ strip = onStrip; for (double& s : since) s = 1e9; for (int k = 0; k < 3; ++k) pushA[k] = pushB[k] = 0; slabX = 500 * 5.0; verge = vergeTo = groundK = 0; for (int k = 0; k < 3; ++k) pushC[k] = pushD[k] = 0; next = 150; stretch = 200; surface = aim = strip ? -1 : 0; cluster = 0; }
+    void fit(int car, bool onStrip) { c = car < 0 ? nullptr : &ROADS[car < static_cast<int>(sizeof(ROADS) / sizeof(ROADS[0])) ? car : 6];      /* cars without a row of their own yet: the old flat-six coupe */ strip = onStrip; for (double& s : since) s = 1e9; for (int k = 0; k < 3; ++k) pushA[k] = pushB[k] = 0; slabX = 500 * 5.0; verge = vergeTo = groundK = 0; for (int k = 0; k < 3; ++k) pushC[k] = pushD[k] = 0; next = 150; loneF = loneB = -1; stretch = 200; surface = aim = strip ? -1 : 0; cluster = 0; }
     double mag(const double* dB, double f) const {                      // the five bands together at one frequency
         double p = 0; for (int k = 0; k < 5; ++k) { const double x = 0.6 * (f / F0[k] - F0[k] / f), h = 1 / (1 + x * x); p += std::pow(10, dB[k] / 10) * h * h * (k < 4 ? 1 / (1 + std::pow(f / 1500, 4)) : 1); }
         return std::sqrt(p);
@@ -68,6 +70,8 @@ struct RoadNoise {
             if (slab <= 0 && add < 1e-4) { for (int k = 0; k < 3; ++k) pushC[k] = pushD[k] = 0; } else slabs = true;
             push = std::min(1.7, push + 1.55 * std::min(1.0, add) * std::min(1.0, 6.6 / std::max(1.0, c->joint[0])) * (1 - snow));
         }
+        if (loneT > 0) loneT -= dt;
+        if (loneF >= 0) { loneF -= v * dt; if (loneF < 0) blow[0] += loneH; } if (loneB >= 0) { loneB -= v * dt; if (loneB < 0) blow[1] += loneH * 0.92; }
         const double hz[4] = {0.12, 1.4, 0.12, 1.4}, pace = clampd(v / 27.8, 0.2, 1.6); double u[4];
         for (int k = 0; k < 4; ++k) { const double a = 1 - std::exp(-2 * PI * hz[k] * pace * dt); grain[k] += a * (rng.gauss() - grain[k]); u[k] = clampd(grain[k] / std::sqrt(a / (2 - a)), -2.2, 2.2); }
         const double rough = 1 + (s > 0 ? 0.5 : 0.2) * s, low = rough * (1.15 * c->lowSlow * u[0] + 0.45 * c->lowFast * u[1]) - 0.2, mid = rough * (1.5 * c->midSlow * u[2] + 0.6 * c->midFast * u[3]);
@@ -108,7 +112,7 @@ struct RoadNoise {
         double t = 0; if (ringG > 0) t += ring.run(a) * ringG; if (humG > 0) { const double n = b; t += (hum[0].run(n) + 0.4 * hum[1].run(n)) * humG; }
         const double grit = c->stones || loose > 0 ? pebble.run(stone) : 0; stone = 0;
         for (int e = 0; e < 2; ++e) { const float* q = y + 6 * e; last[e] = now[e]; now[e] = metal[e].run(q[0] + q[1] + q[2] + q[3]) + q[4] + q[5] + t + grit * (e ? side : 1 - side); }
-        if (slabs) { const double d = belt[0].run(blow[0]) + belt[1].run(blow[1]); blow[0] = blow[1] = 0; now[0] += d; now[1] += d; }
+        if (slabs || loneT > 0) { const double d = belt[0].run(blow[0]) + belt[1].run(blow[1]); blow[0] = blow[1] = 0; now[0] += d; now[1] += d; }
     }
     void run(double& L, double& R) {
         if (!on) return; odd = !odd; if (odd) { step(); L = 0.5 * (last[0] + now[0]); R = 0.5 * (last[1] + now[1]); } else { L = now[0]; R = now[1]; }

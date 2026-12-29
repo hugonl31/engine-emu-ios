@@ -392,3 +392,8 @@ body.away :is(#much,#three,#mic){display:none!important}
  body.racing[data-view=strip]:not(.peek,.named) #name{opacity:0;pointer-events:none;transition:opacity .5s}}
 /* key, horn, lamp: the word on the key stays in one line, also when the buttons are chosen narrow */
 @media(max-width:760px) and (min-height:521px){#keys #key{white-space:nowrap;padding:0 3px}body.live #keys :is(#horn,#lamp){flex:0 1 46px;min-width:34px}}
+/* what is said at a race place that nobody has recorded yet: read in the sky, under the menu or the band of the track (rule 476) */
+#cap{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 68px);width:max-content;max-width:min(560px,calc(100vw - 96px));margin:0;text-align:center;text-wrap:balance;font-size:14.5px;line-height:1.2;font-weight:500;color:var(--text);text-shadow:0 0 3px #000D,0 1px 6px #000B;pointer-events:none;z-index:3}#cap b{color:#F2B84B;font-weight:600}
+@media(max-height:520px){#cap{top:calc(env(safe-area-inset-top,0px) + 50px);max-width:min(430px,44vw)}}
+body:not([data-view=strip]) #cap,body.building #cap,body:has(#place.show) #cap,body:has(#sheet:not([hidden])) #cap{visibility:hidden}
+@media(max-width:760px) and (min-height:521px){#cap{top:calc(env(safe-area-inset-top,0px) + 60px);min-width:min(300px,70vw);max-width:calc(100vw - 100px);box-sizing:border-box;padding:7px 10px;border-radius:7px;background:#0C1014E0}body.racing #cap{top:calc(env(safe-area-inset-top,0px) + 101px);max-width:min(300px,70vw);padding:0;background:none}}      /* standing it lies over the band of the track, which has nothing to tell then; in the run it stands under it */

@@ -163,8 +163,10 @@ struct Sim {
     double engineHp = 100, boxHp = 100, knocks = 0, egt = 300, oilT = 82, coolT = 84, clutchT = 60, tyreT = 45, brakeT = 60;
     double heatW = 0, fuelW = 0, stop0 = -1, pmaxShow = 0, pk = 0, shiftStart = 0, shiftMs = 0; bool wasShifting = false;
     double bottle = 1, nosNow = 0, backT = 0, lifeK = 1, gripK = 1, treeLate = 0;
-    double trackG = 1, trackIn = 1e9, trackMu = 0;      // what the strip is made of (web/js/ground.js): glued as far as trackIn metres, from there trackG of that grip; trackMu > 0: salt or earth, with this grip and no more, whatever the tyre
-    void plainTrack() { trackG = 1; trackIn = 1e9; trackMu = 0; rolling.ground = 0; rolling.slab = rolling.vergeTo = 0; }
+    double trackG = 1, trackIn = 1e9, trackMu = 0;      // what the strip is made of (web/js/ground.js): glued as far as trackIn metres, from there trackG of that grip; trackMu > 0: salt, earth or a polished floor, with this grip and no more, whatever the tyre
+    bool notYet = false;      // something stands on the track: whoever lets the cars go waits, but not for ever
+    double jointAt = 0, dipAt = 0, hopT = 9, hopA = 0, hopPos = 0; bool hopDip = false;      // a strip laid by hand: metres to a proud joint and to a hollow (0: none). The car rises and settles, and for half a second the tyres carry less, then more
+    void plainTrack() { trackG = 1; trackIn = 1e9; trackMu = 0; jointAt = dipAt = 0; hopT = 9; notYet = false; rolling.ground = 0; rolling.slab = rolling.vergeTo = 0; }
     double peakKw = 0, peakNm = 0, peakG = 0, opt[12] = {};
     double holdAt = 0.83, baseShift = 0.2, level = 0, now = 0, lockUp = 0, fade = 1, limiterT = 0;
 
@@ -657,6 +659,10 @@ struct Sim {
             const double bare = strip ? trackMu : 0;      // salt and earth: no water box, no glue, and soft rubber is no help
             m.grip = !strip || bare > 0 ? 1.0 : wetBox ? 0.38 : set4.strip(tyreT) * (1 + (trackG - 1) * smooth01((pos - trackIn) / 15));      // the burnout box is wet
             const double hold = bare > 0 ? std::min(bare, set4.press() * wetGrip) : (strip ? set4.press() : set4.grip(tyreT)) * wetGrip; m.grip *= hold;
+            if (strip && jointAt + dipAt > 0) {
+                const double way = smooth01((E.vel - 3) / 22); for (const double at : {jointAt, dipAt}) if (at > 0 && hopPos < at && pos >= at && pos - hopPos < 5 && way > 0) { hopDip = at == dipAt; hopT = 0; hopA = way * (hopDip ? 0.20 : 0.09); rolling.knock((hopDip ? 0.9 : 1.25) * (0.4 + 0.6 * way)); }
+                hopPos = pos; if (hopT < 1.2) { hopT += dt; m.grip *= 1 + hopA * std::exp(-hopT / 0.28) * (hopDip ? -std::sin(2 * PI * 1.7 * hopT) : -std::cos(2 * PI * 2.6 * hopT)); }      // springs of an ordinary car: 1.5 to 2 swings a second, damped away after about one (est.)
+            }
             // On snow and ice no weight moves back and soft rubber is no help: the driven wheels have their part of the weight and no more. The sheet's grip is that of a hard start on asphalt with that car's own tyres
             if (const double q = bare > 0 ? 1 : road.on && !strip ? sky.loose() : 0; q > 0) m.grip *= 1 + (std::min(1.0, (liveNow.rear >= 1 ? 1 : liveNow.rear + (front() ? -1 : 1) * liveNow.lift * 0.15) / s.grip) - 1) * q;
             burning(dt, over);
@@ -733,9 +739,10 @@ struct Sim {
             if (tyreWear >= burstAt) { tyreWear = burstAt; burst = true; fx.explode(0.95); wreck.bursts.add(1500, 0.5, 1.8, 0.012, 0); wreck.thud(90, 0.7); fx.chute = 0.9; event(E_BURST, v * 3.6); }
         }
         const double moving = smooth01(v / 1.6), edge = smooth01((E.brake * (0.75 + 0.25 * fade) - 0.70) / 0.13) * smooth01(v / 9) * (abs && absOn ? 0.5 : 1);
-        const bool dirt = E.spec.squeal <= 0 || (strip && trackMu > 0); const double spinning = smooth01((spin - 0.8) / 4) * clampd(std::fabs(E.slip) * 3 - 0.35, 0, 1);
+        const bool dirt = E.spec.squeal <= 0 || (strip && trackMu > 0 && rolling.ground >= 2), shiny = strip && trackMu > 0 && !dirt;      // on a sealed, polished floor rubber sticks and slips evenly: it sings at the least slip, and louder
+        const double spinning = smooth01((spin - 0.8) / 4) * clampd(std::fabs(E.slip) * 3 - 0.35, 0, 1);
         double slide = std::max(lockUp * moving, spinning), howl = std::max(lockUp * moving * (1.05 - 0.45 * smooth01((v - 20) / 40)), spinning * 0.55);
-        if (E.brake > 0.1) { slide = std::max(slide, 0.10 * edge); howl = std::max(howl, 0.045 * edge); }     // the tyres start to sing just before they let go
+        if (E.brake > 0.1) { slide = std::max(slide, 0.10 * edge); howl = std::max(howl, 0.045 * edge); } if (shiny) { howl = std::min(1.0, howl * 1.5 + 0.10 * smooth01((spin - 0.15) / 0.6)); slide = std::max(slide, 0.12 * smooth01((spin - 0.15) / 0.6)); }     // the tyres start to sing just before they let go
         if (sideways > 0 && road.on) { const double need = sideways / (9.81 * std::max(0.25, wetGrip)), k = smooth01((need - 0.42) / 0.45) * smooth01((v - 9) / 8); slide = std::max(slide, 0.16 * k); howl = std::max(howl, 0.20 * k * (1 - rolling.verge * 0.6)); }      // swerving back: they sing a little, long before they let go
         rubber.wet = std::max(m_wet(), road.on ? smooth01(road.wet / 0.35) : 0); howl *= 1 - 0.85 * rubber.wet;
         if (dirt) howl = 0;
@@ -757,7 +764,7 @@ struct Sim {
             const bool spot = onSpot();
             if (spot && now - leverT > 1.2 && hand < 0.25 && brk > 0.4 && !burnout && box < 2 && boxHp > 0 && runs && !E.mod.dead && E.gear == 0 && !E.shifting) { E.mod.leverN = false; E.userShift(+1); }      // holding the brake always stages: first goes in by itself, only Pro does it by hand
             holdT = spot && hand < 0.25 && brk > 0.4 && !burnout && E.gear == 1 && runs && !E.mod.dead ? holdT + dt : 0;
-            if (holdT > 0.7) { phase = TREE; away = false; treeT = 0; amber = 0; greenAt = 1.1 + 1.3 * rng.uni() + (proTree ? 0.4 : 1.5) + treeLate; event(E_STAGED); fx.tone(520); }
+            if (holdT > (notYet ? 20.0 : 0.7)) { phase = TREE; away = false; treeT = 0; amber = 0; greenAt = 1.1 + 1.3 * rng.uni() + (proTree ? 0.4 : 1.5) + treeLate; event(E_STAGED); fx.tone(520); }
             return;
         }
         treeT += dt;                                                                      // runs on after a stop: the rival is still driving
@@ -774,8 +781,9 @@ struct Sim {
             if (rt < 0) { foul = true; event(E_FOUL, rt); fx.tone(300); }
         } else if (left && phase == RUN) {
             static const double mark[8] = {18.288, 100.584, 201.168, 304.8, 402.336, 804.672, 1609.344, 1e9};
-            while (phase == RUN && nextSplit < 7 && pos >= mark[nextSplit]) {
-                const double at = runT + dt * (mark[nextSplit] - before) / std::max(1e-9, pos - before);
+            // the last mark is the finish itself, wherever that stands: a strip may be a few metres short
+            while (phase == RUN && nextSplit < 7 && pos >= std::min(mark[nextSplit], FINISH)) {
+                const double at = runT + dt * (std::min(mark[nextSplit], FINISH) - before) / std::max(1e-9, pos - before);
                 event(E_SPLIT, nextSplit * 1000.0 + v * 3.6, at);
                 if (mark[nextSplit] >= FINISH - 0.01) { runT = at; phase = SHUTDOWN; event(E_FINISH, at, v * 3.6); }
                 ++nextSplit;
@@ -1014,9 +1022,12 @@ API void  fo_set(int what, double v) {
         case 114: S->rolling.vergeTo = clampd(v, 0, 1); break;             // and how far
         case 118: S->trackG = clampd(v, 0.3, 1.2); break;                  // the race strip: what is left of its grip behind the treated part
         case 119: S->trackIn = clampd(v, 0, 1e9); break;                   // so many metres from the start are treated
-        case 120: S->trackMu = clampd(v, 0, 1); break;                     // salt or earth: the grip itself, 0 = a paved strip
+        case 120: S->trackMu = clampd(v, 0, 1); break;                     // salt, earth or a polished floor: the grip itself, 0 = an ordinary paved strip
         case 121: if (S->strip) S->rolling.aim = clampd(v, -1, 1); break;  // how coarse a paved strip sounds: -1 smooth to 1
         case 117: S->wreck.touch(clampd(std::fabs(v), 2, 11.5), v < 0 ? -1 : 1); break;      // somebody touches us on the road: how hard, as km/h of a parking bump; the sign: from the left or the right
+        case 123: S->jointAt = std::max(0.0, v); break;                    // the strip: so many metres after the start a joint stands proud, 0 = none
+        case 124: S->dipAt = std::max(0.0, v); break;                      // and there the ground has sunk
+        case 125: S->notYet = v > 0; break;                                 // the strip: the track is not free, the lights wait
         case 122: S->voices.wink(v > 0); break;                             // the indicator lights (1) or goes out (0)
         case 116: S->temper = std::max(0, std::min(2, static_cast<int>(v))) - 1; break;      // the automatic: 0 eco, 1 normal, 2 sport
         case 115: S->sideways = std::fabs(v); break;                       // m/s^2 across, from a change of lane: the tyres protest
@@ -1078,7 +1089,7 @@ API void  fo_sheet(int i, int what, double v) {
     if (i < 0 || i >= Drive::CARS) return; Sheet& c = S->drive.sheet[i]; double* p[] = {&c.kg, &c.cda, &c.crr, &c.inertia, &c.power_kw, &c.power_rpm, &c.torque_nm, &c.top_kmh, &c.shift_s, &c.grip, &c.year};
     if (what >= 0 && what <= 10) *p[what] = v; else if (what == 11) c.gearbox = static_cast<Sheet_gearbox>(static_cast<int>(v)); else if (what == 20) c.gears = static_cast<int>(v); else if (what > 20 && what < 33) c.ratio[what - 21] = v;
 }
-API void  fo_tunnel(double k, double sec, double wide, double high) { S->tunnel.tell(S->strip ? 0 : k, sec, wide, high); }      // how deep in it 0..1, seconds to fade by 60 dB, metres; k = 0: open air
+API void  fo_tunnel(double k, double sec, double wide, double high) { S->tunnel.tell(k, sec, wide, high); }      // how deep in it 0..1, seconds to fade by 60 dB, metres; k = 0: open air
 API double fo_trim(double v)  { return S->trim(v); }                       // idle air the control has settled on, for the start table
 API const char* fo_info(int i, int strip)   { return S->info(i, strip != 0); }
 API const char* fo_names() {

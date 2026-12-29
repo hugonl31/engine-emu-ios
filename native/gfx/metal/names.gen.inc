@@ -37,6 +37,6 @@
 { "calm", "calm_v", "calm_f", false },
 { "cloud", "cloud_v", "cloud_f", false },
 { "hills", "hills_v", "hills_f", false },
-{ "sky", "hills_v", "sky_f", false },
+{ "sky", "sky_v", "sky_f", false },
 { "flat", "flat_v", "flat_f", false },
 { "flat_whole", "flat_v", "flat_whole_f", false },

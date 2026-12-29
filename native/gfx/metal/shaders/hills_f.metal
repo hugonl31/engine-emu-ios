@@ -13,7 +13,8 @@ struct Given
     float4 roll;
     packed_float3 view;
     float t;
-    float3 hor;
+    packed_float3 hor;
+    float clear;
     float2 yhs;
     float2 mist;
 };
@@ -65,16 +66,17 @@ fragment hills_f_out hills_f(hills_f_in in [[stage_in]], constant Given& _123 [[
     float4 param_4 = _123.pb;
     float param_5 = _123.yhs.y;
     float4 c = mix(seen(a, aSmplr, param, param_1, param_2), seen(b, bSmplr, param_3, param_4, param_5), float4(_123.t));
+    c *= _123.clear;
     if (c.w < 0.0030000000260770320892333984375)
     {
         discard_fragment();
     }
-    float4 _219 = c;
-    float _226 = c.w;
-    float3 _244 = mix(_219.xyz, _123.hor * _226, float3(_123.mist.y * smoothstep(_123.mist.x + 0.0040000001899898052215576171875, _123.mist.x - 0.01200000010430812835693359375, p.y)));
-    c.x = _244.x;
-    c.y = _244.y;
-    c.z = _244.z;
+    float4 _224 = c;
+    float _231 = c.w;
+    float3 _249 = mix(_224.xyz, float3(_123.hor) * _231, float3(_123.mist.y * smoothstep(_123.mist.x + 0.0040000001899898052215576171875, _123.mist.x - 0.01200000010430812835693359375, p.y)));
+    c.x = _249.x;
+    c.y = _249.y;
+    c.z = _249.z;
     float3 param_6 = c.xyz;
     out.O = float4(fast::max(float3(0.0), grain(param_6, gl_FragCoord)), c.w);
     return out;

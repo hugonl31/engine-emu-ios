@@ -866,16 +866,16 @@ layout(location=0) in vec2 pos;    out vec2 U; out float Y; void main(){ U = vec
 static const char F_cloud[] = R"GLSL(#version 300 es
 /*DEFS*/layout(std140) uniform Given { highp vec4 at; highp vec4 roll; highp vec3 view; highp float t; highp vec3 hor; highp float o; highp vec2 mist; highp float glow; };
 precision highp float; vec3 grain(vec3 c){ float n = 52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))); return c + (fract(vec3(n, n + .37, n + .71)) - .5) / 255.; } in vec2 U; in float Y; out vec4 O; uniform sampler2D a, b;    void main(){ vec4 c = mix(texture(a, U), texture(b, U), t); vec2 d = (U - vec2(.55, .5)) * vec2(1.2, 1.); c.rgb += c.a * glow * vec3(.62, .6, .72) * exp(-dot(d, d) * 14.); c.rgb = mix(c.rgb, hor * c.a, mist.y * smoothstep(mist.x + .004, mist.x - .012, Y)); O = vec4(max(vec3(0.), grain(c.rgb)) * step(.002, c.a), c.a) * o; })GLSL";
-static const UniformAt U_hills[] = { { "pa", Type::F4, 1, 0 }, { "pb", Type::F4, 1, 16 }, { "roll", Type::F4, 1, 32 }, { "view", Type::F3, 1, 48 }, { "t", Type::F1, 1, 60 }, { "hor", Type::F3, 1, 64 }, { "yhs", Type::F2, 1, 80 }, { "mist", Type::F2, 1, 88 } };
+static const UniformAt U_hills[] = { { "pa", Type::F4, 1, 0 }, { "pb", Type::F4, 1, 16 }, { "roll", Type::F4, 1, 32 }, { "view", Type::F3, 1, 48 }, { "t", Type::F1, 1, 60 }, { "hor", Type::F3, 1, 64 }, { "clear", Type::F1, 1, 76 }, { "yhs", Type::F2, 1, 80 }, { "mist", Type::F2, 1, 88 } };
 static const char* const S_hills[] = { "a", "b" };
 static const char V_hills[] = R"GLSL(#version 300 es
-/*DEFS*/layout(std140) uniform Given { highp vec4 pa; highp vec4 pb; highp vec4 roll; highp vec3 view; highp float t; highp vec3 hor; highp vec2 yhs; highp vec2 mist; };
+/*DEFS*/layout(std140) uniform Given { highp vec4 pa; highp vec4 pb; highp vec4 roll; highp vec3 view; highp float t; highp vec3 hor; highp float clear; highp vec2 yhs; highp vec2 mist; };
 layout(location=0) in vec2 pos; out vec2 U; void main(){ U = pos; gl_Position = vec4(pos, .9999, 1.); })GLSL";
 static const char F_hills[] = R"GLSL(#version 300 es
-/*DEFS*/layout(std140) uniform Given { highp vec4 pa; highp vec4 pb; highp vec4 roll; highp vec3 view; highp float t; highp vec3 hor; highp vec2 yhs; highp vec2 mist; };
-precision highp float; vec3 grain(vec3 c){ float n = 52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))); return c + (fract(vec3(n, n + .37, n + .71)) - .5) / 255.; } in vec2 U; out vec4 O; uniform sampler2D a, b;       
+/*DEFS*/layout(std140) uniform Given { highp vec4 pa; highp vec4 pb; highp vec4 roll; highp vec3 view; highp float t; highp vec3 hor; highp float clear; highp vec2 yhs; highp vec2 mist; };
+precision highp float; vec3 grain(vec3 c){ float n = 52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))); return c + (fract(vec3(n, n + .37, n + .71)) - .5) / 255.; } in vec2 U; out vec4 O; uniform sampler2D a, b;        
 vec4 seen(sampler2D s, vec2 l, vec4 q, float y){ vec2 u = vec2(.5 + (atan(l.x) + q.x) * q.z, y - l.y / sqrt(1. + l.x * l.x) * q.w); return u.y < .002 ? vec4(0.) : texture(s, clamp(u, .002, .998)); }
-void main(){ vec2 d = vec2(U.x * roll.z, U.y - roll.w), p = vec2((d.x * roll.y - d.y * roll.x) / roll.z, roll.w + d.y * roll.y + d.x * roll.x), l = vec2(p.x * view.x, (p.y - view.z) * view.y); vec4 c = mix(seen(a, l, pa, yhs.x), seen(b, l, pb, yhs.y), t); if (c.a < .003) discard; c.rgb = mix(c.rgb, hor * c.a, mist.y * smoothstep(mist.x + .004, mist.x - .012, p.y)); O = vec4(max(vec3(0.), grain(c.rgb)), c.a); })GLSL";
+void main(){ vec2 d = vec2(U.x * roll.z, U.y - roll.w), p = vec2((d.x * roll.y - d.y * roll.x) / roll.z, roll.w + d.y * roll.y + d.x * roll.x), l = vec2(p.x * view.x, (p.y - view.z) * view.y); vec4 c = mix(seen(a, l, pa, yhs.x), seen(b, l, pb, yhs.y), t); c *= clear; if (c.a < .003) discard; c.rgb = mix(c.rgb, hor * c.a, mist.y * smoothstep(mist.x + .004, mist.x - .012, p.y)); O = vec4(max(vec3(0.), grain(c.rgb)), c.a); })GLSL";
 static const UniformAt U_sky[] = { { "pa", Type::F4, 1, 0 }, { "pb", Type::F4, 1, 16 }, { "roll", Type::F4, 1, 32 }, { "view", Type::F3, 1, 48 }, { "t", Type::F1, 1, 60 }, { "hor", Type::F3, 1, 64 }, { "yhs", Type::F2, 1, 80 }, { "mist", Type::F2, 1, 88 } };
 static const char* const S_sky[] = { "a", "b" };
 static const char V_sky[] = R"GLSL(#version 300 es
@@ -930,6 +930,6 @@ static const ProgramText PROGRAMS[] = {
 { "soft", V_soft, F_soft, nullptr, U_soft, 21, S_soft, 2, 544, true },
 { "calm", V_calm, F_calm, nullptr, U_calm, 0, S_calm, 1, 0, false },
 { "cloud", V_cloud, F_cloud, nullptr, U_cloud, 8, S_cloud, 2, 80, false },
-{ "hills", V_hills, F_hills, nullptr, U_hills, 8, S_hills, 2, 96, false },
+{ "hills", V_hills, F_hills, nullptr, U_hills, 9, S_hills, 2, 96, false },
 { "sky", V_sky, F_sky, nullptr, U_sky, 8, S_sky, 2, 96, false } };
 static const ProgramText FLAT = { "flat", V_flat, F_flat, W_flat, U_flat, 1, S_flat, 9, 16, false };

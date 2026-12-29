@@ -12,6 +12,7 @@ struct Given
     float3 view;
     float t;
     float3 hor;
+    float clear;
     float2 yhs;
     float2 mist;
 };

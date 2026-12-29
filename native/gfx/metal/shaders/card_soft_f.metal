@@ -138,7 +138,7 @@ float beam(thread const float3& p, constant Given& _59)
 static inline __attribute__((always_inline))
 float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thread float& gShade, constant Given& _59)
 {
-    c = mix(c, float3(0.0350000001490116119384765625, 0.0419999994337558746337890625, 0.0579999983310699462890625), float3(gShade));
+    c = mix(c, float3(0.046999998390674591064453125, 0.06800000369548797607421875, 0.104999996721744537353515625), float3(gShade));
     float3 param = p;
     float e = beam(param, _59) * _59.lamp.z;
     if (_59.flood.x > 0.00999999977648258209228515625)
@@ -177,46 +177,46 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     float4 q = s.sample(sSmplr, in.T);
     float d = length(in.P.xz);
     float a = (q.w * (1.0 - smoothstep(_59.how.z * 0.819999992847442626953125, _59.how.z, d))) * smoothstep(1.2000000476837158203125, 3.400000095367431640625, d);
-    bool _720 = a < ((_59.how.w > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
-    bool _733;
-    if (!_720)
+    bool _721 = a < ((_59.how.w > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
+    bool _734;
+    if (!_721)
     {
-        bool _726 = _59.how.w > 1.5;
-        bool _732;
-        if (_726)
+        bool _727 = _59.how.w > 1.5;
+        bool _733;
+        if (_727)
         {
-            _732 = q.w >= 0.5;
+            _733 = q.w >= 0.5;
         }
         else
         {
-            _732 = _726;
+            _733 = _727;
         }
-        _733 = _732;
+        _734 = _733;
     }
     else
     {
-        _733 = _720;
+        _734 = _721;
     }
-    bool _746;
-    if (!_733)
+    bool _747;
+    if (!_734)
     {
-        bool _739 = _59.how.w == 1.0;
-        bool _745;
-        if (_739)
+        bool _740 = _59.how.w == 1.0;
+        bool _746;
+        if (_740)
         {
-            _745 = q.w < 0.5;
+            _746 = q.w < 0.5;
         }
         else
         {
-            _745 = _739;
+            _746 = _740;
         }
-        _746 = _745;
+        _747 = _746;
     }
     else
     {
-        _746 = _733;
+        _747 = _734;
     }
-    if (_746)
+    if (_747)
     {
         discard_fragment();
     }
@@ -231,15 +231,18 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     }
     else
     {
+        float3 c0 = c;
         c = fast::min(c * _59.was, float3(1.0));
         raw = c / fast::max(_59.dayWhite, float3(0.119999997317790985107421875));
-        raw = fast::clamp(raw, float3(0.0), float3(1.0)) * (1.0 - smoothstep(1.10000002384185791015625, 1.89999997615814208984375, fast::max(raw.x, raw.y)));
+        float self = smoothstep(1.10000002384185791015625, 1.89999997615814208984375, fast::max(raw.x, raw.y));
+        c = mix(c, c0, float3(self));
+        raw = fast::clamp(raw, float3(0.0), float3(1.0)) * (1.0 - self);
     }
     float3 param_3 = raw * 0.800000011920928955078125;
     float3 param_4 = c;
     float3 param_5 = in.P;
-    float3 _808 = lampOn(param_3, param_4, param_5, gShade, _59);
-    c = _808;
+    float3 _818 = lampOn(param_3, param_4, param_5, gShade, _59);
+    c = _818;
     float3 param_6 = c;
     float3 param_7 = in.P;
     out.O = float4(air(param_6, param_7, _59, gl_FragCoord), 1.0) * a;

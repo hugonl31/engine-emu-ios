@@ -74,7 +74,6 @@ struct Fx {
 #include "wind.hpp"
 #include "road.hpp"
 #include "lever.hpp"
-#include "whine.hpp"
 #include "bench.hpp"
 #include "tunnel.hpp"
 #include "horn.hpp"
@@ -113,6 +112,7 @@ struct Rival {
 
 #include "classics.hpp"
 #include "drive_live.hpp"
+#include "whine.hpp"
 #include "drive.hpp"
 #include "drive_road.hpp"
 #include "swap.hpp"
@@ -163,6 +163,8 @@ struct Sim {
     double engineHp = 100, boxHp = 100, knocks = 0, egt = 300, oilT = 82, coolT = 84, clutchT = 60, tyreT = 45, brakeT = 60;
     double heatW = 0, fuelW = 0, stop0 = -1, pmaxShow = 0, pk = 0, shiftStart = 0, shiftMs = 0; bool wasShifting = false;
     double bottle = 1, nosNow = 0, backT = 0, lifeK = 1, gripK = 1, treeLate = 0;
+    double trackG = 1, trackIn = 1e9, trackMu = 0;      // what the strip is made of (web/js/ground.js): glued as far as trackIn metres, from there trackG of that grip; trackMu > 0: salt or earth, with this grip and no more, whatever the tyre
+    void plainTrack() { trackG = 1; trackIn = 1e9; trackMu = 0; rolling.ground = 0; rolling.slab = rolling.vergeTo = 0; }
     double peakKw = 0, peakNm = 0, peakG = 0, opt[12] = {};
     double holdAt = 0.83, baseShift = 0.2, level = 0, now = 0, lockUp = 0, fade = 1, limiterT = 0;
 
@@ -199,12 +201,12 @@ struct Sim {
         e = std::make_unique<Engine>(drive.dress(strip ? stripSpec(own) : own, own, index, strip), !known);
         e->still = 0;                                                    // it has never run: nothing in it may be heard until the key is turned (a rotary has no valves, its ports would sigh)
         if (known) { e->gEx = kCal[eng].ex; e->gIn = kCal[eng].in; e->gMech = kCal[eng].mech; }
-        voices.fit(index, own, sw ? &drive.sheet[index] : nullptr, sw ? eng : -1); helmet.fit(*voices.s); stands.seal = 0.11 + 0.17 * car::seal(*voices.s); studio.roofed = !helmet.on && !car::roadster(*voices.s); studio.sky = car::roadster(*voices.s); studio.lift = index == 56 && !sw ? 3.8 : 1; colour.fit(index); studio.hardGround = !voices.body.own; for (auto& f : hazeLp) f.set(900, RATE); wind.fit(index, *voices.s, litres); rolling.fit(index, strip); heard.fit(*voices.s, litres); lever.fit(index, *voices.s, litres); whine.fit(index, *voices.s, litres); cell.fit(index, *voices.s, litres); horn.load(index, *voices.s); e->spec.gearWhine = 0; baseShift = e->spec.shiftTime; level = 0; driver.reset(); pull.pulling = pull.tied = false; pull.reset();
+        voices.fit(index, own, sw ? &drive.sheet[index] : nullptr, sw ? eng : -1); helmet.fit(*voices.s); stands.seal = 0.11 + 0.17 * car::seal(*voices.s); studio.roofed = !helmet.on && !car::roadster(*voices.s); studio.sky = car::roadster(*voices.s); studio.lift = index == 56 && !sw ? 3.8 : 1; colour.fit(index); studio.hardGround = !voices.body.own; for (auto& f : hazeLp) f.set(900, RATE); wind.fit(index, *voices.s, litres); rolling.fit(index, strip); heard.fit(*voices.s, litres); lever.fit(index, *voices.s, litres); whine.fit(index, *voices.s, litres, live(index).rev); cell.fit(index, *voices.s, litres); horn.load(index, *voices.s); e->spec.gearWhine = 0; baseShift = e->spec.shiftTime; level = 0; driver.reset(); pull.pulling = pull.tied = false; pull.reset();
         e->mod.manual = true; drive.fit(*e, own, index, strip);
         baseIdle = e->spec.idle; baseMass = e->spec.mass; baseFriction = e->spec.friction; density = e->spec.diesel ? 0.84 : 0.745;
         rubber.scale = clampd(std::pow(1500 / baseMass, 0.16), 0.74, 1.35); rubber.fit(*voices.s, litres); { const double big = clampd(std::pow(baseMass / 1500, 0.3), 0.62, 1.7); fx.grind.fit(index * 7 + 91, big); fx.chip.fit(index * 7 + 92, big); } wreck.smash.fit(index, *voices.s);
         runs = crankOn = cranking = false; need = assist = 0; lastCrank = -99; share = 1; burnt = haze = handLock = 0; lowSaid = false; bogged = 0;
-        road.off(); if (strip) sky.clear(); cruise = floating = 0; wetGrip = 1; trip.reset(baseMass > 7000 ? 32 : 4 + e->spec.litres * 1.6);
+        road.off(); if (strip) { sky.clear(); plainTrack(); } cruise = floating = 0; wetGrip = 1; trip.reset(baseMass > 7000 ? 32 : 4 + e->spec.litres * 1.6);
         applyTune(); rebuild(); resetRun(); refuel();
         egt = oilT = coolT = clampd(startTemp, 5, 95); keepWarm(); clutchT = 60; tyreT = strip ? 28 : 45; brakeT = 60; stop0 = -1; peakKw = peakNm = peakG = 0; pmaxShow = 0;
     }
@@ -652,10 +654,11 @@ struct Sim {
             const double over = std::fabs(E.wheel - E.vel);
             tyreT += (std::fabs(E.tyreF) * over * (strip && wetBox ? 1.5 : 0.42) / (M * (strip ? 11.0 : 4.0)) - (tyreT - (road.on ? road.temp + 8 - 14 * road.wet + 0.45 * std::fabs(E.vel) * set4.roll() : 28)) * (0.010 + 0.00035 * std::fabs(E.vel)) * (1 + 2 * road.wet + (road.on ? 7 * smooth01(sky.mm() / 0.8) + 10 * smooth01(sky.snow() / 0.3) + 6 * sky.ice() : 0))) * dt;      // rolling warms them, rain cools them; in water and snow a spinning wheel is washed cold and never burns
             tyreT = clampd(tyreT, 20, strip ? 120 : 260);
-            m.grip = !strip ? 1.0 : wetBox ? 0.38 : set4.strip(tyreT);      // the burnout box is wet
-            const double hold = (strip ? set4.press() : set4.grip(tyreT)) * wetGrip; m.grip *= hold;
+            const double bare = strip ? trackMu : 0;      // salt and earth: no water box, no glue, and soft rubber is no help
+            m.grip = !strip || bare > 0 ? 1.0 : wetBox ? 0.38 : set4.strip(tyreT) * (1 + (trackG - 1) * smooth01((pos - trackIn) / 15));      // the burnout box is wet
+            const double hold = bare > 0 ? std::min(bare, set4.press() * wetGrip) : (strip ? set4.press() : set4.grip(tyreT)) * wetGrip; m.grip *= hold;
             // On snow and ice no weight moves back and soft rubber is no help: the driven wheels have their part of the weight and no more. The sheet's grip is that of a hard start on asphalt with that car's own tyres
-            if (const double q = road.on && !strip ? sky.loose() : 0; q > 0) m.grip *= 1 + (std::min(1.0, (liveNow.rear >= 1 ? 1 : liveNow.rear + (front() ? -1 : 1) * liveNow.lift * 0.15) / s.grip) - 1) * q;
+            if (const double q = bare > 0 ? 1 : road.on && !strip ? sky.loose() : 0; q > 0) m.grip *= 1 + (std::min(1.0, (liveNow.rear >= 1 ? 1 : liveNow.rear + (front() ? -1 : 1) * liveNow.lift * 0.15) / s.grip) - 1) * q;
             burning(dt, over);
             // The tyres take about 80 % of the pedal. More than that at speed locks them up.
             // Cold tyres give up sooner. ABS lets go and grabs again eleven times a second.
@@ -701,7 +704,7 @@ struct Sim {
         wreck.omega = E.omega; wreck.speed = speed; wreck.wound = hurtE > 0 && !m.dead && runs ? smooth01((38 - engineHp) / 38) * (0.45 + 0.55 * E.thr) * clampd(r / red, 0.2, 1) : 0; wreck.flap = E.thr * clampd(r / red, 0, 1);
         const bool lit = wreck.fireT >= 0; wreck.mic = studio.mic.load(); wreck.tick(dt); if (!lit && wreck.fireT >= 0) event(E_FIRE);
         stands.tick(dt, strip ? pos : 1e6); wind.tick(E.vel < 0 ? std::fabs(E.vel + road.wind) : std::max(0.0, E.vel + road.wind), around()); heard.tick(dt, sky, E.vel, around(), studio.volume.load());
-        if (!road.on) { rolling.ground = 0; rolling.slab = rolling.vergeTo = 0; sideways = 0; }
+        if (!road.on) { if (!strip) { rolling.ground = 0; rolling.slab = 0; } rolling.vergeTo = 0; sideways = 0; }
         rolling.wet = road.on ? smooth01(road.wet / 0.35) : 0; rolling.snow = road.on ? smooth01(sky.now[0] / 0.5) : 0; rolling.tick(dt, speed, seat(), studio.volume.load() * (seat() == studio.mic.load() ? 1 : NEAR)); voices.tick(dt, power, cranking, runs, E.omega, speed, studio.mic.load(), need <= 0, squeezed());
 
         lever.tick(dt, studio.mic.load()); sayLever(); fuelLamp();
@@ -730,7 +733,7 @@ struct Sim {
             if (tyreWear >= burstAt) { tyreWear = burstAt; burst = true; fx.explode(0.95); wreck.bursts.add(1500, 0.5, 1.8, 0.012, 0); wreck.thud(90, 0.7); fx.chute = 0.9; event(E_BURST, v * 3.6); }
         }
         const double moving = smooth01(v / 1.6), edge = smooth01((E.brake * (0.75 + 0.25 * fade) - 0.70) / 0.13) * smooth01(v / 9) * (abs && absOn ? 0.5 : 1);
-        const bool dirt = E.spec.squeal <= 0; const double spinning = smooth01((spin - 0.8) / 4) * clampd(std::fabs(E.slip) * 3 - 0.35, 0, 1);
+        const bool dirt = E.spec.squeal <= 0 || (strip && trackMu > 0); const double spinning = smooth01((spin - 0.8) / 4) * clampd(std::fabs(E.slip) * 3 - 0.35, 0, 1);
         double slide = std::max(lockUp * moving, spinning), howl = std::max(lockUp * moving * (1.05 - 0.45 * smooth01((v - 20) / 40)), spinning * 0.55);
         if (E.brake > 0.1) { slide = std::max(slide, 0.10 * edge); howl = std::max(howl, 0.045 * edge); }     // the tyres start to sing just before they let go
         if (sideways > 0 && road.on) { const double need = sideways / (9.81 * std::max(0.25, wetGrip)), k = smooth01((need - 0.42) / 0.45) * smooth01((v - 9) / 8); slide = std::max(slide, 0.16 * k); howl = std::max(howl, 0.20 * k * (1 - rolling.verge * 0.6)); }      // swerving back: they sing a little, long before they let go
@@ -1009,6 +1012,12 @@ API void  fo_set(int what, double v) {
         case 112: S->rolling.nextJoint(v); break;                          // metres to the next joint, so that picture and sound agree
         case 113: S->rolling.vergeKind = std::max(0, std::min(6, static_cast<int>(v))); break;      // the outer wheels beside the asphalt: on what (as 110)
         case 114: S->rolling.vergeTo = clampd(v, 0, 1); break;             // and how far
+        case 118: S->trackG = clampd(v, 0.3, 1.2); break;                  // the race strip: what is left of its grip behind the treated part
+        case 119: S->trackIn = clampd(v, 0, 1e9); break;                   // so many metres from the start are treated
+        case 120: S->trackMu = clampd(v, 0, 1); break;                     // salt or earth: the grip itself, 0 = a paved strip
+        case 121: if (S->strip) S->rolling.aim = clampd(v, -1, 1); break;  // how coarse a paved strip sounds: -1 smooth to 1
+        case 117: S->wreck.touch(clampd(std::fabs(v), 2, 11.5), v < 0 ? -1 : 1); break;      // somebody touches us on the road: how hard, as km/h of a parking bump; the sign: from the left or the right
+        case 122: S->voices.wink(v > 0); break;                             // the indicator lights (1) or goes out (0)
         case 116: S->temper = std::max(0, std::min(2, static_cast<int>(v))) - 1; break;      // the automatic: 0 eco, 1 normal, 2 sport
         case 115: S->sideways = std::fabs(v); break;                       // m/s^2 across, from a change of lane: the tyres protest
         case 70: S->handSet = clampd(v, 0, 1); break;                              // handbrake

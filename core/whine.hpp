@@ -33,17 +33,18 @@ struct Whine {
     // The overtones slide along it as the car speeds up, so each swells and fades in its own time.
     double body[73] = {}; void colour(Mesh& m) { if (m.to < 1e-7 && m.a < 1e-6) return; const double base = std::log2(std::max(61.0, m.f) / 60) * 8; for (int h = 0; h < H; ++h) { static const double up[H] = {0, 8, 12.680, 16, 18.575, 20.680, 22.459, 24, 25.359, 26.575}; const double x = std::min(71.0, base + up[h]); const int i = static_cast<int>(x); m.want[h] = m.g[h] * (body[i] + (body[i + 1] - body[i]) * (x - i)); } }
     Mesh rev[2], fwd, axle; int beat = 0; double back = 0, on = 0, hum = 0, sum = 50, first = 3.4, peak = 300, low[13] = {}, out = 0.15; int gears = 5; bool straight = false; Rng rng{0x2545F491u}; OnePole wall; double near = 1;
-    void fit(int car, const Sheet& s, double litres) {
+    void fit(int car, const Sheet& s, double litres, RevKind rev_) {
         const double v = volume; *this = Whine(); volume = v; rng.s = 90001u * (car + 5) | 1u; const car::Type t = car::type(s, litres); using G = Sheet_gearbox; if (t == car::PLANE || s.gearbox == G::s_none) return;
         const bool bike = t == car::BIKE || t == car::JOKE, race = t == car::GP || t == car::RALLY || t == car::PROTO || t == car::DRAG, twin = s.gearbox == G::s_dct || s.gearbox == G::s_auto; const double o = car::old(s);
         peak = std::max(20.0, s.torque_nm); gears = s.gears; for (int g = 1; g <= gears && g <= 12; ++g) low[g] = s.ratio[g - 1] / s.ratio[0];
-        // backwards
-        if (bike) back = 0;
-        else if (race) { back = t == car::GP ? 0.9 : 1.15; rev[0].set(t == car::GP ? 13 : 14, 1, 0, 0.10); rev[1].set(17, t == car::GP ? 0.40 : 0.44, 0, 0.12); }
-        else if (t == car::TRUCK) { back = 0.95; rev[0].set(17, 1, 1.0, 0.13); rev[1].set(12, 0.36, 0.5, 0.16); }                  // big slow wheels: a growl
-        else if (twin) { back = 0.16; rev[0].set(s.gearbox == G::s_auto ? 23 : 14, 1, 5, 0.03); rev[1].set(19, 0.42, 5, 0.04); }      // slanted teeth, always in mesh: a faint whirr
-        else if (s.year < 1993 || s.drive == Sheet_drive::s_fwd && s.country == Sheet_country::s_JP) { back = 1.0 + 0.25 * o; rev[0].set(13 + car % 2, 1, 0, 0.07 + 0.10 * o); rev[1].set(15, 0.37, 0.5, 0.08 + 0.08 * o); }     // the wheel that slides in
-        else { back = 0.75; rev[0].set(12, 1, 1.2, 0.05); rev[1].set(14, 0.40, 1.5, 0.06); }                                         // with a synchroniser of its own: teeth ground finer
+        // backwards (rule 453): how loud and how high follows from how the reverse of this very gearbox is made (drive_live.hpp), and no two boxes have the same wheels
+        const auto odd = [&](int n) { return (car * 7 + car / 3 + n * 5) % 11 / 10.0; }; const double z = 11 + std::floor(odd(0) * 5), deep = 0.33 + 0.16 * odd(1), uneven = 0.7 + 0.6 * odd(2);      // the small wheel has 11 to 15 teeth
+        if (bike || rev_ == RevKind::None) back = 0;
+        else if (race || rev_ == RevKind::Dogs) { back = t == car::GP ? 0.55 : 0.62; rev[0].set(t == car::GP ? 13 : z, 1, 0, 0.10 * uneven); rev[1].set(17, deep + 0.03, 0, 0.12 * uneven); }      // straight teeth in every gear, a shell without lining
+        else if (rev_ == RevKind::Truck) { back = 0.52; rev[0].set(17, 1, 1.0, 0.13); rev[1].set(12, 0.36, 0.5, 0.16); }                  // big slow wheels: a growl
+        else if (twin) { back = 0.055; rev[0].set(s.gearbox == G::s_auto ? 23 : z + 6, 1, 6, 0.03); rev[1].set(19, deep + 0.05, 6, 0.04); }      // planets, or slanted teeth always in mesh: next to nothing
+        else if (rev_ == RevKind::Synchro || s.year >= 2003 && !(s.drive == Sheet_drive::s_fwd)) { back = 0.13; rev[0].set(z + 3, 1, 4, 0.035 * uneven); rev[1].set(z + 6, deep + 0.05, 4.5, 0.05); }      // always in mesh, with a synchroniser of its own (Tremec's TR-6060 for one): a soft whirr
+        else { const double age = clampd((2004 - s.year) / 40.0, 0, 1); back = 0.36 + 0.20 * age; rev[0].set(z, 1, 1.4 - 1.4 * age, (0.05 + 0.10 * age) * uneven); rev[1].set(z + 2, deep, 1.5 - age, (0.06 + 0.09 * age) * uneven); }      // the straight-toothed wheel that slides in: everybody knows that howl
         // forwards
         straight = race || bike || t == car::TRUCK;
         on = t == car::GP ? 0.75 : t == car::RALLY ? 0.95 : t == car::DRAG ? 0.42 : t == car::PROTO ? 0.50 : t == car::TRUCK ? 0.75 : t == car::JOKE ? 0.30 : bike ? 0.16 + 0.10 * clampd((2005 - s.year) / 15, 0, 1) : o < 0.12 ? 0 : 0.02 + 0.40 * o * o;                      // slanted teeth of a modern box: nothing to hear
@@ -57,7 +58,7 @@ struct Whine {
         shaft = std::fabs(shaft); wheel = std::fabs(wheel); const double turns = shaft / (2 * PI), pull = clampd(std::fabs(torque) / peak, 0, 1), place = mic == 0 ? out : mic == 1 ? 0.8 : near;
         // leaning on the teeth makes them ring; on the overrun they lean the other way, on faces that are cut less carefully but carry little
         const double load = torque >= 0 ? 0.42 + 0.75 * std::sqrt(pull) : 0.36 + 0.55 * std::sqrt(pull); const auto loud = [&](double f, double from) { return clampd(std::pow(f / from, 0.8), 0, 1.7) * smooth01(f / 60); };
-        const bool r = gear < 0; for (auto& m : rev) { m.fTo = m.z * m.turn * turns; m.to = r ? back * load * loud(m.fTo, 380) * (&m == rev ? 1 : 0.42) * place * LEVEL : 0; }
+        const bool r = gear < 0; const double seat_ = mic == 0 ? std::min(0.6, near * 0.5) : place;      /* backwards one hears it outside too, from under the open floor, fainter than in the cabin (rule 459) */ for (auto& m : rev) { m.fTo = m.z * m.turn * turns; m.to = r ? back * load * std::min(1.25, loud(m.fTo, 380)) * (&m == rev ? 1 : 0.42) * seat_ * LEVEL : 0; }
         if (gear > 0 && on > 0) { const double z = sum / (1 + first * low[std::min(gear, 12)] * (straight ? 1 : 1)); fwd.fTo = z * turns; fwd.z = z; } else fwd.fTo = 20 * turns;
         fwd.to = on * (gear > 0 ? load : r ? 0 : straight ? 0.10 : 0) * loud(fwd.fTo, 900) * std::pow(900 / std::max(900.0, fwd.fTo), 1.25) * place * LEVEL;
         axle.fTo = axle.z * wheel / 2.0; axle.to = hum * load * loud(axle.fTo, 420) * smooth01(wheel / 6) * place * LEVEL; outside = mic == 0; colour(rev[0]); colour(rev[1]); colour(fwd); colour(axle);

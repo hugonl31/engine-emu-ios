@@ -361,6 +361,11 @@ struct Waking {
         const bool heavy = s.poweron == P::s_race || s.poweron == P::s_aircraft; at(0, KNOCK, heavy ? K_IRON_OUT : s.poweron == P::s_truck || s.year < 1975 ? K_COLUMN : s.poweron == P::s_none ? K_LIGHT : K_BUTTON, heavy ? -47 : -54, heavy ? -1 : -1.2);
         if (s.poweron == P::s_none || s.year < 1975) return; at(0.05, KNOCK, K_PADDLE, heavy ? -56 : -60, -2.5); if (s.poweron == P::s_luxury) { at(0.12, KNOCK, K_PADDLE, -62, -2.5); at(0.20, SERVO, 0.24, 170, 130, 0.35); } if (s.poweron == P::s_truck) at(0.10, KNOCK, K_BUTTON, -50, -2.5);
     }
+    // the indicator: a relay behind the dashboard, on and off never quite the same note (rule 245 list, work/road.md); from about 2005 a small loudspeaker says it, softer. Racing cars have none
+    void wink(const Sheet& s, int i, double litres, bool lit) {
+        const car::Type t = car::type(s, litres); if (s.poweron == Sheet_poweron::s_race || t == car::GP || t == car::PROTO || t == car::DRAG || t == car::PLANE || s.year < 1955) return; if (!panel.ready) panel.fit(501 + i);
+        const bool young = s.year >= 2005, bike = t == car::BIKE; at(0, KNOCK, young ? K_BUTTON : K_LIGHT, (young ? -61 : -52) - (bike ? 5 : 0) - (lit ? 0 : 1.5), (young ? 1.2 : 0.6) - (lit ? 0 : 1.6));
+    }
     void hush(Notes& notes) { int j = 0; for (int i = 0; i < n; ++i) if (q[i].w == KNOCK) q[j++] = q[i]; n = j; needleT = buzzT = servoT = 0; notes.damp(); }                                            // the starter gets the stage
     void tick(double dt, Taps& taps, Notes& notes) {
         now += dt; for (int j = 0; j < n;) { if (q[j].t > now) { ++j; continue; } const Event e = q[j]; q[j] = q[--n]; fire(e, notes); }
@@ -459,6 +464,7 @@ struct Body {
 struct Voices {
     Body body;
     Starter starter; Chucks chucks; double duck = 1, open = 1, fan = 1; static constexpr double FAN = 0.4; Waking waking; Rattles rattles; Taps taps, cranks; Notes notes, rings; Rng rng{0x1F83D9ABu}; OnePole wallS, wallP; const Sheet* s = &SHEETS[0]; int index = 0; double litres = 2, volume = 1, fire = 0, idleW = 90, up = 1; bool wasOn = false, turned = false; int solo = 7;
+    void wink(bool lit) { waking.wink(*s, index, litres, lit); }                                         // the indicator's relay
     void lowFuel() { waking.fuel(*s, index, litres); }                                                     // once, when the lamp comes on; most old, open and racing cars only have the lamp
     // own, from: a swapped engine: the sheet of the car as it is now, and the place its engine came from. Starter, belts and valves come with the engine, rattles and chimes with the body.
     void fit(int i, const EngineSpec& e, const Sheet* own = nullptr, int from = -1) {

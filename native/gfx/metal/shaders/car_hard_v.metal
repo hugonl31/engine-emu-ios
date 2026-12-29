@@ -28,6 +28,7 @@ struct Given
     float4x4 shotView;
     float4 gloss;
     float4 lid;
+    float4 den;
     packed_float3 sunY;
     float grow;
     packed_float3 at;

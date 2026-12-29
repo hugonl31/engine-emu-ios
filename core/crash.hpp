@@ -43,7 +43,8 @@ struct Smash {
     double lineN[4] = {}, mixL = 1, mixM = 1, mixH = 1, lullAt = 0.5, lull = 0, after = 1, againAt = 0.2;      // what differs from one crash to the next
     void stop() { t = discT = -1; low = mid = high = lowTo = midTo = highTo = boom = gas = rub = rubTo = gLow = gMid = gHigh = gRub = tail = 0; rockTo = rock = rockB = 0; hits = BurstPool<160>(); dust = BurstPool<48>(); cabin = BurstPool<14>(); for (auto& p : part) p.at = -1; for (auto& k : skid) k = Skid(); for (auto& j : jolt) j = Jolt(); for (auto& g : groan) g = Groan(); gate = gateNext = gateG = dustRate = 0; crumbs = 0; for (auto& b : back) std::fill(b.buf.begin(), b.buf.end(), 0.0f); }
     double some(double a, double b) { return a + (b - a) * rng.uni(); }
-    void knock(double hz, double q, double amp, double tau, double pan) { hits.add(hz * deep * shine, q, amp, tau, pan); }
+    double aside = 0;      // from which side it comes: a car that touches ours on the road (rule 455)
+    void knock(double hz, double q, double amp, double tau, double pan) { hits.add(hz * deep * shine, q, amp, tau, clampd(pan + aside, -1, 1)); }
     // thrown up from y metres with vy m/s, the same throw as in scene.js; the ground gives back the share `bounce` of the speed
     void throwPart(int kind, double from, double vy, double y, double amp, double hz, double bounce) { for (auto& p : part) if (p.at < 0) { const double vl = std::sqrt(vy * vy + 2 * 9.81 * y); p = Part{from + (vy + vl) / 9.81, vl, bounce, amp, some(-0.8, 0.8), hz, kind}; return; } }
     void slide(int kind, double amp, double len, double pan) { for (auto& k : skid) if (k.left <= 0) { k = Skid(); k.left = len; k.amp = amp; k.pan = pan; k.f.bandpass(kind == 0 ? some(700, 2000) : kind == 4 ? some(2200, 4500) : kind == 5 ? some(300, 600) : some(400, 1500), 0.9, RATE); return; } }

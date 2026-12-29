@@ -223,7 +223,8 @@ body.walk :is(#land,#name,#prev,#next){opacity:0;pointer-events:none;transition:
 /* which eye: one small word under the name of the car (rule 328) */
 #place{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);font-size:14px;font-weight:500;line-height:1.2;color:var(--soft);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:40;text-shadow:0 0 3px #000C,0 1px 6px #000A;transition:opacity .25s,visibility 0s .25s}#place.show{opacity:1;visibility:visible;transition:opacity .1s}body:is(.peek,:not(.racing)) #place{top:calc(env(safe-area-inset-top,0px) + 80px)}@media(max-height:520px){body.racing:not(.peek) #place{top:19px;font-size:13px}}
 /* 3D is being built (rule 348): plain words and a thin bar of what is really there, in the place of the camera word. --k: the share, set by main.js */
-#build{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);display:grid;gap:4px;justify-items:center;font-size:14px;font-weight:500;line-height:1.2;color:var(--soft);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:40;text-shadow:0 0 3px #000C,0 1px 6px #000A;transition:none}#build.show{opacity:1;visibility:visible;transition:opacity .1s}#build.show~#place,body.building #place{opacity:0!important}body.building #prompt,body:has(#place.show):is([data-view=road],[data-view=strip]) #prompt{visibility:hidden}
+#build{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 34px);transform:translateX(-50%);display:grid;gap:4px;justify-items:center;font-size:14px;font-weight:500;line-height:1.2;color:var(--soft);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:40;text-shadow:0 0 3px #000C,0 1px 6px #000A;transition:none}#build.show{opacity:1;visibility:visible;transition:opacity .1s}#build.show~#place,body.building #place{opacity:0!important}body:has(#prompt:not(:empty)) #place:not(.show){transition:none}      /* it does not fade over a message that comes back */
+body.building #prompt,body:has(#place.show):is([data-view=road],[data-view=strip]) #prompt{visibility:hidden}
 #build i{width:150px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--text) var(--k,0%),#FFFFFF40 0);box-shadow:0 0 3px #0009}#build.fail i{display:none}body:is(.peek,:not(.racing)) #build{top:calc(env(safe-area-inset-top,0px) + 80px)}@media(max-height:520px){body.racing:not(.peek) #build{top:19px;font-size:13px}}
 @media(min-height:521px){body:is(.peek,:not(.racing)) #build{top:calc(env(safe-area-inset-top,0px) + 71px)}}      /* upright it stands where the words under the name are: below begins the way to the finish */
 :is(#three,#three2)[data-load] i:last-child{color:var(--text)!important;background:linear-gradient(90deg,#FFFFFF66 var(--k,0%),#FFFFFF1F 0)}
@@ -328,15 +329,13 @@ body.hands:not(.broken) #acts button.mapped{display:none!important}body.hands #a
  body.racing:is([data-view=strip],[data-view=road]):not(.peek) #name{visibility:hidden}
  body.hands[data-view=strip] #deck{grid-template-columns:minmax(0,clamp(380px,43vw,410px)) minmax(0,1fr)}
  body[data-view=strip]:not(.hands) #deck{grid-template-columns:var(--col) minmax(0,.82fr) minmax(0,1fr) var(--col)}
- /* in the cabin (rules 355, 356) the camera sits beside the wheel: two columns of figures stand on the far side, over the glove box, and messages in the sky, so that nothing lies over the clocks of the car. offside: wheel on the right */
- body.dialin:is([data-view=road],[data-view=strip]) #mini{margin-top:-16px}
- body.hands.dialin:is([data-view=road],[data-view=strip]) #deck{grid-template-areas:"car car" "strip strip" "mid tach";grid-template-columns:minmax(0,1fr) minmax(0,clamp(166px,18.6vw,180px))}
- body.hands.dialin.offside:is([data-view=road],[data-view=strip]) #deck{grid-template-areas:"car car" "strip strip" "tach mid";grid-template-columns:minmax(0,clamp(166px,18.6vw,180px)) minmax(0,1fr)}
- body.dialin:not(.hands,.offside):is([data-view=road],[data-view=strip]) #deck{grid-template-areas:"left car car right" "left strip tach right" "left mid tach right";grid-template-columns:var(--col) minmax(0,1fr) minmax(0,clamp(150px,18.6vw,180px)) var(--col)}
- body.dialin.offside:not(.hands):is([data-view=road],[data-view=strip]) #deck{grid-template-columns:var(--col) minmax(0,clamp(150px,18.6vw,180px)) minmax(0,1fr) var(--col)}
- body.dialin:not(.hands):is([data-view=road],[data-view=strip]) #lanes{grid-column:2/4}
+ /* in the cabin the figures of a race stand where they stand on the road, clear of the clocks of a motorcycle (rule 456) */
+ body.dialin[data-view=strip]:not(.hands) #deck{grid-template-columns:var(--col) minmax(0,.66fr) minmax(0,1fr) var(--col)}body.hands.dialin[data-view=strip] #deck{grid-template-columns:minmax(0,clamp(330px,37vw,350px)) minmax(0,1fr)}
+ /* in the cabin every figure stands where it stands in the other views, whichever side the wheel is on (rule 433): the page's own rev counter goes, and its place takes the figures. Nothing lies over the clocks of the car: these end above (ride.js, wide) */
+ body.dialin:is([data-view=road],[data-view=strip]) #mini{margin-top:0;margin-bottom:-16px;height:calc(100% + 16px)}
+ body.hands.dialin:is([data-view=road],[data-view=strip]) :is(#left,#right){align-self:end!important;height:42px!important;margin-top:0!important}
  /* every message right above the road ahead or the figures, never in the sky (rule 377); the place comes from draw.js, speak() */
- body.spot:is([data-view=road],[data-view=strip]) #prompt{position:fixed!important;left:var(--sx)!important;right:auto!important;top:auto!important;width:var(--sw);bottom:var(--sy)!important;margin:0!important;padding:0!important;min-height:0;font-size:15px;line-height:1.15;white-space:normal!important;text-wrap:balance;z-index:3;pointer-events:none;text-shadow:0 0 3px #000D,0 1px 6px #000B}
+ body.spot:is([data-view=road],[data-view=strip]) #prompt{position:fixed!important;left:var(--sx)!important;right:auto!important;top:auto!important;width:var(--sw);bottom:var(--sy)!important;margin:0!important;padding:0!important;min-height:0;font-size:var(--sf,15px)!important;line-height:1.15;white-space:normal!important;text-wrap:balance;z-index:3;pointer-events:none;text-shadow:0 0 3px #000D,0 1px 6px #000B}
  body.runs.ahead:not(.dialin) #tach{height:calc(100% + 40px);margin-top:-40px!important}
 }
 /* How much stands on the screen (rule 360). data-hud: 0 full, 1 less, 2 minimal, 3 off. data-touch: 0 full, 1 thin lines, 2 hidden (class bare). Hidden they still work: only their looks go, and only while one drives */
@@ -347,6 +346,10 @@ body.racing:is([data-hud="2"],[data-hud="3"]):not(.peek) :is(#clock b,#clock spa
 body.rolls[data-hud="2"]:not(.peek) #prompt:not(.warn,.bad),body.rolls[data-hud="3"]:not(.peek) #prompt{visibility:hidden}
 :is(#left,#right,#lanes){transition:opacity .3s}
 body[data-touch="1"] :is(.slot,.paddle,.pedal,#acts button:not(.booked)){background:none!important;border-color:#FFFFFF52!important;color:#FFFFFFB8!important;text-shadow:0 0 3px #000C,0 1px 5px #000A;backdrop-filter:none!important}body[data-touch="1"] .pedal u{opacity:.22!important}body[data-touch="1"] .pedal s{opacity:.3!important}
+/* 3 glass (rule 451): sideways, while one drives, just enough to find them; standing with the engine off (asleep), or after a tap on the picture, as always; what a thumb holds is a little clearer */
+body.racing[data-touch="3"]:not(.peek,.asleep) :is(.slot,.paddle,.pedal,#acts button:not(.booked)){background:#FFFFFF0B!important;border-color:#FFFFFF24!important;color:#FFFFFF80!important;text-shadow:0 0 3px #0008;backdrop-filter:none!important}body.racing[data-touch="3"]:not(.peek,.asleep) #acts button.on{border-color:#5B9BFF70!important;color:#A9CBFFB0!important}
+body.racing[data-touch="3"]:not(.peek,.asleep) :is(.slot,.paddle).held{background:#FFFFFF26!important;color:#FFFFFFD0!important}body.racing[data-touch="3"]:not(.peek,.asleep) .pedal u{opacity:.16!important}body.racing[data-touch="3"]:not(.peek,.asleep) .pedal span{color:#FFFFFF80;text-shadow:0 0 3px #0008}body.racing[data-touch="3"]:not(.peek,.asleep) .pedal s{opacity:.22!important}
+@media(max-height:520px){body[data-wide="0"]:not(.hands) :is(.slot,.paddle){font-size:14px;padding:0 3px}}
 body.bare :is(.slot,.paddle,.pedal,#acts button){background:#0E121599!important;text-shadow:0 0 3px #000C}
 /* what is switched on is seen in every view and both ways of holding the phone (rule 429): the clear glass above must never hide it */
 :is(#acts button.on,#fill.live,.paddle.lit){border-color:var(--speed)!important;color:var(--text)!important}.slot.on{border-color:var(--red)!important}.slot.live{border-color:var(--hot)!important}:is(#key,.slot).amber{border-color:var(--amber)!important}
@@ -354,12 +357,11 @@ body.bare :is(.slot,.paddle,.pedal,#acts button){background:#0E121599!important;
 body.bare.racing:not(.peek) :is(#left,#right,#lanes){opacity:0}body.bare.racing:not(.peek) #acts{visibility:hidden}body.bare.racing:not(.peek) #key{pointer-events:none}      /* nobody switches the engine off with a button he cannot see */
 @media(max-height:520px){body[data-size="0"]:is([data-view=road],[data-view=strip]):not(.hands) :is(#left,#right){height:80%;align-self:end}}
 @media(max-width:760px) and (min-height:521px){
- body[data-wide="0"]:not(.hands) #left,body[data-wide="0"].lefty:not(.hands) #right{width:80%;justify-self:start}body[data-wide="0"]:not(.hands) #right,body[data-wide="0"].lefty:not(.hands) #left{width:80%;justify-self:end}
  /* hidden and upright: the world and the dial take the room, the thumbs lie over them */
  body.bare[data-view]:not(.hands) #deck{grid-template:"car car" 40px "strip strip" minmax(0,1fr) "say say" auto "tach tach" clamp(170px,27dvh,250px) / minmax(0,1fr) minmax(0,1fr)!important}
  body.bare.dialin[data-view]:not(.hands) #deck{grid-template-rows:40px minmax(0,1fr) auto 152px!important}
  body.bare[data-view=strip] #strip{width:calc(100% + 24px + var(--l) + var(--r));margin-left:calc(-12px - var(--l))}
- body.bare:not(.hands) :is(#left,#right){position:fixed;z-index:4;width:calc(50vw - 18px);bottom:calc(var(--b) + 58px);margin:0}body.bare[data-wide="0"]:not(.hands) :is(#left,#right){width:40vw}
+ body.bare:not(.hands) :is(#left,#right){position:fixed;z-index:4;width:calc(50vw - 18px);bottom:calc(var(--b) + 58px);margin:0}
  body.bare:not(.hands) #left,body.bare.lefty:not(.hands) #right{left:12px;right:auto}body.bare:not(.hands) #right,body.bare.lefty:not(.hands) #left{right:12px;left:auto}
  body.bare:not(.hands) #acts{position:fixed;z-index:4;left:12px;right:12px;bottom:calc(var(--b) + 8px)}
  body[data-hud="1"].dialin[data-view].hands #deck,body[data-hud="2"].dialin[data-view].hands #deck,body[data-hud="1"].dialin.bare[data-view] #deck,body[data-hud="2"].dialin.bare[data-view] #deck{grid-template-rows:40px minmax(0,1fr) auto 44px!important}
@@ -389,5 +391,4 @@ body.away :is(#much,#three,#mic){display:none!important}
  body[data-hud="3"][data-view=strip]:is(.bare,.hands) #strip{height:calc(100% + var(--up) + var(--b))!important}
  body.racing[data-view=strip]:not(.peek,.named) #name{opacity:0;pointer-events:none;transition:opacity .5s}}
 /* key, horn, lamp: the word on the key stays in one line, also when the buttons are chosen narrow */
-@media(max-width:760px) and (min-height:521px){#keys #key{white-space:nowrap;padding:0 3px}body.live #keys :is(#horn,#lamp){flex:0 1 46px;min-width:34px}body.live[data-wide="0"] #keys{gap:4px}body.live[data-wide="0"] #keys :is(#horn,#lamp){flex-basis:38px}body.live[data-wide="0"] #keys #key{font-size:14.5px;padding:0 2px}}
-@media(max-width:430px) and (min-height:521px){body.live[data-wide="0"] #keys :is(#horn,#lamp){flex-basis:34px;min-width:30px}body.live[data-wide="0"] #keys #key{font-size:clamp(11.5px,3.25vw,14px);letter-spacing:-.1px}}
+@media(max-width:760px) and (min-height:521px){#keys #key{white-space:nowrap;padding:0 3px}body.live #keys :is(#horn,#lamp){flex:0 1 46px;min-width:34px}}

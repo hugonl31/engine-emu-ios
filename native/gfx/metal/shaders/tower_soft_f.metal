@@ -118,7 +118,7 @@ float beam(thread const float3& p, constant Given& _92)
 static inline __attribute__((always_inline))
 float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thread float& gShade, constant Given& _92)
 {
-    c = mix(c, float3(0.0350000001490116119384765625, 0.0419999994337558746337890625, 0.0579999983310699462890625), float3(gShade));
+    c = mix(c, float3(0.046999998390674591064453125, 0.06800000369548797607421875, 0.104999996721744537353515625), float3(gShade));
     float3 param = p;
     float e = beam(param, _92) * _92.lamp.z;
     if (_92.flood.x > 0.00999999977648258209228515625)
@@ -165,8 +165,8 @@ fragment tower_soft_f_out tower_soft_f(tower_soft_f_in in [[stage_in]], constant
     float3 param = c * 0.800000011920928955078125;
     float3 param_1 = c;
     float3 param_2 = in.P;
-    float3 _664 = lampOn(param, param_1, param_2, gShade, _92);
-    c = _664;
+    float3 _665 = lampOn(param, param_1, param_2, gShade, _92);
+    c = _665;
     float3 param_3 = c;
     float3 param_4 = in.P;
     out.O = float4(air(param_3, param_4, gl_FragCoord, _92), 1.0) * a;

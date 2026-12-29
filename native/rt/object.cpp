@@ -73,6 +73,7 @@ void Obj::set(Name n, Value v) {
   put(n, v);
 }
 bool Obj::erase(Name n) {
+  if (bits & STANDIN) { const Value h = handler(this, "deleteProperty"), t = static_cast<Fn*>(this)->held_()[0]; return h.none() ? t.o()->erase(n) : truthy(call(h, static_cast<Fn*>(this)->held_()[1], t, Value(nameText(n)))); }
   uint32_t k; if (kind == Kind::Arr && isIndex(n, &k)) { Arr* a = static_cast<Arr*>(this); if (k < a->n) a->a[k] = HOLE; return true; } const int i = shape->find(n); if (i < 0) return true; if (bits & FROZEN) fail("TypeError", "cannot take away " + narrow(nameText(n)));
   Shape* q = shape->own ? shape : mine(shape); const size_t w = static_cast<size_t>(i), m = q->slots.size(); for (size_t j = w; j + 1 < m; j++) s[j] = s[j + 1]; s[m - 1] = undefined; q->slots.erase(q->slots.begin() + i); delete q->index; q->index = nullptr; sorted(q); q->id = shapeIds++; shape = q; return true;
 }

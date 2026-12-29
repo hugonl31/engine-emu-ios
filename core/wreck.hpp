@@ -63,7 +63,8 @@ struct Wreck {
     bool chance(double perSecond, double dt) { return rng.uni() < perSecond * dt; }
     void thud(double hz, double amp) { boom = std::max(boom, amp); boomHz = hz; boomPh = 0; }
 
-    void crash(double kmh, double litres, unsigned any) { smash.rng.s = (smash.rng.s ^ any * 2654435761u) | 1u; hit = clampd(kmh / 130, 0.08, 1.6); crashT = 0; fuel = litres; fireT = -1; smash.hit(kmh); }
+    void crash(double kmh, double litres, unsigned any) { smash.rng.s = (smash.rng.s ^ any * 2654435761u) | 1u; hit = clampd(kmh / 130, 0.08, 1.6); crashT = 0; fuel = litres; fireT = -1; smash.aside = 0; smash.hit(kmh); }
+    void touch(double kmh, double side) { if (crashT >= 0) return; smash.aside = 0.55 * side; smash.hit(kmh); }      // two cars lean on one another and drive on: only the knock, nothing breaks
     void engine(int mode, double w, double litres) {
         body = mode; bodyT = 0; bodyW = std::max(60.0, w); size = clampd(std::pow(litres / 4, 0.25), 0.55, 1.7); crank = 0;
         const double f = 1 / size;

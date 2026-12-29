@@ -124,7 +124,7 @@ float beam(thread const float3& p, constant Given& _54)
 static inline __attribute__((always_inline))
 float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thread float& gShade, constant Given& _54)
 {
-    c = mix(c, float3(0.0350000001490116119384765625, 0.0419999994337558746337890625, 0.0579999983310699462890625), float3(gShade));
+    c = mix(c, float3(0.046999998390674591064453125, 0.06800000369548797607421875, 0.104999996721744537353515625), float3(gShade));
     float3 param = p;
     float e = beam(param, _54) * _54.lamp.z;
     if (_54.flood.x > 0.00999999977648258209228515625)
@@ -171,8 +171,8 @@ fragment fans_soft_f_out fans_soft_f(fans_soft_f_in in [[stage_in]], constant Gi
     float3 param_1 = c * 0.800000011920928955078125;
     float3 param_2 = day(param, _54);
     float3 param_3 = in.P;
-    float3 _672 = lampOn(param_1, param_2, param_3, gShade, _54);
-    c = _672;
+    float3 _673 = lampOn(param_1, param_2, param_3, gShade, _54);
+    c = _673;
     float3 param_4 = c;
     float3 param_5 = in.P;
     out.O = float4(air(param_4, param_5, _54, gl_FragCoord), 1.0);

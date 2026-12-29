@@ -1,7 +1,7 @@
 // made by core/sheets.py from data/swaps.sheet.json; do not edit
 #pragma once
-struct Swap { int place, body, engine; const char* name; const char* blurb; double kg, rear, power, brake, fade; int fate; double bears, shift; int gears; double ratio[12]; int pipes; double pipe[5][4]; double inertia; };
-static const Swap SWAPS[26] = {
+struct Swap { int place, body, engine; const char* name; const char* blurb; double kg, rear, power, brake, fade; int fate; double bears, shift; int gears; double ratio[12]; int pipes; double pipe[6][4]; double inertia; };
+static const Swap SWAPS[30] = {
   {-11, 22, 10, "Boxer Turbo Bus", "2.5 L turbo flat four behind the back seat of a 1968 bus", 97, 0.59, 1, 1.15, 400, 0, 420, 0.5, 5, {6.597, 3.719, 2.609, 1.856, 1.41}, 4, {{0.22, 0.055, 3500, 0.88}, {0.45, 0.07, 6500, 0.97}, {0.5, 0.165, 2600, 0.94}, {0.25, 0.064, 7500, 0.97}}, 0},
   {-12, 11, 23, "Four-rotor Coupe", "2.6 L four-rotor in a coupe that was born with two", 70, 0.49, 0.856, 1.08, 460, 0, 950, 0.28, 6, {6.133, 4.336, 3.015, 2.065, 1.652, 1.301}, 3, {{1.7, 0.08, 12000, 0.985}, {0.35, 0.13, 6500, 0.95}, {0.4, 0.08, 12000, 0.985}}, 0},
   {-13, 19, 5, "Grand Prix V10 Hatch", "3.0 L race engine where a sensible diesel used to be", -60, 0.58, 1, 1, 0, 1, 380, 0, 0, {0}, 2, {{0.22, 0.074, 18000, 0.99}, {0.6, 0.078, 14000, 0.985}}, 0},
@@ -28,4 +28,8 @@ static const Swap SWAPS[26] = {
   {-34, 55, 11, "Rotary Mountain Coupe", "Two rotors and nine thousand revs in a light coupe from the pass", 48, 0.468, 1, 1.15, 450, 0, 200, 0, 0, {0}, 5, {{1.7, 0.066, 10500, 0.98}, {0.4, 0.12, 5200, 0.94}, {0.45, 0.06, 10500, 0.975}, {0.34, 0.14, 4400, 0.93}, {0.25, 0.058, 11000, 0.98}}, 0},
   {-35, 61, 16, "Radial Smoky Twin", "30 L nine-cylinder aircraft radial in front of a car that is as wide as it", 590, 0.82, 1, 1, 0, 3, 90, 0, 0, {0}, 2, {{0.45, 0.12, 12000, 0.985}, {0.5, 0.11, 10000, 0.98}}, 3},
   {-36, 22, 1, "Blown V8 Bus", "6.6 L supercharged drag racing V8 hung on the gearbox of a 1968 bus", 270, 0.7, 1, 1, 0, 4, 190, 0, 0, {0}, 1, {{0.2, 0.07, 14000, 0.99}}, 0},
+  {-37, 61, 37, "Smokeless Six", "2.5 L V6 across the nose of a plastic car that was born with 26 hp", 188, 0.62, 1, 1.3, 420, 0, 300, 0.42, 5, {6.939, 4.314, 3.012, 2.292, 1.818}, 6, {{0.65, 0.045, 8000, 0.97}, {0.75, 0.054, 8000, 0.965}, {0.42, 0.13, 4200, 0.94}, {0.7, 0.052, 8500, 0.97}, {0.34, 0.13, 3900, 0.94}, {0.2, 0.052, 10000, 0.98}}, 0},
+  {-38, 61, 37, "Smokeless Six", "2.5 L V6 across the nose of a plastic car that was born with 26 hp", 165, 0.61, 1, 1.3, 420, 0, 90, 0, 0, {0}, 6, {{0.65, 0.045, 8000, 0.97}, {0.75, 0.054, 8000, 0.965}, {0.42, 0.13, 4200, 0.94}, {0.7, 0.052, 8500, 0.97}, {0.34, 0.13, 3900, 0.94}, {0.2, 0.052, 10000, 0.98}}, 0},
+  {-39, 36, 17, "Warbird Coupe", "27 L fighter-plane V12, right through the bonnet of a 1969 coupe", 640, 0.46, 1, 1.3, 480, 0, 5200, 0.3, 3, {1.55, 1, 0.67}, 1, {{0.24, 0.066, 13000, 0.988}}, 2.2},
+  {-40, 36, 17, "Warbird Coupe", "27 L fighter-plane V12, right through the bonnet of a 1969 coupe", 595, 0.458, 1, 1.3, 480, 0, 1900, 0.42, 4, {2.278, 1.659, 1.195, 0.86}, 1, {{0.24, 0.066, 13000, 0.988}}, 2.2},
 };

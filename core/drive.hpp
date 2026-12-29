@@ -68,7 +68,7 @@ struct Drive {
         m.smooth = c->gearbox == Sheet_gearbox::s_dct;
         m.eff = c->drive == Sheet_drive::s_awd ? 0.89 : s.mass < 500 ? 0.96 : 0.91;                            // gears and chain only: the tyre's own slip is in the tyre
         if (!strip) m.stiff = 14;                                                                     // road tyres; drag slicks wind up more
-        if (race(*c) && c->year > 1980 && c->body != Sheet_body::s_closed) m.down = 0.5 * 1.2 * 2.4;     // wings press these on the road
+        if (s.mass > 500) m.down = 0.5 * 1.2 * pressed(i);                                               // wings and the floor press these on the road
         m.antilag = race(*c) && s.blown == Blown::Turbo && c->drive == Sheet_drive::s_awd ? 0.8 : 0;                                    // works rally cars of 1985 had it (recirculated air)
         m.stop = std::min(9.0, (odd(s, road, strip) ? s : road).grip * 10.5);                       // brakes work on all wheels: not the grip of the driven ones
         if (c->cda > 0) m.dragK = 0.5 * 1.2 * c->cda;
@@ -80,6 +80,10 @@ struct Drive {
         for (const Wheel& w : FREEWHEELS) if (w.car == i && c->ratio[w.gear - 1] == SHEETS[i].ratio[w.gear - 1]) m.oneWay = w.gear;      // gone with the gearbox, when another engine brings its own
         if (c->limit_kmh > 0) m.vlim = c->limit_kmh / 3.6;
     }
+    // Downforce as lift coefficient times area, m2, in the trim that gives the car its top speed. A tenth is taken off, because rubber gives less the harder it is pressed.
+    // 49: short tail with the high wing: four times its drag (956 K: "more than twice" the 1050 kg at 320 km/h of the long tail; the 962 of 1993 in Porsche's tunnel: 4.8 m2 at 4.4 times its drag).
+    // 50: 21.8 kN at 320 km/h (4.5 m2) with the big wing, but the slim one of Le Mans has two thirds of that drag: 3.6 times. 23: the same. 5: Monza, 2.9 times. 2: 140 kg at 200 km/h by the maker
+    static double pressed(int i) { return i == 49 ? 3.7 : i == 50 ? 2.3 : i == 23 ? 2.9 : i == 5 ? 2.6 : i == 2 ? 0.65 : 0; }
     // Where each turbo starts to press (a tenth of its pressure) and where it is full (nine tenths), r/min at full gas and steady revs. Sources: work/driving.md, part D
     struct Turbo { int car; double from, full, flow; };
     static constexpr Turbo TURBOS[] = {

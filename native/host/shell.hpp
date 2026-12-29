@@ -10,7 +10,7 @@ struct Request { std::string url, method = "GET", body, type; };
 struct PadState { bool on = false; std::string id; double at = 0; float axes[4] = {}, buttons[17] = {}; bool motors = false; };
 struct Shell {
   std::string web, store, agent = "EngineEMU";                                    // web: the folder with data, station, voice; store: the file with career and settings
-  gfx::Device* dev = nullptr; audio::Host* host = nullptr; audio::Output* out = nullptr;
+  gfx::Device* dev = nullptr; std::function<void()> soundAnew;      /* a game has ended: its sound with all its wires goes too, and host points to a new one */ audio::Host* host = nullptr; audio::Output* out = nullptr;
   std::function<void(const Request&, std::function<void(int status, std::string body)>)> net;                                  // status 0: nobody answered
   std::function<void(int level, const std::string&)> say;                         // console: 0 log, 1 warning, 2 error
   std::function<void(const std::string& sid, const std::string& lines)> report;   // the lines of report.js
@@ -24,6 +24,6 @@ PadState& pad(); void later(std::function<void()> f);                           
 bool pump();                                                                     // what later() brought; true if there was something
 void saveStore(bool now); void beat(double at);                                  // beat: once per picture, calls requestAnimationFrame. at: when it will be seen, performance.now()
 double sinceStart();                                                             // performance.now()
-struct Kept { Value v; explicit Kept(Value q); ~Kept(); Kept(const Kept&) = delete; }; using Keep = std::shared_ptr<Kept>; inline Keep hold(Value v) { return std::make_shared<Kept>(v); }      // a value that waits for something outside
+struct Kept { Value v; uint32_t life; explicit Kept(Value q); ~Kept(); bool here() const;      /* false: the game that asked is gone, another one runs (rule 437): then nobody may touch v */ Kept(const Kept&) = delete; }; using Keep = std::shared_ptr<Kept>; inline Keep hold(Value v) { return std::make_shared<Kept>(v); }      // a value that waits for something outside
 extern const char FILE_TAG; struct File : Thing { std::string name; explicit File(std::string n) : name(std::move(n)) { tag = &FILE_TAG; } }; File* fileOf(Value v);      // a recording: stays on the disk, only its name goes round
 }

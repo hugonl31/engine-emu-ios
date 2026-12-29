@@ -1,5 +1,6 @@
 // Calls, classes, walking through things, sleeping functions, and the common beginning of all threads.
 #include "lib.hpp"
+#include <mutex>
 #include <random>
 
 namespace rt {
@@ -138,9 +139,11 @@ double Jhypot(std::initializer_list<double> l) { double m = 0; bool nan = false;
 
 // ---- the common beginning ----
 void once(const Fixed* names, Name* n, size_t count, const uint16_t* shapes, Shape** s, size_t many, const Fixed* texts, Str** t, size_t lots) {
+  static std::once_flag done; std::call_once(done, [&] {      // all threads read them, so they are written once in the life of the program and never again
   for (size_t i = 0; i < count; i++) n[i] = names[i].c ? name(std::string_view(names[i].c, names[i].n)) : wideName(names[i].w, names[i].n);
   for (size_t i = 0; i < many; i++) { Shape* q = Shape::empty(); for (int k = *shapes++; k--;) q = q->with(n[*shapes++]); s[i] = q; }
   for (size_t i = 0; i < lots; i++) t[i] = nameText(texts[i].c ? name(std::string_view(texts[i].c, texts[i].n)) : wideName(texts[i].w, texts[i].n));
+});
 }
 void keepGlobals(void* p, size_t bytes) { Heap::here->root(static_cast<Value*>(p), bytes / 8); }
 void setup() {

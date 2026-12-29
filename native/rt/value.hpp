@@ -99,7 +99,7 @@ struct Heap {
   void seen(Cell* c); Cell* find(uint64_t word) const;                                               // the living cell this word points into, or null
 
   size_t live = 0, limit = 24u << 20, rounds = 0; ptrdiff_t extra = 0; double spent = 0, worst = 0;      // for the log
-  static bool strict; void check(Cell* c); Cell* whose = nullptr;      // for tests (EE_STRESS): everything is tidied after every step, and what points to something thrown away is named
+  static bool strict; void autopsy(); void check(Cell* c); Cell* whose = nullptr;      // for tests (EE_STRESS): everything is tidied after every step, and what points to something thrown away is named
   char* bottom = nullptr;                                                        // where the stack of this thread begins
 
 private:

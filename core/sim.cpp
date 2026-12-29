@@ -138,7 +138,7 @@ struct Sim {
     std::string text;
 
     // what the player does
-    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, floating = 0, wetGrip = 1; double nosKit = 0;
+    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, spun = 0, /* the automatic's */ temper = 0, floating = 0, wetGrip = 1; double nosKit = 0;
     // how hard the rules are: 0 nothing breaks, 1 like the real thing. hurtE engine and turbo, hurtB gearbox, shaft and clutch, hurtT tyres
     double hurtE = 1, hurtB = 1, hurtT = 1, ownVol = 1, bangVol = 1; int warmth = 2; bool endless = false, proTree = false, listen = false;      // warmth: 0 always warm, 1 short warm-up, 2 real
 
@@ -556,6 +556,7 @@ struct Sim {
     // standing water, snow and ice: weather.hpp
     void weather(double kPa, double air) {
         if (sky.ground && (road.on || strip)) { wetGrip = sky.grip(set4, wetGrip, std::fabs(e->vel), kPa, air, floating); const double d = sky.drag(e->vel, std::max(150.0, baseMass)); if (d != 0) { if (e->mod.hill) e->mod.slope += d; else e->mod.rollK += std::fabs(d) / 0.13; } }
+        if (road.on && (rolling.ground > 1 || rolling.vergeTo > 0)) wetGrip *= sky.ground_(rolling.ground, rolling.vergeKind, rolling.vergeTo);
         if (wetGrip != 1) wetGrip = sky.ease(wetGrip);
     }
     // cruise control: moves the gas like a patient foot; brake, clutch, neutral or a dead engine switch it off
@@ -564,6 +565,11 @@ struct Sim {
         if (brk > 0.02 || clt > 0.1 || strip || demo || !runs || (E.gear <= 0 && !E.shifting)) { cruise = 0; E.mod.cruise = false; return 0; }
         if (E.shifting) return clampd(cruiseI, 0, 1);
         const double err = cruise / 3.6 - E.vel, near = clampd(err, -2, 2);
+        // Wheels that spin while it holds the speed (rule 434): it takes gas away until they grip again, traction control or not. The car gets slower rather than the engine louder
+        const double loose = E.locked && E.slip > 0 ? E.slip - 0.14 : 0; if (loose > 0) spun = 1.5; else spun = std::max(0.0, spun - dt);
+        if (loose > 0) { cruiseI = clampd(cruiseI - (0.8 + 4 * loose) * dt, 0, 1); return cruiseI; }
+        if (E.locked && E.slip < -0.10) { cruiseI = clampd(cruiseI + 0.5 * dt, 0, 1); return std::max(cruiseI, clampd(-1.2 * (E.slip + 0.10), 0, 0.5)); }      // dragged along by the engine on snow: a little gas, and they turn with the road again
+        if (spun > 0) return clampd(std::min(cruiseI, cruiseI + 0.30 * err - 0.10 * E.accel), 0, 1);
         const double u = cruiseI + 0.30 * err - 0.10 * E.accel;
         if ((u < 1 || near < 0) && (u > 0 || near > 0)) cruiseI = clampd(cruiseI + 0.06 * near * dt, 0, 1);
         E.mod.hold = smooth01((-err - 0.7) / 1.5);                                                              // running away downhill: a lower gear holds it back
@@ -611,7 +617,7 @@ struct Sim {
         m.both = hand > 0 || m.held || E.gear < 0 || (E.shifting && E.shiftTo < 0) || away || E.vel < 0 || E.wheel < 0 || (m.lineLock && !strip);
         drive.tick(E, dt, {(demo && !strip) || box == 0, strip, held, m.lineLock || m.held, strip && phase >= SHUTDOWN, crankOn && !runs && !tugging && !(gearStart > 0 && E.gear != 0), runs, box, foot, brk, tugging});
         if (m.stall && !m.autoClutch && runs && E.gear != 0) m.starve = std::max(m.starve, 0.45 * smooth01((0.65 - r / s.idle) / 0.4));      // it coughs and shudders before it dies
-        E.setTraction(tc);
+        E.setTraction(tc); m.temper = static_cast<int>(temper);
         limiterT = E.limiting ? 0.12 : std::max(0.0, limiterT - dt);
 
         // nitrous: only flows with the foot flat down, and the bottle lasts six seconds
@@ -648,6 +654,8 @@ struct Sim {
             tyreT = clampd(tyreT, 20, strip ? 120 : 260);
             m.grip = !strip ? 1.0 : wetBox ? 0.38 : set4.strip(tyreT);      // the burnout box is wet
             const double hold = (strip ? set4.press() : set4.grip(tyreT)) * wetGrip; m.grip *= hold;
+            // On snow and ice no weight moves back and soft rubber is no help: the driven wheels have their part of the weight and no more. The sheet's grip is that of a hard start on asphalt with that car's own tyres
+            if (const double q = road.on && !strip ? sky.loose() : 0; q > 0) m.grip *= 1 + (std::min(1.0, (liveNow.rear >= 1 ? 1 : liveNow.rear + (front() ? -1 : 1) * liveNow.lift * 0.15) / s.grip) - 1) * q;
             burning(dt, over);
             // The tyres take about 80 % of the pedal. More than that at speed locks them up.
             // Cold tyres give up sooner. ABS lets go and grabs again eleven times a second.
@@ -1001,6 +1009,7 @@ API void  fo_set(int what, double v) {
         case 112: S->rolling.nextJoint(v); break;                          // metres to the next joint, so that picture and sound agree
         case 113: S->rolling.vergeKind = std::max(0, std::min(6, static_cast<int>(v))); break;      // the outer wheels beside the asphalt: on what (as 110)
         case 114: S->rolling.vergeTo = clampd(v, 0, 1); break;             // and how far
+        case 116: S->temper = std::max(0, std::min(2, static_cast<int>(v))) - 1; break;      // the automatic: 0 eco, 1 normal, 2 sport
         case 115: S->sideways = std::fabs(v); break;                       // m/s^2 across, from a change of lane: the tyres protest
         case 70: S->handSet = clampd(v, 0, 1); break;                              // handbrake
         case 71: S->revReal = static_cast<int>(v); break;                          // reverse while rolling: 0 refused, 1 like the real car

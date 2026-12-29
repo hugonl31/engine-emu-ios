@@ -58,3 +58,14 @@ tap [data-go=career]
 wait 5000
 mark 10_career
 state
+tap #settings
+wait 500
+tap [data-p=page][data-v=driver]
+wait 500
+tap [data-p=newdriver]
+wait 6000
+mark 11_anew
+tap [data-way=road]
+wait 5000
+mark 12_anew_road
+state

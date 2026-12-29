@@ -51,7 +51,7 @@ public:
     void fetch(const std::string& file, std::function<void(Rec)> done);                  // opens it and decodes the first piece; done comes in poll(), with nullptr if it fails
     void pcm(const std::string& file, double from, double seconds, std::function<void(std::vector<int16_t>, int rate, int channels)> done, bool here = false);      // a stretch of it; done comes in poll(), or with here = true at once on the worker
     std::vector<int16_t> pcm(Recording& r, int64_t from, int64_t n);                      // the same, now
-    int poll();                                                                          // once per picture: hands over what is ready
+    int poll(); void forget();                                                                          // once per picture: hands over what is ready
     void job(std::function<void()> f);                                                   // anything else the worker shall do, in order with the others
     std::shared_ptr<Cursor> follow(Rec r, int64_t from, bool loop, int64_t a, int64_t b, float speed);      // keeps what comes next ready until gone is set
     bool load(Recording& r, int64_t from, int64_t n);                                     // now, on the calling thread

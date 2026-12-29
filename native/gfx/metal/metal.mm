@@ -89,7 +89,8 @@ public:
     const int a = d.mip ? std::clamp(d.aniso, 1, aniso) : 1; const uint32_t k = uint32_t(d.wrap) | uint32_t(d.mip) << 1 | uint32_t(d.linear) << 2 | uint32_t(d.compare) << 3 | uint32_t(a) << 4; auto q = samplers.find(k); if (q != samplers.end()) return q->second;
     MTLSamplerDescriptor* s = [MTLSamplerDescriptor new]; s.minFilter = s.magFilter = d.linear ? MTLSamplerMinMagFilterLinear : MTLSamplerMinMagFilterNearest; s.mipFilter = d.mip ? MTLSamplerMipFilterLinear : MTLSamplerMipFilterNotMipmapped; s.sAddressMode = s.tAddressMode = d.wrap ? MTLSamplerAddressModeRepeat : MTLSamplerAddressModeClampToEdge; s.maxAnisotropy = NSUInteger(a); if (d.compare) s.compareFunction = MTLCompareFunctionLessEqual; return samplers[k] = [dev newSamplerStateWithDescriptor:s];
   }
-  Texture* texture(const TextureDesc& d, const void* px) override {
+  Texture* texture(const TextureDesc& want, const void* px) override {
+    TextureDesc d = want; if (d.w < 1 || d.h < 1) { d.w = d.h = d.levels = 1; px = nullptr; }      // a sheet that is hidden has no size: the chip refuses such a texture
     @autoreleasepool {
       auto* t = new Tex; t->d = d; if (t->d.levels < 1) t->d.levels = 1; t->id = ++ids; MTLTextureDescriptor* q = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:formatOf(d.format) width:NSUInteger(std::max(1, d.w)) height:NSUInteger(std::max(1, d.h)) mipmapped:NO]; q.mipmapLevelCount = NSUInteger(t->d.levels); q.storageMode = MTLStorageModePrivate; q.usage = MTLTextureUsageShaderRead | (d.target ? MTLTextureUsageRenderTarget : 0);
       t->t = [dev newTextureWithDescriptor:q]; if (!t->t) { log("no memory for a picture"); delete t; return white; } if (d.name && *d.name) t->t.label = @(d.name); t->s = samplerOf(d); t->bytes = t->t.allocatedSize; stats.tex += t->bytes; stats.textures++; if (px) upload(t, 0, 0, 0, d.w, d.h, px, 0); return t;
@@ -149,7 +150,7 @@ public:
     Ring& r = open ? rings[number % 3] : loose; for (;; r.now++) { if (r.now >= r.l.size()) { Buf* b = make(std::max(n, open ? CHUNK : size_t(65536)), nullptr, "ring"); if (!b) return {}; r.l.push_back({ b }); } Chunk& c = r.l[r.now]; const size_t at = (c.used + align - 1) / align * align; if (at + n <= c.b->size) { c.used = at + n; stats.ring += n; return { c.b, at, c.b->at + at }; } }
   }
   void lay(const Later& q) { [blit() copyFromBuffer:q.b sourceOffset:q.at sourceBytesPerRow:q.row sourceBytesPerImage:q.row * size_t(q.h) sourceSize:MTLSizeMake(NSUInteger(q.w), NSUInteger(q.h), 1) toTexture:q.t->t destinationSlice:0 destinationLevel:NSUInteger(q.level) destinationOrigin:MTLOriginMake(NSUInteger(q.x), NSUInteger(q.y), 0)]; }
-  void upload(Texture* q, int level, int x, int y, int w, int h, const void* px, int stride) override {
+  void upload(Texture* q, int level, int x, int y, int w, int h, const void* px, int stride) override { if (w <= 0 || h <= 0) return;
     if (!q || w <= 0 || h <= 0 || !px) return; auto* t = static_cast<Tex*>(q); const size_t row = size_t(w) * size_t(bytesOf(t->d.format)), from = stride ? size_t(stride) : row, n = row * size_t(h); Later l{ t, level, x, y, w, h, nil, 0, row }; uint8_t* to;
     if (n <= CHUNK / 2) { const Frame f = frame(n, 16); if (!f.at) return; l.b = static_cast<Buf*>(f.buffer)->b; l.at = f.offset; to = f.at; stats.ring -= n; } else { l.b = [dev newBufferWithLength:n options:MTLResourceStorageModeShared]; if (!l.b) { log("no memory for an upload"); return; } to = static_cast<uint8_t*>(l.b.contents); }
     if (from == row) memcpy(to, px, n); else for (int i = 0; i < h; i++) memcpy(to + size_t(i) * row, static_cast<const uint8_t*>(px) + size_t(i) * from, row); stats.up += n; stats.uploads++;

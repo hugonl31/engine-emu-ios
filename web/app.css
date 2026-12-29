@@ -95,6 +95,7 @@ body[data-view=strip] #side{grid-template-rows:1.7fr 1fr}body[data-view=strip] #
 }
 /* time slip */
 #slip{position:absolute;z-index:5;right:14px;bottom:200px;width:min(420px,calc(100% - 28px));max-height:calc(100% - 214px);overflow:auto;background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:16px 18px}
+#result{grid-area:strip;align-self:start;justify-self:center;z-index:4;flex:none;margin-top:12px;padding:0 20px;background:#0C0E10E6;color:var(--text)}      /* only while there is a result and one looks at the scene instead (rule 435) */
 #slip h2{font-size:22px;font-weight:600;line-height:1.15}#slip p{color:var(--soft);margin:2px 0 10px}
 #slip table,.spec{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#slip td,#slip th{padding:3px 0;border-top:1px solid var(--line);text-align:right;font-weight:500}#slip th{color:var(--dim);font-size:13px}#slip :is(td,th):first-child{text-align:left;color:var(--soft)}#slip td b{font-weight:600;font-size:17px}
 #slip .shifts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0;font-size:13.5px;color:var(--soft)}#slip .shifts span{border:1px solid var(--edge);border-radius:3px;padding:1px 7px}#slip .q3{border-color:var(--speed)!important;color:var(--text)}#slip .q0,#slip .q1{border-color:#5A4A22!important}
@@ -102,14 +103,14 @@ body[data-view=strip] #side{grid-template-rows:1.7fr 1fr}body[data-view=strip] #
 @media(max-width:760px) and (min-height:521px){#slip{left:10px;right:10px;width:auto;bottom:10px;max-height:62%}}
 @media(max-height:520px){#slip{right:10px;bottom:6px;max-height:calc(100% - 12px)}}
 /* levels and settings */
-#lvl{border:1px solid var(--edge);border-radius:4px;padding:0 10px;color:var(--text)!important;white-space:nowrap}#lvl.mod::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-left:6px;vertical-align:2px}
+#lvl i{display:inline-flex;vertical-align:-2px}#lvl span{margin-left:7px}#lvl{border:1px solid var(--edge);border-radius:4px;padding:0 10px;color:var(--text)!important;white-space:nowrap}#lvl.mod::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-left:6px;vertical-align:2px}
 #sheet{position:absolute;z-index:6;right:calc(var(--r) + 14px);top:calc(var(--t) + 52px);width:min(460px,calc(100% - 28px));max-height:calc(100dvh - var(--t) - var(--b) - 62px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:14px 18px 16px}
-#sheet .body{overflow:auto;min-height:0;margin-right:-12px;padding-right:12px;overscroll-behavior:contain}#sheet h2{font-size:22px;font-weight:600;line-height:1.15;margin-bottom:10px}#sheet h3{font-size:15px;font-weight:500;color:var(--soft);margin:13px 0 5px;display:flex;align-items:center;min-height:26px}#sheet h3+small{margin:-3px 0 7px}#sheet h3.mod::after{content:"changed";color:var(--warn,#F0A92B);font-size:13px;margin-left:8px}#sheet .set{margin:13px 0 0}#sheet small{display:block;color:var(--dim);font-size:13px;margin-top:4px}#sheet .lead{color:var(--soft)}#sheet .spec{margin-top:14px}
+#sheet .body{overflow:auto;min-height:0;margin:0 -12px 0 -6px;padding:0 12px 6px 6px;overscroll-behavior:contain}#sheet h2{font-size:22px;font-weight:600;line-height:1.15;margin-bottom:10px}#sheet h3{font-size:15px;font-weight:500;color:var(--soft);margin:13px 0 5px;display:flex;align-items:center;min-height:26px}#sheet h3+small{margin:-3px 0 7px}#sheet h3.mod::after{content:"changed";color:var(--warn,#F0A92B);font-size:13px;margin-left:8px}#sheet .set{margin:13px 0 0}#sheet small{display:block;color:var(--dim);font-size:13px;margin-top:4px}#sheet .lead{color:var(--soft)}#sheet .spec{margin-top:14px}
 .pages{display:flex;flex:none;margin:-4px -6px 8px;border-bottom:1px solid var(--line)}.pages button{flex:1 1 auto;height:40px;padding:0 4px;color:var(--dim);font-size:15.5px;border-bottom:2px solid transparent;margin-bottom:-1px}.pages button.on{color:var(--text);border-color:var(--hot)}
 .levels{display:grid;gap:7px}.levels button{text-align:left;padding:8px 12px;border:1px solid var(--edge);border-radius:5px}.levels b{display:block;font-size:18px;font-weight:600;line-height:1.2}.levels i{font-style:normal;color:#F0A92B;font-weight:500}.levels span{display:block;color:var(--soft);font-size:14.5px;line-height:1.25}.levels button.on{border-color:var(--speed);background:#12243B}
 @media(max-width:760px) and (min-height:521px){#sheet{left:10px;right:10px;width:auto}#sheet.sky{top:calc(var(--t) + 244px);max-height:calc(100dvh - var(--t) - var(--b) - 254px)}}
 @media(max-height:520px){#sheet{top:calc(var(--t) + 40px);max-height:calc(100dvh - var(--t) - var(--b) - 46px);padding:8px 16px 10px}#sheet .row{margin-top:8px}#sheet .btn{height:36px}}
-.pick{display:flex;gap:6px;flex-wrap:wrap}.pick button{flex:1 1 auto;height:40px;padding:0 10px;border:1px solid var(--edge);border-radius:4px;color:var(--soft);white-space:nowrap}.pick button.on{border-color:var(--speed);color:var(--text);background:#12243B}.pick.many button{flex:0 1 calc(33.3% - 4px);height:36px;padding:0 4px}
+.pick{display:flex;gap:6px;flex-wrap:wrap}.pick button{flex:1 1 auto;height:40px;padding:0 10px;border:1px solid var(--edge);border-radius:4px;color:var(--soft);white-space:nowrap}.pick button.on{border-color:var(--speed);color:var(--text);background:#12243B}.pick.even{display:grid}.pick.even button{padding:0 4px;min-width:0}.pick.many button{flex:0 1 calc(33.3% - 4px);height:36px;padding:0 4px}
 .lock{color:var(--soft)!important}.lock button{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:30px}input:disabled{opacity:.35;pointer-events:none}
 #slip p i{font-style:normal;color:var(--dim)}
 body.notips .pedal s{display:none}body.lefty #left{grid-area:right}body.lefty #right{grid-area:left}
@@ -139,6 +140,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 @media(max-width:760px){#garage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#list{display:flex;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;padding:6px}#list button{flex:none;width:auto;max-width:206px;white-space:nowrap}#tune{padding:12px 14px 24px}#list h4{flex:none;margin:0 2px 0 8px;display:grid;place-items:center;border-left:1px solid var(--line);padding-left:8px}#list h4 span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;font-size:12.5px}#list .sort{flex:none;flex-direction:column;justify-content:center;gap:0;padding:0 4px 0 0}#list .sort button{flex:none;padding:8px 10px;text-align:left;font-size:13.5px}}
 /* first screen */
 #start{position:fixed;inset:0;z-index:20;display:grid;place-items:safe center;overflow:auto;background:rgba(12,14,16,.96);text-align:center;padding:24px}#start h1{font-size:44px;font-weight:600;line-height:1}#start p{color:var(--soft);font-size:18px;margin:10px 0 24px}#start .fine a{display:inline-block;padding:9px 3px;margin:-3px 0;color:var(--soft)}#start .fine{font-size:14.5px;color:var(--dim);margin:18px 0 0}
+#hello{position:fixed;inset:0;z-index:21;display:grid;place-items:safe center;overflow:auto;background:var(--bg);padding:calc(var(--t) + 14px) 22px calc(var(--b) + 14px)}#hello .hi{width:min(420px,100%)}#hello h1{font-size:34px;font-weight:600;line-height:1.05;text-align:center;margin-bottom:16px}#hello b{display:block;font-size:20px;font-weight:600;line-height:1.2}#hello span{display:block;font-size:16px;line-height:1.3;color:var(--soft)}#hello small{display:block;font-size:14px;color:var(--dim);margin-top:5px}
+.tilting{display:grid;grid-template-columns:138px 1fr;gap:16px;align-items:center;padding:12px 14px 12px 6px;border:1px solid var(--speed);border-radius:6px;background:var(--panel)}.tilting canvas{width:138px;height:186px;display:block}#hello .tells p{padding:12px 2px;border-bottom:1px solid var(--line)}#hello .tells p:last-child{border:0}#hello .btn{width:100%;height:50px;margin-top:8px;font-size:18px}
+@media(max-height:760px) and (min-height:521px){#hello h1{font-size:28px;margin-bottom:10px}#hello .tells p{padding:7px 2px}#hello span{font-size:15px}.tilting canvas{height:160px}#hello .btn{height:44px}}
+@media(max-height:520px){#hello{padding:calc(var(--t) + 8px) calc(var(--r) + 20px) calc(var(--b) + 8px) calc(var(--l) + 20px)}#hello .hi{width:min(860px,100%);display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;align-items:center}#hello h1{grid-column:1/-1;font-size:28px;margin:0}#hello .tells p{padding:6px 2px}#hello span{font-size:15px;line-height:1.25}#hello b{font-size:18px}#hello .btn{grid-column:1/-1;height:44px;margin:0;max-width:420px;justify-self:center}}
 #ways{display:grid;gap:9px;width:min(400px,100%);margin:0 auto;text-align:left}#ways button{position:relative;text-align:left;padding:12px 44px 12px 16px;border:1px solid var(--edge);border-radius:6px;background:var(--bg)}#ways b{display:block;font-size:22px;font-weight:600;line-height:1.15}#ways span{display:block;font-size:16px;color:var(--soft);line-height:1.25}
 #ways button::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--dim);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}#ways button.last{border-color:var(--text);background:var(--line)}#ways button:active{background:var(--line)}#ways button:disabled{opacity:.4}
 @media(max-height:680px) and (min-height:521px){#start{padding:10px 24px}#start h1{font-size:34px}#start p{font-size:16px;margin:6px 0 12px}#ways{gap:7px}#ways button{padding:8px 44px 8px 16px}#start .fine{margin:8px 0 0}}
@@ -149,12 +154,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 .held{border-color:var(--soft)!important;box-shadow:0 0 0 2px rgba(185,194,200,.28)}body.near #up{order:3}
 #settings{min-width:36px}@media(min-height:681px){#left .slot{min-height:44px}}#right .slot{height:58px}@media(max-width:760px) and (max-height:680px){#right .slot{height:46px}}@media(max-height:520px){#right .slot{height:48px}}
 .info{width:44px;height:30px;margin:0;line-height:0;align-self:center;position:relative;top:4px;display:inline-grid;place-items:center;font-size:0}.info::before{content:"i";width:19px;height:19px;border:1px solid var(--edge);border-radius:50%;font:600 13px/18px Georgia,serif;font-style:italic;text-align:center;color:var(--soft)}.info[aria-expanded=true]::before{border-color:var(--speed);color:var(--text)}
-/* Simple: the experience first. The same car, the same physics, fewer things to look at */
-body.simple :is(#lvl,#mic,#box,#tc,#abs,#tabs,#load){display:none!important}body.simple :is(.cols,.lock){display:none}body:not(.simple) .brief{display:none}.brief{max-width:420px;margin-top:16px}#tune .go{max-width:420px;margin:0 0 16px}
-@media(max-width:760px) and (min-height:521px){body.simple[data-view=drive] #deck{grid-template-rows:40px minmax(0,1fr) 0 0 auto auto auto}body.simple[data-view=drive] .pane{display:none!important}}
+.brief{display:none}#tune .go{max-width:420px;margin:0 0 16px}
 .drivers{display:grid;gap:6px}.drivers button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border:1px solid var(--edge);border-radius:5px;text-align:left}.drivers b{font-size:18px;font-weight:600}.drivers span{color:var(--dim);font-size:14px}.drivers .on{border-color:var(--speed);background:#12243B}
 .field{display:block;margin-top:14px;color:var(--soft)}.field input{display:block;width:100%;height:44px;margin-top:5px;padding:0 12px;border:1px solid var(--edge);border-radius:5px;background:var(--bg);color:var(--text);font:600 18px "Barlow Condensed","Arial Narrow",sans-serif;user-select:text;-webkit-user-select:text}
-#who{display:flex;gap:9px;width:min(400px,100%);margin:14px auto 0}#driver{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:5px;display:flex;align-items:center;gap:8px;text-align:left}#driver span{color:var(--dim)}#driver b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#depth{flex:none;flex-wrap:nowrap}#depth button{height:44px;min-width:66px}
+#who{display:flex;gap:9px;width:min(400px,100%);margin:14px auto 0}#driver{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:5px;display:flex;align-items:center;gap:8px;text-align:left}#driver span{color:var(--dim)}#driver b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.off #sheet{z-index:30}#sheet .all+.all{margin-top:8px}@media(max-height:520px){#who{margin-top:9px;width:min(640px,100%)}}
 /* no shift paddle on the left: both buttons above the pedals are as tall, so the pedals line up */
 @media(max-width:760px),(max-height:520px){#left:has(#up[hidden]) .slot{height:58px}}@media(max-width:760px) and (max-height:680px){#left:has(#up[hidden]) .slot{height:46px}}@media(max-height:520px){#left:has(#up[hidden]) .slot{height:48px}}
@@ -176,7 +179,6 @@ body:not([data-view=drive]) #burn{display:none}
 #stage{grid-area:stage}body:not([data-view=drive]) #stage{display:none!important}
 @media(min-width:761px) and (min-height:521px){body[data-view=drive] #deck{grid-template:"car stage side" 44px "chan stage side" clamp(90px,16dvh,150px) "chan tach side" minmax(0,1fr) "left tach right" minmax(0,92px) "left mid right" 74px / minmax(310px,1fr) minmax(360px,1.35fr) minmax(300px,1fr)}}
 @media(max-width:760px),(max-height:520px){#stage.pane{grid-area:chan}}
-@media(max-width:760px) and (min-height:521px){body.simple[data-view=drive] #deck{grid-template-rows:40px minmax(0,1fr) 0 clamp(110px,17dvh,170px) auto auto auto}body.simple[data-view=drive] #stage{display:block!important}}
 body.racing #sheet :is(.all,[data-p=reset]){display:none}body.racing #sheet{padding-bottom:12px}
 
 #keys{display:flex;gap:6px;flex:none}#keys #key{flex:1 1 auto;min-width:0}#keys #horn{flex:0 0 58px;display:flex;align-items:center;justify-content:center;height:44px!important}#keys #horn[hidden]{display:none}body:not(.live) #keys #horn{flex:1 1 auto;height:36px!important}#horn.held{border-color:var(--speed);color:var(--text)}
@@ -191,7 +193,7 @@ body.racing #sheet :is(.all,[data-p=reset]){display:none}body.racing #sheet{padd
  body[data-view=road] #road{--up:calc(var(--t) + 94px);width:calc(100% + 24px + var(--l) + var(--r));height:calc(100% + var(--up));margin:calc(-1*var(--up)) 0 0 calc(-12px - var(--l))}
  body:is([data-view=road],[data-view=strip]) #bar{border-color:transparent;position:relative;z-index:3}body:is([data-view=road],[data-view=strip]) :is(#car,#clock,#land){z-index:3}body:is([data-view=road],[data-view=strip]) #car{position:relative}
  body:is([data-view=road],[data-view=strip]) :is(#bar nav button,#name span,#prev,#next){color:var(--soft)}body:is([data-view=road],[data-view=strip]) #bar nav button.on{color:var(--text)}
- body:is([data-view=road],[data-view=strip]) :is(#bar,#car,#clock){text-shadow:0 1px 3px #000A}body:is([data-view=road],[data-view=strip]) #lvl{background:#0E1215A0}
+ body:is([data-view=road],[data-view=strip]) :is(#bar,#car,#clock){text-shadow:0 1px 3px #000A}
  body[data-view=road] #deck{grid-template-rows:40px minmax(0,1.4fr) minmax(0,1fr) auto auto auto}body.live[data-view=road] #deck{--ch:clamp(206px,28dvh,280px)!important}
  body.racing[data-view=road] #name span{opacity:0}
 }
@@ -263,7 +265,6 @@ body.hands :is(#tach,#mini){width:calc(100% - 24px);margin:0 12px}
  /* Garage: the car as large as the screen allows, its name, paint and three ways out always in reach; the data below */
  #garage{grid-template:minmax(0,1fr)/216px minmax(0,1fr)}#tune{display:grid;grid-template:"name hues" 44px "car car" calc(100dvh - var(--t) - var(--b) - 154px) "go go" 46px / minmax(0,1fr) auto;gap:0 12px;padding:6px 16px 24px;align-content:start}
  #tune>*{grid-column:1/-1}#tune>.called{grid-area:name;align-self:center}#tune>.called button{margin:0}#tune>.hues{grid-area:hues;margin:0}#tune>#turn{grid-area:car;max-width:none;height:100%;margin:0}#tune>.go{grid-area:go;max-width:none;margin:0;align-self:end}#tune>#plain{margin:14px 0}
- body.simple[data-view=drive] #stage.pane{display:block;grid-row:1/3}body.simple[data-view=drive] :is(#chan,#cyl,#curve).pane{display:none}body.simple[data-view=drive] #traces.pane{grid-area:traces}
 }
 /* the small telephone on its side */
 @media(max-width:760px) and (max-height:520px){
@@ -272,18 +273,18 @@ body.hands :is(#tach,#mini){width:calc(100% - 24px);margin:0 12px}
  body:not([data-view=drive]) #prompt{font-size:13px;line-height:1.1}body.racing[data-view=strip] #prompt{padding-left:0}
  body[data-view=drive] #prompt{font-size:13.5px;white-space:nowrap}
 }
+/* nine pages: two rows on a telephone held upright (rule 439) */
+@media(max-width:560px){.pages{flex-wrap:wrap}.pages button{flex:1 0 19%;height:36px}}
 @media(max-height:520px){.padded :is(#hand,#key)::after{font-size:9.5px!important;top:3px!important;right:5px!important}}
 /* the dyno with a controller (rule 300): the room and the traces take the place of the buttons */
 @media(max-height:520px){
  body.hands[data-view=drive]:not(.off) #deck{grid-template:"car tabs" 34px "tach chan" minmax(0,1.3fr) "tach traces" minmax(0,1fr) "cells traces" 74px "cells mid" 20px / minmax(0,344px) minmax(0,1fr)}
  body.hands.racing[data-view=drive]:not(.off,.peek) #deck{margin-top:-34px}body.hands.racing[data-view=drive]:not(.peek) :is(#bar){visibility:hidden}
  body.hands[data-view=drive] #mini{width:100%;margin:0}body.hands[data-view=drive] :is(#left,#right){margin:26px 0 22px!important}
- body.hands.simple[data-view=drive] #stage.pane{grid-row:1/3}
 }
 @media(max-width:760px) and (min-height:521px){
  body.hands[data-view=drive] #deck{grid-template:"car car" 40px "tabs tabs" auto "chan chan" minmax(0,1.25fr) "traces traces" minmax(0,1fr) "say say" 22px "tach tach" clamp(170px,29dvh,260px) / minmax(0,1fr) minmax(0,1fr)!important}
  body.hands[data-view=drive] #traces.pane{display:block!important;grid-area:traces}body.hands[data-view=drive][data-tab=traces] #traces.pane{grid-row:3/5}
- body.hands.simple[data-view=drive] #stage.pane{display:block!important;grid-area:chan}
 }
 @media(min-width:761px) and (min-height:521px){body.hands[data-view=drive] #deck{grid-template:"car stage side" 44px "chan stage side" minmax(90px,1fr) "chan tach side" minmax(0,1.5fr) "mid mid mid" auto / minmax(310px,1fr) minmax(360px,1.35fr) minmax(300px,1fr)}}
 @media(max-height:520px){body.hands.racing[data-view=drive]:not(.off,.peek) #name{visibility:hidden}body.hands.racing[data-view=drive]:not(.off,.peek) #clock{right:auto;width:calc(var(--l) + 362px)}}
@@ -345,8 +346,11 @@ body[data-hud="3"] :is(#tach,#mini){visibility:hidden;pointer-events:none}
 body.racing:is([data-hud="2"],[data-hud="3"]):not(.peek) :is(#clock b,#clock span){opacity:0}
 body.rolls[data-hud="2"]:not(.peek) #prompt:not(.warn,.bad),body.rolls[data-hud="3"]:not(.peek) #prompt{visibility:hidden}
 :is(#left,#right,#lanes){transition:opacity .3s}
-body[data-touch="1"] :is(.slot,.paddle,.pedal,#acts button){background:none!important;border-color:#FFFFFF52!important;color:#FFFFFFB8!important;text-shadow:0 0 3px #000C,0 1px 5px #000A;backdrop-filter:none!important}body[data-touch="1"] .pedal u{opacity:.22!important}body[data-touch="1"] .pedal s{opacity:.3!important}
+body[data-touch="1"] :is(.slot,.paddle,.pedal,#acts button:not(.booked)){background:none!important;border-color:#FFFFFF52!important;color:#FFFFFFB8!important;text-shadow:0 0 3px #000C,0 1px 5px #000A;backdrop-filter:none!important}body[data-touch="1"] .pedal u{opacity:.22!important}body[data-touch="1"] .pedal s{opacity:.3!important}
 body.bare :is(.slot,.paddle,.pedal,#acts button){background:#0E121599!important;text-shadow:0 0 3px #000C}
+/* what is switched on is seen in every view and both ways of holding the phone (rule 429): the clear glass above must never hide it */
+:is(#acts button.on,#fill.live,.paddle.lit){border-color:var(--speed)!important;color:var(--text)!important}.slot.on{border-color:var(--red)!important}.slot.live{border-color:var(--hot)!important}:is(#key,.slot).amber{border-color:var(--amber)!important}
+@media(max-height:520px){body:not([data-view=drive]) :is(#acts button.on,#fill.live,.paddle.lit){background:#143A6BB0!important}body:not([data-view=drive]) .slot.on{background:#4A1A16B0!important}}
 body.bare.racing:not(.peek) :is(#left,#right,#lanes){opacity:0}body.bare.racing:not(.peek) #acts{visibility:hidden}body.bare.racing:not(.peek) #key{pointer-events:none}      /* nobody switches the engine off with a button he cannot see */
 @media(max-height:520px){body[data-size="0"]:is([data-view=road],[data-view=strip]):not(.hands) :is(#left,#right){height:80%;align-self:end}}
 @media(max-width:760px) and (min-height:521px){
@@ -371,12 +375,12 @@ body.away :is(#much,#three,#mic){display:none!important}
 @media(max-width:760px) and (min-height:521px){
  #bar{padding:0 6px 0 3px;gap:4px}#bar nav button{padding:0 6px;min-width:38px}#stat{gap:2px}#much span{display:none}
  :is(#much,#mic,#settings){width:42px;min-width:0!important;min-height:44px!important;padding:0}#stat #three{min-height:44px;padding:0 2px}#stat #lvl{min-height:40px}#settings{display:flex;align-items:center;justify-content:center}
- /* on the road and at the strip the level stands below, over the sky: five words, four signs and "Track Day" are more than one line holds */
- body:not(.away):is([data-view=road],[data-view=strip]) #lvl{position:absolute;left:12px;top:calc(100% + 54px);border-radius:20px;padding:0 13px;font-size:15px;font-weight:600}
- body:not(.away)[data-view=strip]:is([data-hud="0"],[data-hud="1"]) #lvl{top:calc(100% + 154px)}body:not(.away)[data-view=strip] #lvl{top:calc(100% + 104px)}
+ /* the level: five bars instead of its name, always in the bar (rule 431) */
+ #lvl span{display:none}#stat #lvl{position:relative;width:30px;min-width:0;padding:0;border:0;display:flex;align-items:center;justify-content:center}#lvl.mod::after{position:absolute;right:1px;top:8px;margin:0}
 }
-@media(max-width:430px) and (min-height:521px){#bar{padding:0 2px 0 0;gap:0}#bar nav button{padding:0 4px;min-width:36px}#stat{gap:0}:is(#much,#mic,#settings){width:40px}#three i{padding:5px 4px}}
-@media(max-width:760px) and (min-height:521px) and (max-height:680px){body:not(.away):is([data-view=road],[data-view=strip]) #lvl{top:calc(100% + 40px)}body:not(.away)[data-view=strip]:is([data-hud="0"],[data-hud="1"]) #lvl{top:calc(100% + 134px)}body:not(.away)[data-view=strip] #lvl{top:calc(100% + 90px)}}
+@media(max-width:450px) and (min-height:521px){#bar{gap:0;padding:0 3px 0 1px}#bar nav button{padding:0 5px;min-width:36px}#stat{gap:0}:is(#much,#mic,#settings){width:37px}#stat #lvl{width:36px}#three i{padding:5px 5px}}
+@media(max-width:430px) and (min-height:521px){#bar{padding:0 2px 0 0;gap:0}#bar nav button{padding:0 4px;min-width:35px}#stat{gap:0}:is(#much,#mic,#settings,#lvl){width:35px!important}#three i{padding:5px 3px}}
+@media(max-width:400px) and (min-height:521px){#bar nav button{padding:0 2px;min-width:33px;font-size:15px}:is(#much,#mic,#settings,#lvl){width:clamp(31px,8.8vw,34px)!important}#three i{padding:5px 2px}#stat #three{padding:0 1px}}
 @media(max-height:520px){#bar{position:relative;z-index:3}#bar button{position:relative;min-height:36px}#bar button::before{content:"";position:absolute;inset:0 0 -6px}#stat{gap:8px}#mic{min-width:44px}}
 @media(max-width:760px) and (max-height:520px){#bar>b{display:none}#bar{gap:6px;padding:0 6px}#bar nav{gap:0}#bar nav button{padding:0 8px}#stat{gap:4px}#much span,#mic span{display:none}:is(#much,#mic,#settings){min-width:42px!important;justify-content:center}}
 @media(max-width:760px) and (min-height:521px){body:is([data-view=road],[data-view=strip]):not(.away) #stat button{color:var(--text)}body:is([data-view=road],[data-view=strip]) #three i{color:var(--soft)}body:is([data-view=road],[data-view=strip]):not(.away) #stat svg{filter:drop-shadow(0 0 2px #000A)}}

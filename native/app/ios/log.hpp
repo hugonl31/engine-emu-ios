@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 namespace app {
-struct Pic { uint64_t nr = 0; float mail = 0, code = 0, page = 0, menu = 0, chip = 0, tidy = 0, whole = 0, late = 0, waitChip = 0, waitScreen = 0, gpu = 0, up = 0; uint32_t draws = 0, corners = 0, passes = 0, loads = 0, made = 0; bool painted = false, even = false; };      // ms; late: after the call of the screen; up: MB sent to the chip; made: pipelines; even: shown one refresh later on purpose
+struct Pic { uint64_t nr = 0; float mail = 0, code = 0, page = 0, menu = 0, chip = 0, tidy = 0, whole = 0, late = 0, waitChip = 0, waitScreen = 0, gpu = 0, up = 0, touch = 99; uint32_t draws = 0, corners = 0, passes = 0, loads = 0, made = 0; bool painted = false, even = false; };      // ms; late: after the call of the screen; up: MB sent to the chip; touch: seconds since a finger was on the glass; made: pipelines; even: shown one refresh later on purpose
 struct Held { double game = 0, tex = 0, buf = 0, target = 0, staging = 0; uint64_t rounds = 0; double worst = 0; };      // MB
 struct PassMs { const char* name; double ms; };
 void logStart();                                             // main thread, first of all: also reads how the run before ended

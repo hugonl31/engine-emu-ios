@@ -119,6 +119,7 @@ void Store::run() {
     }
 }
 void Store::job(std::function<void()> f) { if (!opt.worker) { f(); return; } { std::lock_guard l(m); jobs.push_back(std::move(f)); } cv.notify_one(); }
+void Store::forget() { std::deque<std::function<void()>> d; std::lock_guard l(m); d.swap(ready); }
 int Store::poll() { std::deque<std::function<void()>> d; { std::lock_guard l(m); d.swap(ready); } for (auto& f : d) f(); return int(d.size()); }
 
 // ---- asking -------------------------------------------------------------------------------------

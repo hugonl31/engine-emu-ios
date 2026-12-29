@@ -89,6 +89,15 @@ void Heap::check(Cell* c) {
   if (c && c->kind != Kind::Free && c->kind <= Kind::Host) return; std::string t = "RUBBISH held by "; if (!whose) t += "a root, a thing or the stack"; else { t += "kind " + std::to_string(int(whose->kind)); if (whose->kind != Kind::Str && whose->kind != Kind::Pair && whose->kind != Kind::Box) { Obj* o = static_cast<Obj*>(whose); t += " {"; for (size_t i = 0; i < o->shape->slots.size() && i < 24; i++) { const Value v = o->s[i]; t += (i ? ", " : "") + narrow(nameText(o->shape->slots[i].n)) + (v.b >= Value::STR && v.b < (Value::OBJ + (1ull << 48)) && v.cell() == c ? " <- this one" : ""); } t += "}"; if (o->proto == c) t += " as its prototype"; if (whose->kind == Kind::Fn) t += " function " + std::to_string(static_cast<Fn*>(whose)->held) + " held"; if (whose->kind == Kind::Host) t += std::string(" thing ") + (static_cast<Host*>(whose)->thing ? typeid(*static_cast<Host*>(whose)->thing).name() : "-"); } }
   std::fprintf(stderr, "%s\n", t.c_str()); std::fflush(stderr); std::abort();
 }
+// For tests, when the program has fallen while marking: the broken cell, what lies in it, and who points to it
+__attribute__((cold)) void Heap::autopsy() {
+  if (!whose) return; auto show = [](const char* t, Cell* c) { std::printf("%s %p kind %d bits %d small %d aux %u:", t, static_cast<void*>(c), int(c->kind), int(c->bits), int(c->small), c->aux); for (int i = 0; i < 12; i++) std::printf(" %016lx", static_cast<unsigned long>(reinterpret_cast<uint64_t*>(c)[i])); std::printf("\n"); };
+  std::printf("AUTOPSY heap %s blocks %zu rounds %zu state %d\n", of, blocks.size(), rounds, int(state)); show("  broken", whose); auto q = at.find(reinterpret_cast<uint64_t>(whose) / BLOCK); std::printf("  %s\n", q == at.end() ? large.count(reinterpret_cast<uint64_t>(whose)) ? "a large one of this heap" : "NOT OF THIS HEAP" : ("in a block of cells of " + std::to_string(q->second->size)).c_str()); std::fflush(stdout);
+  const uint64_t w = reinterpret_cast<uint64_t>(whose); int n = 0; for (const Root& r : roots) for (size_t i = 0; i < r.n; i++) if (r.v[i].b >= Value::STR && (r.v[i].b & Value::PTR) == w) std::printf("  root %p of %zu, place %zu\n", static_cast<void*>(r.v), r.n, i);
+  for (Block* b : blocks) for (uint32_t i = 0; i < b->count && n < 12; i++) { Cell* c = reinterpret_cast<Cell*>(b->first + size_t(i) * b->size); if (c->kind == Kind::Free || c == whose) continue; for (uint32_t k = 1; k < b->size / 8; k++) if ((reinterpret_cast<uint64_t*>(c)[k] & Value::PTR) == w) { n++; std::printf("  word %u of ", k); show("holder", c); break; }
+    if (c->kind == Kind::Arr) { Arr* a = static_cast<Arr*>(c); for (uint32_t k = 0; k < a->n; k++) if ((a->a[k].b & Value::PTR) == w) { n++; std::printf("  place %u of %u in ", k, a->n); show("list", c); break; } } }
+  std::fflush(stdout);
+}
 // A few wait in a ring between being taken out and being looked at, while the memory brings them.
 void Heap::drain() {
   Cell* ring[8] = {}; unsigned at_ = 0, in = 0;

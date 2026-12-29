@@ -112,7 +112,7 @@ static void events() {
 }
 static Value nothing_(const Call&) { return undefined; } static Value done_(const Call&) { const Value p = promise(); resolve(p, undefined); return p; }
 void setupPage() {
-  elements(); events(); elementCanvas = [](Value v) { return canvasPart(thingIn(v)); }; W = new Window; stays(hosted(W, nullptr));
+  eyes.clear();      /* those of the game before are gone with it (rule 437) */ elements(); events(); elementCanvas = [](Value v) { return canvasPart(thingIn(v)); }; W = new Window; stays(hosted(W, nullptr));
   Obj* o = O.document = lasting(O.node); struct Doc : Thing { void hold(Heap& h) override { if (page().doc && page().doc->root) NodeThing::kin(h, page().doc->root); } }; stays(hosted(new Doc, nullptr)); stays(O.document); P.world->put(name("document"), O.document);
   DO("createElement", 1, return nodeOf(D().createElement(T(c, 0)))); DO("createTextNode", 1, return nodeOf(D().createTextNode(T(c, 0)))); DO("querySelector", 1, return nodeOf(D().querySelector(T(c, 0)))); DO("querySelectorAll", 1, return rowOf(D().querySelectorAll(T(c, 0)))); DO("getElementById", 1, return nodeOf(D().getElementById(T(c, 0)))); DO("elementFromPoint", 2, return nodeOf(D().elementFromPoint(host::D(c, 0), host::D(c, 1))));
   GET("body", nodeOf(D().body)); GET("head", nodeOf(D().head)); GET("documentElement", nodeOf(D().root)); GET("activeElement", nodeOf(D().activeElement())); GET("hidden", page().hidden); GET("visibilityState", textOf(page().hidden ? "hidden" : "visible")); fixed(o, "readyState", text("complete")); fixed(o, "title", text("Engine EMU"));

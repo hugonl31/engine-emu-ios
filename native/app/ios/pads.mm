@@ -38,7 +38,9 @@ void look() {
   line("pad", "null"); return;      // the simulated phone always claims to have one; tests are made with fingers
 #endif
   GCController* c = GCController.current; if (!c.extendedGamepad) { c = nil; for (GCController* q in GCController.controllers) if (q.extendedGamepad) { c = q; break; } } { std::lock_guard k(gate); pad_ = c; motors_ = shaker() != nil; }
-  if (c) line("pad", "{\"name\":" + quoted((c.vendorName ?: @"?").UTF8String) + ",\"kind\":" + quoted((c.productCategory ?: @"?").UTF8String) + ",\"motors\":" + (motors_ ? "true" : "false") + "}"); else line("pad", "null"); }
+  // iOS keeps some buttons for itself: Select (Options) takes pictures and films of the screen, held or pressed twice, while the game starts the engine with it (rule 445). All but the home button belong to the game
+  int freed = 0; for (GCControllerElement* e in c.physicalInputProfile.allElements) if (e != c.extendedGamepad.buttonHome && e.boundToSystemGesture) { e.preferredSystemGestureState = GCSystemGestureStateDisabled; freed++; }
+  if (c) line("pad", "{\"name\":" + quoted((c.vendorName ?: @"?").UTF8String) + ",\"kind\":" + quoted((c.productCategory ?: @"?").UTF8String) + ",\"motors\":" + (motors_ ? "true" : "false") + ",\"freed\":" + std::to_string(freed) + "}"); else line("pad", "null"); }
 bool ready() {
   if (heavy && !heavy.dead && !light.dead && held) return true; const double t = CACurrentMediaTime(); if (t - tried < 1) return false; tried = t; drop(); GCController* c = shaker(); GCDeviceHaptics* h = c.haptics; if (!h) return false; NSSet<GCHapticsLocality>* l = h.supportedLocalities;
   one = !([l containsObject:GCHapticsLocalityLeftHandle] && [l containsObject:GCHapticsLocalityRightHandle]); if (one) heavy = [[Motor alloc] init:h at:GCHapticsLocalityDefault sharp:.4f]; else { heavy = [[Motor alloc] init:h at:GCHapticsLocalityLeftHandle sharp:.2f]; light = [[Motor alloc] init:h at:GCHapticsLocalityRightHandle sharp:.8f]; } held = c; return heavy != nil; }

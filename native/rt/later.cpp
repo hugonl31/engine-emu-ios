@@ -8,7 +8,7 @@ struct Job { Value f, v, next; uint8_t state; };
 struct Clock { double at; uint32_t id; double every; Value f; Arr* a; };
 struct Queue : Thing { std::vector<Job> l; std::vector<Clock> t; uint32_t ids = 0; void hold(Heap& h) override { for (Job& j : l) { h.mark(j.f); h.mark(j.v); h.mark(j.next); } for (Clock& c : t) { h.mark(c.f); h.mark(c.a); } } };
 static constinit thread_local Queue* Q = nullptr;
-void (*lost)(Value why) = [](Value) {};                                          // a broken promise nobody looked at: for the log
+constinit thread_local void (*lost)(Value why) = [](Value) {};      /* each thread its own: a helper's used to take the place of the game's, and what broke in the game was never heard of */                                          // a broken promise nobody looked at: for the log
 
 static Pledge* pledge(Value v) { return thing<Pledge>(v); }
 static Value open() { return hosted(new Pledge, P.promise); }

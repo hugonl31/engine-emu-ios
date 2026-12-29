@@ -69,7 +69,7 @@ struct Rest { Value v; Gen* g = nullptr; bool await_ready() const noexcept { ret
 struct Each { Value v; Gen* g = nullptr; Gen* q = nullptr; bool await_ready() const noexcept { return false; } bool await_suspend(std::coroutine_handle<Sleeper::promise_type> h); Value await_resume() const; };      // yield* v
 
 using Wait = Rest;                                                               // await v: whoever drives it waits for v and wakes it with what came
-Value beginAsync(Sleeper s); Value promise(); void resolve(Value p, Value v); void reject(Value p, Value why); void soon(); bool turn(); double nextTimer(); extern void (*lost)(Value why); extern void (*sayLine)(int level, const std::string&);
+Value beginAsync(Sleeper s); Value promise(); void resolve(Value p, Value v); void reject(Value p, Value why); void soon(); bool turn(); double nextTimer(); extern constinit thread_local void (*lost)(Value why); extern void (*sayLine)(int level, const std::string&);
 
 // ---- the beginning ----
 struct Fixed { const char* c; const char16_t* w; uint32_t n; };
@@ -79,7 +79,7 @@ void setup();                                                                   
 Value native(const char* called, int takes, Code c); void def(Obj* o, const char* called, int takes, Code c);
 void setupText(); void setupLists(); void setupRest(); void setupLater(); void setupThreads();
 // threads: `program` runs the translated game in the role it is given (main, or the name of a worker's file); mail() hands out what came from other threads
-extern void (*program)(const char* role); extern void (*programEnds)(); extern void (*threadBegins)(const char* role); struct Inside { static constinit thread_local int n; Inside() { n++; } ~Inside() { n--; } };      // somebody outside calls into the game: as long as one of these lives, promises wait (soon() does nothing)
+bool helpersGone(double ms);      /* waits until the last helper has gone home */ extern void (*program)(const char* role); extern void (*programEnds)(); extern void (*threadBegins)(const char* role); struct Inside { static constinit thread_local int n; Inside() { n++; } ~Inside() { n--; } };      // somebody outside calls into the game: as long as one of these lives, promises wait (soon() does nothing)
 bool mail(); bool waiting(); void sleepFor(double ms); Value errorOf(const std::exception& e);
 struct Walker : Thing { Value from; uint8_t what; uint32_t i = 0; Walker(Value v, uint8_t w) : from(v), what(w) {} void hold(Heap& h) override { h.mark(from); } bool step(Value* v); }; Value walker(Value from, uint8_t what); Value hosted(Thing* t, Obj* proto);      // keys (0), values (1), both (2)
 }  // namespace rt

@@ -244,6 +244,7 @@ public:
         double fast = 1, cough = 0, mix = 1;                                  // after the catch the idle control aims this many times above idle; share of burns before the catch, or missed after it; how good the first burns are
         double idleI = 0;                                            // flywheel of the original while idling freely, so that the idle sounds as it did
         double eff = 0.94, stiff = 8.5, down = 0, stop = 0, vlim = 0, prop = 1, peakNm = 0; // driveline losses; brakes, m/s^2; speed limiter, m/s; propeller load factor; full torque
+        int temper = 0;                      // the automatic: -1 eco, 0 normal, 1 sport
         bool hill = false; double slope = 0, norm = 1, head = 0, rho = 1, air = 1, wide = 1, rollK = 1; double tLo = 0, tHi = 0, tK = 1, hold = 0, park = 0, antilag = 0; bool cruise = false; double fuelJ = 0;      // open road: gravity along it, m/s^2, share of the weight on it, head wind, density, charge; tyres: drag of the car, rolling; box: downhill help 0..1
         double gasNm = 0, dragNm = 0;                                // sums for the torque table
         double gain(double rpm, double thr) const { if (gn < 2) return 1; const double x = clampd((rpm - g0) / gd, 0, gn - 1.001); const int k = static_cast<int>(x); return 1 + (gk[k] + (gk[k + 1] - gk[k]) * (x - k) - 1) * smooth01(thr / 0.3); }
@@ -610,12 +611,12 @@ private:
         // Traction control: closes the throttle a little and drops the odd spark.
         if (tcOn && !mod.lineLock && !mod.held && gear != 0 && !launchHold && pedal > 0.03) {
             const double over = (gear < 0 ? -slip : slip) - 0.17 * 8.5 / mod.stiff;                                            // aim for the peak of the tyre's grip
-            tcHeld = clampd(tcHeld + over * DT * (over > 0 ? 9 : mod.antilag > 0 ? 45 : 14), 0, 0.8);
-            tcCut = clampd(tcHeld + 0.6 * over, 0, 0.9) * (tcHeld > 0 ? 1 : 0);
+            tcHeld = clampd(tcHeld + over * DT * (over > 0 ? 9 : mod.antilag > 0 ? 45 : 14), 0, mod.hill ? 0.8 + 0.2 * smooth01((vel - 3) / 9) : 0.8);
+            tcCut = clampd(tcHeld + 0.6 * over, 0, mod.hill ? 0.9 + 0.1 * smooth01((vel - 3) / 9) : 0.9) * (tcHeld > 0 ? 1 : 0);
         } else tcHeld = tcCut = 0;
         if (launchHold || locked) fromIdle = false;
         const bool legs = mod.stall && !mod.autoClutch && gear != 0 && !locked && !shifting;       // clutch still slipping: slip is held back there
-        want *= 1 - (legs ? 0.15 + 0.75 * smooth01((rpm() / spec.redline - (spec.blown == Blown::Turbo ? 0.68 : 0.55)) / 0.25) : fromIdle ? 0.25 : 0.8) * tcCut;
+        want *= 1 - (legs ? 0.15 + 0.75 * smooth01((rpm() / spec.redline - (spec.blown == Blown::Turbo ? 0.68 : 0.55)) / 0.25) : fromIdle ? 0.25 : mod.hill ? 0.8 + 0.18 * smooth01((vel - 3) / 9) : 0.8) * tcCut;
         if (mod.vlim > 0) want *= 1 - smooth01((vel - mod.vlim + 0.6) / 0.9);
     }
     void automaticShifts() {
@@ -626,17 +627,17 @@ private:
         if (gear == 0) { if (pedal > 0.03 && !mod.leverN && vel > -4) shift(+1); return; }
         bool flat = false;
         if ((flatT += DT) > 0.7) { flat = locked && pedal > 0.6 && r > red * 0.85 && r < flatR * 1.0008 && r > flatR * 0.98; flatT = 0; flatR = r; }
-        const double up = flat ? 0 : std::max(spec.idle * 1.8, red * (0.29 + 0.685 * pedal));
-        const double down = red * std::max(0.17 + 0.55 * pedal, brake > 0.1 ? 0.32 + 0.34 * brake + (mod.hill ? 2.5 * clampd(-mod.slope / 9.81 - 0.03, 0, 0.08) : 0) : 0.62 * mod.hold);
+        const double up = flat ? 0 : mod.temper > 0 ? std::max(spec.idle * 1.8, red * (0.52 + 0.455 * pedal)) : mod.temper < 0 && pedal < 0.92 ? std::max(spec.idle * 1.5, red * (0.24 + 0.46 * pedal)) : std::max(spec.idle * 1.8, red * (0.29 + 0.685 * pedal));
+        const double down = red * std::max(mod.temper > 0 ? 0.34 + 0.40 * pedal : mod.temper < 0 && pedal < 0.92 ? 0.14 + 0.30 * pedal : 0.17 + 0.55 * pedal, brake > 0.1 ? (mod.temper > 0 ? 0.42 : mod.temper < 0 ? 0.26 : 0.32) + 0.34 * brake + (mod.hill ? 2.5 * clampd(-mod.slope / 9.81 - 0.03, 0, 0.08) : 0) : 0.62 * mod.hold);
         // Driving calmly on the open road: up as long as the next gear keeps a fifth of the pull in reserve and does not lug; a foot or a cruise control gives the little gas it takes.
         const double load = spec.diesel ? std::min(1.0, thr) : clampd((pPlenum / PATM - 0.25) / (0.75 + 0.6 * spec.boostBar), 0, 1);
-        const bool calm = mod.hill && locked && brake <= 0.02 && mod.hold <= 0 && load < 0.85 && (mod.cruise || (pedal < 0.35 && accel < 0.5 && mod.slope < 0.3));
+        const bool calm = mod.hill && locked && brake <= 0.02 && mod.hold <= 0 && load < 0.85 && (mod.cruise || (mod.temper <= 0 && pedal < (mod.temper < 0 ? 0.55 : 0.35) && accel < (mod.temper < 0 ? 1.0 : 0.5) && mod.slope < 0.3));
         if (calm && (pedal > 0.02 || mod.cruise) && std::fabs(slip) < 0.25 && accel > -0.25) {
-            if (gear < spec.gears && gearRpm(gear + 1) > std::max(spec.idle * 1.6, red * 0.17) && load * ratio(gear) / ratio(gear + 1) < 0.8) { shift(+1); return; }
+            if (gear < spec.gears && gearRpm(gear + 1) > std::max(spec.idle * (mod.temper < 0 ? 1.45 : 1.6), red * (mod.temper < 0 ? 0.15 : 0.17)) && load * ratio(gear) / ratio(gear + 1) < (mod.temper < 0 ? 0.9 : 0.8)) { shift(+1); return; }
         }
         const double less = !mod.hill || gear >= spec.gears || !locked ? 0 : shaftT * mod.eff * (ratio(gear) - ratio(gear + 1)) / spec.mass;
         if (gear < spec.gears && locked && pedal > 0.02 && r > up && std::fabs(slip) < 0.25 && !(mod.hill && r < red * (mod.slope > 0.2 ? 2 : 0.96) && (accel - less < -0.03 || mod.hold > 0 || (spec.diesel && mod.slope > 0.2 && gearRpm(gear + 1) < mod.tHi * 1.15)))) shift(+1);
-        else if (gear > 1 && gearRpm(gear - 1) < down && !(calm && r > std::max(spec.idle * 1.35, red * 0.15))) shift(-1);
+        else if (gear > 1 && gearRpm(gear - 1) < down && !(calm && r > std::max(spec.idle * (mod.temper < 0 ? 1.25 : 1.35), red * (mod.temper < 0 ? 0.13 : 0.15)))) shift(-1);
         else if (mod.hill && mod.slope > 0.2 && gear > 1 && locked && ((pedal > 0.7 && accel < -0.05 && gearRpm(gear - 1) < red * 0.9) || (spec.diesel && !calm && pedal > 0.35 && accel < -0.01 && r < mod.tHi * 1.05))) shift(-1);      // flat out and still losing speed uphill: down, also for engines that only pull high up
     }
 

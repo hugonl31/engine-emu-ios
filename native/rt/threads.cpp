@@ -41,10 +41,10 @@ struct Unpacker {
 };
 
 // ---- post ----  Every thread has one room for its letters. An address in it is a number; address 0 is the thread itself
-struct Room { std::mutex m; std::condition_variable cv; struct Letter { uint32_t to; Mail mail; std::string oops; }; std::deque<Letter> l; std::atomic<bool> stop{false}; void post(Letter q) { { std::lock_guard k(m); l.push_back(std::move(q)); } cv.notify_one(); } };
+struct Room { std::mutex m; std::condition_variable cv; struct Letter { uint32_t to; Mail mail; std::string oops; }; std::deque<Letter> l; std::atomic<bool> stop{false}; void halt() { { std::lock_guard k(m); stop = true; } cv.notify_one(); } void post(Letter q) { { std::lock_guard k(m); l.push_back(std::move(q)); } cv.notify_one(); } };
 struct Desk : Thing { std::shared_ptr<Room> room = std::make_shared<Room>(); std::unordered_map<uint32_t, Value> at; uint32_t ids = 0; std::shared_ptr<Room> up; uint32_t upTo = 0; void hold(Heap& h) override { for (auto& [k, v] : at) h.mark(v); } };
 static constinit thread_local Desk* D = nullptr;
-struct Hand : Thing { std::shared_ptr<Room> to; uint32_t address = 0, mine = 0; bool worker = false; ~Hand() override { if (worker && to) { to->stop = true; to->cv.notify_one(); } } };      // the end of a line: writes to `address` there, hears at `mine` here
+struct Hand : Thing { std::shared_ptr<Room> to; uint32_t address = 0, mine = 0; bool worker = false; ~Hand() override { if (worker && to) to->halt(); } };      // the end of a line: writes to `address` there, hears at `mine` here
 static Mail pack(const Call& c) { Packer p; Value l = c[1]; static const Name TR = name("transfer"); if (l.obj() && !l.is(Kind::Arr)) l = l.o()->get(TR); if (l.is(Kind::Arr)) { Arr* a = static_cast<Arr*>(l.o()); for (uint32_t i = 0; i < a->n; i++) if (a->a[i].is(Kind::Bytes)) p.give.push_back(static_cast<Bytes*>(a->a[i].o())); } p.put(c[0]); return std::move(p.m); }
 static Value event(Value data) { static Shape* const S = Shape::of({"data"}); return object(S, &data, 1); }
 void (*threadBegins)(const char* role) = [](const char*) {}; void (*program)(const char* role) = nullptr; void (*programEnds)() = [] {};
@@ -66,8 +66,12 @@ static void calmly([[maybe_unused]] bool on) {
   pthread_set_qos_class_self_np(on ? QOS_CLASS_UTILITY : QOS_CLASS_USER_INITIATED, 0);
 #endif
 }
+// How many helpers are at work. A game that has ended waits for its own (rule 437): what exists only once, such as the engine on the dyno, may not be used by an old and a new one at the same time
+static std::mutex workM; static std::condition_variable workCv; static int atWork = 0;
+bool helpersGone(double most) { std::unique_lock k(workM); return workCv.wait_for(k, std::chrono::duration<double, std::milli>(most), [] { return !atWork; }); }
+struct Shift { ~Shift() { { std::lock_guard k(workM); atWork--; } workCv.notify_all(); } };
 static void* live(void* q) {
-  std::unique_ptr<Birth> b(static_cast<Birth*>(q)); char here; threadBegins(b->role.c_str());
+  Shift shift; std::unique_ptr<Birth> b(static_cast<Birth*>(q)); char here; threadBegins(b->role.c_str());
 #if defined(__APPLE__)
   pthread_setname_np(b->role.c_str());      // so the log can say who works
 #endif
@@ -83,8 +87,8 @@ void setupThreads() {
   def(W, "postMessage", 2, [](const Call& c) -> Value { if (D->up) D->up->post({D->upTo, pack(c), ""}); return undefined; });
   Obj* w = child(P.object); static const Name WO = name("Worker"); Fn* K = function([](const Call& c) -> Value {
     std::string u = narrow(toStr(c[0])); u = u.substr(u.find_last_of('/') + 1); u = u.substr(0, u.find('.')); auto room = std::make_shared<Room>(); const Value v = hand(room, 0, P.world->get(WO).o()->get(PR).o()); Hand* h = thing<Hand>(v); h->worker = true; auto* b = new Birth{u, room, D->room, h->mine};
-    pthread_attr_t a; pthread_attr_init(&a); pthread_attr_setstacksize(&a, 8u << 20); pthread_attr_setdetachstate(&a, PTHREAD_CREATE_DETACHED); pthread_t t; if (pthread_create(&t, &a, live, b)) { delete b; fail("Error", "no more threads"); } pthread_attr_destroy(&a); return v; }, "Worker", 1, {}, 3); K->put(PR, w, HIDDEN); W->put(WO, K);
+    pthread_attr_t a; pthread_attr_init(&a); pthread_attr_setstacksize(&a, 8u << 20); pthread_attr_setdetachstate(&a, PTHREAD_CREATE_DETACHED); { std::lock_guard k(workM); atWork++; } pthread_t t; if (pthread_create(&t, &a, live, b)) { { std::lock_guard k(workM); atWork--; } delete b; fail("Error", "no more threads"); } pthread_attr_destroy(&a); return v; }, "Worker", 1, {}, 3); K->put(PR, w, HIDDEN); W->put(WO, K);
   auto post = [](const Call& c) -> Value { Hand* h = thing<Hand>(c.self); if (h && h->to) h->to->post({h->address, pack(c), ""}); return undefined; }; def(w, "postMessage", 2, post);
-  def(w, "terminate", 0, [](const Call& c) -> Value { Hand* h = thing<Hand>(c.self); if (h->to) { h->to->stop = true; h->to->cv.notify_one(); D->at.erase(h->mine); h->to = nullptr; } return undefined; });
+  def(w, "terminate", 0, [](const Call& c) -> Value { Hand* h = thing<Hand>(c.self); if (h->to) { h->to->halt(); D->at.erase(h->mine); h->to = nullptr; } return undefined; });
 }
 }  // namespace rt

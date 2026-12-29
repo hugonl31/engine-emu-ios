@@ -20,7 +20,7 @@ bool pump() { std::deque<std::function<void()>> l; { std::lock_guard k(M); l.swa
 struct Shelf : Thing { std::vector<Value> l; std::vector<uint32_t> free; void hold(Heap& h) override { for (Value v : l) h.mark(v); } };
 static Shelf* shelf = nullptr; static std::mutex SM; static std::vector<uint32_t> gone; static std::atomic<uint32_t> life{0};
 struct Place { uint32_t at, life; }; static std::mutex PM; static std::unordered_map<const Kept*, Place> places;
-Kept::Kept(Value q) : v(q) { { std::lock_guard k(SM); for (uint32_t i : gone) { shelf->l[i] = undefined; shelf->free.push_back(i); } gone.clear(); } uint32_t i; if (shelf->free.empty()) { i = static_cast<uint32_t>(shelf->l.size()); shelf->l.push_back(q); } else { i = shelf->free.back(); shelf->free.pop_back(); shelf->l[i] = q; } std::lock_guard k(PM); places[this] = {i, life}; }
+bool Kept::here() const { return life == host::life; } Kept::Kept(Value q) : v(q), life(host::life) { { std::lock_guard k(SM); for (uint32_t i : gone) { shelf->l[i] = undefined; shelf->free.push_back(i); } gone.clear(); } uint32_t i; if (shelf->free.empty()) { i = static_cast<uint32_t>(shelf->l.size()); shelf->l.push_back(q); } else { i = shelf->free.back(); shelf->free.pop_back(); shelf->l[i] = q; } std::lock_guard k(PM); places[this] = {i, life}; }
 Kept::~Kept() { Place p; { std::lock_guard k(PM); auto i = places.find(this); if (i == places.end()) return; p = i->second; places.erase(i); } std::lock_guard k(SM); if (p.life == life) gone.push_back(p.at); }
 
 // one thread that reads files, so that a picture never waits for the disk
@@ -48,7 +48,7 @@ static Value answer(std::shared_ptr<Got> g) { const Value v = give<std::shared_p
 static bool plain(const std::string& f) { const size_t d = f.find_last_of('.'); const std::string e = d == std::string::npos ? "" : f.substr(d + 1); return e == "json" || e == "txt" || e == "html" || e == "css"; }
 static Value fetch(const Call& c) {
   const std::string u = joined(hrefOf(c[0]), HERE); const Value p = promise(); const Keep w = hold(p);
-  auto done = [w](std::shared_ptr<Got> g) { later([w, g] { if (!g->status) reject(w->v, errorValue("TypeError", "nobody answered")); else resolve(w->v, answer(g)); }); };
+  auto done = [w](std::shared_ptr<Got> g) { later([w, g] { if (!w->here()) return; if (!g->status) reject(w->v, errorValue("TypeError", "nobody answered")); else resolve(w->v, answer(g)); }); };
   if (!u.compare(0, HERE.size(), HERE)) {
     const std::string n = u.substr(HERE.size(), u.find_first_of("?#", HERE.size()) - HERE.size());
     reader().put([n, done] { auto g = std::make_shared<Got>(); std::ifstream f(shell.web + n, std::ios::binary | std::ios::ate); if (!f || n.find("..") != std::string::npos) g->status = 404; else { g->size = static_cast<size_t>(f.tellg()); if (plain(n)) { g->body.resize(g->size); f.seekg(0); f.read(g->body.data(), static_cast<std::streamsize>(g->size)); } else g->file = n; } done(g); });
@@ -86,8 +86,8 @@ void beat(double at) { asked->now.swap(asked->l); for (size_t i = 0; i < asked->
 
 // ---- the controller, as a browser shows it ----
 static Value padValue() {
-  PadState& p = pad(); static Value V; static Heap* of = nullptr; static Value held[17]; static Arr* axes; Obj* o;
-  if (of != Heap::here) { of = Heap::here; o = object(); V = o; stays(V); o->put(name("connected"), true); o->put(name("mapping"), text("standard")); o->put(name("index"), 0); Arr* b = array(); o->put(name("buttons"), b); for (auto& h : held) { Obj* q = object(); q->put(name("pressed"), false); q->put(name("value"), 0); b->push(q); h = q; } axes = array(); o->put(name("axes"), axes); for (int i = 0; i < 4; i++) axes->push(0); }
+  PadState& p = pad(); static Value V; static uint32_t of = 0; static Value held[17]; static Arr* axes; Obj* o;
+  if (of != life) { of = life; o = object(); V = o; stays(V); o->put(name("connected"), true); o->put(name("mapping"), text("standard")); o->put(name("index"), 0); Arr* b = array(); o->put(name("buttons"), b); for (auto& h : held) { Obj* q = object(); q->put(name("pressed"), false); q->put(name("value"), 0); b->push(q); h = q; } axes = array(); o->put(name("axes"), axes); for (int i = 0; i < 4; i++) axes->push(0); }
   o = V.o(); static const Name ID = name("id"), TI = name("timestamp"), PR = name("pressed"), VA = name("value"); o->put(ID, textOf(p.id)); o->put(TI, p.at); for (int i = 0; i < 17; i++) { held[i].o()->put(PR, p.buttons[i] > .5f); held[i].o()->put(VA, static_cast<double>(p.buttons[i])); } for (uint32_t i = 0; i < 4; i++) axes->put(i, static_cast<double>(p.axes[i])); return V;
 }
 
@@ -110,7 +110,7 @@ void setupWorld(bool worker) {
   Obj* e = object(); W->put(name("engineApp"), e); e->put(name("native"), true); GET(e, "rumble", pad().motors); Obj* h = object(); Obj* k = object(); W->put(name("webkit"), k); k->put(name("messageHandlers"), h);
   h->put(name("log"), port([](const Call& c) -> Value { static const Name SI = name("sid"), TE = name("text"); if (c[0].obj() && c[0].o()->get(TE).str() && shell.report) shell.report(T(c[0].o()->get(SI)), T(c[0].o()->get(TE))); return undefined; }));
   h->put(name("rumble"), port([](const Call& c) -> Value { if (shell.rumble) shell.rumble(num(element(c[0], 0.0)), num(element(c[0], 1.0))); return undefined; }));
-  DO(W, "shareFile", 2, { if (shell.share) shell.share(T(c, 0), T(c, 1)); }); DO(W, "openFile", 1, { if (!shell.open) return undefined; const Keep f = hold(c[0]); shell.open([f](std::string s) { later([f, s] { guarded([&] { call(f->v, undefined, utf8(s)); }); }); }); });
+  DO(W, "shareFile", 2, { if (shell.share) shell.share(T(c, 0), T(c, 1)); }); DO(W, "openFile", 1, { if (!shell.open) return undefined; const Keep f = hold(c[0]); shell.open([f](std::string s) { later([f, s] { if (f->here()) guarded([&] { call(f->v, undefined, utf8(s)); }); }); }); });
   Obj* t = kind("DeviceOrientationEvent", nullptr, nullptr); (void)t; DO(W, "tiltWanted", 1, { if (shell.tilt) shell.tilt(truthy(c[0])); });
   Obj* s = kind("AbortController", nullptr, [](const Call&) -> Value { static const Name PR = name("prototype"), SI = name("signal"); Obj* o = child(P.world->get(name("AbortController")).o()->get(PR).o()); Obj* q = object(); q->put(name("aborted"), false); o->put(SI, q); return o; }); DO(s, "abort", 0, c.self.o()->get(name("signal")).o()->put(name("aborted"), true));
   // only what weather.js asks: which hour it is at a place

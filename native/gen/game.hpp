@@ -6287,7 +6287,7 @@ struct Globals {
   Value n3_95802{};
 };
 extern constinit thread_local Globals* now_;
-extern Name names_[6048]; extern Str* texts_[27177]; extern Site sites_[165533]; extern Shape* shapes_[4302];
+extern Name names_[6048]; extern Str* texts_[27177]; extern Site sites_[165534]; extern Shape* shapes_[4302];
 #define NM(i) names_[i]
 #define TX(i) Value(texts_[i])
 #define SITE(i) sites_[i]

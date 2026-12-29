@@ -36,7 +36,8 @@ struct TextureDesc {
   bool wrap = false, mip = false, linear = true, compare = false;      // mip: read between its levels; compare: asked 'is there anything higher' (D16)
   int aniso = 1; const char* name = "";
 };
-struct Texture { TextureDesc d; uint64_t bytes = 0; uint32_t id = 0; uint64_t used = 0; bool smooth = false; virtual ~Texture() = default; };      // used: the last frame something was drawn with it (kept by world3d and flat); smooth: its small copies are made
+struct Texture { TextureDesc d; uint64_t bytes = 0; uint32_t id = 0; uint64_t used = 0; bool smooth = false; Texture(); virtual ~Texture(); Texture(const Texture&) = delete; };
+std::string texturesHeld(int most, uint64_t now);      // for the log: how many of which name and size there are, and how much of it nothing has been drawn with lately      // used: the last frame something was drawn with it (kept by world3d and flat); smooth: its small copies are made
 struct Buffer { size_t size = 0; uint8_t* at = nullptr; virtual ~Buffer() = default; };      // at: where the processor writes, null for what never changes
 
 // What a target needs besides the picture itself: many samples, depth, stencil. They are made with it and nobody else sees them

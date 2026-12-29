@@ -34,7 +34,7 @@ Value classOf(Value ctor, Value above) {
 }
 static Obj* sideOf(Value k, bool fixed) { return fixed ? k.o() : protoOf(k); }
 void method(Value k, Name n, Value f, bool fixed) { N_(HOME, "@home"); f.o()->put(HOME, k, HIDDEN); sideOf(k, fixed)->put(n, f, HIDDEN); }
-void accessor(Obj* o, Name n, Value f, bool set) { uint8_t fl = 0; Value* was = o->find(n, &fl); Pair* p; if (was && (fl & ACCESS)) p = static_cast<Pair*>(was->cell()); else { p = Heap::here->make<Pair>(Kind::Pair); p->get = p->set = undefined; } (set ? p->set : p->get) = f; if (!was || !(fl & ACCESS)) o->put(n, Value(Value::OBJ | reinterpret_cast<uint64_t>(p), 0), ACCESS); }
+void accessor(Obj* o, Name n, Value f, bool set) { uint8_t fl = 0; Value* was = o->find(n, &fl); Pair* p; if (was && (fl & ACCESS)) p = static_cast<Pair*>(was->cell()); else { p = Heap::here->make<Pair>(Kind::Pair); p->get = p->set = undefined; } told(f); (set ? p->set : p->get) = f; if (!was || !(fl & ACCESS)) o->put(n, Value(Value::OBJ | reinterpret_cast<uint64_t>(p), 0), ACCESS); }
 void accessorOf(Value k, Name n, Value f, bool fixed, bool set) { N_(HOME, "@home"); f.o()->put(HOME, k, HIDDEN); Obj* o = sideOf(k, fixed); accessor(o, n, f, set); const Value p = *o->find(n); o->put(n, p, ACCESS | HIDDEN); }
 void fieldOf(Value k, Name n, Value f, bool fixed) { N_(FI, "@fields"); if (fixed) { k.o()->put(n, f.undef() ? undefined : call(f, k)); return; } Fn* q = static_cast<Fn*>(k.o()); q->aux |= FIELDS; Value* l = q->find(FI); if (!l) { q->put(FI, array(), HIDDEN); l = q->find(FI); } Arr* a = static_cast<Arr*>(l->o()); a->push(static_cast<double>(n)); a->push(f); a->push(nameText(n)->size() && nameText(n)->at(0) == '#' ? HIDDEN : 0); }      // private ones are not listed
 static void fields(Value self, Fn* k) { N_(FI, "@fields"); Arr* a = static_cast<Arr*>(k->find(FI)->o()); for (uint32_t i = 0; i + 2 < a->n; i += 3) { const Value f = a->a[i + 1]; self.o()->put(static_cast<Name>(a->a[i].d()), f.undef() ? undefined : call(f, self), static_cast<uint8_t>(a->a[i + 2].d())); } }
@@ -44,7 +44,7 @@ Value construct(Value f, const Value* a, uint32_t n) {
 }
 Value superCall(Value& self, Value home, const Value* a, uint32_t n, Value fresh) {
   Fn* k = static_cast<Fn*>(home.o()); Obj* up = k->proto; if (!up || up->kind != Kind::Fn) fail("TypeError", "super of a class without one"); Fn* q = static_cast<Fn*>(up); if ((q->aux & (ABOVE | FIELDS)) == FIELDS) fields(self, q);
-  const Value r = q->code(Call{self, a, n, q, fresh}); if (r.obj() && r.b != self.b) { if (q->flavour == 3) r.o()->proto = protoOf(fresh); self = r; } if (k->aux & FIELDS) fields(self, k); return self;
+  const Value r = q->code(Call{self, a, n, q, fresh}); if (r.obj() && r.b != self.b) { if (q->flavour == 3) { r.o()->proto = protoOf(fresh); told(r.o()->proto); } self = r; } if (k->aux & FIELDS) fields(self, k); return self;
 }
 Value superGet(Value home, Name n, bool fixed, Value self) { Obj* o = sideOf(home, fixed)->proto; for (; o; o = o->proto) { uint8_t f; if (Value* v = o->find(n, &f)) { if (!(f & ACCESS)) return *v; const Value g = static_cast<Pair*>(v->cell())->get; return g.none() ? undefined : call(g, self); } } return undefined; }
 Value homeOf(const Call& c) { N_(HOME, "@home"); const Value* v = c.fn->find(HOME); return v ? *v : undefined; }
@@ -69,7 +69,7 @@ std::vector<Name> namesOf(Obj* o, bool hidden) {
 void copyInto(Obj* to, Value v) {
   if (v.str()) { for (uint32_t i = 0; i < v.s()->size(); i++) to->put(name(i), cutout(v.s(), i, i + 1)); return; } if (!v.obj()) return; Obj* o = v.o(); const Shape* s = o->shape;
   bool plain = o->kind != Kind::Arr && o->kind != Kind::View; if (plain) for (const auto& q : s->slots) if (q.f || isIndex(q.n)) { plain = false; break; }
-  if (plain) { if (to->shape == Shape::empty() && !s->own && to->kind == Kind::Obj && !(to->bits & FROZEN) && s->slots.size() <= to->room) { for (size_t i = 0; i < s->slots.size(); i++) to->s[i] = o->s[i]; to->shape = o->shape; return; } for (size_t i = 0; i < s->slots.size(); i++) to->put(s->slots[i].n, o->s[i]); return; }
+  if (plain) { if (to->shape == Shape::empty() && !s->own && to->kind == Kind::Obj && !(to->bits & FROZEN) && s->slots.size() <= to->room) { for (size_t i = 0; i < s->slots.size(); i++) { told(o->s[i]); to->s[i] = o->s[i]; } to->shape = o->shape; return; } for (size_t i = 0; i < s->slots.size(); i++) to->put(s->slots[i].n, o->s[i]); return; }
   for (Name n : namesOf(o)) { const Value x = o->get(n); uint32_t i; if (to->kind == Kind::Arr && isIndex(n, &i)) static_cast<Arr*>(to)->put(i, x); else to->put(n, x); }
 }
 Value restOf(Value v, std::initializer_list<Name> without) { Obj* r = object(); if (!v.obj()) return r; for (Name n : namesOf(v.o())) if (std::find(without.begin(), without.end(), n) == without.end()) r->put(n, v.o()->get(n)); return r; }
@@ -78,7 +78,7 @@ Value restArgs(const Call& c, uint32_t from) { return from < c.n ? array(c.a + f
 Value argumentsOf(const Call& c) { return array(c.a, c.n); }
 Value row(std::initializer_list<double> l) { Arr* a = array(static_cast<uint32_t>(l.size())); for (double d : l) a->a[a->n++] = d; return a; }
 static bool plainRow(Value v) { if (!v.is(Kind::Arr)) return false; const Shape* q = v.o()->shape; static const Name IT = name("@@iterator"); return q->slots.empty() || q->find(IT) < 0; }      // an array may have a way of its own to be walked (the cars in main.js)
-void spread(Arr* to, Value from) { if (plainRow(from)) { Arr* a = static_cast<Arr*>(from.o()); const uint32_t n = a->n; to->reserve(to->n + n); for (uint32_t i = 0; i < n; i++) to->a[to->n++] = a->at(i); return; } for (Walk w(from); w.next();) to->push(w.now()); }
+void spread(Arr* to, Value from) { if (plainRow(from)) { Arr* a = static_cast<Arr*>(from.o()); const uint32_t n = a->n; to->reserve(to->n + n); for (uint32_t i = 0; i < n; i++) { const Value v = a->at(i); told(v); to->a[to->n++] = v; } return; } for (Walk w(from); w.next();) to->push(w.now()); }
 Value listOf(Value v) { if (plainRow(v)) return v; Arr* a = array(); spread(a, v); return a; }
 Value tail(Value l, uint32_t from) { Arr* a = static_cast<Arr*>(l.o()); return from < a->n ? array(a->a + from, a->n - from) : array(); }
 

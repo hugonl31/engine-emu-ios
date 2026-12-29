@@ -2,6 +2,11 @@
 // A canvas of the page is paper; what F.sheet() makes lies on the chip. A path or a run of colours made for one painter is made for the other one when that one asks for it.
 #include "canvas.hpp"
 #include "light.hpp"
+#include <algorithm>
+#include <array>
+#include <map>
+#include <mutex>
+#include <unordered_set>
 namespace host {
 using gfx::Pen; using gfx::Ref; using paper::Paper;
 struct Chip { Pen* p; Ref<gfx::Sheet> s; }; struct Leaf { paper::Ref<Paper> p; };
@@ -9,9 +14,13 @@ static constinit thread_local gfx::Flat* F = nullptr; gfx::Flat* painter() { ret
 static constinit thread_local struct { Obj *chip, *leaf, *grad, *tile, *path, *data, *off, *sheet, *matrix; } O{}; bool (*pictureOf)(Value, Photo**) = [](Value, Photo**) { return false; }; void (*canvasGone)(Canvas*) = [](Canvas*) {};
 template <class Q> RT_HOT Q& at(const Call& c); template <> RT_HOT Pen& at<Pen>(const Call& c) { Chip& q = self<Chip>(c); return q.s ? q.s->getContext() : *q.p; } template <> RT_HOT Paper& at<Paper>(const Call& c) { return *self<Leaf>(c).p; }
 
-Canvas::~Canvas() { canvasGone(this); }
-void Canvas::size(int W, int H) { if (sheet) { if (W == w && H == h) return; sheet->setWidth(W); sheet->setHeight(H); context = undefined; } w = W; h = H; changed++; if (paper) paper->resize(W, H); if (three) { three->width = W; three->height = H; } }
-gfx::Image& Canvas::photo() { if (image.v_ != paper->v_ || image.width != w || image.height != h || !image.at) { image.width = w; image.height = h; image.at = paper->pixels(); image.v_ = paper->v_; } else image.at = paper->pixels(); return image; }
+static std::mutex gate; static std::unordered_set<Canvas*> all; Canvas::Canvas() { std::lock_guard g(gate); all.insert(this); }
+Canvas::~Canvas() { canvasGone(this); { std::lock_guard g(gate); all.erase(this); } if (weight && Heap::here) Heap::here->weigh(-static_cast<ptrdiff_t>(weight)); }
+void Canvas::weigh() { const size_t one = size_t(w) * size_t(h) * 4, n = paper ? one + (image.width ? one : 0) : sheet ? one : 0; if (n == weight) return; if (Heap::here) Heap::here->weigh(static_cast<ptrdiff_t>(n) - static_cast<ptrdiff_t>(weight)); weight = n; }      // on paper, and once more on the chip as soon as that has painted it
+std::string sheetsHeld(int most) { std::map<std::pair<int, int>, std::array<size_t, 2>> m; size_t n = 0, sum = 0; { std::lock_guard g(gate); for (Canvas* c : all) { auto& q = m[{c->w, c->h}]; q[0]++; q[1] += c->weight; n++; sum += c->weight; } } std::vector<std::pair<std::pair<int, int>, std::array<size_t, 2>>> l(m.begin(), m.end()); std::sort(l.begin(), l.end(), [](auto& a, auto& b) { return a.second[1] > b.second[1]; });
+  char b[120]; std::snprintf(b, sizeof b, "%zu sheets %.0f MB:", n, double(sum) / 1e6); std::string s = b; for (auto& [k, v] : l) { if (most-- <= 0) break; std::snprintf(b, sizeof b, " %zux %dx%d %.1f", v[0], k.first, k.second, double(v[1]) / 1e6); s += b; } return s; }
+void Canvas::size(int W, int H) { if (sheet) { if (W == w && H == h) return; sheet->setWidth(W); sheet->setHeight(H); if (!live) context = undefined; } w = W; h = H; changed++; if (paper) paper->resize(W, H); if (three) { three->width = W; three->height = H; } weigh(); }
+gfx::Image& Canvas::photo() { if (!image.width) { image.width = w; image.height = h; weigh(); image.v_ = paper->v_ - 1; } if (image.v_ != paper->v_ || image.width != w || image.height != h || !image.at) { image.width = w; image.height = h; image.at = paper->pixels(); image.v_ = paper->v_; } else image.at = paper->pixels(); return image; }
 
 // ---- outlines, runs of colours, patterns: for both painters ----
 struct Way {      // the orders of a path. chip, leaf: what the painters made of it, as far as `done` says
@@ -93,13 +102,16 @@ static Value tiled(const Call& c) {
 Pen* chipPen(Value v) { Chip* q = as<Chip>(v); return !q ? nullptr : q->s ? &q->s->getContext() : q->p; }
 static const Name& GL_() { static const Name n = name("gl"); return n; }
 Value penFor(Pen& p, Value el, Value f) { const Value v = give<Chip>(O.chip, Chip{&p, nullptr}); Obj* o = v.o(); o->put(name("canvas"), el); o->put(GL_(), true); o->put(name("F"), f); return v; }
-Value contextOf(Value el, Canvas& k, Value kindOf, Value) {
+// what is painted anew again and again (draw.js Surface) lies on the chip: on paper every change of it had to be carried there whole, twelve million bytes a picture
+static bool lively(Value more) { static const bool never = std::getenv("EE_PAPER") != nullptr; return !never && painter() && more.obj() && truthy(more.o()->get(name("live"))); }
+Value contextOf(Value el, Canvas& k, Value kindOf, Value more) {
   if (T(kindOf) != "2d") return null; if (!k.context.undef()) return k.context; if (k.flat || k.three) return null;
   if (k.sheet) { const Value v = give<Chip>(O.chip, Chip{nullptr, k.sheet}); Obj* o = v.o(); o->put(name("canvas"), el); o->put(GL_(), true); o->put(name("F"), el.o()->get(name("F"))); return k.context = v; }
-  k.paper = paper::Ref<Paper>(new Paper(k.w, k.h)); k.context = give<Leaf>(O.leaf, Leaf{k.paper}); k.context.o()->put(name("canvas"), el); return k.context;
+  if (lively(more)) { k.live = true; k.sheet = painter()->sheet(k.w, k.h); k.weigh(); k.context = give<Chip>(O.chip, Chip{nullptr, k.sheet}); k.context.o()->put(name("canvas"), el); k.context.o()->put(name("live"), true); return k.context; }
+  k.paper = paper::Ref<Paper>(new Paper(k.w, k.h)); k.weigh(); k.context = give<Leaf>(O.leaf, Leaf{k.paper}); k.context.o()->put(name("canvas"), el); return k.context;
 }
 struct Off : Holds<Canvas> { void hold(Heap& h) override { h.mark(v.context); } };
-Value sheetOf(gfx::Flat& f, int w, int h, Value fo) { Off* q = new Off; q->v.w = w; q->v.h = h; q->v.sheet = f.sheet(w, h); const Value v = hosted(q, O.sheet); v.o()->put(name("F"), fo); v.o()->put(name("sheet"), true); return v; }
+Value sheetOf(gfx::Flat& f, int w, int h, Value fo) { Off* q = new Off; q->v.w = w; q->v.h = h; q->v.sheet = f.sheet(w, h); q->v.weigh(); const Value v = hosted(q, O.sheet); v.o()->put(name("F"), fo); v.o()->put(name("sheet"), true); return v; }
 Canvas* (*elementCanvas)(Value) = [](Value) -> Canvas* { return nullptr; }; Canvas* canvasOf(Value v) { if (Canvas* c = as<Canvas>(v)) return c; return elementCanvas(v); }
 
 void setupCanvas(bool) {

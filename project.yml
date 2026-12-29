@@ -77,6 +77,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.racing-games
+        LSSupportsGameMode: true          # iOS then keeps other apps quiet while one plays (IPHONE.md)
+        GCSupportsGameMode: true          # its name up to iOS 18
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: { UIColorName: Launch }
         UIRequiresFullScreen: true

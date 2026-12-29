@@ -21,7 +21,7 @@ static void gone(Canvas* c) { std::erase_if(seen, [&](Seen& q) { if (q.c != c) r
 static void show() {
   for (Seen& q : seen) {
     if (!q.e->isConnected()) continue; Canvas& c = *q.c; pen::Shown& s = *q.s; gfx::Texture* t = nullptr; const uint8_t* px = nullptr; bool low = false; uint32_t v = c.changed;
-    if (c.flat) { t = c.flat->out(); v += static_cast<uint32_t>(c.flat->pic); } else if (c.three && c.three->gl) { t = c.three->gl->out(); low = true; v++; } else if (c.paper) { px = c.paper->pixels(); v += c.paper->v_; } else if (c.sheet) continue;
+    if (c.flat) { t = c.flat->out(); v += static_cast<uint32_t>(c.flat->pic); } else if (c.three && c.three->gl) { t = c.three->gl->out(); low = true; v++; } else if (c.paper) { px = c.paper->pixels(); v += c.paper->v_; } else if (c.sheet && c.sheet->tex) { t = c.sheet->tex->t; v += c.sheet->tex->v; }
     const bool there = (t || px) && c.w > 0 && c.h > 0; if (!there) { if (q.e->picture) { q.e->picture = nullptr; page().doc->needPaint = true; } continue; }
     if (!q.e->picture || t != s.t || c.w != s.w || c.h != s.h) page().doc->needPaint = true; s.t = t; s.px = px; s.w = c.w; s.h = c.h; s.lowestFirst = low; q.e->picture = &s; if (v != q.sum) { q.sum = v; s.version++; }
   }
@@ -36,7 +36,7 @@ static void setups(bool worker) { setupCanvas(worker); if (!worker) { setupPage(
 
 Game::Game(const Size& z) : in(new In) {
   // where the stack of this thread begins: what the caller holds lies above, nothing of the game among it
-  in->heap.bottom = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(__builtin_frame_address(0)) + 512) & ~uintptr_t(7)); in->size = z; if (!shell.say) shell.say = [](int l, const std::string& s) { std::fprintf(stderr, "%d %s\n", l, s.c_str()); };
+  in->heap.of = "game"; in->heap.ahead = true; in->heap.verify = std::getenv("EE_VERIFY") != nullptr; in->heap.bottom = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(__builtin_frame_address(0)) + 512) & ~uintptr_t(7)); in->size = z; if (!shell.say) shell.say = [](int l, const std::string& s) { std::fprintf(stderr, "%d %s\n", l, s.c_str()); };
   sayLine = [](int l, const std::string& s) { shell.say(l, s); }; lost = complain; setup(); canvasGone = gone; seen.clear();
   Page& p = page(); if (p.fonts.all.empty()) { for (int w : {400, 500, 600, 700}) { const std::string f = shell.web + "fonts/bc-" + std::to_string(w) + ".ttf"; p.fonts.add(ui::Face::open(raw(f), "Barlow Condensed", w, false)); paper::addFont("Barlow Condensed", w, false, f); } }
   if (!L.flat && shell.dev) {
@@ -63,6 +63,7 @@ void Game::touch(const char* type, int id, double x, double y, const char* kind)
 void Game::key(bool down, const std::string& k, const std::string& code, bool shift, bool again) { (void)again; page().doc->key(down ? "keydown" : "keyup", k, code, sinceStart(), shift); soon(); }
 void Game::typed(const std::string& s) { page().doc->typed(s); soon(); }
 void Game::hide(bool away) { page().hidden = away; tell(event("visibilitychange")); if (away) { tell(event("pagehide")); saveStore(true); } }
+void Game::tight() { rt::Heap::asked++; tell(event("lowmemory")); } void Game::warm(int level) { tell(event("heat", {{"level", level}})); }
 void Game::tilt(double beta, double gamma) { tell(event("deviceorientation", {{"beta", beta}, {"gamma", gamma}, {"alpha", 0}})); }
 double Game::memory() const { return static_cast<double>(in->heap.live) + static_cast<double>(in->heap.extra); }
 
@@ -72,7 +73,7 @@ void Game::picture(double at) {
   dev.begin(); in->moving = D.tick(sinceStart()); beat(at); lap(took.code);
   D.layout(); soon(); if (L.flat) L.flat->flush(); show(); lap(took.page);
   took.painted = false; if (L.pen) { pen::Chip& P_ = *L.pen; P_.begin(where ? where : dev.screen(), in->size.W, in->size.H, in->size.dpr, !where && !dev.screen()); if (D.dirty() || in->moving || !P_.again()) { D.paint(P_); took.painted = true; } P_.end(); } lap(took.menu);
-  dev.end(); lap(took.chip); saveStore(false); if (in->heap.due() || rt::Heap::strict) in->heap.collect(true); else in->heap.step(1); if (in->heap.rounds != in->rounds) { in->rounds = in->heap.rounds; sweepPage(); } lap(took.tidy);
+  dev.end(); lap(took.chip); saveStore(false); if (rt::Heap::strict) in->heap.collect(true); else in->heap.step(1, true); if (in->heap.rounds != in->rounds) { in->rounds = in->heap.rounds; sweepPage(); } lap(took.tidy);
 }
 std::string Game::state() {
   char b[400]; const auto& s = shell.dev->last; std::snprintf(b, sizeof b, "mail %.1f code %.1f page %.1f menu %.1f%s chip %.1f tidy %.1f | held %.1f MB, rounds %zu, mean %.1f worst %.1f ms | draws %d passes %d textures %.1f MB", took.mail, took.code, took.page, took.menu, took.painted ? "*" : "", took.chip, took.tidy, memory() / 1e6, in->heap.rounds, in->heap.spent / double(std::max<size_t>(1, in->heap.rounds)), in->heap.worst, static_cast<int>(s.draws), static_cast<int>(s.passes), static_cast<double>(s.textures) / 1e6); return b;
@@ -85,6 +86,7 @@ std::string Game::ask(const std::string& code) {
     if (w == "any") { std::vector<std::pair<ui::Element*, ui::Rect>> l; for (ui::Element* e : D.querySelectorAll("button, a, input, select, [data-p], [data-go], label")) { const ui::Rect q = e->getBoundingClientRect(); if (q.w < 4 || q.h < 4 || q.x < 0 || q.y < 0 || q.x + q.w > D.view->w || q.y + q.h > D.view->h) continue; ui::Element* t = D.elementFromPoint(q.x + q.w / 2, q.y + q.h / 2); bool in = false; for (ui::Node* n = t; n; n = n->parent) in |= n == e; if (in) l.push_back({e, q}); }      // for tests: one of the buttons one can reach, by a number
       if (l.empty()) return "nothing to tap"; const auto& [e, q] = l[static_cast<size_t>(std::atoll(r.c_str())) % l.size()]; std::string o = e->outerHTML().substr(0, 90) + " " + e->textContent().substr(0, 30); const double x = q.x + q.w / 2, y = q.y + q.h / 2; touch("pointerdown", 1, x, y); touch("pointerup", 1, x, y); for (char& c : o) if (c == '\n') c = ' '; return o; }
     if (w == "html") { std::string o; for (ui::Element* e : D.querySelectorAll(r)) { o += e->outerHTML().substr(0, 160) + " | "; if (o.size() > 2000) break; } return o; }
+    if (w == "layers") { std::string o; for (Seen& q : seen) { if (!q.e->isConnected()) continue; const ui::Rect b = q.e->getBoundingClientRect(); if (b.w < 1) continue; char l[240]; std::snprintf(l, sizeof l, "%s%s %dx%d %s at %.0f,%.0f %.0fx%.0f %s; ", q.e->getAttribute("id").value_or("?").c_str(), q.e->hasAttribute("data-on") ? "(3D)" : "", q.c->w, q.c->h, q.c->flat ? "chip" : q.c->three ? "three" : q.c->paper ? "paper" : q.c->sheet ? "sheet" : "-", b.x, b.y, b.w, b.h, q.e->picture ? "shown" : "empty"); o += l;  if (q.e->box && q.e->box->s) { const auto& S_ = *q.e->box->s; int nr = 0; if (q.e->box->up) for (auto* k : q.e->box->up->kids) { if (k == q.e->box) break; nr++; } size_t ink = 0; if (q.c->paper) { const uint8_t* px = q.c->paper->pixels(); for (int i = 0; i < q.c->w * q.c->h; i++) ink += px[i * 4 + 3] > 0; } std::snprintf(l, sizeof l, "[z %d%s, %d. of its box, %zu%% ink] ", S_.z, S_.zAuto ? " auto" : "", nr, ink * 100 / size_t(std::max(1, q.c->w * q.c->h))); o += l; } } return o; }
     if (w == "text") { ui::Element* e = D.querySelector(r); return e ? e->textContent() : "nothing there"; } if (w == "get") { Value v = P.world; size_t i = 0; while (i <= r.size()) { const size_t j = std::min(r.find('.', i), r.size()); if (!v.obj()) return "undefined"; v = v.o()->get(name(r.substr(i, j - i))); i = j + 1; } const Value J = P.world->get(name("JSON")); return v.obj() ? T(call(J.o()->get(name("stringify")), J, v)) : T(v); }
   } catch (Thrown& t) { return "thrown: " + T(t.v); } return "?";
 }

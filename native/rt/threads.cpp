@@ -59,10 +59,21 @@ bool waiting() { std::lock_guard k(D->room->m); return !D->room->l.empty(); }
 void sleepFor(double ms) { std::unique_lock k(D->room->m); D->room->cv.wait_for(k, std::chrono::duration<double, std::milli>(std::min(ms, 1000.0)), [] { return !D->room->l.empty() || D->room->stop; }); }
 
 struct Birth { std::string role; std::shared_ptr<Room> room, up; uint32_t upTo; };
+// A helper that has just been woken for a new world hurries for 8 seconds; from then on it works on the sparing cores of the phone, where the same work costs a third of the heat (IPHONE.md)
+static double ms() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+static void calmly([[maybe_unused]] bool on) {
+#if defined(__APPLE__)
+  pthread_set_qos_class_self_np(on ? QOS_CLASS_UTILITY : QOS_CLASS_USER_INITIATED, 0);
+#endif
+}
 static void* live(void* q) {
+  int still = 0;
   std::unique_ptr<Birth> b(static_cast<Birth*>(q)); char here; threadBegins(b->role.c_str());
-  { Heap h; h.bottom = reinterpret_cast<char*>((reinterpret_cast<uint64_t>(&here) + 256) & ~7ull); setup(); D->room = b->room; D->up = b->up; D->upTo = b->upTo; lost = [](Value v) { std::string s; try { s = narrow(toStr(v.obj() ? v.o()->get(name("stack")) : v)); } catch (Thrown&) { s = "?"; } if (D->up) D->up->post({D->upTo, {}, s}); };
-    try { program(b->role.c_str()); while (!b->room->stop) { const bool more = turn(); mail(); soon(); if (b->room->stop) break; if (h.due() || Heap::strict) h.collect(false); else h.step(1); sleepFor(more ? nextTimer() : 1000); } } catch (Thrown& t) { lost(t.v); } programEnds(); }
+#if defined(__APPLE__)
+  pthread_setname_np(b->role.c_str());      // so the log can say who works
+#endif
+  { Heap h; h.of = "worker"; h.bottom = reinterpret_cast<char*>((reinterpret_cast<uint64_t>(&here) + 256) & ~7ull); setup(); D->room = b->room; D->up = b->up; D->upTo = b->upTo; lost = [](Value v) { std::string s; try { s = narrow(toStr(v.obj() ? v.o()->get(name("stack")) : v)); } catch (Thrown&) { s = "?"; } if (D->up) D->up->post({D->upTo, {}, s}); };
+    try { program(b->role.c_str()); double awake = ms(); bool brisk = true; calmly(false); while (!b->room->stop) { if (brisk && ms() - awake > 8000) calmly(!(brisk = false)); const bool more = turn(); mail(); soon(); if (b->room->stop) break; if (Heap::strict) h.collect(false); else if (!h.step(more ? 2 : 1e9)) h.step(more ? 1 : 1e9); const double was = ms(); sleepFor(more ? nextTimer() : 1000); if (ms() - was > 900) { still++; } else { if (still > 3) { awake = ms(); if (!brisk) calmly(!(brisk = true)); } still = 0; } } } catch (Thrown& t) { lost(t.v); } programEnds(); }
   return nullptr;
 }
 static Value hand(const std::shared_ptr<Room>& to, uint32_t address, Obj* proto) { Hand* h = new Hand; h->to = to; h->address = address; h->mine = ++D->ids; const Value v = hosted(h, proto); D->at[h->mine] = v; return v; }

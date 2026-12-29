@@ -9,12 +9,20 @@
 #include "../../audio/ios/output.hpp"
 #include "../../gfx/metal/metal.hpp"
 #include "../../host/game.hpp"
+#include "../../host/canvas.hpp"
 #include <atomic>
+#include <malloc/malloc.h>
 #include <map>
 #include <pthread.h>
 #include <sstream>
 
 static std::unique_ptr<gfx::Device> chip; static host::Game* game; static CAMetalLayer* glass;      // game: only on its own thread
+static std::atomic<bool> scarce{false}; static std::atomic<double> evenTill{0};
+// Even motion (rule 427). A picture normally appears as soon as it is done. If now and then one takes too long, some appear after one refresh and some after two, and the eye sees that as a tremble although every step of the world is even.
+// So when three came late within five seconds, all of them appear one refresh later for two minutes: every picture then has twice the time, and all have the same delay.
+static void shown(double t) {      // from a thread of the system, one after the other
+  static double was = 0, late[3] = {}; static int n = 0; if (t <= 0) { was = 0; return; } const double g = t - was; was = t; if (g < .0215 || g > .12) return; late[n++ % 3] = t; const double first = late[n % 3]; if (n >= 3 && t - first < 5) evenTill = t + 120;
+}
 static std::string pipesFile; static std::atomic<bool> again_{false};
 static NSString* S(const std::string& s) { return [NSString stringWithUTF8String:s.c_str()] ?: @""; }
 
@@ -24,7 +32,7 @@ static NSString* S(const std::string& s) { return [NSString stringWithUTF8String
 - (void)size:(host::Size)z;
 - (void)away:(BOOL)v;
 @end
-@implementation Loop { NSThread* _thread; CADisplayLink* _link; host::Size _size; BOOL _away; uint64_t _pipes; double _placed; }
+@implementation Loop { NSThread* _thread; CADisplayLink* _link; host::Size _size; BOOL _away; uint64_t _pipes; double _placed, _tight, _told; int _heat; }
 - (instancetype)init:(host::Size)z { if (!(self = [super init])) return nil; _size = z; [self start]; return self; }
 - (void)start { _thread = [[NSThread alloc] initWithTarget:self selector:@selector(run) object:nil]; _thread.stackSize = 16 << 20; _thread.name = @"game"; _thread.qualityOfService = NSQualityOfServiceUserInteractive; [_thread start]; }
 - (void)run {
@@ -43,10 +51,17 @@ static NSString* S(const std::string& s) { return [NSString stringWithUTF8String
 - (void)turnedAway:(NSArray*)a { const BOOL v = [a[0] boolValue]; if (v != _away) { _away = v; _link.paused = v; app::playing(!v); if (game) game->hide(v); if (v) { chip->finish(); [self keepPipes]; } } dispatch_semaphore_signal(a[1]); }
 - (void)keepPipes { const std::string p = gfx::pipelines(chip.get()); if (p.size() == _pipes) return; _pipes = p.size(); [[NSData dataWithBytes:p.data() length:p.size()] writeToFile:S(pipesFile) atomically:YES]; }
 - (void)picture:(CADisplayLink*)l {
-  if (!game || again_) return; const double t = CACurrentMediaTime(); app::padsRead(); game->picture(host::sinceStart() + (l.targetTimestamp - t) * 1000); const host::Took& k = game->took; const gfx::MetalTimes m = gfx::metalTimes(chip.get()); const gfx::Stats& s = chip->last; app::Pic p; p.nr = chip->number;
-  p.mail = float(k.mail); p.code = float(k.code); p.page = float(k.page); p.menu = float(k.menu); p.chip = float(k.chip); p.tidy = float(k.tidy); p.whole = float((CACurrentMediaTime() - t) * 1000); p.late = float((t - l.timestamp) * 1000); p.waitChip = float(m.waitChip); p.waitScreen = float(m.waitScreen); p.gpu = float(chip->chipMs); p.up = float(double(s.up + s.ring) / 1e6); p.draws = s.draws; p.corners = s.corners; p.passes = s.passes; p.loads = s.loads; p.made = s.pipelines; p.painted = k.painted;
+  if (!game || again_) return; const double t = CACurrentMediaTime(); if (t - _placed > 2) [self look:t]; const bool even = t < evenTill; gfx::showAt(chip.get(), even ? 2 * l.targetTimestamp - l.timestamp - .002 : 0); app::padsRead(); game->picture(host::sinceStart() + (l.targetTimestamp - t) * 1000); const host::Took& k = game->took; const gfx::MetalTimes m = gfx::metalTimes(chip.get()); const gfx::Stats& s = chip->last; app::Pic p; p.nr = chip->number;
+  p.mail = float(k.mail); p.code = float(k.code); p.page = float(k.page); p.menu = float(k.menu); p.chip = float(k.chip); p.tidy = float(k.tidy); p.whole = float((CACurrentMediaTime() - t) * 1000); p.late = float((t - l.timestamp) * 1000); p.waitChip = float(m.waitChip); p.waitScreen = float(m.waitScreen); p.gpu = float(chip->chipMs); p.up = float(double(s.up + s.ring) / 1e6); p.draws = s.draws; p.corners = s.corners; p.passes = s.passes; p.loads = s.loads; p.made = s.pipelines; p.painted = k.painted; p.even = even;
   app::Held h; h.game = game->memory() / 1e6; h.tex = double(s.tex) / 1e6; h.buf = double(s.buf) / 1e6; h.target = double(s.target) / 1e6; h.staging = double(s.staging) / 1e6; if (rt::Heap::here) { h.rounds = rt::Heap::here->rounds; h.worst = rt::Heap::here->worst; }
-  static thread_local std::vector<app::PassMs> q; q.clear(); for (const gfx::PassTime& c : chip->times) q.push_back({c.name, c.ms}); app::picture(p, q, h); if (t - _placed > 2) { _placed = t; app::place(game->state()); } }
+  static thread_local std::vector<app::PassMs> q; q.clear(); for (const gfx::PassTime& c : chip->times) q.push_back({c.name, c.ms}); app::picture(p, q, h); }
+// every two seconds: where we are, how warm the phone is, and whether memory runs short. iOS ends an app that takes too much without asking, so we give back long before that (rule 426)
+- (void)look:(double)t {
+  const bool first = _placed == 0; _placed = t; app::place(game->state()); if (const int h = int(NSProcessInfo.processInfo.thermalState); h != _heat) { _heat = h; game->warm(h); }
+  const double left = app::freeLeft(); if (first && left > 0 && left + app::footprint() < 2600) rt::Heap::lean = true;      // a phone with 4 GB
+  if ((scarce.exchange(false) || (left > 0 && left < 600)) && t - _tight > 15) { _tight = t; rt::Heap::lean = true; const double was = app::footprint(); game->tight(); dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{ malloc_zone_pressure_relief(nullptr, 0); char b[120]; snprintf(b, sizeof b, "{\"left\":%.0f,\"was\":%.0f,\"now\":%.0f}", left, was, app::footprint()); app::line("tight", b); }); }
+  if (t - _told > 30) { _told = t; app::line("memory", "{\"heaps\":" + app::quoted(rt::Heap::held()) + ",\"tex\":" + app::quoted(gfx::texturesHeld(14, chip->number)) + ",\"sheets\":" + app::quoted(host::sheetsHeld(10)) + "}"); }
+}
 @end
 
 // ---- the glass: fingers and keys ----
@@ -101,7 +116,7 @@ static void send(const char* type, int id, CGPoint p) { const std::string t = ty
   host::Shell& s = host::shell; s.web = std::string(_web.UTF8String) + "/"; s.store = [keep URLByAppendingPathComponent:@"game.json"].path.UTF8String; pipesFile = [[NSFileManager.defaultManager URLsForDirectory:NSCachesDirectory inDomains:NSUserDomainMask].firstObject URLByAppendingPathComponent:@"pipelines.txt"].path.UTF8String;
   glass = (CAMetalLayer*)self.view.layer; glass.opaque = YES; glass.framebufferOnly = YES; glass.maximumDrawableCount = 3; glass.presentsWithTransaction = NO; if (CGColorSpaceRef c = CGColorSpaceCreateWithName(kCGColorSpaceSRGB)) { glass.colorspace = c; CGColorSpaceRelease(c); }
   gfx::Device::setLog([](std::string_view t) { app::line("chip", app::quoted(t)); app::words(t.starts_with("note") ? 1 : 2, std::string(t)); });
-  gfx::MetalWish w; w.layer = (__bridge void*)glass; w.aniso = NSProcessInfo.processInfo.physicalMemory < 5'000'000'000ull ? 4 : 8; chip = gfx::makeMetal(w); if (!chip) return [self fail:@"The graphics chip could not be started."]; gfx::onGlass(chip.get(), [](uint64_t n, double t) { app::onGlass(n, t); }); s.dev = chip.get();
+  gfx::MetalWish w; w.layer = (__bridge void*)glass; w.aniso = NSProcessInfo.processInfo.physicalMemory < 5'000'000'000ull ? 4 : 8; chip = gfx::makeMetal(w); if (!chip) return [self fail:@"The graphics chip could not be started."]; gfx::onGlass(chip.get(), [](uint64_t n, double t) { shown(t); app::onGlass(n, t); }); [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidReceiveMemoryWarningNotification object:nil queue:nil usingBlock:^(NSNotification*) { scarce = true; }]; s.dev = chip.get();
   static audio::Store store({.base = s.web}); static audio::Host host_(&store, arc4random()); static std::unique_ptr<audio::Output> out = audio::makeOutput(); s.host = &host_; s.out = out.get(); app::soundState = [] { return host::shell.host->report(); };
   NSDictionary* i = NSBundle.mainBundle.infoDictionary; NSData* vd = [NSData dataWithContentsOfFile:[_web stringByAppendingPathComponent:@"version.json"]]; NSString* v = vd ? [[NSJSONSerialization JSONObjectWithData:vd options:0 error:nil][@"v"] description] : nil; s.version = [NSString stringWithFormat:@"App %@ (%@), game of %@", i[@"CFBundleShortVersionString"], i[@"CFBundleVersion"], v.length >= 12 ? [NSString stringWithFormat:@"%@-%@-%@ %@:%@", [v substringToIndex:4], [v substringWithRange:NSMakeRange(4, 2)], [v substringWithRange:NSMakeRange(6, 2)], [v substringWithRange:NSMakeRange(8, 2)], [v substringWithRange:NSMakeRange(10, 2)]] : @"?"].UTF8String;
   s.say = [](int l, const std::string& t) { app::words(l, t); }; s.report = [](const std::string& id, const std::string& t) { app::lines(id, t); }; s.rumble = [](double a, double b) { app::rumble(a, b); }; s.again = [] { again_ = true; };

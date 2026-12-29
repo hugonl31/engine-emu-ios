@@ -96,6 +96,7 @@ public:
   int width, height; uint32_t v_ = 0;      // v_: counts up whenever something is painted
   explicit Paper(int w = 300, int h = 150); ~Paper(); Paper(const Paper&) = delete; Paper& operator=(const Paper&) = delete;
   void setWidth(int w) { resize(w, height); } void setHeight(int h) { resize(width, h); } void resize(int w, int h); void reset() { resize(width, height); }      // empties it and forgets the state, as in the browser, also at the same size
+  static std::atomic<long long> held; size_t weight() const { return px.size(); }      // bytes of all sheets there are; of this one
   uint8_t* pixels(); size_t row() const { return size_t(width) * 4; } Bits bits(); void changed() { v_++; }      // pixels: after writing into them, changed()
 
   void save(); void restore(); int depth() const { return int(stack.size()); }

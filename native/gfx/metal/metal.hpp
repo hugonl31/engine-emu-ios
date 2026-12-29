@@ -15,6 +15,8 @@ std::unique_ptr<Device> makeMetal(const MetalWish&);                            
 MetalTimes metalTimes(Device*);
 // told from a thread of the system when a frame really appeared on the glass (0: never did)
 void onGlass(Device*, std::function<void(uint64_t frame, double seconds)>);
+// The next pictures appear not before this moment (clock of CACurrentMediaTime); 0: as soon as they are done
+void showAt(Device*, double seconds);
 // Every pipeline used so far as text, to be kept in a file; hand it over at the next start, after GL::warm() and Flat::make(), and they are made in the background instead of in the middle of a drive
 std::string pipelines(Device*); void warmPipelines(Device*, std::string_view);
 }

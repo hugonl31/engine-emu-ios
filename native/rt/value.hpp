@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <limits>
+#include <unordered_set>
 #include <mutex>
 #include <new>
 #include <string>
@@ -20,10 +21,12 @@
 #define RT_HOT inline __attribute__((always_inline))
 #define RT_COLD __attribute__((noinline, cold))
 #define RT_LIKELY(x) __builtin_expect(!!(x), 1)
+#define RT_UNLIKELY(x) __builtin_expect(!!(x), 0)
 #else
 #define RT_HOT inline
 #define RT_COLD
 #define RT_LIKELY(x) (x)
+#define RT_UNLIKELY(x) (x)
 #endif
 
 namespace rt {
@@ -77,7 +80,7 @@ struct Heap {
   struct Root { Value* v; size_t n; };
   static constinit thread_local Heap* here; static constinit thread_local bool dying;      // dying: cells are being given back, nothing of the game may run
 
-  Heap(); ~Heap(); Heap(const Heap&) = delete;
+  Heap(); ~Heap(); Heap(const Heap&) = delete; static std::string held(); const char* of = "?"; size_t room = 0;      // for the log: the heaps of all threads, whose they are, bytes of their blocks
   template <class T> RT_HOT T* make(Kind k, size_t bytes = sizeof(T)) { Cell* c = static_cast<Cell*>(get(bytes)); c->kind = k; c->bits = 0; return static_cast<T*>(c); }
   RT_HOT void* get(size_t n) { const size_t c = (n + STEP - 1) / STEP; if (RT_LIKELY(c <= KINDS)) if (void* p = free_[c]) { std::memcpy(&free_[c], static_cast<char*>(p) + 8, 8); live += c * STEP; return p; } return slow(n); }
   void root(Value* v, size_t n = 1) { roots.push_back({v, n}); }
@@ -85,21 +88,29 @@ struct Heap {
   void weigh(ptrdiff_t bytes) { extra += bytes; }                                // memory outside the cells that hangs on them
   void sleeper(void* frame, size_t n) { frames.emplace(frame, n); } void awake(void* frame) { frames.erase(frame); }
 
-  bool due() const { return live + extra > limit; }
+  bool due() const { return live + extra > limit || heard != asked.load(std::memory_order_relaxed); }
+  static std::atomic<uint32_t> asked; static std::atomic<bool> lean; uint32_t heard = 0;      // asked: counted up from any thread when the phone runs short, every heap then does a round. lean: from now on less is left lying about before the next round
   void collect(bool stack);                                                      // all of it, at once
-  bool step(double ms);                                                          // between two pictures: a little of it; true when a round is done
+  bool step(double ms, bool stack = false);                                                          // between two pictures: a little of it; true when a round is done
+  // Marking goes in portions too while the game runs on (rule 426: 14 ms at once cost a picture every second and a half). What the game writes into an object meanwhile is told here, so nothing slips behind the broom.
+  static std::atomic<bool> marks; static void note(Value v); bool verify = false, ahead = false; size_t lost = 0;      // marks: some heap is marking. verify (EE_VERIFY): every round is counted once more in one go; lost: what the portions had missed. ahead: this heap marks in portions
   RT_HOT void mark(Value v) { if (v.b >= Value::STR && v.b < (Value::OBJ + (1ull << 48))) push(v.cell()); }
-  RT_HOT void push(Cell* c) { if (!RT_LIKELY(!strict)) check(c); __builtin_prefetch(c, 1); grey.push_back(c); }      // looked at only when it is taken out again: by then it has come from memory
-  Cell* find(uint64_t word) const;                                               // the living cell this word points into, or null
+  RT_HOT void push(Cell* c) { if (RT_UNLIKELY(proof != nullptr)) { seen(c); return; } if (!RT_LIKELY(!strict)) check(c); __builtin_prefetch(c, 1); grey.push_back(c); }      // looked at only when it is taken out again: by then it has come from memory
+  void seen(Cell* c); Cell* find(uint64_t word) const;                                               // the living cell this word points into, or null
 
   size_t live = 0, limit = 24u << 20, rounds = 0; ptrdiff_t extra = 0; double spent = 0, worst = 0;      // for the log
   static bool strict; void check(Cell* c); Cell* whose = nullptr;      // for tests (EE_STRESS): everything is tidied after every step, and what points to something thrown away is named
-  bool hasWeak = false; char* bottom = nullptr;                                                        // where the stack of this thread begins
+  char* bottom = nullptr;                                                        // where the stack of this thread begins
 
 private:
+  void begin(); bool drainSome(double until); void finish(bool stack); void prove(bool stack); std::vector<Cell*> hosts, gens, weaks; std::vector<void*> spare; std::unordered_set<Cell*>* proof = nullptr; void giveBlock(size_t i);
   void* slow(size_t n); void trace(Cell* c); void scan(const void* from, const void* to); void beginMark(bool stack); void drain(); void sweepSome(double until); void kill(Cell* c);
-  void* free_[KINDS + 1] = {}; std::vector<Block*> blocks; std::unordered_map<uint64_t, Block*> at; std::unordered_map<uint64_t, size_t> large; std::unordered_map<void*, size_t> frames; std::vector<Root> roots; std::vector<Cell*> grey; size_t swept = 0; enum { Rest, Marking, Sweeping } state = Rest; uint64_t low = ~0ull, high = 0;
+  void* free_[KINDS + 1] = {}; std::vector<Block*> blocks; std::unordered_map<uint64_t, Block*> at; std::unordered_map<uint64_t, size_t> large; std::unordered_map<void*, size_t> frames; std::vector<Root> roots; std::vector<Cell*> grey; size_t swept = 0; enum { Rest, Sweeping } state = Rest; bool portions = false; uint64_t low = ~0ull, high = 0;
 };
+
+// Every value written into something that lives longer than this moment goes through here
+RT_HOT void told(Value v) { if (RT_UNLIKELY(Heap::marks.load(std::memory_order_relaxed)) && v.b >= Value::STR && v.b < (Value::OBJ + (1ull << 48))) Heap::note(v); }
+struct Kept : Value { Kept() = default; Kept(Value v) : Value(v) {} Kept(const Kept&) = default; RT_HOT Kept& operator=(Value v) { told(v); b = v.b; return *this; } RT_HOT Kept& operator=(const Kept& v) { told(v); b = v.b; return *this; } };
 
 // ---- text ----  Latin-1 while it can be, UTF-16 otherwise. aux: length. A text asked for as a name keeps its number.
 struct Str : Cell {
@@ -136,16 +147,17 @@ struct Pair : Cell { Value get, set; };
 // Where a name was found last time, once per place in the program. Shapes are shared, so threads may share this too: one word, written at once.
 struct Site { std::atomic<uint64_t> w{0}; };
 Value lookup(Value o, Name n, Site& c); void store(Value o, Name n, Value v, Site& c);
+extern void (*unanswered)(Value whom, Name what);      // for tests (EE_ASKED): what the game asks of the page and nobody answers
 RT_HOT Value get(Value o, Name n, Site& c) { if (RT_LIKELY(o.obj())) { Obj* q = o.o(); const uint64_t w = c.w.load(std::memory_order_relaxed); if (RT_LIKELY((w >> 32) == q->shape->id)) return q->s[static_cast<uint32_t>(w)]; } return lookup(o, n, c); }
-RT_HOT void set(Value o, Name n, Value v, Site& c) { if (RT_LIKELY(o.obj())) { Obj* q = o.o(); const uint64_t w = c.w.load(std::memory_order_relaxed); if (RT_LIKELY((w >> 32) == q->shape->id)) { q->s[static_cast<uint32_t>(w)] = v; return; } } store(o, n, v, c); }
+RT_HOT void set(Value o, Name n, Value v, Site& c) { if (RT_LIKELY(o.obj())) { Obj* q = o.o(); const uint64_t w = c.w.load(std::memory_order_relaxed); if (RT_LIKELY((w >> 32) == q->shape->id)) { told(v); q->s[static_cast<uint32_t>(w)] = v; return; } } store(o, n, v, c); }
 
 // ---- arrays ----
 struct Arr : Obj {
   Value* a; uint32_t n, cap;
   RT_HOT Value at(uint32_t i) const { if (RT_LIKELY(i < n)) { const Value v = a[i]; return RT_LIKELY(!v.hole()) ? v : undefined; } return undefined; }
   void reserve(uint32_t k); void resize(uint32_t k);
-  RT_HOT void push(Value v) { if (n == cap) reserve(n + 1); a[n++] = v; }
-  void put(uint32_t i, Value v) { if (i >= n) { if (i > n + (1u << 26)) fail("RangeError", "array index"); resize(i + 1); } a[i] = v; }
+  RT_HOT void push(Value v) { if (n == cap) reserve(n + 1); told(v); a[n++] = v; }
+  void put(uint32_t i, Value v) { if (i >= n) { if (i > n + (1u << 26)) fail("RangeError", "array index"); resize(i + 1); } told(v); a[i] = v; }
 };
 Arr* array(uint32_t room = 0); Arr* array(const Value* v, uint32_t n);
 
@@ -166,7 +178,7 @@ template <class... A> requires (!(IsList<A> || ...)) RT_HOT Value call(Value f, 
 Value construct(Value f, const Value* a, uint32_t n);
 
 // a local variable that a function inside also writes to
-struct Box : Cell { Value v; };
+struct Box : Cell { Kept v; };
 inline Box* box(Value v = undefined) { Box* q = Heap::here->make<Box>(Kind::Box); q->v = v; return q; }
 
 // ---- what JavaScript does without being asked ----

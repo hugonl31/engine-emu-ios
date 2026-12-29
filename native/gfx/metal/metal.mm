@@ -56,7 +56,7 @@ struct Later { Tex* t; int level, x, y, w, h; id<MTLBuffer> b; size_t at, row; }
 
 class Metal final : public Device {
 public:
-  id<MTLDevice> dev; id<MTLCommandQueue> queue; id<MTLLibrary> lib; CAMetalLayer* layer = nil; MetalTimes tell; std::function<void(uint64_t, double)> glass; int aniso = 8;
+  id<MTLDevice> dev; id<MTLCommandQueue> queue; id<MTLLibrary> lib; CAMetalLayer* layer = nil; MetalTimes tell; std::function<void(uint64_t, double)> glass; double due = 0; int aniso = 8;
   id<MTLCommandBuffer> cb; id<MTLBlitCommandEncoder> bl; id<MTLRenderCommandEncoder> enc; bool open = false, inPass = false; Pass pass;
   Ring rings[3], loose; uint64_t serial = 0, begun[4] = {}; uint32_t ids = 0;
   std::mutex mu; std::condition_variable cv; uint64_t done = 0; std::vector<PassTime> newTimes; double newChip = 0; bool fresh_ = false;      // under mu: what the threads of Metal write
@@ -215,7 +215,7 @@ public:
 #if !TARGET_OS_SIMULATOR
       if (glass) { const uint64_t n = number; auto f = glass; [drawable addPresentedHandler:^(id<MTLDrawable> d) { f(n, d.presentedTime); }]; }
 #endif
-      [cb presentDrawable:drawable]; } commit(); drawable = nil; open = false;
+      if (due > 0) [cb presentDrawable:drawable atTime:due]; else [cb presentDrawable:drawable]; } commit(); drawable = nil; open = false;
   }
   bool read(Texture* q, int level, int x, int y, int w, int h, void* out) override {
     if (inPass || !q || q == &glassTex) return false; auto* t = static_cast<Tex*>(q); const size_t row = size_t(w) * size_t(bytesOf(t->d.format)); if (t->d.format == Format::D24S8) return false; id<MTLBuffer> b = [dev newBufferWithLength:row * size_t(h) options:MTLResourceStorageModeShared]; if (!b) return false;
@@ -236,6 +236,7 @@ public:
 }
 std::unique_ptr<Device> makeMetal(const MetalWish& w) { auto d = std::make_unique<Metal>(); if (!d->open_(w)) return nullptr; return d; }
 MetalTimes metalTimes(Device* d) { return static_cast<Metal*>(d)->tell; }
+void showAt(Device* d, double s) { static_cast<Metal*>(d)->due = s; }
 void onGlass(Device* d, std::function<void(uint64_t, double)> f) { static_cast<Metal*>(d)->glass = std::move(f); }
 std::string pipelines(Device* d) { return static_cast<Metal*>(d)->told(); }
 void warmPipelines(Device* d, std::string_view s) { static_cast<Metal*>(d)->warm(s); }

@@ -77,9 +77,9 @@ static uint32_t word(const Hue& h, double alpha) { const double a = h.a * alpha;
 
 // ---- the sheet ----
 Paper::Paper(int w, int h) : width(std::max(0, w)), height(std::max(0, h)) { in = { 0, 0, width, height }; }
-Paper::~Paper() = default;
-void Paper::resize(int w, int h) { desk.reset(); width = std::max(0, w); height = std::max(0, h); std::fill(px.begin(), px.end(), uint8_t(0)); if (px.size() != size_t(width) * size_t(height) * 4) { px.clear(); px.shrink_to_fit(); } stack.clear(); path.wipe(); static_cast<State&>(*this) = State(); in = { 0, 0, width, height }; v_++; }
-uint8_t* Paper::pixels() { if (px.empty()) px.resize(size_t(width) * size_t(height) * 4); return px.data(); }
+std::atomic<long long> Paper::held{0}; Paper::~Paper() { held -= static_cast<long long>(px.size()); }
+void Paper::resize(int w, int h) { desk.reset(); width = std::max(0, w); height = std::max(0, h); std::fill(px.begin(), px.end(), uint8_t(0)); if (px.size() != size_t(width) * size_t(height) * 4) { held -= static_cast<long long>(px.size()); std::vector<uint8_t>().swap(px); } stack.clear(); path.wipe(); static_cast<State&>(*this) = State(); in = { 0, 0, width, height }; v_++; }
+uint8_t* Paper::pixels() { if (px.empty()) { px.resize(size_t(width) * size_t(height) * 4); held += static_cast<long long>(px.size()); } return px.data(); }
 Bits Paper::bits() { return { pixels(), width, height, row() }; }
 Board& Paper::board() { if (!desk) { desk = Board::make(pixels(), width, height, row(), 0, 0); for (size_t i = 0; i < stack.size(); i++) desk->save(); } return *desk; }
 void Paper::save() { stack.push_back(*this); if (desk) desk->save(); }

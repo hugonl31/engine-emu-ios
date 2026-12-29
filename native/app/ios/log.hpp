@@ -1,6 +1,7 @@
 // What this test version writes down about itself (rule 421), on the phone first, then sent to the maker's own server. A build without that address (LOG_HOST) writes nothing.
 //   Lines as web/js/report.js makes them: {"k":kind,"t":ms since 1970,"d":{...}}. core/log/read.mjs shows them.
 //   native   every 5 s: pictures on the glass, what each part took (middle, one in twenty, most), waiting for chip and screen, the chip pass by pass, memory of every kind, threads, sound
+//   memory   every 30 s: the heaps, the largest textures and sheets; tight: it ran short and was given back
 //   slow     the pictures of these 5 s that came late, each with all its numbers
 //   phone    heat, battery, memory of the whole phone; hang: nothing moved for a second and a half, with the place in the game's code; lastrun: how the run before ended; crash: where; ios: what iOS itself says of it
 #pragma once
@@ -8,7 +9,7 @@
 #include <string>
 #include <vector>
 namespace app {
-struct Pic { uint64_t nr = 0; float mail = 0, code = 0, page = 0, menu = 0, chip = 0, tidy = 0, whole = 0, late = 0, waitChip = 0, waitScreen = 0, gpu = 0, up = 0; uint32_t draws = 0, corners = 0, passes = 0, loads = 0, made = 0; bool painted = false; };      // ms; late: after the call of the screen; up: MB sent to the chip; made: pipelines
+struct Pic { uint64_t nr = 0; float mail = 0, code = 0, page = 0, menu = 0, chip = 0, tidy = 0, whole = 0, late = 0, waitChip = 0, waitScreen = 0, gpu = 0, up = 0; uint32_t draws = 0, corners = 0, passes = 0, loads = 0, made = 0; bool painted = false, even = false; };      // ms; late: after the call of the screen; up: MB sent to the chip; made: pipelines; even: shown one refresh later on purpose
 struct Held { double game = 0, tex = 0, buf = 0, target = 0, staging = 0; uint64_t rounds = 0; double worst = 0; };      // MB
 struct PassMs { const char* name; double ms; };
 void logStart();                                             // main thread, first of all: also reads how the run before ended

@@ -13,6 +13,7 @@ struct Game {
   void picture(double at);                                                        // at: performance.now() of the moment it will be seen
   void size(const Size& s); void touch(const char* type, int id, double x, double y, const char* kind = "touch"); void key(bool down, const std::string& key, const std::string& code, bool shift, bool again); void typed(const std::string& s);
   void hide(bool away); void tilt(double beta, double gamma); std::string ask(const std::string& code);      // ask: only for tests, a word of the list in game.cpp
+  void tight(); void warm(int level);                                              // the phone runs short of memory: give back what can be made again. warm: 0 cool .. 3 critical
   Took took; double memory() const; std::string state();                          // state: one line for the log
   gfx::Texture* where = nullptr;                                                  // tests: into this picture instead of onto the glass
   struct In; In* in;

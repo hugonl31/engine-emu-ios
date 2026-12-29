@@ -2,6 +2,7 @@
 // A canvas of the page is paper; what F.sheet() makes lies on the chip. A path or a run of colours made for one painter is made for the other one when that one asks for it.
 #include "canvas.hpp"
 #include "light.hpp"
+#include <cstring>
 #include <algorithm>
 #include <array>
 #include <map>
@@ -54,7 +55,7 @@ static void ink(gfx::Paint& p, Value v) { if (RT_LIKELY(v.str())) { p = toneOf(v
 static void ink(paper::Paint& p, Value v) { if (RT_LIKELY(v.str())) { const Tone& t = toneOf(v); if (t.known) p = t.p; return; } if (Fade* g = as<Fade>(v)) p = g->in(); else if (Tiled* t = as<Tiled>(v)) { if (t->leaf) p = t->leaf; else gfx::Device::log("a pattern of the chip on paper"); } }
 static const Name FILL_ = name("@fill"), LINE_ = name("@line");      // what else than a colour stands there, to be handed back
 template <class P> static Value inkBack(const P& p, const Call& c, Name n) { if (p.g) { Fade f; if constexpr (std::is_same_v<P, gfx::Paint>) f.chip = p.g; else f.leaf = p.g; return give<Fade>(O.grad, std::move(f)); } if (p.t) return c.self.o()->get(n); return textOf(p.h.s()); }
-template <class P> static void inkIn(P& p, const Call& c, Name n) { ink(p, c[0]); if (!c[0].str()) c.self.o()->put(n, c[0], HIDDEN); }
+template <class P> static void inkIn(P& p, const Call& c, Name n) { if (const Str* t = c[0].str() ? c[0].s() : nullptr; t && !t->wide() && t->size() > 9 && std::memchr(t->c8(), 'N', t->size())) if (narrow(t).find("NaN") != std::string::npos) return;      /* no colour at all: the one before stays, as in a browser */ ink(p, c[0]); if (!c[0].str()) c.self.o()->put(n, c[0], HIDDEN); }
 
 template <class Q, class A> static void picture(Q& p, A& el, const Call& c) { if (c.n >= 9) p.drawImage(el, D(c, 1), D(c, 2), D(c, 3), D(c, 4), D(c, 5), D(c, 6), D(c, 7), D(c, 8)); else if (c.n >= 5) p.drawImage(el, D(c, 1), D(c, 2), D(c, 3), D(c, 4)); else p.drawImage(el, D(c, 1), D(c, 2)); }
 static void lay(Pen& p, const Call& c) {

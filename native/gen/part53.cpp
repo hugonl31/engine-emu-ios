@@ -1,108 +1,92 @@
 #include "game.hpp"
-// function 8592
-Value w22(const Call& c) { (void)c;     Value p_7160 = c[0]; Value q2_7161 = c[1]; 
-return Value(({ Value t221 = get(p_7160, NM(7), SITE(144)); (num(t221) - num(get(q2_7161, NM(7), SITE(145)))); }));
+// poly2 9406
+Value f53(Value p_7370, Value col_7371, Value L3_7348) { 
+return ({ const Value t530 = L3_7348; ({ const Value t531[] = {listed({Value(2.0), p_7370, Value(0.0), col_7371})}; invoke(t530, NM(2), SITE(425), t531, uint32_t(1)); }); });
 }
-// one 9304
-Value f34(Value w_7248, Value c2_7249, double f3_7250, double j_7251, Value side7_7252, Value time_7253, Value a2_7254, Value b_7255, Value q2_7256, Value out10_7257, Value built3_7258) { Globals& G = *now_; 
-Value T4_7260 = ({ const Value t363[] = {c2_7249}; call(G.townOf_324, undefined, t363, uint32_t(1)); }); double s0_7261 = (f3_7250 * G.FIELD_313); double L3_7262 = (50.0 + (110.0 * Jpow(num(f35(0.0, w_7248, side7_7252, f3_7250, j_7251)), 2.0))); double x02_7263 = ((s0_7261 + ({ double t364 = G.FIELD_313; (t364 * num(f35(1.0, w_7248, side7_7252, f3_7250, j_7251))); })) - (L3_7262 / 2.0)); double x12_7264 = (x02_7263 + L3_7262);
-if ((less(Value(x12_7264), a2_7254, 0) || less(Value(x02_7263), b_7255, 1))) {
-return undefined;
-}
-if (truthy(({ const Value t371 = ({ const Value t365 = T4_7260; !truthy(t365) ? t365 : Value((less(Value(x02_7263), add(get(T4_7260, NM(77), SITE(273)), Value(8.0)), 0) || (x12_7264 > (num(get(T4_7260, NM(75), SITE(274))) - 8.0)))); }); truthy(t371) ? t371 : Value((!truthy(({ Value t367; t367 = ({ const Value t368 = T4_7260; if (t368.none()) goto L366; get(t368, NM(94), SITE(275)); }); L366: t367; })) && !truthy(({ const Value t369 = built3_7258; ({ const Value t370[] = {Value(function(w36, "", 1, {Value(x02_7263), Value(x12_7264)}, 2))}; invoke(t369, NM(55), SITE(276), t370, uint32_t(1)); }); })))); }))) {
-return undefined;
-}
-if (truthy(({ const bool t373 = less(side7_7252, Value(0.0), 1); !t373 ? Value(t373) : ({ const Value t372[] = {w_7248, Value(x02_7263), Value(x12_7264)}; call(G.placeNear_322, undefined, t372, uint32_t(3)); }); }))) {
-return undefined;
-}
-for (Walk t374(({ const Value t375 = w_7248; ({ const Value t376[] = {Value((x02_7263 - 150.0)), Value((x12_7264 + 150.0))}; invoke(t375, NM(74), SITE(277), t376, uint32_t(2)); }); })); t374.next();) { Value i_7283 = t374.now();
+// quadraticCurveTo 10287
+Value w112(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self;  Box* cur_7791 = reinterpret_cast<Box*>(c.fn->held_()[0].b); const Value own8_7788 = c.fn->held_()[1]; Box* M7_7789 = reinterpret_cast<Box*>(c.fn->held_()[2].b); Box* subs_7790 = reinterpret_cast<Box*>(c.fn->held_()[3].b);  Value a2_7836 = c[0]; Value b_7837 = c[1]; Value x_7838 = c[2]; Value y_7839 = c[3]; 
+Value o_7840 = ({ Value t1083; t1083 = ({ const Value t1084 = cur_7791->v; if (t1084.none()) goto L1082; element(t1084, (num(lengthOf(cur_7791->v, SITE(733))) - 1.0)); }); L1082: t1083; });
+if (truthy(o_7840)) {
 {
-if ((((((equal(get(i_7283, NM(56), SITE(278)), TX(56)) || equal(get(i_7283, NM(56), SITE(279)), TX(47))) || equal(get(i_7283, NM(56), SITE(280)), TX(48))) || equal(get(i_7283, NM(56), SITE(281)), TX(57))) && less(get(i_7283, NM(77), SITE(282)), Value((x12_7264 + 6.0)), 0)) && less(({ const Value t379 = get(i_7283, NM(75), SITE(283)); !t379.none() ? t379 : ({ Value t378 = get(i_7283, NM(77), SITE(284)); add(t378, ({ const Value t377 = get(i_7283, NM(58), SITE(285)); truthy(t377) ? t377 : Value(0.0); })); }); }), Value((x02_7263 - 6.0)), 1))) {
+Value m3_7841 = f104(self, a2_7836, b_7837, M7_7789); Value e_7842 = f104(self, x_7838, y_7839, M7_7789);
+if (({ Value t1085 = lengthOf(cur_7791->v, SITE(734)); less(t1085, Value(G.MOST3_379), 0); })) {
+for (Walk t1086(listed({Value(0.33), Value(0.67), Value(1.0)})); t1086.next();) { Value t_7843 = t1086.now();
+(void)({ const Value t1087 = cur_7791->v; ({ const Value t1088[] = {({ const Value t1089 = listed({Value(0.0), Value(1.0)}); ({ const Value t1090[] = {Value(function(w113, "", 1, {t_7843, o_7840, m3_7841, e_7842}, 2))}; invoke(t1089, NM(16), SITE(735), t1090, uint32_t(1)); }); })}; invoke(t1087, NM(2), SITE(736), t1088, uint32_t(1)); }); });
+}
+} else {
+(void)({ const double t1091 = 1.0; set(cur_7791->v, NM(218), Value(t1091), SITE(737)); t1091; });
+}
+(void)({ const double t1092 = 1.0; set(cur_7791->v, NM(15), Value(t1092), SITE(738)); t1092; });
+}
+} else {
+(void)f105(self, x_7838, y_7839, Value(1.0), cur_7791, subs_7790, M7_7789);
+}
+(void)({ const Value t1093 = get(own8_7788, NM(212), SITE(739)); ({ const Value t1094[] = {self, a2_7836, b_7837, x_7838, y_7839}; invoke(t1093, NM(226), SITE(740), t1094, uint32_t(5)); }); });
 return undefined;
 }
+// function 10359
+Value w124(const Call& c) { (void)c; Value self = c.self;  const Value only2_7786 = c.fn->held_()[0]; const Value was_7907 = c.fn->held_()[1]; const Value own__7908 = c.fn->held_()[2];   
+return ({ const Value t1168 = (truthy(({ const Value t1167 = only2_7786; !truthy(t1167) ? t1167 : Value(!equal(self, only2_7786)); })) ? was_7907 : own__7908); ({ const Value t1169[] = {self, argumentsOf(c)}; invoke(t1168, NM(227), SITE(776), t1169, uint32_t(2)); }); });
 }
-}
-Value what_7265 = f35(2.0, w_7248, side7_7252, f3_7250, j_7251); bool front6_7266 = less(f35(3.0, w_7248, side7_7252, f3_7250, j_7251), Value(0.5), 0); double id_7267 = (((f3_7250 * 16.0) + j_7251) + (less(side7_7252, Value(0.0), 1) ? 8.0 : 0.0)); double n3_7268 = std::floor(({ Value t380 = f35(4.0, w_7248, side7_7252, f3_7250, j_7251); (num(t380) * G.KINDS_312); })); bool kid3_7269 = (Jmod(n3_7268, 8.0) == 7.0);
-
-
-if (less(what_7265, Value(0.2), 0)) {
+// oval 10449
+Value w137(const Call& c) { Globals& G = *now_; (void)c;   const Value c2_7915 = c.fn->held_()[0]; const Value X_7926 = c.fn->held_()[1]; const Value Y_7927 = c.fn->held_()[2]; const double m3_7920 = num(c.fn->held_()[3]); const Value col_7931 = c.fn->held_()[4]; const bool edge5_7929 = truthy(c.fn->held_()[5]); const Value ink_7924 = c.fn->held_()[6]; const double w0_7928 = num(c.fn->held_()[7]); const Value x_7922 = c.fn->held_()[8]; Box* ox_7932 = reinterpret_cast<Box*>(c.fn->held_()[9].b); const Value dir_7921 = c.fn->held_()[10]; const double y_7923 = num(c.fn->held_()[11]); const Value mat5_7925 = c.fn->held_()[12];  Value a2_7969 = c[0]; Value b_7970 = c[1]; Value rx_7971 = c[2]; Value ry_7972 = c[3]; Value q2_7973 = c[4]; Value t1232 = c[5]; if (t1232.undef()) t1232 = Value(true); Value s2_7974 = t1232; 
+(void)({ const Value t1233 = c2_7915; invoke(t1233, NM(159), SITE(820), nullptr, uint32_t(0)); });
+(void)({ const Value t1234 = c2_7915; ({ const Value t1235[] = {f127(a2_7969, x_7922, ox_7932, m3_7920, dir_7921), Value(f128(b_7970, y_7923, m3_7920)), Value(Jmax(0.5, (num(rx_7971) * m3_7920))), Value(Jmax(0.5, (num(ry_7972) * m3_7920))), Value(0.0), Value(0.0), Value(G.TAU7_390)}; invoke(t1234, NM(160), SITE(821), t1235, uint32_t(7)); }); });
+if (truthy(q2_7973)) {
 {
-double X2_7292 = (x02_7263 + (L3_7262 * num(f35(5.0, w_7248, side7_7252, f3_7250, j_7251))));
-if ((less(Value(X2_7292), a2_7254, 0) || less(Value(X2_7292), b_7255, 1))) {
-return undefined;
-}
-bool pair3_7293 = less(f35(6.0, w_7248, side7_7252, f3_7250, j_7251), Value(0.62), 0); Value m4_7294 = f35(7.0, w_7248, side7_7252, f3_7250, j_7251);
-(void)f38(X2_7292, m4_7294, made(SHAPE(4), {(pair3_7293 ? TX(58) : ({ Value t381 = listed({TX(59), TX(60), TX(61)}); element(t381, double(i32((num(f35(8.0, w_7248, side7_7252, f3_7250, j_7251)) * 3.0)) | i32(0.0))); })), Value(1.0)}), out10_7257, side7_7252, n3_7268, id_7267, w_7248, front6_7266, q2_7256);
-if (pair3_7293) {
-(void)f38((X2_7292 + 0.95), m4_7294, made(SHAPE(5), {TX(60), Value((-1.0)), Value(({ double t382 = ((n3_7268 + 3.0) + double(i32((num(f35(9.0, w_7248, side7_7252, f3_7250, j_7251)) * 9.0)) | i32(0.0))); Jmod(t382, G.KINDS_312); })), Value((id_7267 + 0.5))}), out10_7257, side7_7252, n3_7268, id_7267, w_7248, front6_7266, q2_7256);
-}
-return undefined;
+(void)({ const Value t1236 = f129(q2_7973, mat5_7925); set(c2_7915, NM(25), t1236, SITE(822)); t1236; });
+(void)({ const Value t1237 = c2_7915; invoke(t1237, NM(161), SITE(823), nullptr, uint32_t(0)); });
 }
 }
-Value v_7272 = (kid3_7269 ? Value(1.15) : ({ const Value t383[] = {Value(1.05), Value(1.6), f35(5.0, w_7248, side7_7252, f3_7250, j_7251)}; call(G.mix3_221, undefined, t383, uint32_t(3)); })); double trip3_7273 = (L3_7262 / num(v_7272)); double u_7274 = Jmod(({ double t384 = (num(time_7253) / trip3_7273); (t384 + (num(f35(6.0, w_7248, side7_7252, f3_7250, j_7251)) * 2.0)); }), 2.0); double dir_7275 = ((u_7274 < 1.0) ? 1.0 : (-1.0)); double k_7276 = ((u_7274 < 1.0) ? u_7274 : (2.0 - u_7274)); double X_7277 = (x02_7263 + (L3_7262 * k_7276));
-if ((less(Value(X_7277), a2_7254, 0) || less(Value(X_7277), b_7255, 1))) {
-return undefined;
-}
-double kk_7278 = (kid3_7269 ? 0.66 : 1.0); Value m3_7279 = f35(8.0, w_7248, side7_7252, f3_7250, j_7251); double walk5_7280 = ((((Jmod(u_7274, 1.0) * L3_7262) / (0.72 * kk_7278)) * M_PI) + (num(f35(9.0, w_7248, side7_7252, f3_7250, j_7251)) * 6.0));
-(void)f38(X_7277, m3_7279, made(SHAPE(6), {Value(dir_7275), Value(walk5_7280), TX(62)}), out10_7257, side7_7252, n3_7268, id_7267, w_7248, front6_7266, q2_7256);
-if (less(what_7265, Value(0.86), 1)) {
-(void)({ Value t385 = (less(m3_7279, Value(0.5), 1) ? Value((num(m3_7279) - 0.17)) : add(m3_7279, Value(0.17))); f38((X_7277 - (dir_7275 * 0.25)), t385, made(SHAPE(7), {Value(dir_7275), Value((walk5_7280 + 1.1)), TX(62), Value(Jmod((n3_7268 + 5.0), G.KINDS_312)), Value((id_7267 + 0.5))}), out10_7257, side7_7252, n3_7268, id_7267, w_7248, front6_7266, q2_7256); });
-}
-return undefined;
-}
-// disc 10436
-Value w136(const Call& c) { Globals& G = *now_; (void)c;   const Value c2_7915 = c.fn->held_()[0]; const Value X_7926 = c.fn->held_()[1]; const Value Y_7927 = c.fn->held_()[2]; const double m3_7920 = num(c.fn->held_()[3]); const Value col_7931 = c.fn->held_()[4]; const bool edge5_7929 = truthy(c.fn->held_()[5]); const Value ink_7924 = c.fn->held_()[6]; const double w0_7928 = num(c.fn->held_()[7]); const Value x_7922 = c.fn->held_()[8]; Box* ox_7932 = reinterpret_cast<Box*>(c.fn->held_()[9].b); const Value dir_7921 = c.fn->held_()[10]; const double y_7923 = num(c.fn->held_()[11]); const Value mat5_7925 = c.fn->held_()[12];  Value a2_7964 = c[0]; Value b_7965 = c[1]; Value r_7966 = c[2]; Value q2_7967 = c[3]; Value t1222 = c[4]; if (t1222.undef()) t1222 = Value(true); Value s2_7968 = t1222; 
-(void)({ const Value t1223 = c2_7915; invoke(t1223, NM(159), SITE(813), nullptr, uint32_t(0)); });
-(void)({ const Value t1224 = c2_7915; ({ const Value t1225[] = {f127(a2_7964, x_7922, ox_7932, m3_7920, dir_7921), Value(f128(b_7965, y_7923, m3_7920)), Value(Jmax(0.6, (num(r_7966) * m3_7920))), Value(0.0), Value(G.TAU7_390)}; invoke(t1224, NM(175), SITE(814), t1225, uint32_t(5)); }); });
-if (truthy(q2_7967)) {
+if (truthy(({ const Value t1238 = s2_7974; !truthy(t1238) ? t1238 : Value((edge5_7929 || !truthy(q2_7973))); }))) {
 {
-(void)({ const Value t1226 = f129(q2_7967, mat5_7925); set(c2_7915, NM(25), t1226, SITE(815)); t1226; });
-(void)({ const Value t1227 = c2_7915; invoke(t1227, NM(161), SITE(816), nullptr, uint32_t(0)); });
-}
-}
-if (truthy(({ const Value t1228 = s2_7968; !truthy(t1228) ? t1228 : Value((edge5_7929 || !truthy(q2_7967))); }))) {
-{
-(void)({ const Value t1229 = ink_7924; set(c2_7915, NM(158), t1229, SITE(817)); t1229; });
-(void)({ const double t1230 = w0_7928; set(c2_7915, NM(162), Value(t1230), SITE(818)); t1230; });
-(void)({ const Value t1231 = c2_7915; invoke(t1231, NM(163), SITE(819), nullptr, uint32_t(0)); });
+(void)({ const Value t1239 = ink_7924; set(c2_7915, NM(158), t1239, SITE(824)); t1239; });
+(void)({ const double t1240 = w0_7928; set(c2_7915, NM(162), Value(t1240), SITE(825)); t1240; });
+(void)({ const Value t1241 = c2_7915; invoke(t1241, NM(163), SITE(826), nullptr, uint32_t(0)); });
 }
 }
 return undefined;
 }
-// flag 13221
-Value f230(Value K_8820, Value x_8821, Value y_8822, Value m3_8823, double h4_8824, Value seed2_8825) { Globals& G = *now_; 
-const Value t2888 = K_8820; needObject(t2888); Value c2_8826 = get(t2888, NM(128), SITE(1852)); Value css12_8827 = get(t2888, NM(233), SITE(1853)); Value L3_8828 = get(t2888, NM(171), SITE(1854)); Value mixc16_8829 = get(t2888, NM(234), SITE(1855)); Value red_8830 = ({ const Value t2890 = ({ const Value t2889[] = {K_8820}; call(G.near2_544, undefined, t2889, uint32_t(1)); }); ({ const Value t2891[] = {listed({Value(190.0), Value(48.0), Value(42.0)})}; call(t2890, undefined, t2891, uint32_t(1)); }); }); Value wh_8831 = ({ const Value t2893 = ({ const Value t2892[] = {K_8820}; call(G.near2_544, undefined, t2892, uint32_t(1)); }); ({ const Value t2894[] = {listed({Value(224.0), Value(224.0), Value(220.0)})}; call(t2893, undefined, t2894, uint32_t(1)); }); }); double w_8832 = (1.5 * num(m3_8823)); Value t_8833 = add(Value((num(get(K_8820, NM(123), SITE(1856))) * 3.0)), seed2_8825);
-(void)({ const Value t2895 = get(K_8820, NM(239), SITE(1857)); set(c2_8826, NM(158), t2895, SITE(1858)); t2895; });
-(void)({ const double t2896 = Jmax(0.8, (0.07 * num(m3_8823))); set(c2_8826, NM(162), Value(t2896), SITE(1859)); t2896; });
-(void)({ const Value t2897 = c2_8826; invoke(t2897, NM(159), SITE(1860), nullptr, uint32_t(0)); });
-(void)({ const Value t2898 = c2_8826; ({ const Value t2899[] = {x_8821, y_8822}; invoke(t2898, NM(166), SITE(1861), t2899, uint32_t(2)); }); });
-(void)({ const Value t2900 = c2_8826; ({ const Value t2901[] = {x_8821, Value((num(y_8822) - (h4_8824 * num(m3_8823))))}; invoke(t2900, NM(165), SITE(1862), t2901, uint32_t(2)); }); });
-(void)({ const Value t2902 = c2_8826; invoke(t2902, NM(163), SITE(1863), nullptr, uint32_t(0)); });
-double d_8834 = (-Jsign(num(({ const Value t2903 = get(get(K_8820, NM(120), SITE(1864)), NM(273), SITE(1865)); truthy(t2903) ? t2903 : Value(1.0); }))));
-for (Walk t2904((equal(get(get(get(K_8820, NM(119), SITE(1866)), NM(78), SITE(1867)), NM(49), SITE(1868)), TX(35)) ? (truthy(Jmod(num(seed2_8825), 3.0)) ? listed({listed({Value(0.0), Value(0.5), wh_8831}), listed({Value(0.5), Value(1.0), ({ const Value t2907 = ({ const Value t2906[] = {K_8820}; call(G.near2_544, undefined, t2906, uint32_t(1)); }); ({ const Value t2908[] = {listed({Value(70.0), Value(120.0), Value(172.0)})}; call(t2907, undefined, t2908, uint32_t(1)); }); })})}) : listed({listed({Value(0.0), Value(0.33), ({ const Value t2910 = ({ const Value t2909[] = {K_8820}; call(G.near2_544, undefined, t2909, uint32_t(1)); }); ({ const Value t2911[] = {listed({Value(40.0), Value(42.0), Value(46.0)})}; call(t2910, undefined, t2911, uint32_t(1)); }); })}), listed({Value(0.33), Value(0.67), red_8830}), listed({Value(0.67), Value(1.0), ({ const Value t2913 = ({ const Value t2912[] = {K_8820}; call(G.near2_544, undefined, t2912, uint32_t(1)); }); ({ const Value t2914[] = {listed({Value(214.0), Value(172.0), Value(60.0)})}; call(t2913, undefined, t2914, uint32_t(1)); }); })})})) : (truthy(Jmod(num(seed2_8825), 3.0)) ? listed({listed({Value(0.0), Value(0.5), red_8830}), listed({Value(0.5), Value(1.0), wh_8831})}) : listed({listed({Value(0.0), Value(0.33), red_8830}), listed({Value(0.33), Value(0.67), wh_8831}), listed({Value(0.67), Value(1.0), red_8830})})))); t2904.next();) { const Value t2905 = listOf(t2904.now()); Value a2_8835 = element(t2905, 0.0); Value b_8836 = element(t2905, 1.0); Value col_8837 = element(t2905, 2.0);
-{
-(void)({ const Value t2915 = col_8837; set(c2_8826, NM(25), t2915, SITE(1869)); t2915; });
-(void)({ const Value t2916 = c2_8826; invoke(t2916, NM(159), SITE(1870), nullptr, uint32_t(0)); });
-double H6_8838 = (1.1 * num(m3_8823));
-{ double e_8839 = 0.0;
-for (; (e_8839 <= 6.0); (e_8839 = (e_8839 + 1.0))) {
-(void)({ const Value t2918 = c2_8826; ({ const Value t2919[] = {add(x_8821, Value((((d_8834 * e_8839) / 6.0) * w_8832))), Value(({ double t2923 = ({ double t2922 = ({ double t2920 = (num(y_8822) - (h4_8824 * num(m3_8823))); (t2920 + (num(a2_8835) * H6_8838)); }); (t2922 + (({ double t2921 = ((std::sin((num(t_8833) - e_8839)) * 0.07) * num(m3_8823)); (t2921 * e_8839); }) / 3.0)); }); (t2923 + ((e_8839 * 0.04) * num(m3_8823))); }))}; invoke(t2918, NM(165), SITE(1871), t2919, uint32_t(2)); }); });
-} }
-{ double e_8840 = 6.0;
-for (; (e_8840 >= 0.0); (e_8840 = (e_8840 - 1.0))) {
-(void)({ const Value t2925 = c2_8826; ({ const Value t2926[] = {add(x_8821, Value((((d_8834 * e_8840) / 6.0) * w_8832))), Value(({ double t2930 = ({ double t2929 = ({ double t2927 = (num(y_8822) - (h4_8824 * num(m3_8823))); (t2927 + (num(b_8836) * H6_8838)); }); (t2929 + (({ double t2928 = ((std::sin((num(t_8833) - e_8840)) * 0.07) * num(m3_8823)); (t2928 * e_8840); }) / 3.0)); }); (t2930 + ((e_8840 * 0.04) * num(m3_8823))); }))}; invoke(t2925, NM(165), SITE(1872), t2926, uint32_t(2)); }); });
-} }
-(void)({ const Value t2931 = c2_8826; invoke(t2931, NM(161), SITE(1873), nullptr, uint32_t(0)); });
+// off3 11469
+double f182(double i_8449, Value T4_8445, Value PX_8406, Value box10_8408, double pad3_8425, Value right_8409) { 
+const Value t2235 = listOf(element(T4_8445, i_8449)); Value X_8450 = element(t2235, 0.0); Value n3_8451 = element(t2235, 1.0); Value q2_8452 = element(t2235, 2.0); Value a2_8453 = ({ const Value t2236[] = {X_8450, n3_8451}; call(PX_8406, undefined, t2236, uint32_t(2)); }); Value e_8454 = ({ const Value t2237[] = {X_8450, q2_8452}; call(PX_8406, undefined, t2237, uint32_t(2)); });
+return ((Jmax(num(a2_8453), num(e_8454)) < (num(get(box10_8408, NM(7), SITE(1496))) - pad3_8425)) ? (-1.0) : (less(Value(Jmin(num(a2_8453), num(e_8454))), add(right_8409, Value(pad3_8425)), 1) ? 1.0 : 0.0));
 }
+// function 12059
+Value w196(const Call& c) { (void)c;   const Value c2_8565 = c.fn->held_()[0];  const Value t2462 = listOf(c[0]); Value x_8590 = element(t2462, 0.0); Value y_8591 = element(t2462, 1.0); Value e_8592 = c[1]; 
+return ({ const Value t2463 = c2_8565; const Value t2464 = element(t2463, (truthy(e_8592) ? TX(102) : TX(103))); ({ const Value t2465[] = {x_8590, y_8591}; call(t2464, t2463, t2465, uint32_t(2)); }); });
 }
-(void)({ mixc16_8829; undefined; });
-(void)({ css12_8827; undefined; });
-(void)({ L3_8828; undefined; });
-return undefined;
+// r 17145
+Value f294(Value n3_9370, Value K_9362, Value g_9366) { Globals& G = *now_; 
+return ({ const Value t4201[] = {get(get(K_9362, NM(119), SITE(2648)), NM(106), SITE(2649)), add(Value(1750.0), n3_9370), g_9366}; call(G.hash_224, undefined, t4201, uint32_t(3)); });
+}
+Value w294(const Call& c) { (void)c; const Value K_9362 = c.fn->held_()[0]; const Value g_9366 = c.fn->held_()[1]; return Value(f294(c[0], K_9362, g_9366)); }
+// function 19306
+Value w343(const Call& c) { (void)c;   Box* x2_9712 = reinterpret_cast<Box*>(c.fn->held_()[0].b);  Value q2_9724 = c[0]; 
+return ({ const Value t4933 = ({ const Value t4930 = get(q2_9724, NM(371), SITE(3076)); !truthy(t4930) ? t4930 : Value(({ Value t4929 = x2_9712->v; less(t4929, Value((num(get(q2_9724, NM(7), SITE(3077))) - 90.0)), 1); })); }); !truthy(t4933) ? t4933 : Value(({ Value t4932 = x2_9712->v; less(t4932, add(({ Value t4931 = get(q2_9724, NM(7), SITE(3078)); add(t4931, get(q2_9724, NM(58), SITE(3079))); }), Value(90.0)), 0); })); });
+}
+// function 19005
+Value w369(const Call& c) { Globals& G = *now_; (void)c;   Box* JOURNEYS_9424 = reinterpret_cast<Box*>(c.fn->held_()[0].b); const Value j_9820 = c.fn->held_()[1]; Box* seed2_9420 = reinterpret_cast<Box*>(c.fn->held_()[2].b);   
+Value list6_9821 = element(JOURNEYS_9424->v, f366(j_9820, JOURNEYS_9424, seed2_9420)); Value raw_9822 = ({ const Value t5036 = list6_9821; ({ const Value t5037[] = {Value(function(w370, "", 2, {Value(reinterpret_cast<uint64_t>(seed2_9420), 0), j_9820}, 2))}; invoke(t5036, NM(16), SITE(3175), t5037, uint32_t(1)); }); }); Value sum5_9823 = ({ const Value t5038 = raw_9822; ({ const Value t5039[] = {Value(function(w371, "", 2, {}, 2))}; invoke(t5038, NM(498), SITE(3176), t5039, uint32_t(1)); }); }); Value out10_9824 = Value(array());
+Box* s2_9825 = box(Value((num(j_9820) * G.J2_662)));
+(void)({ const Value t5040 = list6_9821; ({ const Value t5041[] = {Value(function(w372, "", 2, {raw_9822, sum5_9823, out10_9824, Value(reinterpret_cast<uint64_t>(s2_9825), 0), j_9820}, 2))}; invoke(t5040, NM(21), SITE(3177), t5041, uint32_t(1)); }); });
+(void)({ Value t5045 = element(out10_9824, (num(lengthOf(out10_9824, SITE(3180))) - 1.0)); ({ const double t5044 = ({ double t5043 = ({ Value t5042 = add(j_9820, Value(1.0)); (num(t5042) * G.J2_662); }); (t5043 - num(get(element(out10_9824, (num(lengthOf(out10_9824, SITE(3178))) - 1.0)), NM(98), SITE(3179)))); }); set(t5045, NM(171), Value(t5044), SITE(3181)); t5044; }); });
+return out10_9824;
 }
 // function 19028
 Value w382(const Call& c) { (void)c;   Box* REG_9423 = reinterpret_cast<Box*>(c.fn->held_()[0].b);  Value q2_9857 = c[0]; 
 return f362(q2_9857, TX(201), REG_9423);
+}
+// put6 19486
+Value f415(Value s2_9949, Value p_9950, Value q2_9951, Value r_9946) { Globals& G = *now_; 
+Value A3_9952 = element(G.SHAPES_231, p_9950); Value B12_9953 = element(G.SHAPES_231, q2_9951);
+if (({ Value t5226 = get(A3_9952, NM(115), SITE(3348)); !equal(t5226, get(B12_9953, NM(115), SITE(3349))); })) {
+(void)({ const Value t5227 = r_9946; ({ const Value t5228[] = {made(SHAPE(66), {Value((num(s2_9949) - num(({ const Value t5229[] = {p_9950, q2_9951}; call(G.taper_252, undefined, t5229, uint32_t(2)); })))), Value(1.0), get(A3_9952, NM(115), SITE(3350)), get(B12_9953, NM(115), SITE(3351))})}; invoke(t5227, NM(2), SITE(3352), t5228, uint32_t(1)); }); });
+}
+if (({ Value t5230 = get(A3_9952, NM(235), SITE(3353)); !equal(t5230, get(B12_9953, NM(235), SITE(3354))); })) {
+(void)({ const Value t5231 = r_9946; ({ const Value t5232[] = {made(SHAPE(66), {add(s2_9949, ({ const Value t5233[] = {p_9950, q2_9951}; call(G.taper_252, undefined, t5233, uint32_t(2)); })), Value((-1.0)), get(B12_9953, NM(235), SITE(3355)), get(A3_9952, NM(235), SITE(3356))})}; invoke(t5231, NM(2), SITE(3357), t5232, uint32_t(1)); }); });
+}
+return undefined;
 }
 // wheel 19736
 Value f456(Value c2_10140, Value o_10141, Value q2_10142, Value x_10143, Value r_10144, Value m3_10145, Value w_10146, Value T4_10147, Value metal_10148, Value roll4_10149) { Globals& G = *now_; 
@@ -374,290 +358,351 @@ if (truthy(get(o_10451, NM(582), SITE(4266)))) {
 (void)({ const Value t6381 = c2_10450; invoke(t6381, NM(38), SITE(4270), nullptr, uint32_t(0)); });
 return undefined;
 }
-// function 20603
-Value w493(const Call& c) { (void)c;     Value p_10471 = c[0]; Value n3_10472 = c[1]; 
-return add(p_10471, n3_10472);
-}
-// arm3 25199
-Value f542(Value q2_10916, Value far7_10917, Value S37_10829, Value P14_10821, Value bone2_10839, Value o_10813, Value skin3_10833, Value sleeve2_10850, Value tp_10832, bool big3_10822, Value tint4_10818, double M7_10815, Value disc_10842, Box* few_10835, Value got_10836, Value c2_10809, Value line8_10819, double w_10816) { Globals& G = *now_; 
-Value a2_10918 = listed({Value(({ Value t7407 = element(S37_10829, 0.0); (num(t7407) - (truthy(far7_10917) ? 0.03 : 0.0)); })), element(S37_10829, 1.0)}); const Value t7411 = listOf(({ const Value t7408[] = {a2_10918, q2_10916, Value(0.28), Value(0.27), Value((truthy(get(P14_10821, NM(533), SITE(5032))) ? 1.0 : ((2.0 * num(({ const Value t7409[] = {Value(({ Value t7410 = element(q2_10916, 1.0); (num(t7410) - num(element(S37_10829, 1.0))); })), Value(0.12), Value(0.48)}; call(G.ease2_854, undefined, t7409, uint32_t(3)); }))) - 1.0)))}; call(G.joint_860, undefined, t7408, uint32_t(5)); })); Value e_10919 = element(t7411, 0.0); Value b_10920 = element(t7411, 1.0);
-(void)({ Value t7412 = listed({a2_10918, e_10919, b_10920}); f534(t7412, Value(0.075), (truthy(get(o_10813, NM(140), SITE(5033))) ? skin3_10833 : sleeve2_10850), few_10835, got_10836, c2_10809, big3_10822, line8_10819, w_10816); });
-if (truthy(get(o_10813, NM(140), SITE(5034)))) {
-(void)f534(listed({a2_10918, ({ const Value t7413[] = {a2_10918, e_10919, Value(0.55)}; call(G.mid2_856, undefined, t7413, uint32_t(3)); })}), Value(0.095), tp_10832, few_10835, got_10836, c2_10809, big3_10822, line8_10819, w_10816);
-}
-if (truthy(({ const Value t7418 = ({ const Value t7417 = ({ Value t7415; t7415 = ({ const Value t7416 = get(o_10813, NM(641), SITE(5035)); if (t7416.none()) goto L7414; get(t7416, NM(580), SITE(5036)); }); L7414: t7415; }); !truthy(t7417) ? t7417 : Value(!truthy(far7_10917)); }); !truthy(t7418) ? t7418 : Value(big3_10822); }))) {
-(void)({ Value t7420 = listed({a2_10918, e_10919, b_10920}); f536(t7420, 0.026, ({ const Value t7419[] = {get(get(o_10813, NM(641), SITE(5037)), NM(580), SITE(5038))}; call(tint4_10818, undefined, t7419, uint32_t(1)); }), c2_10809, w_10816); });
-}
-if (((((M7_10815 > G.NEAR_862) && !truthy(get(o_10813, NM(641), SITE(5039)))) && !truthy(get(o_10813, NM(140), SITE(5040)))) && !truthy(get(o_10813, NM(276), SITE(5041))))) {
-(void)f536(listed({listed({Value((num(({ const Value t7421[] = {element(e_10919, 0.0), element(b_10920, 0.0), Value(0.86)}; call(G.mix4_853, undefined, t7421, uint32_t(3)); })) - 0.001)), ({ const Value t7422[] = {element(e_10919, 1.0), element(b_10920, 1.0), Value(0.86)}; call(G.mix4_853, undefined, t7422, uint32_t(3)); })}), listed({({ const Value t7423[] = {element(e_10919, 0.0), element(b_10920, 0.0), Value(0.9)}; call(G.mix4_853, undefined, t7423, uint32_t(3)); }), ({ const Value t7424[] = {element(e_10919, 1.0), element(b_10920, 1.0), Value(0.9)}; call(G.mix4_853, undefined, t7424, uint32_t(3)); })})}), 0.082, tp_10832, c2_10809, w_10816);
-}
-if (!truthy(get(P14_10821, NM(659), SITE(5042)))) {
-(void)({ Value t7427 = element(b_10920, 0.0); Value t7428 = element(b_10920, 1.0); double t7429 = (truthy(get(o_10813, NM(641), SITE(5043))) ? 0.042 : 0.036); f540(t7427, t7428, Value(t7429), (truthy(get(o_10813, NM(641), SITE(5048))) ? ({ const Value t7425[] = {get(get(o_10813, NM(641), SITE(5044)), NM(660), SITE(5045))}; call(tint4_10818, undefined, t7425, uint32_t(1)); }) : (truthy(get(o_10813, NM(660), SITE(5047))) ? ({ const Value t7426[] = {get(o_10813, NM(660), SITE(5046))}; call(tint4_10818, undefined, t7426, uint32_t(1)); }) : skin3_10833)), Value(false), few_10835, got_10836, c2_10809, big3_10822, line8_10819, w_10816); });
-}
-if (truthy(({ const Value t7431 = ({ const Value t7430 = get(o_10813, NM(661), SITE(5049)); !truthy(t7430) ? t7430 : Value(!truthy(far7_10917)); }); !truthy(t7431) ? t7431 : Value((M7_10815 > 40.0)); }))) {
+// hose 25712
+Value w589(const Call& c) { Globals& G = *now_; (void)c;   const Value x_10985 = c.fn->held_()[0]; const Value y_10986 = c.fn->held_()[1]; const Value tint4_10977 = c.fn->held_()[2]; const Value c2_10974 = c.fn->held_()[3]; const Value w_10975 = c.fn->held_()[4]; const Value time_10984 = c.fn->held_()[5]; const Value line8_10978 = c.fn->held_()[6];   
+(void)({ Value t7906 = listed({listed({Value((num(x_10985) - 0.4)), Value(0.02)}), listed({Value((num(x_10985) - 0.2)), Value((num(y_10986) - 0.4))}), listed({x_10985, y_10986}), listed({add(x_10985, Value(0.1)), add(y_10986, Value(0.04))})}); f556(t7906, 0.035, ({ const Value t7905[] = {TX(373)}; call(tint4_10977, undefined, t7905, uint32_t(1)); }), line8_10978, c2_10974, w_10975); });
+(void)({ const Value t7908 = ({ const Value t7907[] = {TX(347)}; call(tint4_10977, undefined, t7907, uint32_t(1)); }); set(c2_10974, NM(158), t7908, SITE(5338)); t7908; });
+(void)({ const Value t7910 = ({ const Value t7909[] = {Value(0.02), Value((0.9 * num(w_10975)))}; call(G.max2_847, undefined, t7909, uint32_t(2)); }); set(c2_10974, NM(162), t7910, SITE(5339)); t7910; });
+(void)({ const Value t7911 = c2_10974; invoke(t7911, NM(159), SITE(5340), nullptr, uint32_t(0)); });
+{ double i_11020 = 0.0;
+for (; (i_11020 < 6.0); (i_11020 = (i_11020 + 1.0))) {
 {
-Value q3_10921 = ({ const Value t7432[] = {a2_10918, e_10919, Value(0.42)}; call(G.mid2_856, undefined, t7432, uint32_t(3)); });
-(void)({ Value t7434 = element(q3_10921, 0.0); Value t7435 = element(q3_10921, 1.0); f540(t7434, t7435, Value(0.044), ({ const Value t7433[] = {TX(320)}; call(tint4_10818, undefined, t7433, uint32_t(1)); }), undefined, few_10835, got_10836, c2_10809, big3_10822, line8_10819, w_10816); });
-(void)({ Value t7437 = element(q3_10921, 0.0); Value t7438 = element(q3_10921, 1.0); f540(t7437, t7438, Value(0.029), ({ const Value t7436[] = {get(o_10813, NM(661), SITE(5050))}; call(tint4_10818, undefined, t7436, uint32_t(1)); }), Value(false), few_10835, got_10836, c2_10809, big3_10822, line8_10819, w_10816); });
+Value u_11021 = f58(time_10984, 2.2, i_11020, Value(6.0), undefined); Value X_11022 = ({ Value t7913 = add(x_10985, Value(0.12)); add(t7913, Value((num(u_11021) * 1.3))); }); double Y_11023 = ({ Value t7915 = ({ Value t7914 = add(y_10986, Value(0.05)); add(t7914, Value((num(u_11021) * 0.25))); }); (num(t7915) - ((num(u_11021) * num(u_11021)) * 0.8)); });
+(void)({ const Value t7916 = c2_10974; ({ const Value t7917[] = {X_11022, Value(Y_11023)}; invoke(t7916, NM(166), SITE(5341), t7917, uint32_t(2)); }); });
+(void)({ const Value t7918 = c2_10974; ({ const Value t7919[] = {add(X_11022, Value(0.1)), Value((Y_11023 - 0.02))}; invoke(t7918, NM(165), SITE(5342), t7919, uint32_t(2)); }); });
 }
-}
-return b_10920;
-}
-// at14 25266
-Value f545(double q2_10930, double d_10931, Value hx7_10824, Value ls_10826, Value lc_10827, Value h4_10823) { 
-return listed({({ Value t7439 = add(hx7_10824, Value((num(ls_10826) * q2_10930))); add(t7439, Value((num(lc_10827) * d_10931))); }), Value(({ Value t7440 = add(h4_10823, Value((num(lc_10827) * q2_10930))); (num(t7440) - (num(ls_10826) * d_10931)); }))});
-}
-// function 25294
-Value w551(const Call& c) { (void)c;   const Value kit5_10843 = c.fn->held_()[0]; const Value Rh_10858 = c.fn->held_()[1];   
-return f554(kit5_10843, TX(321), listed({Value((num(element(Rh_10858, 0.0)) - 0.02)), element(Rh_10858, 1.0)}), false, undefined);
-}
-// fill 27920
-Value w709(const Call& c) { (void)c;   Box* c2_11605 = reinterpret_cast<Box*>(c.fn->held_()[0].b);  Value col_11624 = c[0]; 
-(void)({ const Value t10551 = col_11624; set(c2_11605->v, NM(25), t10551, SITE(6807)); t10551; });
-(void)({ const Value t10552 = c2_11605->v; invoke(t10552, NM(161), SITE(6808), nullptr, uint32_t(0)); });
+} }
+(void)({ const Value t7920 = c2_10974; invoke(t7920, NM(163), SITE(5343), nullptr, uint32_t(0)); });
 return undefined;
 }
-// function 29981
-Value w789(const Call& c) { Globals& G = *now_; (void)c;   const Value box10_12156 = c.fn->held_()[0]; const Value p_12161 = c.fn->held_()[1]; const Value T4_12151 = c.fn->held_()[2]; const Value css12_12158 = c.fn->held_()[3]; const Value I2_12173 = c.fn->held_()[4]; const Value n3_12163 = c.fn->held_()[5]; const Value r_12171 = c.fn->held_()[6]; const Value heap5_12199 = c.fn->held_()[7]; const Value c2_12157 = c.fn->held_()[8]; const Value G16_12170 = c.fn->held_()[9];   
-Value V3_12285 = ({ const Value t12607[] = {get(G.IN_1049, NM(870), SITE(8060))}; call(box10_12156, undefined, t12607, uint32_t(1)); }); const Value t12608 = listOf(get(p_12161, NM(425), SITE(8061))); Value x_12286 = element(t12608, 0.0); Value e_12287 = element(t12608, 1.0); double w_12288 = (num(e_12287) - num(x_12286));
-(void)({ const Value t12609 = V3_12285; ({ const Value t12610[] = {x_12286, Value(0.0), Value(w_12288), Value(1.32), f772(listed({Value(176.0), Value(170.0), Value(156.0)}), undefined, css12_12158, I2_12173, T4_12151, n3_12163)}; invoke(t12609, NM(214), SITE(8062), t12610, uint32_t(5)); }); });
-(void)f785(V3_12285, add(x_12286, Value(0.03)), 0.1, (w_12288 - 0.06), 1.18, 3.0, Value(90.0), undefined, r_12171, heap5_12199);
-(void)f782(MISSING, heap5_12199, c2_12157, G16_12170, css12_12158, I2_12173, T4_12151, n3_12163);
-(void)({ const Value t12611 = V3_12285; ({ const Value t12612[] = {({ const Value t12613 = listed({Value(0.1), Value(0.49), Value(0.89)}); ({ const Value t12614[] = {Value(function(w790, "", 1, {x_12286, Value(w_12288)}, 2))}; invoke(t12613, NM(16), SITE(8063), t12614, uint32_t(1)); }); }), Value(0.7), Value(0.4)}; invoke(t12611, NM(246), SITE(8064), t12612, uint32_t(3)); }); });
-(void)({ const Value t12615 = V3_12285; ({ const Value t12616[] = {Value((num(x_12286) - 0.04)), Value(1.32), Value((w_12288 + 0.08)), Value(0.06), f772(get(T4_12151, NM(867), SITE(8065)), undefined, css12_12158, I2_12173, T4_12151, n3_12163), Value(false)}; invoke(t12615, NM(214), SITE(8066), t12616, uint32_t(6)); }); });
+// cash 25738
+Value w597(const Call& c) { (void)c;   const Value x_10985 = c.fn->held_()[0]; const Value y_10986 = c.fn->held_()[1]; const Value tint4_10977 = c.fn->held_()[2]; const Value area5_10980 = c.fn->held_()[3];   
+(void)({ double t7938 = (num(x_10985) - 0.02); f555(Value(t7938), y_10986, 0.13, 0.06, ({ const Value t7937[] = {TX(378)}; call(tint4_10977, undefined, t7937, uint32_t(1)); }), undefined, area5_10980); });
 return undefined;
 }
-// function 30284
-Value w831(const Call& c) { (void)c;   const Value look7_12496 = c.fn->held_()[0]; const Value own8_12497 = c.fn->held_()[1]; const Value K_12481 = c.fn->held_()[2]; const Value i_12482 = c.fn->held_()[3]; const Value B12_12511 = c.fn->held_()[4]; const Value T4_12499 = c.fn->held_()[5]; const Value box10_12495 = c.fn->held_()[6];   
-return ({ const Value t12958 = ({ const Value t12957 = get(look7_12496, NM(249), SITE(8306)); truthy(t12957) ? t12957 : get(own8_12497, NM(249), SITE(8307)); }); ({ const Value t12959[] = {K_12481, i_12482, B12_12511, T4_12499, box10_12495}; call(t12958, undefined, t12959, uint32_t(5)); }); });
+// bigball 25757
+Value w603(const Call& c) { (void)c;   const Value disc_10981 = c.fn->held_()[0]; const Value x_10985 = c.fn->held_()[1]; const Value y_10986 = c.fn->held_()[2]; const Value it_10987 = c.fn->held_()[3];   
+return ({ const Value t7956[] = {add(x_10985, Value(0.1)), add(y_10986, Value(0.02)), Value(0.2), it_10987}; call(disc_10981, undefined, t7956, uint32_t(4)); });
 }
-// board 31152
-Value f890(Value K_12806, Value B12_12807, Value look7_12808, Value P14_12809, Value r_12810) { Globals& G = *now_; 
-double x_12811 = G.BOARD_1086;
-for (Walk t13639(listed({Value((-0.95)), Value(0.95)})); t13639.next();) { Value q2_12812 = t13639.now();
-(void)({ const Value t13640 = B12_12807; ({ const Value t13641[] = {Value((num(add(Value(x_12811), q2_12812)) - 0.05)), Value(0.0), Value(0.1), Value(2.2), ({ const Value t13642[] = {({ const Value t13643 = get(look7_12808, NM(621), SITE(8774)); ({ const Value t13644[] = {Value(function(w891, "", 1, {}, 2))}; invoke(t13643, NM(16), SITE(8775), t13644, uint32_t(1)); }); })}; call(P14_12809, undefined, t13642, uint32_t(1)); })}; invoke(t13640, NM(214), SITE(8776), t13641, uint32_t(5)); }); });
-}
-(void)({ const Value t13645 = B12_12807; ({ const Value t13646[] = {Value((x_12811 - 0.9)), Value(0.75), Value(1.8), Value(1.25), ({ const Value t13647[] = {listed({Value(214.0), Value(212.0), Value(196.0)})}; call(P14_12809, undefined, t13647, uint32_t(1)); })}; invoke(t13645, NM(214), SITE(8777), t13646, uint32_t(5)); }); });
-(void)({ const Value t13648 = B12_12807; ({ const Value t13649[] = {listed({listed({Value((x_12811 - 0.8)), Value(0.85)}), listed({Value((x_12811 - 0.8)), Value(1.5)}), listed({Value((x_12811 - 0.3)), Value(1.72)}), listed({Value((x_12811 + 0.2)), Value(1.4)}), listed({Value((x_12811 + 0.8)), Value(1.6)}), listed({Value((x_12811 + 0.8)), Value(0.85)})}), ({ const Value t13650[] = {listed({Value(132.0), Value(158.0), Value(116.0)})}; call(P14_12809, undefined, t13650, uint32_t(1)); }), Value(false)}; invoke(t13648, NM(278), SITE(8778), t13649, uint32_t(3)); }); });
-(void)({ const Value t13651 = B12_12807; ({ const Value t13652[] = {listed({listed({listed({Value((x_12811 - 0.8)), Value(1.2)}), listed({Value((x_12811 - 0.2)), Value(1.05)}), listed({Value((x_12811 + 0.3)), Value(1.3)}), listed({Value((x_12811 + 0.8)), Value(1.1)})})}), Value(1.4), Value(0.9), listed({Value(196.0), Value(74.0), Value(60.0)})}; invoke(t13651, NM(246), SITE(8779), t13652, uint32_t(4)); }); });
-(void)({ const Value t13653 = B12_12807; ({ const Value t13654[] = {add(Value((x_12811 - 0.5)), ({ const Value t13655[] = {Value(12.0)}; call(r_12810, undefined, t13655, uint32_t(1)); })), Value(1.18), Value(0.05), ({ const Value t13656 = K_12806; ({ const Value t13657[] = {listed({Value(196.0), Value(74.0), Value(60.0)}), Value(1.0)}; invoke(t13656, NM(233), SITE(8780), t13657, uint32_t(2)); }); })}; invoke(t13653, NM(231), SITE(8781), t13654, uint32_t(4)); }); });
-(void)({ const Value t13658 = B12_12807; ({ const Value t13659[] = {listed({listed({Value((x_12811 - 1.2)), Value(2.16)}), listed({Value(x_12811), Value(2.55)}), listed({Value((x_12811 + 1.2)), Value(2.16)})}), ({ const Value t13660[] = {get(look7_12808, NM(249), SITE(8782))}; call(P14_12809, undefined, t13660, uint32_t(1)); })}; invoke(t13658, NM(278), SITE(8783), t13659, uint32_t(2)); }); });
+// accordion 25840
+Value w624(const Call& c) { Globals& G = *now_; (void)c;   const Value S37_10982 = c.fn->held_()[0]; const Value L3_10973 = c.fn->held_()[1]; const Value tint4_10977 = c.fn->held_()[2]; const Value area5_10980 = c.fn->held_()[3];   
+Value a2_11039 = listed({add(element(S37_10982, 0.0), Value(0.06)), Value((num(element(S37_10982, 1.0)) - 0.44))}); Value W8_11040 = ({ const Value t8051[] = {Value(0.18), Value(({ Value t8052 = element(L3_10973, 0.0); (num(t8052) - num(element(a2_11039, 0.0))); }))}; call(G.max2_847, undefined, t8051, uint32_t(2)); });
+{ double i_11041 = 0.0;
+for (; (i_11041 < 5.0); (i_11041 = (i_11041 + 1.0))) {
+(void)({ Value t8057 = ({ Value t8055 = add(element(a2_11039, 0.0), Value(0.06)); add(t8055, Value((({ double t8054 = i_11041; (t8054 * (num(W8_11040) - 0.06)); }) / 5.0))); }); Value t8058 = add(element(a2_11039, 1.0), Value(0.02)); double t8059 = ((num(W8_11040) - 0.06) / 5.0); f555(t8057, t8058, t8059, 0.3, ({ const Value t8056[] = {(truthy(double(i32(i_11041) & i32(1.0))) ? TX(412) : TX(413))}; call(tint4_10977, undefined, t8056, uint32_t(1)); }), Value(false), area5_10980); });
+} }
+(void)({ Value t8061 = element(a2_11039, 0.0); Value t8062 = element(a2_11039, 1.0); f555(t8061, t8062, 0.08, 0.34, ({ const Value t8060[] = {TX(75)}; call(tint4_10977, undefined, t8060, uint32_t(1)); }), undefined, area5_10980); });
+(void)({ Value t8064 = add(element(a2_11039, 0.0), W8_11040); Value t8065 = element(a2_11039, 1.0); f555(t8064, t8065, 0.08, 0.34, ({ const Value t8063[] = {TX(75)}; call(tint4_10977, undefined, t8063, uint32_t(1)); }), undefined, area5_10980); });
 return undefined;
 }
-// function 31703
-static Sleeper g946(Call c, Value fn_, Arr* list_) { Globals& G = *now_; (void)c; (void)fn_; (void)list_;   Value S37_12959 = c[0]; 
-Value L3_12960 = listed({listed({TX(753), TX(753)}), listed({TX(622), TX(622)}), listed({TX(968), TX(968)})}); Value l_12961 = ({ const Value t14546[] = {S37_12959, Value(function(w947, "", 1, {}, 2)), Value(3.0)}; call(G.group_1107, undefined, t14546, uint32_t(3)); });
-(void)({ const Value t14547 = l_12961; ({ const Value t14548[] = {Value(function(w948, "", 2, {L3_12960}, 2))}; invoke(t14547, NM(21), SITE(9251), t14548, uint32_t(1)); }); });
-(void)(co_await Each{({ const Value t14549 = S37_12959; ({ Arr* t14550 = array(1); spread(t14550, ({ const Value t14551 = l_12961; ({ const Value t14552[] = {Value(function(w949, "", 2, {S37_12959}, 2))}; invoke(t14551, NM(16), SITE(9252), t14552, uint32_t(1)); }); })); const Value t14550r = invoke(t14549, NM(270), SITE(9253), t14550->a, uint32_t(t14550->n)); keep(t14550); t14550r; }); })});
-(void)({ const Value t14553 = l_12961; ({ const Value t14554[] = {Value(function(w950, "", 2, {L3_12960}, 2))}; invoke(t14553, NM(21), SITE(9254), t14554, uint32_t(1)); }); });
-Value o_12962 = ({ const Value t14555 = S37_12959; ({ const Value t14556[] = {TX(969), element(l_12961, 1.0), Value((-12.0))}; invoke(t14555, NM(937), SITE(9255), t14556, uint32_t(3)); }); }); Value c2_12963 = Value(array());
-{ Box* i_12971 = box(Value(0.0));
-for (bool t14557 = false;; t14557 = true) { if (t14557) { i_12971 = box(i_12971->v); (i_12971->v = Value((num(i_12971->v) + 1.0)));
- } if (!less(i_12971->v, Value(4.0), 0)) break;
-(void)({ const Value t14558 = c2_12963; ({ const Value t14559[] = {({ const Value t14560 = S37_12959; ({ const Value t14561[] = {({ const Value t14562 = Value(function(w951, "", 0, {S37_12959, Value(reinterpret_cast<uint64_t>(i_12971), 0)}, 0)); call(t14562, undefined, nullptr, uint32_t(0)); })}; invoke(t14560, NM(317), SITE(9256), t14561, uint32_t(1)); }); })}; invoke(t14558, NM(2), SITE(9257), t14559, uint32_t(1)); }); });
-} }
-(void)(co_await Each{({ const Value t14563 = S37_12959; ({ const Value t14564[] = {({ const Value t14565 = S37_12959; ({ const Value t14566[] = {Value(40.0), Value(55.0)}; invoke(t14565, NM(115), SITE(9258), t14566, uint32_t(2)); }); })}; invoke(t14563, NM(856), SITE(9259), t14564, uint32_t(1)); }); })});
-(void)call(o_12962, undefined, nullptr, uint32_t(0));
-(void)({ const Value t14567 = S37_12959; ({ const Value t14568[] = {TX(791), Value((-14.0)), element(l_12961, 0.0)}; invoke(t14567, NM(902), SITE(9260), t14568, uint32_t(3)); }); });
-(void)({ const Value t14569 = l_12961; ({ const Value t14570[] = {Value(function(w952, "", 1, {}, 2))}; invoke(t14569, NM(21), SITE(9261), t14570, uint32_t(1)); }); });
-(void)(co_await Each{({ const Value t14571 = S37_12959; ({ Arr* t14572 = array(1); spread(t14572, ({ const Value t14573 = l_12961; ({ const Value t14574[] = {Value(function(w953, "", 1, {}, 2))}; invoke(t14573, NM(16), SITE(9262), t14574, uint32_t(1)); }); })); const Value t14572r = invoke(t14571, NM(270), SITE(9263), t14572->a, uint32_t(t14572->n)); keep(t14572); t14572r; }); })});
-(void)(co_await Each{({ const Value t14575 = S37_12959; ({ const Value t14576[] = {Value(function(w954, "", 0, {c2_12963}, 2)), Value(40.0)}; invoke(t14575, NM(935), SITE(9264), t14576, uint32_t(2)); }); })});
-(void)(co_await Each{({ const Value t14577 = S37_12959; ({ Arr* t14578 = array(1); spread(t14578, ({ const Value t14579 = l_12961; ({ const Value t14580[] = {Value(function(w956, "", 1, {}, 2))}; invoke(t14579, NM(16), SITE(9265), t14580, uint32_t(1)); }); })); const Value t14578r = invoke(t14577, NM(270), SITE(9266), t14578->a, uint32_t(t14578->n)); keep(t14578); t14578r; }); })});
-co_return undefined;
+// function 26617
+Value w673(const Call& c) { Globals& G = *now_; (void)c;   Box* c2_11066 = reinterpret_cast<Box*>(c.fn->held_()[0].b); const double bob_11111 = num(c.fn->held_()[1]); const Value other2_11091 = c.fn->held_()[2]; const Value R3_11121 = c.fn->held_()[3]; const bool young_11077 = truthy(c.fn->held_()[4]); const Value crest2_11135 = c.fn->held_()[5]; const Value C5_11128 = c.fn->held_()[6]; const bool fine_11081 = truthy(c.fn->held_()[7]); const double drop3_11113 = num(c.fn->held_()[8]); const bool near13_11082 = truthy(c.fn->held_()[9]); const Value N8_11133 = c.fn->held_()[10]; const Value ha_11134 = c.fn->held_()[11]; const double hs_11131 = num(c.fn->held_()[12]);   
+(void)({ const Value t9051 = c2_11066->v; ({ const Value t9052[] = {Value(0.0), Value((-bob_11111))}; invoke(t9051, NM(180), SITE(5869), t9052, uint32_t(2)); }); });
+(void)({ const Value t9053 = other2_11091; set(c2_11066->v, NM(25), t9053, SITE(5870)); t9053; });
+Value chin_11316 = f669(0.27, (-0.09), N8_11133, ha_11134, hs_11131); Value thr_11317 = f669(0.06, (-0.15), N8_11133, ha_11134, hs_11131); Value top2_11318 = f669((-0.08), 0.14, N8_11133, ha_11134, hs_11131); Value S38_11319 = ({ const Value t9054 = listed({listed({Value(0.47), Value(1.13)}), listed({Value(0.37), Value(0.98)}), listed({Value(0.31), Value(0.8)}), listed({Value(0.28), Value(0.6)}), listed({Value(0.33), Value(0.44)})}); ({ const Value t9055[] = {Value(function(w674, "", 1, {R3_11121}, 2))}; invoke(t9054, NM(16), SITE(5871), t9055, uint32_t(1)); }); }); Value low9_11320 = ({ const Value t9056[] = {Value(0.05), Value((num(element(chin_11316, 1.0)) - 0.17))}; call(G.max3_869, undefined, t9056, uint32_t(2)); }); double len2_11321 = (young_11077 ? 0.05 : 0.085);
+(void)({ const Value t9057 = c2_11066->v; invoke(t9057, NM(159), SITE(5872), nullptr, uint32_t(0)); });
+(void)({ const Value t9058 = c2_11066->v; ({ const Value t9059[] = {Value(({ double t9060 = (num(element(crest2_11135, 2.0)) * 0.5); (t9060 + (num(element(top2_11318, 0.0)) * 0.5)); })), Value((({ double t9061 = (num(element(crest2_11135, 3.0)) * 0.5); (t9061 + (num(element(top2_11318, 1.0)) * 0.5)); }) - 0.02))}; invoke(t9058, NM(166), SITE(5873), t9059, uint32_t(2)); }); });
+(void)({ const Value t9062 = c2_11066->v; ({ const Value t9063[] = {element(top2_11318, 0.0), element(top2_11318, 1.0)}; invoke(t9062, NM(165), SITE(5874), t9063, uint32_t(2)); }); });
+(void)({ const Value t9064 = c2_11066->v; ({ const Value t9065[] = {element(chin_11316, 0.0), element(chin_11316, 1.0)}; invoke(t9064, NM(165), SITE(5875), t9065, uint32_t(2)); }); });
+(void)f670(listed({listed({element(chin_11316, 0.0), element(chin_11316, 1.0)}), listed({Value((num(element(chin_11316, 0.0)) - 0.035)), ({ const Value t9066[] = {element(chin_11316, 1.0), low9_11320, Value(0.6)}; call(G.mix3_221, undefined, t9066, uint32_t(3)); })}), listed({Value((num(element(chin_11316, 0.0)) - 0.085)), low9_11320}), listed({Value((num(({ const Value t9067[] = {element(chin_11316, 0.0), element(thr_11317, 0.0), Value(0.7)}; call(G.mix3_221, undefined, t9067, uint32_t(3)); })) - 0.04)), add(low9_11320, Value(0.03))})}), len2_11321, 0.05, c2_11066);
+Value p_11322 = listed({Value((num(({ const Value t9068[] = {element(chin_11316, 0.0), element(thr_11317, 0.0), Value(0.7)}; call(G.mix3_221, undefined, t9068, uint32_t(3)); })) - 0.04)), add(low9_11320, Value(0.03))});
+(void)f670(listed({p_11322, listed({Value((num(element(C5_11128, 0.0)) - 0.05)), ({ const Value t9069[] = {Value(0.14), Value((num(element(C5_11128, 1.0)) - 0.07))}; call(G.max3_869, undefined, t9069, uint32_t(2)); })}), element(S38_11319, 4.0)}), len2_11321, 0.065, c2_11066);
+(void)f670(listed({element(S38_11319, 4.0), element(S38_11319, 3.0), element(S38_11319, 2.0), element(S38_11319, 1.0), element(S38_11319, 0.0)}), 0.055, 0.075, c2_11066);
+(void)({ const Value t9070 = c2_11066->v; invoke(t9070, NM(164), SITE(5876), nullptr, uint32_t(0)); });
+(void)({ const Value t9071 = c2_11066->v; invoke(t9071, NM(161), SITE(5877), nullptr, uint32_t(0)); });
+if (!fine_11081) {
+return ({ ({ const Value t9072 = c2_11066->v; ({ const Value t9073[] = {Value(0.0), Value(bob_11111)}; invoke(t9072, NM(180), SITE(5878), t9073, uint32_t(2)); }); }); undefined; });
 }
-Value w946(const Call& c) { Arr* l = array(c.a, c.n); const Value r = begin(g946(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// function 31959
-static Sleeper g986(Call c, Value fn_, Arr* list_) { Globals& G = *now_; (void)c; (void)fn_; (void)list_;   Value S37_13042 = c[0]; 
-Value c2_13043 = listed({({ const Value t15076 = S37_13042; ({ const Value t15077[] = {TX(1006), Value((num(get(S37_13042, NM(7), SITE(9612))) - 0.7)), add(get(S37_13042, NM(108), SITE(9613)), Value(0.05))}; invoke(t15076, NM(927), SITE(9614), t15077, uint32_t(3)); }); }), ({ const Value t15078 = S37_13042; ({ const Value t15079[] = {TX(1006), add(get(S37_13042, NM(7), SITE(9615)), Value(0.7)), add(get(S37_13042, NM(108), SITE(9616)), Value(0.05)), made(SHAPE(189), {TX(842)})}; invoke(t15078, NM(927), SITE(9617), t15079, uint32_t(4)); }); })}); Value l_13044 = ({ const Value t15080[] = {S37_13042, Value(function(w987, "", 1, {}, 2)), Value(2.0)}; call(G.group_1107, undefined, t15080, uint32_t(3)); });
-(void)(co_await Each{({ const Value t15081 = S37_13042; ({ const Value t15082[] = {({ const Value t15083 = element(l_13044, 1.0); ({ const Value t15084[] = {Value((num(get(S37_13042, NM(7), SITE(9618))) - 0.7)), get(S37_13042, NM(108), SITE(9619))}; invoke(t15083, NM(918), SITE(9620), t15084, uint32_t(2)); }); }), ({ const Value t15085 = element(l_13044, 0.0); ({ const Value t15086[] = {add(get(S37_13042, NM(7), SITE(9621)), Value(0.7)), get(S37_13042, NM(108), SITE(9622))}; invoke(t15085, NM(918), SITE(9623), t15086, uint32_t(2)); }); })}; invoke(t15081, NM(270), SITE(9624), t15082, uint32_t(2)); }); })});
-(void)({ const Value t15087 = l_13044; ({ const Value t15088[] = {Value(function(w988, "", 1, {}, 2))}; invoke(t15087, NM(21), SITE(9625), t15088, uint32_t(1)); }); });
-{ double i_13047 = 0.0;
-for (; (i_13047 < 6.0); (i_13047 = (i_13047 + 1.0))) {
+Value g2_11323 = ({ const Value t9074 = c2_11066->v; ({ const Value t9075[] = {Value(0.0), Value((1.1 - drop3_11113)), Value(0.0), Value(0.2)}; invoke(t9074, NM(265), SITE(5879), t9075, uint32_t(4)); }); });
+(void)({ const Value t9076 = g2_11323; ({ const Value t9077[] = {Value(0.0), TX(489)}; invoke(t9076, NM(43), SITE(5880), t9077, uint32_t(2)); }); });
+(void)({ const Value t9078 = g2_11323; ({ const Value t9079[] = {Value(0.5), TX(490)}; invoke(t9078, NM(43), SITE(5881), t9079, uint32_t(2)); }); });
+(void)({ const Value t9080 = g2_11323; ({ const Value t9081[] = {Value(1.0), TX(491)}; invoke(t9080, NM(43), SITE(5882), t9081, uint32_t(2)); }); });
+(void)({ const Value t9082 = g2_11323; set(c2_11066->v, NM(25), t9082, SITE(5883)); t9082; });
+(void)({ const Value t9083 = c2_11066->v; invoke(t9083, NM(161), SITE(5884), nullptr, uint32_t(0)); });
+if (near13_11082) {
 {
-
-(void)(co_await Each{({ const Value t15090 = S37_13042; ({ Arr* t15091 = array(1); spread(t15091, ({ const Value t15092 = l_13044; ({ const Value t15093[] = {Value(function(w990, "", 1, {S37_13042}, 2))}; invoke(t15092, NM(16), SITE(9626), t15093, uint32_t(1)); }); })); const Value t15091r = invoke(t15090, NM(270), SITE(9627), t15091->a, uint32_t(t15091->n)); keep(t15091); t15091r; }); })});
-if (truthy(({ const Value t15094 = S37_13042; ({ const Value t15095[] = {Value(0.2)}; invoke(t15094, NM(221), SITE(9628), t15095, uint32_t(1)); }); }))) {
-(void)({ const Value t15096 = S37_13042; ({ const Value t15097[] = {TX(1007), Value((-26.0)), element(l_13044, 0.0)}; invoke(t15096, NM(902), SITE(9629), t15097, uint32_t(3)); }); });
-}
+(void)({ const Value t9084 = c2_11066->v; invoke(t9084, NM(159), SITE(5885), nullptr, uint32_t(0)); });
+{ double i_11325 = 0.0;
+for (; (i_11325 < 22.0); (i_11325 = (i_11325 + 1.0))) {
+{
+Value u_11326 = ({ const Value t9086[] = {Value(i_11325), Value(91.0)}; call(G.hash_224, undefined, t9086, uint32_t(2)); }); Value v_11327 = ({ const Value t9087[] = {Value(i_11325), Value(92.0)}; call(G.hash_224, undefined, t9087, uint32_t(2)); }); Value X_11328 = ({ const Value t9088[] = {add(element(element(S38_11319, 2.0), 0.0), Value(0.06)), add(element(thr_11317, 0.0), Value(0.02)), u_11326}; call(G.mix3_221, undefined, t9088, uint32_t(3)); }); Value Y_11329 = ({ const Value t9089[] = {Value(({ double t9090 = (num(element(element(S38_11319, 1.0), 1.0)) - 0.02); (t9090 - (0.16 * num(u_11326))); })), ({ const Value t9091[] = {Value(0.2), Value((num(element(C5_11128, 1.0)) - 0.02))}; call(G.max3_869, undefined, t9091, uint32_t(2)); }), v_11327}; call(G.mix3_221, undefined, t9089, uint32_t(3)); });
+(void)({ const Value t9092 = c2_11066->v; ({ const Value t9093[] = {X_11328, Y_11329}; invoke(t9092, NM(166), SITE(5886), t9093, uint32_t(2)); }); });
+(void)({ const Value t9094 = c2_11066->v; ({ const Value t9095[] = {Value((num(X_11328) - 0.014)), Value((num(Y_11329) - 0.03)), add(X_11328, Value(0.004)), Value((num(Y_11329) - 0.062))}; invoke(t9094, NM(212), SITE(5887), t9095, uint32_t(4)); }); });
 }
 } }
-(void)({ const Value t15098 = l_13044; ({ const Value t15099[] = {Value(function(w991, "", 1, {}, 2))}; invoke(t15098, NM(21), SITE(9630), t15099, uint32_t(1)); }); });
-(void)({ const Value t15100 = c2_13043; ({ const Value t15101[] = {Value(function(w992, "", 1, {}, 2))}; invoke(t15100, NM(21), SITE(9631), t15101, uint32_t(1)); }); });
-(void)(co_await Each{({ const Value t15102 = S37_13042; ({ Arr* t15103 = array(1); spread(t15103, ({ const Value t15104 = l_13044; ({ const Value t15105[] = {Value(function(w993, "", 1, {}, 2))}; invoke(t15104, NM(16), SITE(9632), t15105, uint32_t(1)); }); })); const Value t15103r = invoke(t15102, NM(270), SITE(9633), t15103->a, uint32_t(t15103->n)); keep(t15103); t15103r; }); })});
+(void)({ const Value t9096 = TX(492); set(c2_11066->v, NM(158), t9096, SITE(5888)); t9096; });
+(void)({ const double t9097 = 0.012; set(c2_11066->v, NM(162), Value(t9097), SITE(5889)); t9097; });
+(void)({ const Value t9098 = c2_11066->v; invoke(t9098, NM(163), SITE(5890), nullptr, uint32_t(0)); });
+}
+}
+(void)({ const Value t9099 = c2_11066->v; ({ const Value t9100[] = {Value(0.0), Value(bob_11111)}; invoke(t9099, NM(180), SITE(5891), t9100, uint32_t(2)); }); });
+return undefined;
+}
+// on13 26726
+Value f682(Value f3_11334, Box* c2_11066) { 
+return Value(function(w683, "", 1, {Value(reinterpret_cast<uint64_t>(c2_11066), 0), f3_11334}, 2));
+}
+// function 26734
+Value w684(const Call& c) { Globals& G = *now_; (void)c;   Box* c2_11066 = reinterpret_cast<Box*>(c.fn->held_()[0].b); const Value name_11067 = c.fn->held_()[1]; const Value base10_11089 = c.fn->held_()[2]; const Value other2_11091 = c.fn->held_()[3]; const Value pat_11090 = c.fn->held_()[4]; const bool fine_11081 = truthy(c.fn->held_()[5]); const bool close3_11083 = truthy(c.fn->held_()[6]); const Value id_11078 = c.fn->held_()[7]; const Value given3_11088 = c.fn->held_()[8]; const Value suit2_11086 = c.fn->held_()[9]; const double drop3_11113 = num(c.fn->held_()[10]); const Value q2_11072 = c.fn->held_()[11]; const Value o_11071 = c.fn->held_()[12]; const double m3_11075 = num(c.fn->held_()[13]);   
+return ({ const Value t9148[] = {c2_11066->v, glue({name_11067, TX(488), base10_11089, TX(488), other2_11091, TX(488), pat_11090, TX(488), Value(fine_11081), Value(close3_11083), TX(488), Value(Jmod(num(id_11078), 997.0)), TX(488), Value((truthy(given3_11088) ? 1.0 : 0.0)), (truthy(suit2_11086) ? TX(494) : TX(2)), TX(488), ({ const Value t9149 = Value(drop3_11113); ({ const Value t9150[] = {Value(2.0)}; invoke(t9149, NM(174), SITE(5932), t9150, uint32_t(1)); }); })}), listed({Value((-1.55)), Value(0.0), Value(0.85), Value(1.42)}), f682(Value(function(w685, "", 0, {base10_11089, Value(reinterpret_cast<uint64_t>(c2_11066), 0), q2_11072, Value(fine_11081), suit2_11086, pat_11090, other2_11091, id_11078, o_11071, Value(drop3_11113), Value(close3_11083), Value(m3_11075)}, 2)), c2_11066)}; call(G.still4_886, undefined, t9148, uint32_t(4)); });
+}
+// P14 30261
+Value f824(Value q2_12500, Value mixc16_12488, Value L3_12489) { Globals& G = *now_; 
+Value o_12501 = ({ const Value t12932[] = {({ const Value t12933 = L3_12489; ({ const Value t12934[] = {q2_12500}; invoke(t12933, NM(267), SITE(8294), t12934, uint32_t(1)); }); }), get(L3_12489, NM(78), SITE(8295)), Value(0.12)}; call(mixc16_12488, undefined, t12932, uint32_t(3)); });
+return (less(get(L3_12489, NM(203), SITE(8297)), Value(0.01), 1) ? ({ const Value t12935[] = {o_12501, ({ const Value t12936[] = {q2_12500}; call(G.lampOn_1057, undefined, t12936, uint32_t(1)); }), Value((0.42 * num(get(L3_12489, NM(203), SITE(8296)))))}; call(mixc16_12488, undefined, t12935, uint32_t(3)); }) : o_12501);
+}
+Value w824(const Call& c) { (void)c; const Value mixc16_12488 = c.fn->held_()[0]; const Value L3_12489 = c.fn->held_()[1]; return Value(f824(c[0], mixc16_12488, L3_12489)); }
+// dim12 31021
+Value f880(Value q2_12746, Value css12_12723, Value L3_12725, Value mixc16_12724) { 
+return ({ const Value t13517[] = {f879(({ const Value t13518 = L3_12725; ({ const Value t13519[] = {q2_12746}; invoke(t13518, NM(267), SITE(8700), t13519, uint32_t(1)); }); }), mixc16_12724, L3_12725)}; call(css12_12723, undefined, t13517, uint32_t(1)); });
+}
+// function 32096
+Value w1012(const Call& c) { (void)c;   const Value S37_13086 = c.fn->held_()[0];  Value h4_13093 = c[0]; Value i_13094 = c[1]; 
+return ({ const Value t15410 = h4_13093; ({ const Value t15411[] = {({ Value t15412 = add(get(S37_13086, NM(7), SITE(9853)), Value(2.0)); add(t15412, Value((num(i_13094) * 1.3))); }), Value((num(get(S37_13086, NM(108), SITE(9854))) - 0.05)), made(SHAPE(181), {Value(2.4)})}; invoke(t15410, NM(918), SITE(9855), t15411, uint32_t(3)); }); });
+}
+// function 32666
+Value w1106(const Call& c) { (void)c;     Value a2_13292 = c[0]; 
+return ({ const Value t16693 = a2_13292; ({ const Value t16694[] = {TX(974), Value(3.0)}; invoke(t16693, NM(922), SITE(10681), t16694, uint32_t(2)); }); });
+}
+// function 32971
+Value w1141(const Call& c) { (void)c;   const Value S37_13370 = c.fn->held_()[0];  Value a2_13379 = c[0]; 
+return ({ const Value t17373 = a2_13379; ({ const Value t17374[] = {Value((-1.0)), made(SHAPE(191), {({ const Value t17375 = S37_13370; ({ const Value t17376[] = {Value(0.5)}; invoke(t17375, NM(221), SITE(11141), t17376, uint32_t(1)); }); })})}; invoke(t17373, NM(924), SITE(11142), t17374, uint32_t(2)); }); });
+}
+// function 33062
+Value w1158(const Call& c) { (void)c;     Value a2_13420 = c[0]; 
+return Value(({ const double t17712 = 1.0; set(a2_13420, NM(662), Value(t17712), SITE(11374)); t17712; }));
+}
+// function 33172
+Value w1173(const Call& c) { (void)c;   Box* busy3_13408 = reinterpret_cast<Box*>(c.fn->held_()[0].b);   
+return get(busy3_13408->v, NM(860), SITE(11426));
+}
+// function 34512
+static Sleeper g1316(Call c, Value fn_, Arr* list_) { (void)c; (void)fn_; (void)list_;  const Value S37_13798 = c.fn->held_()[0]; const Value g_13802 = c.fn->held_()[1];  
+(void)(co_await Each{({ const Value t20518 = S37_13798; ({ const Value t20519[] = {Value(0.8)}; invoke(t20518, NM(856), SITE(13276), t20519, uint32_t(1)); }); })});
+(void)(co_await Each{({ const Value t20520 = g_13802; ({ const Value t20521[] = {Value((-1.0)), made(SHAPE(181), {Value(0.95)})}; invoke(t20520, NM(924), SITE(13277), t20521, uint32_t(2)); }); })});
 co_return undefined;
 }
-Value w986(const Call& c) { Arr* l = array(c.a, c.n); const Value r = begin(g986(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// function 32129
-static Sleeper g1019(Call c, Value fn_, Arr* list_) { Globals& G = *now_; (void)c; (void)fn_; (void)list_;   Value S37_13106 = c[0]; 
-Value l_13107 = ({ const Value t15454[] = {S37_13106, listed({TX(39), TX(671)}), Value(3.0)}; call(G.group_1107, undefined, t15454, uint32_t(3)); });
-(void)({ const Value t15455 = l_13107; ({ const Value t15456[] = {Value(function(w1020, "", 1, {}, 2))}; invoke(t15455, NM(21), SITE(9879), t15456, uint32_t(1)); }); });
-(void)(co_await Each{({ const Value t15457 = S37_13106; ({ Arr* t15458 = array(1); spread(t15458, ({ const Value t15459 = l_13107; ({ const Value t15460[] = {Value(function(w1021, "", 2, {S37_13106}, 2))}; invoke(t15459, NM(16), SITE(9880), t15460, uint32_t(1)); }); })); const Value t15458r = invoke(t15457, NM(270), SITE(9881), t15458->a, uint32_t(t15458->n)); keep(t15458); t15458r; }); })});
-for (Walk t15461(listed({TX(1025), TX(1035), TX(815), TX(1035), TX(256), TX(730), TX(908)})); t15461.next();) { Value p_13111 = t15461.now();
+Value w1316(const Call& c) { Arr* l = array(c.a, c.n); const Value r = begin(g1316(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
+// function 36536
+Value w1424(const Call& c) { (void)c;   const Value S37_14156 = c.fn->held_()[0]; const Value p_14162 = c.fn->held_()[1];  Value a2_14163 = c[0]; Value i_14164 = c[1]; 
+return ({ const Value t22694 = Value(function(w1425, "", 0, {S37_14156, i_14164, a2_14163, p_14162}, 0)); call(t22694, undefined, nullptr, uint32_t(0)); });
+}
+// foot 36766
+Value f1462(Value a2_14250) { Globals& G = *now_; 
+if (truthy(get(a2_14250, NM(936), SITE(14978)))) {
+return ({ const Value t23168 = ({ Value t23167 = G.THING_1149; element(t23167, get(a2_14250, NM(936), SITE(14979))); }); truthy(t23168) ? t23168 : null; });
+}
+Value k_14251 = ({ const Value t23169 = get(a2_14250, NM(135), SITE(14980)); truthy(t23169) ? t23169 : Value(1.0); });
+if (truthy(get(a2_14250, NM(946), SITE(14981)))) {
 {
-Value d_13112 = ({ const Value t15462 = S37_13106; ({ const Value t15463[] = {Value((-1.0)), Value(1.0)}; invoke(t15462, NM(919), SITE(9882), t15463, uint32_t(2)); }); });
-(void)(co_await Each{({ const Value t15464 = S37_13106; ({ Arr* t15465 = array(1); spread(t15465, ({ const Value t15466 = l_13107; ({ const Value t15467[] = {Value(function(w1022, "", 1, {p_13111, d_13112}, 2))}; invoke(t15466, NM(16), SITE(9883), t15467, uint32_t(1)); }); })); const Value t15465r = invoke(t15464, NM(270), SITE(9884), t15465->a, uint32_t(t15465->n)); keep(t15465); t15465r; }); })});
+Value B12_14252 = ({ Value t23170 = G.BEASTS_950; element(t23170, get(a2_14250, NM(946), SITE(14982))); }); double h4_14253 = (truthy(B12_14252) ? (num(({ const Value t23172 = get(B12_14252, NM(299), SITE(14983)); truthy(t23172) ? t23172 : ({ const Value t23171[] = {Value(0.2), Value((num(get(B12_14252, NM(428), SITE(14984))) * 0.62))}; call(G.max7_1144, undefined, t23171, uint32_t(2)); }); })) * num(k_14251)) : 0.3);
+return listed({Value(h4_14253), ({ const Value t23173[] = {Value(0.1), Value((h4_14253 * 0.3))}; call(G.max7_1144, undefined, t23173, uint32_t(2)); })});
 }
 }
-(void)(co_await Each{({ const Value t15468 = S37_13106; ({ Arr* t15469 = array(1); spread(t15469, ({ const Value t15470 = l_13107; ({ const Value t15471[] = {Value(function(w1023, "", 1, {}, 2))}; invoke(t15470, NM(16), SITE(9885), t15471, uint32_t(1)); }); })); const Value t15469r = invoke(t15468, NM(270), SITE(9886), t15469->a, uint32_t(t15469->n)); keep(t15469); t15469r; }); })});
-co_return undefined;
+return (((equal(get(a2_14250, NM(113), SITE(14985)), TX(1216)) || equal(get(a2_14250, NM(458), SITE(14986)), TX(1216))) || equal(get(a2_14250, NM(113), SITE(14987)), TX(629))) ? listed({Value((0.6 * num(k_14251))), Value(0.2)}) : listed({Value((0.22 * num(k_14251))), Value(0.16)}));
 }
-Value w1019(const Call& c) { Arr* l = array(c.a, c.n); const Value r = begin(g1019(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// function 32168
-static Sleeper g1026(Call c, Value fn_, Arr* list_) { (void)c; (void)fn_; (void)list_;   Value S37_13118 = c[0]; 
-Value s2_13119 = ({ const Value t15529 = S37_13118; ({ const Value t15530[] = {Value((-1.0)), Value(1.0)}; invoke(t15529, NM(919), SITE(9934), t15530, uint32_t(2)); }); }); Value h4_13120 = ({ const Value t15531 = S37_13118; ({ const Value t15532[] = {TX(1028), null, made(SHAPE(197), {(less(s2_13119, Value(0.0), 1) ? Value((num(element(get(S37_13118, NM(322), SITE(9935)), 0.0)) - 1.0)) : add(element(get(S37_13118, NM(322), SITE(9936)), 1.0), Value(1.0))), get(S37_13118, NM(108), SITE(9937))})}; invoke(t15531, NM(921), SITE(9938), t15532, uint32_t(3)); }); }); Value l_13121 = listed({h4_13120});
-(void)({ const Value t15533 = s2_13119; set(h4_13120, NM(114), t15533, SITE(9939)); t15533; });
-{ double i_13122 = 0.0;
-for (; (i_13122 < 5.0); (i_13122 = (i_13122 + 1.0))) {
-(void)({ const Value t15535 = l_13121; ({ const Value t15536[] = {({ const Value t15537 = S37_13118; ({ const Value t15538[] = {TX(1028), null, made(SHAPE(207), {Value(({ Value t15539 = get(h4_13120, NM(7), SITE(9940)); (num(t15539) - (num(s2_13119) * (0.5 + (i_13122 * 0.28)))); })), Value((num(get(S37_13118, NM(108), SITE(9941))) - 0.03)), Value(0.24), TX(534)})}; invoke(t15537, NM(921), SITE(9942), t15538, uint32_t(3)); }); })}; invoke(t15535, NM(2), SITE(9943), t15536, uint32_t(1)); }); });
+// paintMarks 39509
+Value f1510(Value where_14592, Value q2_14495, bool big3_14500, Value name_14490, Value c2_14489, Value C5_14498) { 
+if ((!truthy(get(q2_14495, NM(1012), SITE(15681))) || ((!big3_14500 && !equal(name_14490, TX(1345))) && !equal(name_14490, TX(1344))))) {
+return undefined;
+}
+(void)({ const Value t23947 = c2_14489; invoke(t23947, NM(31), SITE(15682), nullptr, uint32_t(0)); });
+(void)({ const Value t23948 = c2_14489; ({ const Value t23949[] = {(equal(where_14592, TX(572)) ? get(q2_14495, NM(96), SITE(15683)) : get(q2_14495, NM(182), SITE(15684)))}; invoke(t23948, NM(290), SITE(15685), t23949, uint32_t(1)); }); });
+for (Walk t23950(get(q2_14495, NM(1012), SITE(15686))); t23950.next();) { const Value t23951 = listOf(t23950.now()); Value W8_14593 = element(t23951, 0.0); Value how_14594 = element(t23951, 1.0); Value p_14595 = element(t23951, 2.0); Value col_14596 = element(t23951, 3.0); Value T4_14597 = element(t23951, 4.0);
+if (equal(W8_14593, where_14592)) {
+{
+if (equal(how_14594, TX(1346))) {
+{
+(void)({ const Value t23952 = element(C5_14498, col_14596); set(c2_14489, NM(25), t23952, SITE(15687)); t23952; });
+(void)({ const Value t23953 = c2_14489; ({ const Value t23954[] = {p_14595}; invoke(t23953, NM(161), SITE(15688), t23954, uint32_t(1)); }); });
+}
+} else {
+{
+(void)({ const Value t23955 = element(C5_14498, col_14596); set(c2_14489, NM(158), t23955, SITE(15689)); t23955; });
+(void)({ const Value t23956 = T4_14597; set(c2_14489, NM(162), t23956, SITE(15690)); t23956; });
+(void)({ const Value t23957 = c2_14489; ({ const Value t23958[] = {p_14595}; invoke(t23957, NM(163), SITE(15691), t23958, uint32_t(1)); }); });
+}
+}
+}
+}
+}
+(void)({ const Value t23959 = c2_14489; invoke(t23959, NM(38), SITE(15692), nullptr, uint32_t(0)); });
+return undefined;
+}
+// patch2 40782
+Value f1526(Value f3_14696, double W8_14697, double H6_14698, double s2_14699, double x02_14700, Value high4_14701, Value to_14702) { 
+Value P14_14703 = ({ const Value t24280 = ({ const Value t24278 = get(f3_14696, NM(246), SITE(16033)); ({ const Value t24279[] = {Value(function(w1527, "", 1, {}, 2))}; invoke(t24278, NM(52), SITE(16034), t24279, uint32_t(1)); }); }); ({ const Value t24281[] = {Value(function(w1528, "", 1, {Value(x02_14700), Value(s2_14699), high4_14701}, 2))}; invoke(t24280, NM(16), SITE(16035), t24281, uint32_t(1)); }); });
+if (!truthy(lengthOf(P14_14703, SITE(16036)))) {
+return undefined;
+}
+double r_14704 = Jmax(0.0, Jround(((num(get(f3_14696, NM(857), SITE(16037))) * s2_14699) / 2.0))); double m3_14705 = ((3.0 * r_14704) + 2.0); Value xs_14706 = ({ const Value t24283 = ({ const Value t24282 = P14_14703; invoke(t24282, NM(637), SITE(16038), nullptr, uint32_t(0)); }); ({ const Value t24284[] = {Value(function(w1530, "", 1, {}, 2))}; invoke(t24283, NM(16), SITE(16039), t24284, uint32_t(1)); }); }); Value ys_14707 = ({ const Value t24286 = ({ const Value t24285 = P14_14703; invoke(t24285, NM(637), SITE(16040), nullptr, uint32_t(0)); }); ({ const Value t24287[] = {Value(function(w1531, "", 1, {}, 2))}; invoke(t24286, NM(16), SITE(16041), t24287, uint32_t(1)); }); }); double X02_14708 = (std::floor(num(({ const Value t24288 = global(NM(14), SITE(16042)); ({ Arr* t24289 = array(1); spread(t24289, xs_14706); const Value t24289r = invoke(t24288, NM(287), SITE(16043), t24289->a, uint32_t(t24289->n)); keep(t24289); t24289r; }); }))) - m3_14705); double Y02_14709 = (std::floor(num(({ const Value t24290 = global(NM(14), SITE(16044)); ({ Arr* t24291 = array(1); spread(t24291, ys_14707); const Value t24291r = invoke(t24290, NM(287), SITE(16045), t24291->a, uint32_t(t24291->n)); keep(t24291); t24291r; }); }))) - m3_14705); double w_14710 = ((std::ceil(num(({ const Value t24292 = global(NM(14), SITE(16046)); ({ Arr* t24293 = array(1); spread(t24293, xs_14706); const Value t24293r = invoke(t24292, NM(288), SITE(16047), t24293->a, uint32_t(t24293->n)); keep(t24293); t24293r; }); }))) + m3_14705) - X02_14708); double h4_14711 = ((std::ceil(num(({ const Value t24294 = global(NM(14), SITE(16048)); ({ Arr* t24295 = array(1); spread(t24295, ys_14707); const Value t24295r = invoke(t24294, NM(288), SITE(16049), t24295->a, uint32_t(t24295->n)); keep(t24295); t24295r; }); }))) + m3_14705) - Y02_14709);
+Value A3_14712 = ({ const Value t24296[] = {Value((w_14710 * h4_14711))}; construct(global(NM(510), SITE(16050)), t24296, uint32_t(1)); }); Value B12_14713 = ({ const Value t24297[] = {Value((w_14710 * h4_14711))}; construct(global(NM(510), SITE(16051)), t24297, uint32_t(1)); });
+{ double y_14720 = 0.0;
+for (; (y_14720 < h4_14711); (y_14720 = (y_14720 + 1.0))) {
+{ double e_14721 = 0.0;
+for (; (e_14721 < 4.0); (e_14721 = (e_14721 + 1.0))) {
+{
+double Y_14722 = ({ double t24300 = (Y02_14709 + y_14720); (t24300 + ((e_14721 + 0.5) / 4.0)); }); Value c2_14723 = Value(array());
+for (Walk t24301(P14_14703); t24301.next();) { Value l_14724 = t24301.now();
+{ double n3_14725 = 0.0;
+for (; ({ double t24303 = n3_14725; less(Value(t24303), lengthOf(l_14724, SITE(16052)), 0); }); (n3_14725 = (n3_14725 + 1.0))) {
+{
+const Value t24304 = listOf(element(l_14724, n3_14725)); Value a2_14726 = element(t24304, 0.0); Value b_14727 = element(t24304, 1.0); const Value t24306 = listOf(element(l_14724, ({ double t24305 = (n3_14725 + 1.0); Jmod(t24305, num(lengthOf(l_14724, SITE(16053)))); }))); Value u_14728 = element(t24306, 0.0); Value v_14729 = element(t24306, 1.0);
+if (({ bool t24307 = less(b_14727, Value(Y_14722), 1); !(t24307 == less(v_14729, Value(Y_14722), 1)); })) {
+(void)({ const Value t24308 = c2_14723; ({ const Value t24309[] = {add(a2_14726, Value(({ double t24311 = ({ double t24310 = (num(u_14728) - num(a2_14726)); (t24310 * (Y_14722 - num(b_14727))); }); (t24311 / (num(v_14729) - num(b_14727))); })))}; invoke(t24308, NM(2), SITE(16054), t24309, uint32_t(1)); }); });
+}
+}
 } }
-if (truthy(({ const Value t15540 = S37_13118; ({ const Value t15541[] = {Value(0.5)}; invoke(t15540, NM(221), SITE(9944), t15541, uint32_t(1)); }); }))) {
-(void)({ const Value t15542 = S37_13118; ({ const Value t15543[] = {TX(1038), Value((-22.0)), h4_13120}; invoke(t15542, NM(902), SITE(9945), t15543, uint32_t(3)); }); });
 }
-(void)(co_await Each{({ const Value t15544 = S37_13118; ({ Arr* t15545 = array(1); spread(t15545, ({ const Value t15546 = l_13121; ({ const Value t15547[] = {Value(function(w1027, "", 2, {S37_13118, s2_13119}, 2))}; invoke(t15546, NM(16), SITE(9946), t15547, uint32_t(1)); }); })); const Value t15545r = invoke(t15544, NM(270), SITE(9947), t15545->a, uint32_t(t15545->n)); keep(t15545); t15545r; }); })});
-{ double i_13125 = 0.0;
-for (; (i_13125 < 4.0); (i_13125 = (i_13125 + 1.0))) {
+(void)({ const Value t24312 = c2_14723; ({ const Value t24313[] = {Value(function(w1532, "", 2, {}, 2))}; invoke(t24312, NM(67), SITE(16055), t24313, uint32_t(1)); }); });
+{ double n3_14732 = 0.0;
+for (; ({ double t24315 = (n3_14732 + 1.0); less(Value(t24315), lengthOf(c2_14723, SITE(16056)), 0); }); (void)(n3_14732 = (n3_14732 + 2.0))) {
 {
-(void)({ const Value t15549 = l_13121; ({ const Value t15550[] = {Value(function(w1028, "", 1, {S37_13118}, 2))}; invoke(t15549, NM(21), SITE(9948), t15550, uint32_t(1)); }); });
-(void)(co_await Each{({ const Value t15551 = S37_13118; ({ const Value t15552[] = {({ const Value t15553 = S37_13118; ({ const Value t15554[] = {Value(1.5), Value(3.0)}; invoke(t15553, NM(115), SITE(9949), t15554, uint32_t(2)); }); })}; invoke(t15551, NM(856), SITE(9950), t15552, uint32_t(1)); }); })});
+double a2_14733 = (num(element(c2_14723, n3_14732)) - X02_14708); double b_14734 = (num(element(c2_14723, (n3_14732 + 1.0))) - X02_14708);
+{ double x_14735 = std::floor(a2_14733);
+for (; ((x_14735 <= b_14734) && (x_14735 < w_14710)); (x_14735 = (x_14735 + 1.0))) {
+if ((x_14735 >= 0.0)) {
+(void)({ const Value t24317 = A3_14712; const Value t24318 = Value(({ double t24321 = (y_14720 * w_14710); (t24321 + x_14735); })); const Value t24319 = element(t24317, t24318); const Value t24320 = add(t24319, Value((0.25 * Jmax(0.0, ({ double t24322 = Jmin(b_14734, (x_14735 + 1.0)); (t24322 - Jmax(a2_14733, x_14735)); }))))); put(t24317, t24318, t24320); t24320; });
 }
 } }
-(void)({ const Value t15555 = l_13121; ({ const Value t15556[] = {Value(function(w1029, "", 1, {}, 2))}; invoke(t15555, NM(21), SITE(9951), t15556, uint32_t(1)); }); });
-(void)(co_await Each{({ const Value t15557 = S37_13118; ({ Arr* t15558 = array(1); spread(t15558, ({ const Value t15559 = l_13121; ({ const Value t15560[] = {Value(function(w1030, "", 1, {s2_13119, S37_13118}, 2))}; invoke(t15559, NM(16), SITE(9952), t15560, uint32_t(1)); }); })); const Value t15558r = invoke(t15557, NM(270), SITE(9953), t15558->a, uint32_t(t15558->n)); keep(t15558); t15558r; }); })});
-co_return undefined;
 }
-Value w1026(const Call& c) { Arr* l = array(c.a, c.n); const Value r = begin(g1026(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// function 32179
-Value w1030(const Call& c) { (void)c;   const Value s2_13119 = c.fn->held_()[0]; const Value S37_13118 = c.fn->held_()[1];  Value c2_13128 = c[0]; 
-return ({ const Value t15568 = Value(function(w1031, "", 0, {c2_13128, s2_13119, S37_13118}, 0)); call(t15568, undefined, nullptr, uint32_t(0)); });
+} }
 }
-// function 33034
-Value w1151(const Call& c) { (void)c;     Value r_13400 = c[0]; 
-return Value(({ const double t17520 = 0.0; set(r_13400, NM(761), Value(t17520), SITE(11257)); t17520; }));
-}
-// function 33036
-Value w1153(const Call& c) { (void)c;     Value r_13402 = c[0]; 
-return Value(({ const bool t17523 = true; set(r_13402, NM(928), Value(t17523), SITE(11261)); t17523; }));
-}
-// function 33512
-static Sleeper g1197(Call c, Value fn_, Arr* list_) { (void)c; (void)fn_; (void)list_;  const Value b_13507 = c.fn->held_()[0]; const Value S37_13495 = c.fn->held_()[1];  
-(void)(co_await Each{({ const Value t18500 = b_13507; ({ const Value t18501[] = {Value((num(element(get(S37_13495, NM(322), SITE(11944)), 0.0)) - 3.0)), get(b_13507, NM(108), SITE(11945)), made(SHAPE(181), {Value(4.0)})}; invoke(t18500, NM(918), SITE(11946), t18501, uint32_t(3)); }); })});
-(void)({ const bool t18502 = true; set(b_13507, NM(928), Value(t18502), SITE(11947)); t18502; });
-co_return undefined;
-}
-Value w1197(const Call& c) { Arr* l = array(c.a, c.n); const Value r = begin(g1197(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// function 33817
-Value w1241(const Call& c) { (void)c;     Value a2_13587 = c[0]; 
-return ({ const Value t19129 = a2_13587; ({ const Value t19130[] = {Value(1.0), made(SHAPE(181), {Value(0.8)})}; invoke(t19129, NM(924), SITE(12394), t19130, uint32_t(2)); }); });
-}
-// toilet 33935
-static Sleeper g1246(Call c, Value fn_, Arr* list_) { Globals& G = *now_; (void)c; (void)fn_; (void)list_;   Value S37_13607 = c[0]; Value a2_13608 = c[1]; Value t19208 = c[2]; if (t19208.undef()) t19208 = ({ const Value t19209 = S37_13607; ({ const Value t19210[] = {Value(15.0), Value(40.0)}; invoke(t19209, NM(115), SITE(12461), t19210, uint32_t(2)); }); }); Value secs_13609 = t19208; 
-(void)(co_await Each{({ const Value t19211 = a2_13608; ({ const Value t19212[] = {get(G.WC_1083, NM(861), SITE(12462)), get(G.Z_1125, NM(341), SITE(12463))}; invoke(t19211, NM(918), SITE(12464), t19212, uint32_t(2)); }); })});
-(void)({ const Value t19213 = S37_13607; ({ const Value t19214[] = {TX(1127), Value((-26.0)), a2_13608}; invoke(t19213, NM(902), SITE(12465), t19214, uint32_t(3)); }); });
-(void)({ const bool t19215 = true; set(a2_13608, NM(952), Value(t19215), SITE(12466)); t19215; });
-(void)({ const Value t19216 = S37_13607; ({ const Value t19217[] = {TX(1164), Value((-28.0)), ({ const Value t19218[] = {S37_13607}; call(G.wc_1116, undefined, t19218, uint32_t(1)); }), Value((num(secs_13609) * 0.8))}; invoke(t19216, NM(902), SITE(12467), t19217, uint32_t(4)); }); });
-(void)(co_await Each{({ const Value t19219 = S37_13607; ({ const Value t19220[] = {secs_13609}; invoke(t19219, NM(856), SITE(12468), t19220, uint32_t(1)); }); })});
-(void)({ const bool t19221 = false; set(a2_13608, NM(952), Value(t19221), SITE(12469)); t19221; });
-(void)({ const Value t19222 = S37_13607; ({ const Value t19223[] = {TX(1165), Value((-24.0)), a2_13608}; invoke(t19222, NM(902), SITE(12470), t19223, uint32_t(3)); }); });
-(void)(co_await Each{({ const Value t19224 = a2_13608; ({ const Value t19225[] = {TX(686), Value(1.6), made(SHAPE(183), {Value((-1.0))})}; invoke(t19224, NM(922), SITE(12471), t19225, uint32_t(3)); }); })});
-co_return undefined;
-}
-Value w1246(const Call& c) { Arr* l = array(c.a, c.n); const Value r = begin(g1246(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// function 34052
-Value w1260(const Call& c) { (void)c;   const Value S37_13649 = c.fn->held_()[0];  Value __13652 = c[0]; Value i_13653 = c[1]; 
-Value a2_13654 = ({ const Value t19490 = S37_13649; ({ const Value t19491[] = {({ const Value t19492 = S37_13649; ({ const Value t19493[] = {TX(886), TX(671), TX(721), TX(886), TX(718)}; invoke(t19492, NM(919), SITE(12596), t19493, uint32_t(5)); }); }), TX(12)}; invoke(t19490, NM(920), SITE(12597), t19491, uint32_t(2)); }); });
-(void)({ const Value t19494 = a2_13654; const Value t19496 = get(t19494, NM(7), SITE(12598)); const double t19497 = (num(t19496) - num(i_13653)); set(t19494, NM(7), Value(t19497), SITE(12599)); t19497; });
-return a2_13654;
-}
-// function 34897
-Value w1367(const Call& c) { (void)c;     Value a2_13960 = c[0]; 
-return ({ const Value t21429 = a2_13960; ({ const Value t21430[] = {TX(731), Value(2.0)}; invoke(t21429, NM(922), SITE(13833), t21430, uint32_t(2)); }); });
-}
-// beside2 36881
-Value f1476(Value L3_14328, Value a2_14329, Value x_14330, Value z_14331, Value sit2_14332) { Globals& G = *now_; if (missing(sit2_14332)) sit2_14332 = Value(false); 
-const Value t23301 = listOf(({ const Value t23300 = f1462(a2_14329); truthy(t23300) ? t23300 : listed({Value(0.2), Value(0.15)}); })); Value w_14333 = element(t23301, 0.0); Value d_14334 = element(t23301, 1.0);
-Value first3_14336 = f1477(x_14330, z_14331, L3_14328, a2_14329, sit2_14332, w_14333, d_14334);
-if (!truthy(first3_14336)) {
-return listed({x_14330, z_14331});
-}
-if ((equal(get(first3_14336, NM(64), SITE(15083)), TX(1332)) && !truthy(get(a2_14329, NM(946), SITE(15084))))) {
-return listed({x_14330, z_14331});
-}
-Value P14_14337 = get(L3_14328, NM(929), SITE(15085)); double top2_14338 = (equal(get(P14_14337, NM(56), SITE(15086)), TX(41)) ? 27.8 : 24.2); double away3_14339 = ({ const double t23302 = Jsign((num(get(a2_14329, NM(7), SITE(15087))) - num(x_14330))); truthy(t23302) ? t23302 : 1.0; });
-if (equal(get(first3_14336, NM(64), SITE(15088)), TX(660))) {
-return f1476(L3_14328, a2_14329, x_14330, Value(24.45), sit2_14332);
-}
-for (Walk t23303(listed({Value(0.3), Value(0.5), Value(0.7), Value(0.95), Value(1.2), Value(1.5), Value(1.9), Value(2.4)})); t23303.next();) { Value r_14343 = t23303.now();
-for (Walk t23304(listed({listed({Value(away3_14339), Value(0.0)}), listed({Value((-away3_14339)), Value(0.0)}), listed({Value((away3_14339 * 0.7)), Value((-0.45))}), listed({Value(((-away3_14339) * 0.7)), Value((-0.45))}), listed({Value((away3_14339 * 0.7)), Value(0.4)}), listed({Value(((-away3_14339) * 0.7)), Value(0.4)}), listed({Value(0.0), Value((-0.6))}), listed({Value(0.0), Value(0.5)})})); t23304.next();) { const Value t23305 = listOf(t23304.now()); Value u_14344 = element(t23305, 0.0); Value v_14345 = element(t23305, 1.0);
+} }
+} }
+if (truthy(r_14704)) {
+{ double p_14736 = 0.0;
+for (; (p_14736 < 3.0); (p_14736 = (p_14736 + 1.0))) {
 {
-Value X_14346 = add(x_14330, Value((num(u_14344) * num(r_14343)))); Value Z6_14347 = add(z_14331, Value((num(v_14345) * num(r_14343))));
-if ((less(Z6_14347, ({ const Value t23306[] = {Value(top2_14338), z_14331}; call(G.max7_1144, undefined, t23306, uint32_t(2)); }), 1) || less(Z6_14347, Value(9.7), 0))) {
+double q2_14737 = (1.0 / ((2.0 * r_14704) + 1.0));
+{ double y_14739 = 0.0;
+for (; (y_14739 < h4_14711); (y_14739 = (y_14739 + 1.0))) {
+{
+Value t2_14740 = Value(0.0);
+{ double x_14741 = (-r_14704);
+for (; (x_14741 < w_14710); (x_14741 = (x_14741 + 1.0))) {
+{
+if (((x_14741 + r_14704) < w_14710)) {
+(void)(t2_14740 = ({ Value t24327 = t2_14740; add(t24327, element(A3_14712, (({ double t24326 = (y_14739 * w_14710); (t24326 + x_14741); }) + r_14704))); }));
+}
+if ((((x_14741 - r_14704) - 1.0) >= 0.0)) {
+(void)(t2_14740 = Value(({ Value t24329 = t2_14740; (num(t24329) - num(element(A3_14712, ((({ double t24328 = (y_14739 * w_14710); (t24328 + x_14741); }) - r_14704) - 1.0)))); })));
+}
+if ((x_14741 >= 0.0)) {
+(void)({ double t24332 = ({ double t24330 = (y_14739 * w_14710); (t24330 + x_14741); }); ({ const double t24331 = (num(t2_14740) * q2_14737); put(B12_14713, Value(t24332), Value(t24331)); t24331; }); });
+}
+}
+} }
+}
+} }
+Value t_14738 = ({ const Value t24333[] = {Value(w_14710)}; construct(global(NM(424), SITE(16057)), t24333, uint32_t(1)); });
+{ double y_14742 = (-r_14704);
+for (; (y_14742 < h4_14711); (y_14742 = (y_14742 + 1.0))) {
+{
+double a2_14743 = ((y_14742 + r_14704) * w_14710); double b_14744 = (((y_14742 - r_14704) - 1.0) * w_14710); double o_14745 = (y_14742 * w_14710);
+if (((y_14742 + r_14704) < h4_14711)) {
+{ double x_14746 = 0.0;
+for (; (x_14746 < w_14710); (x_14746 = (x_14746 + 1.0))) {
+(void)({ const Value t24336 = t_14738; const Value t24337 = Value(x_14746); const Value t24338 = element(t24336, t24337); const Value t24339 = add(t24338, element(B12_14713, (a2_14743 + x_14746))); put(t24336, t24337, t24339); t24339; });
+} }
+}
+if ((((y_14742 - r_14704) - 1.0) >= 0.0)) {
+{ double x_14747 = 0.0;
+for (; (x_14747 < w_14710); (x_14747 = (x_14747 + 1.0))) {
+(void)({ const Value t24341 = t_14738; const Value t24342 = Value(x_14747); const Value t24343 = element(t24341, t24342); const double t24344 = (num(t24343) - num(element(B12_14713, (b_14744 + x_14747)))); put(t24341, t24342, Value(t24344)); t24344; });
+} }
+}
+if ((y_14742 >= 0.0)) {
+{ double x_14748 = 0.0;
+for (; (x_14748 < w_14710); (x_14748 = (x_14748 + 1.0))) {
+(void)({ double t24347 = (o_14745 + x_14748); ({ const double t24346 = (num(element(t_14738, x_14748)) * q2_14737); put(A3_14712, Value(t24347), Value(t24346)); t24346; }); });
+} }
+}
+}
+} }
+}
+} }
+}
+{ double y_14749 = Jmax(0.0, (-Y02_14709));
+for (; ((y_14749 < h4_14711) && ((y_14749 + Y02_14709) < H6_14698)); (y_14749 = (y_14749 + 1.0))) {
+{ double x_14750 = Jmax(0.0, (-X02_14708));
+for (; ((x_14750 < w_14710) && ((x_14750 + X02_14708) < W8_14697)); (x_14750 = (x_14750 + 1.0))) {
+{
+Value v_14751 = element(A3_14712, ({ double t24350 = (y_14749 * w_14710); (t24350 + x_14750); }));
+if (less(v_14751, Value(0.002), 1)) {
+{
+double o_14752 = (({ double t24351 = ((y_14749 + Y02_14709) * W8_14697); (t24351 + x_14750); }) + X02_14708);
+(void)({ const double t24353 = (1.0 - ({ double t24352 = (1.0 - num(element(to_14702, o_14752))); (t24352 * (1.0 - (num(get(f3_14696, NM(135), SITE(16058))) * num(v_14751)))); })); put(to_14702, Value(o_14752), Value(t24353)); t24353; });
+}
+}
+}
+} }
+} }
+return undefined;
+}
+// put6 41774
+Value f1567(double dy_15131, double w_15132, Value col_15133, double a2_15134, Value A3_15120, Value c2_15118, Value tone3_15121, Value l_15124, Value n3_15126) { if (missing(a2_15134)) a2_15134 = 1.0; 
+(void)({ const double t25131 = (num(A3_15120) * a2_15134); set(c2_15118, NM(45), Value(t25131), SITE(16475)); t25131; });
+(void)({ const Value t25133 = ({ const Value t25132[] = {col_15133}; call(tone3_15121, undefined, t25132, uint32_t(1)); }); set(c2_15118, NM(158), t25133, SITE(16476)); t25133; });
+(void)({ const double t25134 = w_15132; set(c2_15118, NM(162), Value(t25134), SITE(16477)); t25134; });
+(void)f1566(dy_15131, c2_15118, l_15124, n3_15126);
+(void)({ const Value t25135 = c2_15118; invoke(t25135, NM(163), SITE(16478), nullptr, uint32_t(0)); });
+return undefined;
+}
+// function 44682
+Value w1632(const Call& c) { (void)c;     Value w_15556 = c[0]; 
+return f1603(get(w_15556, NM(22), SITE(16963)));
+}
+// rag 45668
+double f1686(double m3_15905) { 
+double z_15906 = (std::sin(((m3_15905 * 127.1) + 3.7)) * 43758.5);
+return (z_15906 - std::floor(z_15906));
+}
+// tint3 47368
+Value w1713(const Call& c) { Globals& G = *now_; (void)c;     Value a2_16283 = c[0]; Value b_16284 = c[1]; Value u_16285 = c[2]; Value dst_16286 = c[3]; Value lut_16287 = c[4]; const Value t27952 = c[5]; needObject(t27952); Value lx2_16288 = get(t27952, NM(1141), SITE(18313)); Value ly2_16289 = get(t27952, NM(1142), SITE(18314)); Value lz_16290 = get(t27952, NM(1143), SITE(18315)); Value t27953 = get(t27952, NM(94), SITE(18316)); if (t27953.undef()) t27953 = Value(1.0); Value own8_16291 = t27953; Value t27954 = get(t27952, NM(206), SITE(18317)); if (t27954.undef()) t27954 = Value(0.0); Value rim4_16292 = t27954; Value t27955 = get(t27952, NM(1144), SITE(18318)); if (t27955.undef()) t27955 = Value(0.5); Value amb_16293 = t27955; Value t27956 = get(t27952, NM(627), SITE(18319)); if (t27956.undef()) t27956 = Value(0.5); Value gain2_16294 = t27956; Value t27957 = get(t27952, NM(344), SITE(18320)); if (t27957.undef()) t27957 = Value(1.0); Value thin2_16295 = t27957; Value from3_16296 = c[6]; Value to_16297 = c[7]; 
+double amp_16298 = Jmin(24.0, (3.4 / Jmax(0.04, num(thin2_16295)))); double U2_16299 = (truthy(b_16284) ? double(i32((num(u_16285) * 256.0)) | i32(0.0)) : 0.0); double V3_16300 = (256.0 - U2_16299); double kx2_16301 = ((num(lx2_16288) * num(gain2_16294)) * 2.0); double ky2_16302 = ((num(ly2_16289) * num(gain2_16294)) * 2.0); double kz_16303 = ((num(lz_16290) * num(gain2_16294)) * 2.0); double k0_16304 = (num(amb_16293) * 256.0); Value ko_16305 = own8_16291; Value kr_16306 = rim4_16292;
+{ double i_16307 = (num(from3_16296) * 4.0); double e_16308 = (num(to_16297) * 4.0);
+for (; (i_16307 < e_16308); (void)(i_16307 = (i_16307 + 4.0))) {
+{
+Value A3_16309 = element(a2_16283, i_16307); Value x_16310 = element(a2_16283, (i_16307 + 1.0)); Value y_16311 = element(a2_16283, (i_16307 + 2.0)); Value o_16312 = element(a2_16283, (i_16307 + 3.0));
+if (truthy(U2_16299)) {
+{
+(void)(A3_16309 = Value(double(i32(({ double t27959 = (num(A3_16309) * V3_16300); (t27959 + (num(element(b_16284, i_16307)) * U2_16299)); })) >> (u32(8.0) & 31))));
+(void)(x_16310 = Value(double(i32(({ double t27960 = (num(x_16310) * V3_16300); (t27960 + (num(element(b_16284, (i_16307 + 1.0))) * U2_16299)); })) >> (u32(8.0) & 31))));
+(void)(y_16311 = Value(double(i32(({ double t27961 = (num(y_16311) * V3_16300); (t27961 + (num(element(b_16284, (i_16307 + 2.0))) * U2_16299)); })) >> (u32(8.0) & 31))));
+(void)(o_16312 = Value(double(i32(({ double t27962 = (num(o_16312) * V3_16300); (t27962 + (num(element(b_16284, (i_16307 + 3.0))) * U2_16299)); })) >> (u32(8.0) & 31))));
+}
+}
+if (!truthy(A3_16309)) {
+{
+(void)({ const double t27963 = 0.0; put(dst_16286, Value((i_16307 + 3.0)), Value(t27963)); t27963; });
 continue;
 }
-if ((((!truthy(f1477(X_14346, Z6_14347, L3_14328, a2_14329, sit2_14332, w_14333, d_14334)) && !truthy(({ const Value t23307 = L3_14328; ({ const Value t23308[] = {X_14346, Z6_14347, X_14346, add(Z6_14347, Value(9.0))}; invoke(t23307, NM(941), SITE(15089), t23308, uint32_t(4)); }); }))) && !truthy(({ const Value t23309 = L3_14328; ({ const Value t23310[] = {X_14346, Z6_14347}; invoke(t23309, NM(981), SITE(15090), t23310, uint32_t(2)); }); }))) && !truthy(({ const Value t23311[] = {L3_14328, X_14346, Z6_14347}; call(G.ours_1157, undefined, t23311, uint32_t(3)); })))) {
-return listed({X_14346, Z6_14347});
 }
+(void)({ double t27971 = (i_16307 + 3.0); ({ const Value t27970 = (less(A3_16309, Value(250.0), 1) ? A3_16309 : ({ Value t27969 = A3_16309; add(t27969, Value(({ double t27968 = (num(({ Value t27965 = G.GRAIN_226; element(t27965, double(i32(({ double t27964 = (double(i32(i_16307) >> (u32(2.0) & 31)) * 5.0); (t27964 + (double(i32(i_16307) >> (u32(10.0) & 31)) * 211.0)); })) & i32(8191.0))); })) - 0.5); (t27968 * num((less(({ Value t27967 = A3_16309; add(t27967, A3_16309); }), Value(amp_16298), 0) ? ({ Value t27966 = A3_16309; add(t27966, A3_16309); }) : Value(amp_16298)))); }))); })); put(dst_16286, Value(t27971), t27970); t27970; }); });
+(void)(x_16310 = Value((num(x_16310) - 128.0)));
+(void)(y_16311 = Value((num(y_16311) - 128.0)));
+Value n3_16313 = ({ Value t27973 = G.NZ_1391; element(t27973, ({ double t27972 = (num((less(y_16311, Value(0.0), 0) ? Value((-num(y_16311))) : y_16311)) * 129.0); add(Value(t27972), (less(x_16310, Value(0.0), 0) ? Value((-num(x_16310))) : x_16310)); })); });
+double v_16314 = double(i32(({ double t27977 = ({ double t27976 = ({ double t27975 = ({ double t27974 = (k0_16304 + (num(x_16310) * kx2_16301)); (t27974 + (num(y_16311) * ky2_16302)); }); (t27975 + (num(n3_16313) * kz_16303)); }); (t27976 - (num(o_16312) * num(ko_16305))); }); (t27977 + ((255.0 - num(A3_16309)) * num(kr_16306))); })) | i32(0.0));
+(void)(v_16314 = ((v_16314 < 0.0) ? 0.0 : ((v_16314 > 255.0) ? 255.0 : v_16314)));
+(void)(v_16314 = (v_16314 * 3.0));
+(void)({ double t27979 = i_16307; ({ const Value t27978 = element(lut_16287, v_16314); put(dst_16286, Value(t27979), t27978); t27978; }); });
+(void)({ double t27981 = (i_16307 + 1.0); ({ const Value t27980 = element(lut_16287, (v_16314 + 1.0)); put(dst_16286, Value(t27981), t27980); t27980; }); });
+(void)({ double t27983 = (i_16307 + 2.0); ({ const Value t27982 = element(lut_16287, (v_16314 + 2.0)); put(dst_16286, Value(t27983), t27982); t27982; }); });
 }
+} }
+return undefined;
 }
-}
-return listed({x_14330, z_14331});
-}
-// parts3 44625
-Value f1613(Value i_15497) { Globals& G = *now_; 
-if (truthy(element(G.cache_1312, i_15497))) {
-return element(G.cache_1312, i_15497);
-}
-Value d_15498 = element(G.D3_1291, i_15497); Value a2_15499 = element(G.ART_1313, i_15497); Value ax2_15500 = get(a2_15499, NM(583), SITE(16850)); Value voids_15501 = construct(global(NM(369), SITE(16851)), nullptr, uint32_t(0)); Value c2_15503 = made(SHAPE(306), {voids_15501}); Value V3_15504 = ({ const Value t25757[] = {i_15497, d_15498}; call(G.ventsOf_1276, undefined, t25757, uint32_t(2)); }); Value E2_15505 = f1555(i_15497, d_15498);
-for (Keys t25758(get(E2_15505, NM(924), SITE(16852))); t25758.next();) { Value k_15509 = t25758.now();
-(void)({ Value t25763 = get(V3_15504, NM(924), SITE(16856)); ({ const Value t25762 = ({ const Value t25759[] = {({ Arr* t25760 = array(2); spread(t25760, ({ const Value t25761 = element(get(V3_15504, NM(924), SITE(16853)), k_15509); truthy(t25761) ? t25761 : Value(array()); })); spread(t25760, element(get(E2_15505, NM(924), SITE(16854)), k_15509)); Value{t25760}; })}; construct(global(NM(454), SITE(16855)), t25759, uint32_t(1)); }); put(t25763, k_15509, t25762); t25762; }); });
-}
-(void)({ const Value t25766 = ({ const Value t25764 = get(E2_15505, NM(1048), SITE(16857)); ({ const Value t25765[] = {Value(function(w1615, "", 1, {ax2_15500}, 2))}; invoke(t25764, NM(16), SITE(16858), t25765, uint32_t(1)); }); }); set(c2_15503, NM(1048), t25766, SITE(16859)); t25766; });
-(void)({ const Value t25767 = get(E2_15505, NM(1044), SITE(16860)); set(c2_15503, NM(1044), t25767, SITE(16861)); t25767; });
-(void)({ const Value t25768 = ({ const Value t25773 = listed({({ const Value t25772[] = {get(d_15498, NM(1047), SITE(16864)), get(get(V3_15504, NM(924), SITE(16865)), NM(1047), SITE(16866))}; call(G.without_1277, undefined, t25772, uint32_t(2)); }), get(d_15498, NM(1055), SITE(16867))}); ({ const Value t25774[] = {Value(function(w1616, "", 1, {ax2_15500}, 2))}; invoke(t25773, NM(16), SITE(16868), t25774, uint32_t(1)); }); }); const Value t25769 = listOf(t25768); ({ const Value t25770 = element(t25769, 0.0); set(c2_15503, NM(1076), t25770, SITE(16862)); t25770; }); ({ const Value t25771 = element(t25769, 1.0); set(c2_15503, NM(1077), t25771, SITE(16863)); t25771; }); t25768; });
-if (truthy(lengthOf(get(V3_15504, NM(183), SITE(16869)), SITE(16870)))) {
-(void)({ const Value t25777 = ({ const Value t25775 = get(V3_15504, NM(183), SITE(16871)); ({ const Value t25776[] = {Value(function(w1619, "", 1, {ax2_15500}, 2))}; invoke(t25775, NM(16), SITE(16872), t25776, uint32_t(1)); }); }); set(c2_15503, NM(1078), t25777, SITE(16873)); t25777; });
-}
-(void)({ const Value t25779 = ({ const Value t25778[] = {get(d_15498, NM(924), SITE(16874)), ax2_15500, voids_15501}; call(G.make3_1296, undefined, t25778, uint32_t(3)); }); set(c2_15503, NM(924), t25779, SITE(16875)); t25779; });
-for (Walk t25780(listed({TX(662), TX(1410), TX(1411), TX(1412), TX(1413), TX(1414), TX(780), TX(160), TX(1415), TX(1416), TX(1417), TX(1418), TX(1419), TX(1420), TX(790), TX(1421), TX(1422), TX(1423), TX(1424), TX(1425), TX(1426), TX(1427), TX(1428), TX(45), TX(1429), TX(1430), TX(1431), TX(1432)})); t25780.next();) { Value k_15526 = t25780.now();
-(void)({ const Value t25782 = f1614((truthy(element(get(V3_15504, NM(924), SITE(16877)), k_15526)) ? ({ const Value t25781[] = {element(d_15498, k_15526), element(get(V3_15504, NM(924), SITE(16876)), k_15526)}; call(G.without_1277, undefined, t25781, uint32_t(2)); }) : element(d_15498, k_15526)), ax2_15500); put(c2_15503, k_15526, t25782); t25782; });
-}
-Value K_15506 = ({ const Value t25783[] = {i_15497}; call(G.kindsOf_1222, undefined, t25783, uint32_t(1)); }); Value S37_15507 = ({ const Value t25784 = made(SHAPE(307), {Value(array()), Value(array()), Value(array())}); set(c2_15503, NM(1034), t25784, SITE(16878)); t25784; });
-for (Walk t25785(listed({listed({TX(1413), TX(494)}), listed({TX(1411), TX(1433)}), listed({TX(1412), TX(572)})})); t25785.next();) { const Value t25786 = listOf(t25785.now()); Value k_15527 = element(t25786, 0.0); Value z_15528 = element(t25786, 1.0);
+// retire 47407
+Value f1714(Value can5_16315, Value g_16316) { Globals& G = *now_; 
+if (truthy(({ const Value t27984 = can5_16315; !truthy(t27984) ? t27984 : get(can5_16315, NM(27), SITE(18321)); }))) {
 {
-Value real3_15529 = Value(array());
-(void)({ const Value t25794 = ({ const Value t25792 = ({ const Value t25790 = ({ const Value t25787 = Value(array()); ({ const Value t25788[] = {({ const Value t25789 = element(d_15498, k_15527); truthy(t25789) ? t25789 : Value(array()); })}; invoke(t25787, NM(386), SITE(16879), t25788, uint32_t(1)); }); }); ({ const Value t25791[] = {Value(function(w1622, "", 1, {}, 2))}; invoke(t25790, NM(472), SITE(16880), t25791, uint32_t(1)); }); }); ({ const Value t25793[] = {Value(function(w1623, "", 1, {}, 2))}; invoke(t25792, NM(52), SITE(16881), t25793, uint32_t(1)); }); }); ({ const Value t25795[] = {Value(function(w1624, "", 2, {V3_15504, k_15527, K_15506, z_15528, d_15498, real3_15529, ax2_15500, S37_15507}, 2))}; invoke(t25794, NM(21), SITE(16882), t25795, uint32_t(1)); }); });
-(void)({ const Value t25796 = (truthy(lengthOf(real3_15529, SITE(16883))) ? f1614(real3_15529, ax2_15500) : null); put(S37_15507, k_15527, t25796); t25796; });
+Value q2_16317 = made(SHAPE(312), {can5_16315, g_16316, call(G.now2_1397, undefined, nullptr, uint32_t(0))});
+(void)({ const Value t27985 = G.old_1395; ({ const Value t27986[] = {q2_16317}; invoke(t27985, NM(2), SITE(18322), t27986, uint32_t(1)); }); });
+(void)(G.held2_1396 = ({ Value t27988 = G.held2_1396; add(t27988, ({ const Value t27987[] = {q2_16317}; call(G.size_1398, undefined, t27987, uint32_t(1)); })); }));
 }
 }
-{
-Value F6_15539 = ({ const Value t25797[] = {i_15497}; call(G.formsOf_1229, undefined, t25797, uint32_t(1)); });
-(void)({ const Value t25802 = ({ const Value t25800 = ({ const Value t25798 = F6_15539; ({ const Value t25799[] = {Value(function(w1629, "", 1, {}, 2))}; invoke(t25798, NM(52), SITE(16884), t25799, uint32_t(1)); }); }); ({ const Value t25801[] = {Value(function(w1630, "", 1, {ax2_15500}, 2))}; invoke(t25800, NM(16), SITE(16885), t25801, uint32_t(1)); }); }); set(S37_15507, NM(1035), t25802, SITE(16886)); t25802; });
-(void)({ const Value t25803 = (truthy(lengthOf(f1626(TX(1434), F6_15539), SITE(16887))) ? f1614(f1626(TX(1434), F6_15539), ax2_15500) : null); set(S37_15507, NM(303), t25803, SITE(16888)); t25803; });
-(void)({ const Value t25804 = (truthy(lengthOf(f1626(TX(1435), F6_15539), SITE(16889))) ? f1614(f1626(TX(1435), F6_15539), ax2_15500) : null); set(S37_15507, NM(1081), t25804, SITE(16890)); t25804; });
-}
-if (truthy(get(d_15498, NM(569), SITE(16891)))) {
-(void)({ const Value t25811 = ({ const Value t25805 = global(NM(50), SITE(16892)); ({ const Value t25806[] = {({ const Value t25809 = ({ const Value t25807 = global(NM(50), SITE(16893)); ({ const Value t25808[] = {get(d_15498, NM(569), SITE(16894))}; invoke(t25807, NM(51), SITE(16895), t25808, uint32_t(1)); }); }); ({ const Value t25810[] = {Value(function(w1631, "", 1, {}, 2))}; invoke(t25809, NM(16), SITE(16896), t25810, uint32_t(1)); }); })}; invoke(t25805, NM(1082), SITE(16897), t25806, uint32_t(1)); }); }); set(c2_15503, NM(569), t25811, SITE(16898)); t25811; });
-}
-for (Walk t25812(listed({TX(1436), TX(1437), TX(1438), TX(1439)})); t25812.next();) { Value k_15549 = t25812.now();
-(void)({ const Value t25814 = ({ const Value t25813[] = {element(d_15498, k_15549), ax2_15500}; call(G.kitOf3_1299, undefined, t25813, uint32_t(2)); }); put(c2_15503, k_15549, t25814); t25814; });
-}
-if (truthy(element(G.MOTOR_1298, i_15497))) {
-{
-const Value t25815 = listOf(element(G.MOTOR_1298, i_15497)); Value a3_15550 = element(t25815, 0.0); Value b_15551 = element(t25815, 1.0); Value e_15552 = element(t25815, 2.0); Value f3_15553 = element(t25815, 3.0);
-for (Walk t25816(listed({TX(1436), TX(1437), TX(1438)})); t25816.next();) { Value k_15554 = t25816.now();
-for (Walk t25817(({ const Value t25818 = element(c2_15503, k_15554); truthy(t25818) ? t25818 : Value(array()); })); t25817.next();) { Value q2_15555 = t25817.now();
-(void)({ const bool t25819 = ((((!equal(get(q2_15555, NM(1083), SITE(16899)), TX(1440)) && less(element(get(q2_15555, NM(799), SITE(16900)), 0.0), a3_15550, 3)) && less(element(get(q2_15555, NM(799), SITE(16901)), 1.0), b_15551, 3)) && less(element(get(q2_15555, NM(799), SITE(16902)), 2.0), e_15552, 2)) && less(element(get(q2_15555, NM(799), SITE(16903)), 3.0), f3_15553, 2)); set(q2_15555, NM(414), Value(t25819), SITE(16904)); t25819; });
-}
-}
-}
-}
-(void)({ const Value t25822 = ({ const Value t25820 = ax2_15500; ({ const Value t25821[] = {Value(function(w1632, "", 1, {}, 2))}; invoke(t25820, NM(16), SITE(16905), t25821, uint32_t(1)); }); }); set(c2_15503, NM(1084), t25822, SITE(16906)); t25822; });
-return ({ const Value t25823 = c2_15503; put(G.cache_1312, i_15497, t25823); t25823; });
-}
-// function 44816
-Value w1637(const Call& c) { Globals& G = *now_; (void)c;   const Value ctx_15557 = c.fn->held_()[0]; const Value topL_15588 = c.fn->held_()[1]; const Value footL_15589 = c.fn->held_()[2]; const Value fill_15577 = c.fn->held_()[3]; const Value pale2_15580 = c.fn->held_()[4]; const Value lum2_15578 = c.fn->held_()[5];   
-Value g_15633 = ({ const Value t26171 = ctx_15557; ({ const Value t26172[] = {Value(0.0), topL_15588, Value(0.0), footL_15589}; invoke(t26171, NM(265), SITE(17258), t26172, uint32_t(4)); }); }); Value own8_15634 = ({ const Value t26173[] = {fill_15577, pale2_15580, Value(0.1)}; call(G.mix5_1316, undefined, t26173, uint32_t(3)); });
-(void)({ const Value t26174 = listed({Value(0.0), Value(0.45), Value(1.0)}); ({ const Value t26175[] = {Value(function(w1638, "", 2, {g_15633, lum2_15578, fill_15577, pale2_15580, own8_15634}, 2))}; invoke(t26174, NM(21), SITE(17259), t26175, uint32_t(1)); }); });
-return g_15633;
+return undefined;
 }
 // above 47456
 Value f1716(Value K_16328, double on13_16329, Value rain2_16330) { Globals& G = *now_; 
@@ -684,26 +729,201 @@ for (Walk t28042(listed({listed({Value(0.0), Value(0.95)}), listed({Value(0.12),
 }
 return undefined;
 }
-// midOf 53177
-Value f1879(Value q2_17789, Value S37_17734) { Globals& G = *now_; 
-return (truthy(({ const Value t30759 = get(S37_17734, NM(1304), SITE(20006)); !truthy(t30759) ? t30759 : ({ const Value t30757 = G.TOWN2_1615; ({ const Value t30758[] = {get(q2_17789, NM(49), SITE(20007))}; invoke(t30757, NM(57), SITE(20008), t30758, uint32_t(1)); }); }); })) ? get(S37_17734, NM(1304), SITE(20004)) : get(S37_17734, NM(553), SITE(20005)));
+// function 53048
+Value w1857(const Call& c) { (void)c;   const Value z_17622 = c.fn->held_()[0]; const Value e_17621 = c.fn->held_()[1];  Value X_17624 = c[0]; 
+return add(add(({ const Value t30462[] = {X_17624}; call(z_17622, undefined, t30462, uint32_t(1)); }), e_17621), Value(0.3));
 }
-// rested 57159
-Value f2081(Value a2_19732, Value b_19733, Value side7_19734, Box* land_18585, Box* L3_18624, Box* white2_18618, Box* here3_18595, Box* bare6_18615, Box* autumn2_18614, Box* sunEl_18607, Box* doy_18613) { 
-Value out11_19735 = Value(array());
-for (Walk t35900(({ const Value t35902 = get(land_18585->v, NM(84), SITE(23034)); ({ const Value t35903[] = {a2_19732, b_19733, side7_19734}; invoke(t35902, NM(1429), SITE(23035), t35903, uint32_t(3)); }); })); t35900.next();) { const Value t35901 = t35900.now(); needObject(t35901); Value q2_19736 = get(t35901, NM(554), SITE(23033));
-if (truthy(({ const Value t35907 = q2_19736; !truthy(t35907) ? t35907 : ({ const bool t35906 = !truthy(get(q2_19736, NM(907), SITE(23036))); t35906 ? Value(t35906) : ({ const Value t35904 = q2_19736; ({ const Value t35905[] = {made(SHAPE(390), {get(L3_18624->v, NM(203), SITE(23037)), white2_18618->v, here3_18595->v, Value((1.0 - num(bare6_18615->v))), autumn2_18614->v, sunEl_18607->v, doy_18613->v})}; invoke(t35904, NM(907), SITE(23038), t35905, uint32_t(1)); }); }); }); }))) {
-(void)({ const Value t35908 = out11_19735; ({ const Value t35909[] = {q2_19736}; invoke(t35908, NM(2), SITE(23039), t35909, uint32_t(1)); }); });
+// ink 53138
+Value f1872(Value k_17757, Value mixc16_17720, Value WHITE32_17722, Value L3_17721, Value white2_17738) { Globals& G = *now_; 
+return (equal(k_17757, TX(44)) ? ({ const Value t30718[] = {f1871(G.YELLOW_1604, mixc16_17720, L3_17721), WHITE32_17722, Value((0.12 * num(get(L3_17721, NM(263), SITE(19983)))))}; call(mixc16_17720, undefined, t30718, uint32_t(3)); }) : (equal(k_17757, TX(1753)) ? f1871(G.ORANGE2_1605, mixc16_17720, L3_17721) : white2_17738));
+}
+// dashes 53178
+Value f1880(Value z_17790, Value k_17791, double a2_17792, Value on13_17793, double w_17794, Value kinds4_17748, Value parts4_17743, Value S37_17734, Value smear_17724, Value v_17726, Value c2_17715, Value at14_17740, Value X02_17729, Value dX_17731, Value M7_17728, Value bare6_17741, Value kindOf7_17747, Value PX_17716, Value PY_17717, Value H6_17733, Value css12_17719, Value A_2_17742, Value Q2_17727, Value mixc16_17720, Value WHITE32_17722, Value L3_17721, Value white2_17738) { Globals& G = *now_; if (missing(w_17794)) w_17794 = 1.0; 
+for (Walk t30760(kinds4_17748); t30760.next();) { Value kind3_17795 = t30760.now();
+for (Walk t30761(parts4_17743); t30761.next();) { Value u_17796 = t30761.now();
+{
+if (equal(get(get(u_17796, NM(135), SITE(20009)), NM(56), SITE(20010)), TX(28))) {
+continue;
+}
+const Value t30762 = listOf(element(S37_17734, kind3_17795)); Value on__17797 = element(t30762, 0.0); Value off__17798 = element(t30762, 1.0); Value per_17799 = add(on__17797, off__17798); double soft9_17800 = (num(smear_17724) * 0.8); double thin2_17801 = ({ double t30764 = (num(on__17797) / num(add(on__17797, Value((soft9_17800 * 1.4))))); (t30764 * (1.0 - (0.45 * num(({ const Value t30763[] = {Value((num(v_17726) / 95.0))}; call(G.clamp11_1606, undefined, t30763, uint32_t(1)); }))))); }); Value l_17802 = ({ double t30765 = (num(get(u_17796, NM(95), SITE(20011))) - num(on__17797)); f1875(w_17794, Value(t30765), add(get(u_17796, NM(96), SITE(20012)), on__17797), smear_17724, A_2_17742); });
+bool any2_17803 = false;
+(void)({ const Value t30766 = c2_17715; invoke(t30766, NM(159), SITE(20013), nullptr, uint32_t(0)); });
+{ double j_17804 = std::floor((num(get(u_17796, NM(95), SITE(20014))) / num(per_17799)));
+for (; ({ double t30768 = (j_17804 * num(per_17799)); less(Value(t30768), get(u_17796, NM(96), SITE(20015)), 0); }); (j_17804 = (j_17804 + 1.0))) {
+{
+double X_17805 = (j_17804 * num(per_17799)); double mid__17806 = (X_17805 + (num(on__17797) / 2.0));
+if ((less(Value(mid__17806), get(u_17796, NM(95), SITE(20016)), 0) || less(Value(mid__17806), get(u_17796, NM(96), SITE(20017)), 3))) {
+continue;
+}
+Value A3_17807 = f1873(Value(mid__17806), Q2_17727, X02_17729, dX_17731, M7_17728); Value i_17808 = ({ const Value t30769[] = {Value(Jround(((mid__17806 - num(X02_17729)) / num(dX_17731)))), Value(0.0), M7_17728}; call(G.clamp11_1606, undefined, t30769, uint32_t(3)); });
+if (truthy(({ const Value t30772 = ({ const Value t30770 = element(bare6_17741, i_17808); truthy(t30770) ? t30770 : Value((less(lengthOf(kinds4_17748, SITE(20018)), Value(1.0), 1) && !equal(f1878(A3_17807), kind3_17795))); }); truthy(t30772) ? t30772 : Value(!truthy(({ const Value t30771[] = {A3_17807, i_17808}; call(on13_17793, undefined, t30771, uint32_t(2)); }))); }))) {
+continue;
+}
+Value Z6_17809 = ({ const Value t30773[] = {A3_17807}; call(z_17790, undefined, t30773, uint32_t(1)); });
+double from3_17810 = (X_17805 - soft9_17800);
+for (Walk t30774(({ Arr* t30776 = array(2); spread(t30776, l_17802); t30776->push(listed({add(add(Value(X_17805), on__17797), Value(soft9_17800)), Value(1000000000000.0)})); Value{t30776}; })); t30774.next();) { const Value t30775 = listOf(t30774.now()); Value g0_17811 = element(t30775, 0.0); Value g1_17812 = element(t30775, 1.0);
+{
+if ((less(g1_17812, Value(from3_17810), 2) || less(g0_17811, add(add(Value(X_17805), on__17797), Value(soft9_17800)), 1))) {
+continue;
+}
+if (less(g0_17811, Value((from3_17810 + 0.1)), 1)) {
+{
+(void)({ const Value t30777 = c2_17715; ({ const Value t30778[] = {({ const Value t30779[] = {Value(from3_17810), Z6_17809}; call(PX_17716, undefined, t30779, uint32_t(2)); }), ({ const Value t30780[] = {({ const Value t30781[] = {Value(from3_17810)}; call(H6_17733, undefined, t30781, uint32_t(1)); }), Z6_17809}; call(PY_17717, undefined, t30780, uint32_t(2)); })}; invoke(t30777, NM(166), SITE(20019), t30778, uint32_t(2)); }); });
+(void)({ const Value t30782 = c2_17715; ({ const Value t30783[] = {({ const Value t30784[] = {g0_17811, Z6_17809}; call(PX_17716, undefined, t30784, uint32_t(2)); }), ({ const Value t30785[] = {({ const Value t30786[] = {g0_17811}; call(H6_17733, undefined, t30786, uint32_t(1)); }), Z6_17809}; call(PY_17717, undefined, t30785, uint32_t(2)); })}; invoke(t30782, NM(165), SITE(20020), t30783, uint32_t(2)); }); });
+(void)(any2_17803 = true);
 }
 }
-return out11_19735;
+(void)(from3_17810 = Jmax(from3_17810, num(g1_17812)));
 }
-Value w2081(const Call& c) { (void)c; Box* land_18585 = reinterpret_cast<Box*>(c.fn->held_()[0].b); Box* L3_18624 = reinterpret_cast<Box*>(c.fn->held_()[1].b); Box* white2_18618 = reinterpret_cast<Box*>(c.fn->held_()[2].b); Box* here3_18595 = reinterpret_cast<Box*>(c.fn->held_()[3].b); Box* bare6_18615 = reinterpret_cast<Box*>(c.fn->held_()[4].b); Box* autumn2_18614 = reinterpret_cast<Box*>(c.fn->held_()[5].b); Box* sunEl_18607 = reinterpret_cast<Box*>(c.fn->held_()[6].b); Box* doy_18613 = reinterpret_cast<Box*>(c.fn->held_()[7].b); return Value(f2081(c[0], c[1], c[2], land_18585, L3_18624, white2_18618, here3_18595, bare6_18615, autumn2_18614, sunEl_18607, doy_18613)); }
-// frost 55008
-Value f2232(Value q2_20734, Value a2_20735, Box* snowy7_18655, Box* white2_18618) { Globals& G = *now_; if (missing(a2_20735)) a2_20735 = Value(1.0); 
-return (truthy(snowy7_18655->v) ? ({ const Value t38539[] = {q2_20734, snowy7_18655->v, Value(((num(white2_18618->v) * 0.86) * num(a2_20735)))}; call(G.mixc2_1626, undefined, t38539, uint32_t(3)); }) : q2_20734);
 }
-Value w2232(const Call& c) { (void)c; Box* snowy7_18655 = reinterpret_cast<Box*>(c.fn->held_()[0].b); Box* white2_18618 = reinterpret_cast<Box*>(c.fn->held_()[1].b); return Value(f2232(c[0], c[1], snowy7_18655, white2_18618)); }
+}
+} }
+if (!any2_17803) {
+continue;
+}
+(void)({ const Value t30788 = ({ const Value t30787[] = {f1872(k_17791, mixc16_17720, WHITE32_17722, L3_17721, white2_17738), Value(((a2_17792 * thin2_17801) * f1874(get(get(u_17796, NM(135), SITE(20021)), NM(267), SITE(20022)))))}; call(css12_17719, undefined, t30787, uint32_t(2)); }); set(c2_17715, NM(158), t30788, SITE(20023)); t30788; });
+(void)({ const double t30789 = 1.5; set(c2_17715, NM(162), Value(t30789), SITE(20024)); t30789; });
+(void)({ const Value t30790 = c2_17715; invoke(t30790, NM(163), SITE(20025), nullptr, uint32_t(0)); });
+}
+}
+}
+return undefined;
+}
+// mist 54208
+Value f1961(Value K_18395, double n3_18396, Value z_18397, double a2_18398, Value Y_18399, double n__18400) { Globals& G = *now_; 
+if ((!truthy(({ const Value t31852 = G.ROWS3_1686; ({ const Value t31853[] = {Value(n3_18396)}; invoke(t31852, NM(57), SITE(20446), t31853, uint32_t(1)); }); })) || (a2_18398 < 0.02))) {
+return undefined;
+}
+const Value t31854 = K_18395; needObject(t31854); Value c2_18401 = get(t31854, NM(128), SITE(20447)); Value box10_18402 = get(t31854, NM(82), SITE(20448)); Value right_18403 = get(t31854, NM(300), SITE(20449)); Value s2_18404 = get(t31854, NM(77), SITE(20450)); Value f3_18405 = get(t31854, NM(181), SITE(20451)); Value dz_18406 = get(t31854, NM(285), SITE(20452)); Value world_18407 = get(t31854, NM(119), SITE(20453)); Value L3_18408 = get(t31854, NM(171), SITE(20454)); Value css12_18409 = get(t31854, NM(233), SITE(20455)); Value mixc16_18410 = get(t31854, NM(234), SITE(20456)); double m3_18411 = (num(f3_18405) / num(add(z_18397, dz_18406))); double w_18412 = (num(right_18403) - num(get(box10_18402, NM(7), SITE(20457))));
+double y02_18413 = 0.0; double lo_18414 = 0.0;
+{ double i_18420 = 0.0;
+for (; (i_18420 < n__18400); (i_18420 = (i_18420 + 1.0))) {
+(void)(y02_18413 = ({ double t31856 = y02_18413; (t31856 + (num(element(Y_18399, i_18420)) / n__18400)); }));
+} }
+{ double i_18421 = 0.0;
+for (; (i_18421 < n__18400); (i_18421 = (i_18421 + 1.0))) {
+(void)(lo_18414 = ({ double t31859 = lo_18414; (t31859 + ((Jmax(0.0, ({ Value t31858 = element(Y_18399, i_18421); (num(t31858) - y02_18413); })) * 2.0) / n__18400)); }));
+} }
+(void)(y02_18413 = ({ double t31860 = y02_18413; (t31860 + lo_18414); }));
+double N8_18415 = 16.0; double top2_18416 = (y02_18413 - (23.0 * (0.5 + (0.5 * m3_18411)))); double low9_18417 = (y02_18413 + 30.0); Value col_18418 = ({ const Value t31861[] = {({ const Value t31862[] = {get(L3_18408, NM(274), SITE(20458)), get(L3_18408, NM(337), SITE(20459)), Value((0.55 * (1.0 - num(({ const Value t31863[] = {get(L3_18408, NM(324), SITE(20460)), Value((-2.0)), Value(5.0)}; call(G.ease_223, undefined, t31863, uint32_t(3)); })))))}; call(mixc16_18410, undefined, t31862, uint32_t(3)); }), listed({Value(214.0), Value(222.0), Value(232.0)}), Value((0.1 + (0.16 * num(get(L3_18408, NM(263), SITE(20461))))))}; call(mixc16_18410, undefined, t31861, uint32_t(3)); }); Value g_18419 = ({ const Value t31864 = c2_18401; ({ const Value t31865[] = {Value(0.0), Value(top2_18416), Value(0.0), Value(low9_18417)}; invoke(t31864, NM(265), SITE(20462), t31865, uint32_t(4)); }); });
+for (Walk t31866(listed({listed({Value(0.0), Value(0.25)}), listed({Value(0.3), Value(0.8)}), listed({Value(0.5), Value(1.0)}), listed({Value(0.68), Value(0.72)}), listed({Value(0.84), Value(0.28)}), listed({Value(1.0), Value(0.0)})})); t31866.next();) { const Value t31867 = listOf(t31866.now()); Value u_18422 = element(t31867, 0.0); Value q2_18423 = element(t31867, 1.0);
+(void)({ const Value t31868 = g_18419; ({ const Value t31869[] = {u_18422, ({ const Value t31870[] = {col_18418, Value((((0.5 * num(q2_18423)) * a2_18398) * ((n3_18396 == 4.0) ? 1.0 : ((n3_18396 == 6.0) ? 0.8 : 0.5))))}; call(css12_18409, undefined, t31870, uint32_t(2)); })}; invoke(t31868, NM(43), SITE(20463), t31869, uint32_t(2)); }); });
+}
+(void)({ const Value t31871 = g_18419; set(c2_18401, NM(25), t31871, SITE(20464)); t31871; });
+for (Walk t31872(listed({Value(16.0), Value(10.0), Value(5.0)})); t31872.next();) { Value up6_18424 = t31872.now();
+{
+(void)({ const Value t31873 = c2_18401; invoke(t31873, NM(159), SITE(20465), nullptr, uint32_t(0)); });
+{ double i_18426 = 0.0;
+for (; (i_18426 <= N8_18415); (i_18426 = (i_18426 + 1.0))) {
+{
+Value X_18427 = add(s2_18404, Value(((((i_18426 / N8_18415) - 0.3) * w_18412) / m3_18411)));
+(void)({ const Value t31875 = c2_18401; ({ const Value t31876[] = {({ Value t31877 = get(box10_18402, NM(7), SITE(20466)); add(t31877, Value(((w_18412 * i_18426) / N8_18415))); }), Value(({ double t31880 = y02_18413; (t31880 - ({ double t31879 = (num(up6_18424) * (0.5 + (0.5 * m3_18411))); (t31879 * (0.75 + (0.7 * num(({ const Value t31878[] = {get(world_18407, NM(106), SITE(20467)), Value((889.0 + n3_18396)), Value((num(X_18427) / (260.0 + (num(z_18397) * 0.4))))}; call(G.noise_225, undefined, t31878, uint32_t(3)); }))))); })); }))}; invoke(t31875, NM(165), SITE(20468), t31876, uint32_t(2)); }); });
+}
+} }
+double y12_18425 = low9_18417;
+(void)({ const Value t31881 = c2_18401; ({ const Value t31882[] = {right_18403, Value(y12_18425)}; invoke(t31881, NM(165), SITE(20469), t31882, uint32_t(2)); }); });
+(void)({ const Value t31883 = c2_18401; ({ const Value t31884[] = {get(box10_18402, NM(7), SITE(20470)), Value(y12_18425)}; invoke(t31883, NM(165), SITE(20471), t31884, uint32_t(2)); }); });
+(void)({ const Value t31885 = c2_18401; invoke(t31885, NM(161), SITE(20472), nullptr, uint32_t(0)); });
+}
+}
+return undefined;
+}
+// at14 55385
+Value f1986(double i_18939, double N8_18937, Value band5_18936) { Globals& G = *now_; 
+double u_18940 = ((i_18939 / N8_18937) * 5.0); double k2_18941 = Jmin(4.0, double(i32(u_18940) | i32(0.0))); Value p_18942 = element(band5_18936, k2_18941); Value n3_18943 = element(band5_18936, (k2_18941 + 1.0));
+return listed({({ Value t33690 = element(p_18942, 0.0); add(t33690, Value((({ Value t33689 = element(n3_18943, 0.0); (num(t33689) - num(element(p_18942, 0.0))); }) * (u_18940 - k2_18941)))); }), ({ const Value t33691[] = {({ const Value t33692[] = {element(p_18942, 1.0)}; call(G.hex3_1624, undefined, t33692, uint32_t(1)); }), ({ const Value t33693[] = {element(n3_18943, 1.0)}; call(G.hex3_1624, undefined, t33693, uint32_t(1)); }), Value((u_18940 - k2_18941))}; call(G.mixc2_1626, undefined, t33691, uint32_t(3)); }), Value(Jpow(std::sin(((M_PI * (i_18939 + 0.5)) / (N8_18937 + 1.0))), 0.6))});
+}
+// drifts 55887
+Value f1996(double n3_19035, Value z_19036, Box* f3_18588, Box* dz_18580, Box* s2_18590, Box* carX_18598, Value box10_18568, Box* right_18602, Box* c2_18567, Value world_18569, Box* PY_18604, Box* land_18585, Box* PX_18603, Box* L3_18624, Box* white2_18618, Box* yh_18600, Box* H0_18597) { Globals& G = *now_; 
+double m3_19037 = (num(f3_18588->v) / num(add(z_19036, dz_18580->v))); Value z2_19038 = element(G.Z3_1693, (n3_19035 + 1.0)); double G16_19039 = 34.0; double a2_19040 = (std::floor(((num(s2_18590->v) - ((num(carX_18598->v) - num(get(box10_18568, NM(7), SITE(21916)))) / m3_19037)) / G16_19039)) - 1.0); double b_19041 = (std::ceil((num(add(s2_18590->v, Value(((num(right_18602->v) - num(carX_18598->v)) / m3_19037)))) / G16_19039)) + 1.0);
+(void)({ const Value t33903 = c2_18567->v; invoke(t33903, NM(159), SITE(21917), nullptr, uint32_t(0)); });
+{ double i_19042 = a2_19040;
+for (; (i_19042 <= b_19041); (i_19042 = (i_19042 + 1.0))) {
+{
+if (less(({ const Value t33905[] = {get(world_18569, NM(106), SITE(21918)), Value((840.0 + n3_19035)), Value(i_19042)}; call(G.hash_224, undefined, t33905, uint32_t(3)); }), Value(0.5), 1)) {
+continue;
+}
+double X_19043 = (num(({ double t33907 = i_19042; add(Value(t33907), ({ const Value t33906[] = {get(world_18569, NM(106), SITE(21919)), Value((841.0 + n3_19035)), Value(i_19042)}; call(G.hash_224, undefined, t33906, uint32_t(3)); })); })) * G16_19039); double u_19044 = (0.15 + (0.7 * num(({ const Value t33908[] = {get(world_18569, NM(106), SITE(21920)), Value((842.0 + n3_19035)), Value(i_19042)}; call(G.hash_224, undefined, t33908, uint32_t(3)); })))); double w2_19045 = (7.0 + (20.0 * num(({ const Value t33909[] = {get(world_18569, NM(106), SITE(21921)), Value((843.0 + n3_19035)), Value(i_19042)}; call(G.hash_224, undefined, t33909, uint32_t(3)); })))); Value x_19047 = f2216(Value(X_19043), ({ const Value t33910[] = {z_19036, z2_19038, Value(u_19044)}; call(G.mix3_221, undefined, t33910, uint32_t(3)); }), carX_18598, s2_18590, f3_18588, dz_18580); Value y_19048 = f1997(X_19043, PY_18604, land_18585, z_19036, z2_19038, u_19044, yh_18600, H0_18597, f3_18588, dz_18580); Value y12_19049 = f1997((X_19043 + w2_19045), PY_18604, land_18585, z_19036, z2_19038, u_19044, yh_18600, H0_18597, f3_18588, dz_18580); double mm_19050 = (num(f3_18588->v) / num(add(({ const Value t33911[] = {z_19036, z2_19038, Value(u_19044)}; call(G.mix3_221, undefined, t33911, uint32_t(3)); }), dz_18580->v)));
+if ((less(y12_19049, Value((num(y_19048) - 30.0)), 0) || less(y12_19049, add(y_19048, Value(30.0)), 1))) {
+continue;
+}
+(void)({ const Value t33912 = c2_18567->v; ({ const Value t33913[] = {x_19047, y_19048}; invoke(t33912, NM(166), SITE(21922), t33913, uint32_t(2)); }); });
+(void)({ const Value t33914 = c2_18567->v; ({ const Value t33915[] = {add(x_19047, Value(((w2_19045 * 0.4) * mm_19050))), Value(((num(add(y_19048, y12_19049)) / 2.0) - (0.5 * mm_19050))), add(x_19047, Value((w2_19045 * mm_19050))), y12_19049}; invoke(t33914, NM(212), SITE(21923), t33915, uint32_t(4)); }); });
+(void)({ const Value t33916 = c2_18567->v; ({ const Value t33917[] = {add(x_19047, Value(((w2_19045 * 0.5) * mm_19050))), Value(((num(add(y_19048, y12_19049)) / 2.0) + (0.45 * mm_19050))), x_19047, y_19048}; invoke(t33916, NM(212), SITE(21924), t33917, uint32_t(4)); }); });
+}
+} }
+(void)({ Value t33921 = c2_18567->v; ({ const Value t33920 = ({ const Value t33918[] = {({ const Value t33919[] = {get(L3_18624->v, NM(78), SITE(21925)), get(L3_18624->v, NM(13), SITE(21926)), Value(0.5)}; call(G.mixc2_1626, undefined, t33919, uint32_t(3)); }), Value(((0.15 * num(get(L3_18624->v, NM(263), SITE(21927)))) * num(white2_18618->v)))}; call(G.css2_1625, undefined, t33918, uint32_t(2)); }); set(t33921, NM(25), t33920, SITE(21928)); t33920; }); });
+(void)({ const Value t33922 = c2_18567->v; invoke(t33922, NM(161), SITE(21929), nullptr, uint32_t(0)); });
+(void)({ const Value t33923 = c2_18567->v; invoke(t33923, NM(159), SITE(21930), nullptr, uint32_t(0)); });
+{ double i_19052 = double(i32(a2_19040) >> (u32(2.0) & 31));
+for (; (i_19052 <= double(i32(b_19041) >> (u32(2.0) & 31))); (i_19052 = (i_19052 + 1.0))) {
+if (less(({ const Value t33925[] = {get(world_18569, NM(106), SITE(21931)), Value((845.0 + n3_19035)), Value(i_19052)}; call(G.hash_224, undefined, t33925, uint32_t(3)); }), Value(0.3), 0)) {
+{
+double X_19053 = ((i_19052 * G16_19039) * 4.0); double up6_19054 = ((1.5 * num(({ const Value t33926[] = {get(world_18569, NM(106), SITE(21932)), Value((846.0 + n3_19035)), Value(i_19052)}; call(G.hash_224, undefined, t33926, uint32_t(3)); }))) - 0.75);
+{ double q2_19055 = 0.0;
+for (; (q2_19055 < 22.0); (q2_19055 = (q2_19055 + 1.0))) {
+{
+double X13_19056 = (X_19053 + (q2_19055 * 1.5)); Value k2_19057 = ({ const Value t33928[] = {Value(({ double t33929 = (0.5 + (up6_19054 * ((q2_19055 / 22.0) - 0.5))); (t33929 + (0.06 * std::sin((q2_19055 * 0.7)))); })), Value(0.05), Value(0.95)}; call(G.clamp4_220, undefined, t33928, uint32_t(3)); }); Value x_19058 = f2216(Value(X13_19056), ({ const Value t33930[] = {z_19036, z2_19038, k2_19057}; call(G.mix3_221, undefined, t33930, uint32_t(3)); }), carX_18598, s2_18590, f3_18588, dz_18580);
+if ((less(x_19058, get(box10_18568, NM(7), SITE(21933)), 0) || less(x_19058, right_18602->v, 1))) {
+continue;
+}
+Value y_19059 = ({ const Value t33931[] = {Value(f2217(({ const Value t33932 = land_18585->v; ({ const Value t33933[] = {Value(X13_19056), z_19036}; invoke(t33932, NM(53), SITE(21934), t33933, uint32_t(2)); }); }), z_19036, yh_18600, H0_18597, f3_18588, dz_18580)), Value(f2217(({ const Value t33934 = land_18585->v; ({ const Value t33935[] = {Value(X13_19056), z2_19038}; invoke(t33934, NM(53), SITE(21935), t33935, uint32_t(2)); }); }), z2_19038, yh_18600, H0_18597, f3_18588, dz_18580)), k2_19057}; call(G.mix3_221, undefined, t33931, uint32_t(3)); });
+(void)({ const Value t33936 = c2_18567->v; ({ const Value t33937[] = {x_19058, add(y_19059, Value(double(i32(q2_19055) & i32(1.0)))), Value(1.3), Value(0.9)}; invoke(t33936, NM(214), SITE(21936), t33937, uint32_t(4)); }); });
+}
+} }
+}
+}
+} }
+(void)({ Value t33941 = c2_18567->v; ({ const Value t33940 = ({ const Value t33938[] = {({ const Value t33939[] = {get(L3_18624->v, NM(78), SITE(21937)), get(L3_18624->v, NM(13), SITE(21938)), Value(0.4)}; call(G.mixc2_1626, undefined, t33939, uint32_t(3)); }), Value(((0.35 * num(get(L3_18624->v, NM(263), SITE(21939)))) * num(white2_18618->v)))}; call(G.css2_1625, undefined, t33938, uint32_t(2)); }); set(t33941, NM(25), t33940, SITE(21940)); t33940; }); });
+(void)({ const Value t33942 = c2_18567->v; invoke(t33942, NM(161), SITE(21941), nullptr, uint32_t(0)); });
+return undefined;
+}
+// function 56352
+Value w2034(const Call& c) { (void)c;      
+return made(SHAPE(334), {({ const Value t34853 = ({ const Value t34852[] = {Value(512.0)}; construct(global(NM(1286), SITE(22438)), t34852, uint32_t(1)); }); ({ const Value t34854[] = {Value((Jpow(2.0, 31.0) - 1.0))}; invoke(t34853, NM(161), SITE(22439), t34854, uint32_t(1)); }); }), Value(array())});
+}
+// on13 56609
+Value f2061(double X_19530, Value world_18569, bool pole2_19517, Value st4_18570) { 
+Value q2_19531 = ({ const Value t35155 = world_18569; ({ const Value t35156[] = {Value(X_19530)}; invoke(t35155, NM(408), SITE(22614), t35156, uint32_t(1)); }); });
+return ({ const Value t35160 = ({ const Value t35157 = q2_19531; !truthy(t35157) ? t35157 : Value(equal(get(q2_19531, NM(460), SITE(22615)), Value(pole2_19517))); }); !truthy(t35160) ? t35160 : Value(!truthy(get(({ const Value t35158 = world_18569; ({ const Value t35159[] = {Value(X_19530), get(st4_18570, NM(122), SITE(22616))}; invoke(t35158, NM(53), SITE(22617), t35159, uint32_t(2)); }); }), NM(453), SITE(22618)))); });
+}
+// shade8 57230
+Value f2091(Value x2_19784, Value y2_19785, Value W8_19786, Box* L3_18624, Box* SOFT8_18627, Box* c2_18567, double m3_19770) { Globals& G = *now_; 
+if (less(get(L3_18624->v, NM(262), SITE(23225)), Value(0.05), 0)) {
+return undefined;
+}
+(void)({ Value t36226 = c2_18567->v; ({ const Value t36225 = ({ const Value t36222[] = {G.BLACK7_1702, ({ const Value t36223[] = {Value(({ double t36224 = (0.3 * num(get(L3_18624->v, NM(262), SITE(23226)))); (t36224 * num(get(SOFT8_18627->v, NM(32), SITE(23227)))); })), Value(5.0)}; call(G.each_357, undefined, t36223, uint32_t(2)); })}; call(G.css2_1625, undefined, t36222, uint32_t(2)); }); set(t36226, NM(25), t36225, SITE(23228)); t36225; }); });
+{ double e_19787 = 0.0;
+for (; (e_19787 < 5.0); (e_19787 = (e_19787 + 1.0))) {
+{
+double k2_19788 = (0.55 + (0.2 * e_19787));
+(void)({ const Value t36228 = c2_18567->v; invoke(t36228, NM(159), SITE(23229), nullptr, uint32_t(0)); });
+(void)({ const Value t36229 = c2_18567->v; ({ const Value t36230[] = {x2_19784, y2_19785, Value(((num(W8_19786) * m3_19770) * k2_19788)), Value((Jmax(1.0, ((num(W8_19786) * m3_19770) * 0.09)) * k2_19788)), Value(0.0), Value(0.0), Value(G.TAU33_1688)}; invoke(t36229, NM(160), SITE(23230), t36230, uint32_t(7)); }); });
+(void)({ const Value t36231 = c2_18567->v; invoke(t36231, NM(161), SITE(23231), nullptr, uint32_t(0)); });
+}
+} }
+return undefined;
+}
+Value w2091(const Call& c) { (void)c; Box* L3_18624 = reinterpret_cast<Box*>(c.fn->held_()[0].b); Box* SOFT8_18627 = reinterpret_cast<Box*>(c.fn->held_()[1].b); Box* c2_18567 = reinterpret_cast<Box*>(c.fn->held_()[2].b); const double m3_19770 = num(c.fn->held_()[3]); return Value(f2091(c[0], c[1], c[2], L3_18624, SOFT8_18627, c2_18567, m3_19770)); }
+// function 57852
+Value w2130(const Call& c) { (void)c;   Box* c2_18567 = reinterpret_cast<Box*>(c.fn->held_()[0].b); Box* PX_18603 = reinterpret_cast<Box*>(c.fn->held_()[1].b); const Value zf_20035 = c.fn->held_()[2]; Box* PY_18604 = reinterpret_cast<Box*>(c.fn->held_()[3].b); const Value world_18569 = c.fn->held_()[4]; Box* carX_18598 = reinterpret_cast<Box*>(c.fn->held_()[5].b); Box* s2_18590 = reinterpret_cast<Box*>(c.fn->held_()[6].b); Box* f3_18588 = reinterpret_cast<Box*>(c.fn->held_()[7].b); Box* dz_18580 = reinterpret_cast<Box*>(c.fn->held_()[8].b); Box* yh_18600 = reinterpret_cast<Box*>(c.fn->held_()[9].b); Box* H0_18597 = reinterpret_cast<Box*>(c.fn->held_()[10].b); const Value g_20034 = c.fn->held_()[11]; const double m3_20038 = num(c.fn->held_()[12]);  Value X_20061 = c[0]; Value i_20062 = c[1]; 
+const Value t36799 = listOf(f2127(X_20061, PX_18603, zf_20035, PY_18604, world_18569, carX_18598, s2_18590, f3_18588, dz_18580, yh_18600, H0_18597)); Value x_20063 = element(t36799, 0.0); Value y_20064 = element(t36799, 1.0);
+(void)({ const Value t36800 = c2_18567->v; const Value t36801 = element(t36800, (truthy(i_20062) ? TX(102) : TX(103))); ({ const Value t36802[] = {x_20063, Value((num(y_20064) - (f2128(X_20061, g_20034, m3_20038) * 0.5)))}; call(t36801, t36800, t36802, uint32_t(2)); }); });
+return undefined;
+}
+// function 58465
+Value w2179(const Call& c) { (void)c;   Box* o_20402 = reinterpret_cast<Box*>(c.fn->held_()[0].b); const Value z_20403 = c.fn->held_()[1]; const Value H6_20404 = c.fn->held_()[2]; const Value beam2_20405 = c.fn->held_()[3]; Box* f3_18588 = reinterpret_cast<Box*>(c.fn->held_()[4].b); Box* dz_18580 = reinterpret_cast<Box*>(c.fn->held_()[5].b); const Value world_18569 = c.fn->held_()[6]; Box* tone3_18666 = reinterpret_cast<Box*>(c.fn->held_()[7].b); Box* L3_18624 = reinterpret_cast<Box*>(c.fn->held_()[8].b); Box* airy2_18664 = reinterpret_cast<Box*>(c.fn->held_()[9].b); Box* pale2_18661 = reinterpret_cast<Box*>(c.fn->held_()[10].b); Box* time_18582 = reinterpret_cast<Box*>(c.fn->held_()[11].b); Box* c2_18567 = reinterpret_cast<Box*>(c.fn->held_()[12].b); Box* PX_18603 = reinterpret_cast<Box*>(c.fn->held_()[13].b); Box* PY_18604 = reinterpret_cast<Box*>(c.fn->held_()[14].b); Box* mo_18574 = reinterpret_cast<Box*>(c.fn->held_()[15].b); Box* need3_18632 = reinterpret_cast<Box*>(c.fn->held_()[16].b); Box* carX_18598 = reinterpret_cast<Box*>(c.fn->held_()[17].b); Box* s2_18590 = reinterpret_cast<Box*>(c.fn->held_()[18].b); Box* yh_18600 = reinterpret_cast<Box*>(c.fn->held_()[19].b); Box* H0_18597 = reinterpret_cast<Box*>(c.fn->held_()[20].b); Box* facing_18611 = reinterpret_cast<Box*>(c.fn->held_()[21].b); Box* sunX_18609 = reinterpret_cast<Box*>(c.fn->held_()[22].b); Box* w_18572 = reinterpret_cast<Box*>(c.fn->held_()[23].b); Box* near13_18709 = reinterpret_cast<Box*>(c.fn->held_()[24].b); const Value st4_18570 = c.fn->held_()[25]; Box* keep4_18677 = reinterpret_cast<Box*>(c.fn->held_()[26].b); Box* big3_18670 = reinterpret_cast<Box*>(c.fn->held_()[27].b); Box* turn5_18584 = reinterpret_cast<Box*>(c.fn->held_()[28].b); Box* view10_18605 = reinterpret_cast<Box*>(c.fn->held_()[29].b); Box* along3_18778 = reinterpret_cast<Box*>(c.fn->held_()[30].b); Box* inTunnel_18683 = reinterpret_cast<Box*>(c.fn->held_()[31].b); const Value box10_18568 = c.fn->held_()[32]; Box* right_18602 = reinterpret_cast<Box*>(c.fn->held_()[33].b); Box* land_18585 = reinterpret_cast<Box*>(c.fn->held_()[34].b); Box* v_18577 = reinterpret_cast<Box*>(c.fn->held_()[35].b); Box* vel_18576 = reinterpret_cast<Box*>(c.fn->held_()[36].b); Box* k_18587 = reinterpret_cast<Box*>(c.fn->held_()[37].b); Box* bot_18601 = reinterpret_cast<Box*>(c.fn->held_()[38].b); Box* X02_18701 = reinterpret_cast<Box*>(c.fn->held_()[39].b); Box* X12_18702 = reinterpret_cast<Box*>(c.fn->held_()[40].b); Box* line8_18662 = reinterpret_cast<Box*>(c.fn->held_()[41].b); Box* white2_18618 = reinterpret_cast<Box*>(c.fn->held_()[42].b); Box* here3_18595 = reinterpret_cast<Box*>(c.fn->held_()[43].b); Box* here__18622 = reinterpret_cast<Box*>(c.fn->held_()[44].b); Box* sky2_18606 = reinterpret_cast<Box*>(c.fn->held_()[45].b); Box* lamps3_18637 = reinterpret_cast<Box*>(c.fn->held_()[46].b); Box* lampK_18634 = reinterpret_cast<Box*>(c.fn->held_()[47].b); Box* glare_18641 = reinterpret_cast<Box*>(c.fn->held_()[48].b); Box* thick_18643 = reinterpret_cast<Box*>(c.fn->held_()[49].b); Box* win3_18646 = reinterpret_cast<Box*>(c.fn->held_()[50].b); Box* hour_18642 = reinterpret_cast<Box*>(c.fn->held_()[51].b); Box* dew_18669 = reinterpret_cast<Box*>(c.fn->held_()[52].b); Box* doy_18613 = reinterpret_cast<Box*>(c.fn->held_()[53].b); Box* sunEl_18607 = reinterpret_cast<Box*>(c.fn->held_()[54].b); Box* bare6_18615 = reinterpret_cast<Box*>(c.fn->held_()[55].b); Box* autumn2_18614 = reinterpret_cast<Box*>(c.fn->held_()[56].b); Box* snow2_18616 = reinterpret_cast<Box*>(c.fn->held_()[57].b); Box* ra_18619 = reinterpret_cast<Box*>(c.fn->held_()[58].b); Box* rb_18620 = reinterpret_cast<Box*>(c.fn->held_()[59].b); Box* rt_18621 = reinterpret_cast<Box*>(c.fn->held_()[60].b); Box* RG_18581 = reinterpret_cast<Box*>(c.fn->held_()[61].b); Box* now4_18648 = reinterpret_cast<Box*>(c.fn->held_()[62].b); Box* own8_18575 = reinterpret_cast<Box*>(c.fn->held_()[63].b); Box* len2_18586 = reinterpret_cast<Box*>(c.fn->held_()[64].b); Box* water5_18682 = reinterpret_cast<Box*>(c.fn->held_()[65].b); Box* seaNow_18691 = reinterpret_cast<Box*>(c.fn->held_()[66].b); Box* FARS2_18696 = reinterpret_cast<Box*>(c.fn->held_()[67].b); Box* motor_18697 = reinterpret_cast<Box*>(c.fn->held_()[68].b); Box* across2_18737 = reinterpret_cast<Box*>(c.fn->held_()[69].b); Box* frost_18656 = reinterpret_cast<Box*>(c.fn->held_()[70].b); Box* dry6_18657 = reinterpret_cast<Box*>(c.fn->held_()[71].b); Box* ground5_18659 = reinterpret_cast<Box*>(c.fn->held_()[72].b); Box* rock3_18660 = reinterpret_cast<Box*>(c.fn->held_()[73].b); Box* smear_18667 = reinterpret_cast<Box*>(c.fn->held_()[74].b); Box* ride5_18815 = reinterpret_cast<Box*>(c.fn->held_()[75].b); Box* veh_18817 = reinterpret_cast<Box*>(c.fn->held_()[76].b); Box* folk3_18771 = reinterpret_cast<Box*>(c.fn->held_()[77].b); Box* lives_18767 = reinterpret_cast<Box*>(c.fn->held_()[78].b); Box* herd_18775 = reinterpret_cast<Box*>(c.fn->held_()[79].b); Box* animal_18773 = reinterpret_cast<Box*>(c.fn->held_()[80].b); Box* stroll2_18772 = reinterpret_cast<Box*>(c.fn->held_()[81].b); Box* looks_18770 = reinterpret_cast<Box*>(c.fn->held_()[82].b); Box* dust2_18776 = reinterpret_cast<Box*>(c.fn->held_()[83].b); Box* blinkOn_18777 = reinterpret_cast<Box*>(c.fn->held_()[84].b); Box* headlamp_18819 = reinterpret_cast<Box*>(c.fn->held_()[85].b); Box* clearOf_18716 = reinterpret_cast<Box*>(c.fn->held_()[86].b); Box* kit__18673 = reinterpret_cast<Box*>(c.fn->held_()[87].b);   
+return f2180(o_20402->v, z_20403, H6_20404, beam2_20405, f3_18588, dz_18580, world_18569, tone3_18666, L3_18624, airy2_18664, pale2_18661, time_18582, c2_18567, PX_18603, PY_18604, mo_18574, need3_18632, carX_18598, s2_18590, yh_18600, H0_18597, facing_18611, sunX_18609, w_18572, near13_18709, st4_18570, keep4_18677, big3_18670, turn5_18584, view10_18605, along3_18778, inTunnel_18683, box10_18568, right_18602, land_18585, v_18577, vel_18576, k_18587, bot_18601, X02_18701, X12_18702, line8_18662, white2_18618, here3_18595, here__18622, sky2_18606, lamps3_18637, lampK_18634, glare_18641, thick_18643, win3_18646, hour_18642, dew_18669, doy_18613, sunEl_18607, bare6_18615, autumn2_18614, snow2_18616, ra_18619, rb_18620, rt_18621, RG_18581, now4_18648, own8_18575, len2_18586, water5_18682, seaNow_18691, FARS2_18696, motor_18697, across2_18737, frost_18656, dry6_18657, ground5_18659, rock3_18660, smear_18667, ride5_18815, veh_18817, folk3_18771, lives_18767, herd_18775, animal_18773, stroll2_18772, looks_18770, dust2_18776, blinkOn_18777, headlamp_18819, clearOf_18716, kit__18673);
+}
+// paved3 58653
+bool f2201(double X_20524, bool town2_20500, Value open__20501, Box* stop2_18713) { 
+return (town2_20500 && !truthy(({ const Value t38445 = open__20501; !truthy(t38445) ? t38445 : Value(less(Value(std::fabs((X_20524 - num(get(stop2_18713->v, NM(77), SITE(24543)))))), open__20501, 0)); })));
+}
+// now4 55008
+Value f2228(Value q2_20729, Box* doy_18613) { 
+return (equal(Value(kindOf(q2_20729)), TX(111)) ? ({ const Value t38534[] = {doy_18613->v}; call(q2_20729, undefined, t38534, uint32_t(1)); }) : q2_20729);
+}
+Value w2228(const Call& c) { (void)c; Box* doy_18613 = reinterpret_cast<Box*>(c.fn->held_()[0].b); return Value(f2228(c[0], doy_18613)); }
 // standing4 55592
 Value f2286(double n3_20928, Value z_20929, Value x02_20930, double N8_20931, Value deep5_20932, Box* c2_18567, Box* Y_18725, Box* SP_18668, Box* bot_18601, Box* ROW6_18629, Value st4_18570, Value trees3_18756, Box* RG_18581, Box* ra_18619, Box* rb_18620, Value world_18569, Value fronts14_18754, Box* f3_18588, Box* dz_18580, Box* s2_18590, Box* carX_18598, Value box10_18568, Box* right_18602, Box* smear_18667, Box* WX_18625, Box* land_18585, Box* blocked_18715, Box* PX_18603, Box* PY_18604, Box* bare6_18615, Box* GOLDS_18652, Box* L3_18624, Box* SUN2_18626, Box* SOFT8_18627, Box* onGround_18630, Box* seaNow_18691, Box* CASTS_18628, Box* LEAFS2_18651, Box* autumn2_18614, Box* tone3_18666, Box* frost_18656, Box* ground5_18659, Box* mo_18574, Box* airy2_18664, Box* sunD_18608, Box* white2_18618, Box* line8_18662, Box* yh_18600, Box* H0_18597, Box* snowy7_18655, Box* here3_18595, Box* tunnels_18711, Box* stations_18712, Box* sunX_18609, Box* w_18572, Box* keep4_18677, Box* big3_18670, Box* turn5_18584, Box* view10_18605, Box* along3_18778, Box* inTunnel_18683, Box* v_18577, Box* vel_18576, Box* k_18587, Box* X02_18701, Box* X12_18702, Box* pale2_18661, Box* here__18622, Box* time_18582, Box* sky2_18606, Box* lamps3_18637, Box* lampK_18634, Box* glare_18641, Box* thick_18643, Box* win3_18646, Box* hour_18642, Box* dew_18669, Box* doy_18613, Box* sunEl_18607, Box* snow2_18616, Box* rt_18621, Box* now4_18648, Box* own8_18575, Box* len2_18586, Box* water5_18682, Box* FARS2_18696, Box* motor_18697, Box* across2_18737, Box* dry6_18657, Box* rock3_18660, Box* ride5_18815, Box* veh_18817, Box* folk3_18771, Box* lives_18767, Box* herd_18775, Box* animal_18773, Box* stroll2_18772, Box* looks_18770, Box* dust2_18776, Box* blinkOn_18777, Box* headlamp_18819, Box* near13_18709, Box* clearOf_18716, Box* kit__18673) { Globals& G = *now_; 
 (void)({ const Value t38847 = Value(function(w2287, "", 0, {Value(reinterpret_cast<uint64_t>(c2_18567), 0), x02_20930, Value(reinterpret_cast<uint64_t>(Y_18725), 0), Value(N8_20931), Value(reinterpret_cast<uint64_t>(SP_18668), 0), Value(reinterpret_cast<uint64_t>(bot_18601), 0)}, 2)); set(ROW6_18629->v, NM(13), t38847, SITE(24775)); t38847; });
@@ -736,68 +956,68 @@ if (truthy(get(get(world_18569, NM(78), SITE(24779)), NM(1367), SITE(24780)))) {
 }
 return undefined;
 }
-// function 59003
-Value w2328(const Call& c) { (void)c;   const Value T5_21173 = c.fn->held_()[0]; const Value x_21164 = c.fn->held_()[1]; const Value dir_21157 = c.fn->held_()[2]; const double lean5_21176 = num(c.fn->held_()[3]);  Value a2_21195 = c[0]; 
-return ({ const Value t39070 = listed({get(T5_21173, NM(224), SITE(24944)), get(T5_21173, NM(225), SITE(24945))}); ({ const Value t39071[] = {Value(function(w2329, "", 1, {x_21164, dir_21157, a2_21195, Value(lean5_21176)}, 2))}; invoke(t39070, NM(16), SITE(24946), t39071, uint32_t(1)); }); });
+// function 55829
+Value w2297(const Call& c) { Globals& G = *now_; (void)c;   const Value z_20935 = c.fn->held_()[0]; Box* land_18585 = reinterpret_cast<Box*>(c.fn->held_()[1].b); Box* n3_20934 = reinterpret_cast<Box*>(c.fn->held_()[2].b); const Value world_18569 = c.fn->held_()[3];  Value X_21023 = c[0]; 
+return (less(z_20935, Value(80.0), 1) ? ({ const Value t38879 = land_18585->v; ({ const Value t38880[] = {X_21023, ({ Value t38881 = G.Z3_1693; element(t38881, add(n3_20934->v, Value(1.0))); })}; invoke(t38879, NM(53), SITE(24798), t38880, uint32_t(2)); }); }) : ({ const Value t38882[] = {({ const Value t38883 = land_18585->v; ({ const Value t38884[] = {X_21023, Value(53.0)}; invoke(t38883, NM(53), SITE(24799), t38884, uint32_t(2)); }); }), ({ const Value t38885 = world_18569; ({ const Value t38886[] = {X_21023}; invoke(t38885, NM(40), SITE(24800), t38886, uint32_t(1)); }); }), Value(0.5)}; call(G.mix3_221, undefined, t38882, uint32_t(3)); }));
 }
-// P14 60812
-Value f2388(Value K_21469, Value x_21505, Value y_21506, double m3_21475, Value r_21502) { Globals& G = *now_; 
-return f126(K_21469, made(SHAPE(33), {x_21505, y_21506, Value(m3_21475), ({ const Value t39776[] = {K_21469}; call(G.near_462, undefined, t39776, uint32_t(1)); }), get(K_21469, NM(239), SITE(25481)), r_21502}), undefined);
-}
-// whitering 63999
-Value f2458(Value K_22005) { Globals& G = *now_; 
-const Value t40822 = K_22005; needObject(t40822); Value c2_22006 = get(t40822, NM(128), SITE(26107)); Value css12_22007 = get(t40822, NM(233), SITE(26108)); Value PX_22008 = get(t40822, NM(296), SITE(26109)); Value PY_22009 = get(t40822, NM(297), SITE(26110)); Value W8_22010 = get(K_22005, NM(119), SITE(26111)); Value top2_22011 = get(G.LEVEL4_1942, NM(1523), SITE(26112)); double st4_22012 = 6.0; Value up6_22013 = Value(array()); Value low9_22014 = Value(array()); Value mid5_22015 = Value(array());
-
-{ Box* x_22025 = box(Value((num(get(get(K_22005, NM(82), SITE(26113)), NM(7), SITE(26114))) - 20.0)));
-for (bool t40823 = false;; t40823 = true) { if (t40823) { x_22025 = box(x_22025->v); (void)(x_22025->v = add(x_22025->v, Value(st4_22012)));
- } if (!({ Value t40824 = x_22025->v; less(t40824, add(get(K_22005, NM(300), SITE(26115)), Value(20.0)), 2); })) break;
+// low_ 62411
+Value f2409(double b_21665, Value feet3_21659, Value Rw_21658, Value K_21640, Value n3_21641, Value z_21642) { 
+Value v_21666 = ({ const Value t40131 = feet3_21659; ({ const Value t40132[] = {Value(b_21665)}; invoke(t40131, NM(176), SITE(25702), t40132, uint32_t(1)); }); });
+if (({ Value t40133 = v_21666; equal(t40133, ({ 0.0; undefined; })); })) {
 {
-Value z_22026 = Value(300.0);
-
-{ double e_22032 = 0.0;
-for (; (e_22032 < 3.0); (e_22032 = (e_22032 + 1.0))) {
-(void)(z_22026 = ({ const Value t40826[] = {W8_22010, f2462(z_22026, K_22005, x_22025, PX_22008)}; call(G.far2_475, undefined, t40826, uint32_t(2)); }));
+(void)(v_21666 = Value(1000000000.0));
+{ double e_21667 = (-40.0);
+for (; (e_21667 <= 40.0); (void)(e_21667 = (e_21667 + 5.0))) {
+(void)(v_21666 = Value(({ Value t40138 = v_21666; Jmin(num(t40138), num(({ Value t40137 = get(Rw_21658, NM(182), SITE(25703)); element(t40137, ({ const Value t40135 = get(K_21640, NM(78), SITE(25704)); ({ const Value t40136[] = {n3_21641, get(K_21640, NM(181), SITE(25705)), Value(((b_21665 * 32.0) + e_21667))}; invoke(t40135, NM(1380), SITE(25706), t40136, uint32_t(3)); }); })); }))); })));
 } }
-Value X_22028 = f2462(z_22026, K_22005, x_22025, PX_22008); Value on13_22029 = ({ const Value t40827 = W8_22010; ({ const Value t40828[] = {X_22028, Value(function(w2463, "", 1, {}, 2))}; invoke(t40827, NM(302), SITE(26116), t40828, uint32_t(2)); }); }); double h4_22030 = ({ double t40841 = ({ double t40837 = ({ double t40835 = ({ double t40833 = (num(({ const Value t40829 = get(K_22005, NM(78), SITE(26117)); ({ const Value t40830[] = {X_22028, add(z_22026, Value(90.0))}; invoke(t40829, NM(53), SITE(26118), t40830, uint32_t(2)); }); })) - num(top2_22011)); Jmin(Jmin(10.0, t40833), ((num(({ const Value t40831 = get(K_22005, NM(78), SITE(26119)); ({ const Value t40832[] = {X_22028, add(z_22026, Value(200.0))}; invoke(t40831, NM(53), SITE(26120), t40832, uint32_t(2)); }); })) - num(top2_22011)) + 3.0)); }); (t40835 * num(({ const Value t40834[] = {on13_22029, Value(0.3), Value(0.8)}; call(G.ease_223, undefined, t40834, uint32_t(3)); }))); }); (t40837 * num(({ const Value t40836[] = {z_22026, Value(90.0), Value(160.0)}; call(G.ease_223, undefined, t40836, uint32_t(3)); }))); }); (t40841 * ({ double t40840 = (0.8 + (0.25 * num(({ const Value t40838[] = {get(W8_22010, NM(106), SITE(26121)), Value(1782.0), Value((num(X_22028) / 60.0))}; call(G.noise_225, undefined, t40838, uint32_t(3)); })))); (t40840 + (0.14 * num(({ const Value t40839[] = {get(W8_22010, NM(106), SITE(26122)), Value(1783.0), Value((num(X_22028) / 17.0))}; call(G.noise_225, undefined, t40839, uint32_t(3)); })))); })); });
-if ((h4_22030 < 0.4)) {
+(void)({ const Value t40139 = feet3_21659; ({ const Value t40140[] = {Value(b_21665), (v_21666 = Value(({ Value t40144 = add(get(K_21640, NM(612), SITE(25707)), Value(3.0)); Jmax(num(t40144), ({ Value t40143 = get(K_21640, NM(294), SITE(25708)); Jmin(num(t40143), num(({ const Value t40141 = K_21640; ({ const Value t40142[] = {v_21666, z_21642}; invoke(t40141, NM(297), SITE(25709), t40142, uint32_t(2)); }); }))); })); })))}; invoke(t40139, NM(179), SITE(25710), t40140, uint32_t(2)); }); });
+}
+}
+return v_21666;
+}
+// strata 63968
+Value f2455(Value K_21973, Value z_21974, Value i0_21975, Value N8_21976, Value x02_21977, Value dx_21978, Value SP_21979, Value Y_21980, Value want_21981, Value bands_21982, double al_21983, double wave_21984) { Globals& G = *now_; if (missing(al_21983)) al_21983 = 1.0; if (missing(wave_21984)) wave_21984 = 1.0; 
+const Value t40774 = K_21973; needObject(t40774); Value c2_21985 = get(t40774, NM(128), SITE(26074)); Value css12_21986 = get(t40774, NM(233), SITE(26075)); Value sd_21987 = get(get(K_21973, NM(119), SITE(26076)), NM(106), SITE(26077)); Value W8_21988 = get(K_21973, NM(119), SITE(26078)); double m3_21989 = ({ Value t40775 = get(K_21973, NM(181), SITE(26079)); (num(t40775) / num(add(z_21974, get(K_21973, NM(285), SITE(26080))))); });
+(void)({ const Value t40776[] = {N8_21976, Value(function(w2456, "", 1, {W8_21988, i0_21975, dx_21978, want_21981}, 2)), Value(function(w2457, "", 2, {c2_21985, x02_21977, SP_21979, Y_21980, K_21973, bands_21982, z_21974, Value(wave_21984), Value(m3_21989), sd_21987, i0_21975, dx_21978, css12_21986, Value(al_21983)}, 2))}; call(G.runs_1969, undefined, t40776, uint32_t(3)); });
+return undefined;
+}
+// pinewood 64153
+Value f2478(Value K_22186, Value n3_22187, Value z_22188, Value i0_22189, Value N8_22190, Value x02_22191, Value dx_22192, Value SP_22193, Value Y_22194) { Globals& G = *now_; 
+const Value t41112 = K_22186; needObject(t41112); Value c2_22195 = get(t41112, NM(128), SITE(26303)); Value css12_22196 = get(t41112, NM(233), SITE(26304)); Value L3_22197 = get(t41112, NM(171), SITE(26305)); Value sd_22198 = get(get(K_22186, NM(119), SITE(26306)), NM(106), SITE(26307)); double m3_22199 = ({ Value t41113 = get(K_22186, NM(181), SITE(26308)); (num(t41113) / num(add(z_22188, get(K_22186, NM(285), SITE(26309))))); }); Value on13_22200 = ({ const Value t41114[] = {K_22186, TX(1904)}; call(G.share_1953, undefined, t41114, uint32_t(2)); }); Value d_22201 = Value(array());
+{ double i_22202 = 0.0;
+for (; less(Value(i_22202), N8_22190, 0); (i_22202 = (i_22202 + 1.0))) {
 {
-(void)f2459(up6_22013, c2_22006, low9_22014, css12_22007, K_22005, mid5_22015);
-continue;
-}
-}
-(void)({ const Value t40842 = up6_22013; ({ const Value t40843[] = {listed({x_22025->v, ({ const Value t40844[] = {add(top2_22011, Value(h4_22030)), z_22026}; call(PY_22009, undefined, t40844, uint32_t(2)); })})}; invoke(t40842, NM(2), SITE(26123), t40843, uint32_t(1)); }); });
-(void)({ const Value t40845 = mid5_22015; ({ const Value t40846[] = {listed({x_22025->v, ({ const Value t40847[] = {add(top2_22011, Value((h4_22030 * 0.5))), z_22026}; call(PY_22009, undefined, t40847, uint32_t(2)); })})}; invoke(t40845, NM(2), SITE(26124), t40846, uint32_t(1)); }); });
-(void)({ const Value t40848 = low9_22014; ({ const Value t40849[] = {listed({x_22025->v, ({ const Value t40850[] = {Value((num(top2_22011) - 2.0)), z_22026}; call(PY_22009, undefined, t40850, uint32_t(2)); })})}; invoke(t40848, NM(2), SITE(26125), t40849, uint32_t(1)); }); });
+double X_22203 = (num(add(i0_22189, Value(i_22202))) * num(dx_22192));
+(void)({ const Value t41116 = d_22201; ({ const Value t41117[] = {((less(({ const Value t41121[] = {Value(X_22203)}; call(on13_22200, undefined, t41121, uint32_t(1)); }), Value(0.9), 1) && ({ Value t41124 = element(Y_22194, i_22202); less(t41124, ({ const Value t41122 = K_22186; ({ const Value t41123[] = {add(get(G.LEVEL4_1942, NM(1529), SITE(26310)), Value(1.0)), z_22188}; invoke(t41122, NM(297), SITE(26311), t41123, uint32_t(2)); }); }), 0); })) ? add(({ Value t41120 = ({ const Value t41118[] = {sd_22198, add(Value(1820.0), n3_22187), Value((X_22203 / (num(z_22188) * 0.34)))}; call(G.noise_225, undefined, t41118, uint32_t(3)); }); add(t41120, Value((0.5 * num(({ const Value t41119[] = {sd_22198, add(Value(1825.0), n3_22187), Value((X_22203 / (num(z_22188) * 0.1)))}; call(G.noise_225, undefined, t41119, uint32_t(3)); }))))); }), Value(0.24)) : Value(0.0))}; invoke(t41116, NM(2), SITE(26312), t41117, uint32_t(1)); }); });
 }
 } }
-(void)f2459(up6_22013, c2_22006, low9_22014, css12_22007, K_22005, mid5_22015);
+(void)({ const Value t41125 = c2_22195; invoke(t41125, NM(159), SITE(26313), nullptr, uint32_t(0)); });
+(void)({ const Value t41126[] = {N8_22190, Value(function(w2479, "", 1, {d_22201}, 2)), Value(function(w2480, "", 2, {c2_22195, x02_22191, SP_22193, Y_22194, d_22201, sd_22198, i0_22189, Value(m3_22199), K_22186, z_22188}, 2))}; call(G.runs_1969, undefined, t41126, uint32_t(3)); });
+(void)({ const Value t41134 = ({ const Value t41127[] = {({ const Value t41128 = K_22186; ({ const Value t41129[] = {z_22188, ({ const Value t41130 = K_22186; ({ const Value t41131[] = {({ const Value t41132 = L3_22197; ({ const Value t41133[] = {listed({Value(69.0), Value(82.0), Value(56.0)})}; invoke(t41132, NM(267), SITE(26314), t41133, uint32_t(1)); }); }), Value(0.45)}; invoke(t41130, NM(281), SITE(26315), t41131, uint32_t(2)); }); })}; invoke(t41128, NM(284), SITE(26316), t41129, uint32_t(2)); }); })}; call(css12_22196, undefined, t41127, uint32_t(1)); }); set(c2_22195, NM(25), t41134, SITE(26317)); t41134; });
+(void)({ const Value t41135 = c2_22195; invoke(t41135, NM(161), SITE(26318), nullptr, uint32_t(0)); });
 return undefined;
 }
-// suburbFronts 64655
-Value f2532(Value K_22490) { Globals& G = *now_; 
-Value L3_22491 = get(K_22490, NM(171), SITE(26684));
-(void)({ const Value t41792[] = {K_22490, TX(1906), Value(60.0), Value(21.0), Value(1880.0), Value(function(w2533, "", 7, {L3_22491}, 2))}; call(G.cells2_1985, undefined, t41792, uint32_t(6)); });
-return undefined;
+// function 65331
+Value w2543(const Call& c) { (void)c;   const Value c2_22533 = c.fn->held_()[0];   
+return ({ const Value t42036 = c2_22533; invoke(t42036, NM(161), SITE(26820), nullptr, uint32_t(0)); });
 }
-// X 67140
-Value f2553(Value l_22680, Value x_22674, double d_22676, double y_22675) { 
-return ({ const Value t42198 = l_22680; ({ const Value t42199[] = {Value(function(w2554, "", 1, {x_22674, Value(d_22676), Value(y_22675)}, 2))}; invoke(t42198, NM(16), SITE(26935), t42199, uint32_t(1)); }); });
+// file 70217
+Value f2609(Value K_23044, Value q2_23045, Value T4_23046, Value kind3_23047, Value n3_23048, double gap3_23049, double v_23050, double far7_23051, Value o_23052) { Globals& G = *now_; if (missing(o_23052)) o_23052 = Value(object()); 
+double u_23053 = Jmod(num(({ double t43041 = ((num(get(K_23044, NM(123), SITE(27456))) * v_23050) / far7_23051); add(Value(t43041), ({ const Value t43039 = T4_23046; ({ const Value t43040[] = {Value(33.0)}; invoke(t43039, NM(126), SITE(27457), t43040, uint32_t(1)); }); })); })), 2.0); double dir_23054 = ((u_23053 < 1.0) ? 1.0 : (-1.0)); double a2_23055 = ((((u_23053 < 1.0) ? u_23053 : (2.0 - u_23053)) * far7_23051) - (far7_23051 / 2.0));
+{ double j_23056 = 0.0;
+for (; less(Value(j_23056), n3_23048, 0); (j_23056 = (j_23056 + 1.0))) {
+{
+double X_23057 = ({ Value t43046 = add(get(q2_23045, NM(77), SITE(27458)), Value(a2_23055)); (num(t43046) - ({ double t43045 = ((dir_23054 * j_23056) * gap3_23049); (t43045 * (1.0 + (0.2 * (num(({ const Value t43043 = T4_23046; ({ const Value t43044[] = {Value((50.0 + j_23056))}; invoke(t43043, NM(126), SITE(27459), t43044, uint32_t(1)); }); })) - 0.5)))); })); }); Value z_23058 = ({ Value t43049 = get(q2_23045, NM(108), SITE(27460)); add(t43049, Value((1.2 * (num(({ const Value t43047 = T4_23046; ({ const Value t43048[] = {Value((60.0 + j_23056))}; invoke(t43047, NM(126), SITE(27461), t43048, uint32_t(1)); }); })) - 0.5)))); });
+if (truthy(({ const Value t43050[] = {K_23044, Value(X_23057), z_23058}; call(G.sees_2161, undefined, t43050, uint32_t(3)); }))) {
+(void)({ const Value t43051 = K_23044; ({ const Value t43052[] = {(truthy(({ const Value t43054 = global(NM(154), SITE(27463)); ({ const Value t43055[] = {kind3_23047}; invoke(t43054, NM(1466), SITE(27464), t43055, uint32_t(1)); }); })) ? element(kind3_23047, ({ double t43053 = j_23056; Jmin(t43053, (num(lengthOf(kind3_23047, SITE(27462))) - 1.0)); })) : kind3_23047), Value(X_23057), z_23058, ({ Obj* t43056 = object(5); t43056->put(NM(114), Value(dir_23054)); t43056->put(NM(111), Value(({ double t43057 = (num(get(K_23044, NM(123), SITE(27465))) * v_23050); (t43057 + (j_23056 * 1.7)); }))); t43056->put(NM(336), get(o_23052, NM(336), SITE(27466))); t43056->put(NM(754), Value(({ double t43058 = (num(get(K_23044, NM(123), SITE(27467))) * 2.0); (t43058 + j_23056); }))); copyInto(t43056, ({ const Value t43064 = ({ Value t43060; t43060 = ({ const Value t43061 = o_23052; const Value t43062 = get(t43061, NM(964), SITE(27468)); if (t43062.none()) goto L43059; ({ const Value t43063[] = {Value(j_23056)}; call(t43062, t43061, t43063, uint32_t(1)); }); }); L43059: t43060; }); truthy(t43064) ? t43064 : Value(object()); })); Value{t43056}; })}; invoke(t43051, NM(946), SITE(27469), t43052, uint32_t(4)); }); });
 }
-// rider5 69937
-Value f2591(Value P14_22892, double roll4_22893, Value o_22894, Value tint4_22895, Value load_22896) { 
-
-(void)f2592(M_PI, ({ const Value t42702[] = {get(o_22894, NM(131), SITE(27282))}; call(tint4_22895, undefined, t42702, uint32_t(1)); }), roll4_22893, P14_22892, tint4_22895);
-(void)({ Value t42704; t42704 = ({ const Value t42705 = load_22896; if (t42705.none()) goto L42703; ({ const Value t42706[] = {P14_22892}; call(t42705, undefined, t42706, uint32_t(1)); }); }); L42703: t42704; });
-(void)({ const Value t42707 = P14_22892; ({ const Value t42708[] = {listed({listed({Value((-0.34)), Value(0.96)}), listed({Value((-0.2)), Value(1.42)}), listed({Value((-0.04)), Value(1.52)}), listed({Value(0.12), Value(1.46)}), listed({Value(0.1), Value(1.3)}), listed({Value((-0.04)), Value(0.98)})}), ({ const Value t42709[] = {get(o_22894, NM(130), SITE(27283))}; call(tint4_22895, undefined, t42709, uint32_t(1)); })}; invoke(t42707, NM(245), SITE(27284), t42708, uint32_t(2)); }); });
-(void)f2592(0.0, ({ const Value t42710[] = {get(o_22894, NM(131), SITE(27285))}; call(tint4_22895, undefined, t42710, uint32_t(1)); }), roll4_22893, P14_22892, tint4_22895);
-(void)({ const Value t42711 = P14_22892; ({ const Value t42712[] = {listed({listed({listed({Value(0.05), Value(1.4)}), listed({Value(0.2), Value(1.14)}), listed({Value(0.45), Value(1.08)})})}), ({ const Value t42713[] = {get(o_22894, NM(130), SITE(27286))}; call(tint4_22895, undefined, t42713, uint32_t(1)); }), Value((0.09 * num(get(P14_22892, NM(235), SITE(27287)))))}; invoke(t42711, NM(246), SITE(27288), t42712, uint32_t(3)); }); });
-(void)({ const Value t42714 = P14_22892; ({ const Value t42715[] = {Value(0.13), Value(1.63), Value(0.115), ({ const Value t42716[] = {get(o_22894, NM(133), SITE(27289))}; call(tint4_22895, undefined, t42716, uint32_t(1)); })}; invoke(t42714, NM(231), SITE(27290), t42715, uint32_t(4)); }); });
-(void)({ const Value t42717 = P14_22892; ({ const Value t42718[] = {listed({listed({Value(0.02), Value(1.62)}), listed({Value(0.03), Value(1.74)}), listed({Value(0.13), Value(1.77)}), listed({Value(0.23), Value(1.71)}), listed({Value(0.13), Value(1.68)})}), ({ const Value t42719[] = {({ const Value t42720 = get(o_22894, NM(132), SITE(27291)); truthy(t42720) ? t42720 : TX(1967); })}; call(tint4_22895, undefined, t42719, uint32_t(1)); }), Value(false)}; invoke(t42717, NM(245), SITE(27292), t42718, uint32_t(3)); }); });
-return undefined;
 }
-// r 73473
-Value f2743(double n3_24039, Value sd_23991, Value q2_24033, Box* e_24034) { Globals& G = *now_; 
-return ({ const Value t45091[] = {sd_23991, Value((1944.0 + n3_24039)), element(q2_24033, 3.0), e_24034->v}; call(G.hash_224, undefined, t45091, uint32_t(4)); });
+} }
+return listed({add(get(q2_23045, NM(77), SITE(27470)), Value(a2_23055)), Value(dir_23054)});
+}
+// function 73353
+Value w2728(const Call& c) { (void)c;   const Value c2_23867 = c.fn->held_()[0]; const Value q2_23923 = c.fn->held_()[1]; const double a2_23921 = num(c.fn->held_()[2]);  Value p_23924 = c[0]; Value i_23925 = c[1]; 
+return ({ const Value t44805 = c2_23867; const Value t44806 = element(t44805, (truthy(i_23925) ? TX(102) : TX(103))); ({ const Value t44807[] = {element(p_23924, 0.0), Value(({ Value t44810 = element(p_23924, 1.0); (num(t44810) - (({ double t44809 = (truthy(({ const Value t44808 = i_23925; !truthy(t44808) ? t44808 : Value(less(i_23925, Value((num(lengthOf(q2_23923, SITE(28560))) - 1.0)), 0)); })) ? 1.0 : 0.0); (t44809 * Jmin(num(element(p_23924, 3.0)), 11.0)); }) * a2_23921)); }))}; call(t44806, t44805, t44807, uint32_t(2)); }); });
 }
 // stilt 73746
 Value f2765(Value K_24235, Value P14_24236, double a2_24237, double w_24238, double up6_24239, Value r_24240, double u_24241, Value mat5_24242, Value o_24243) { Globals& G = *now_; if (missing(o_24243)) o_24243 = Value(object()); 
@@ -849,35 +1069,9 @@ if (((up6_24239 > 1.0) && !truthy(down5_24249))) {
 }
 return undefined;
 }
-// tree3 82691
-Value f2910(Value K_25705, Value P14_25706, Value a2_25707, Value h4_25708, Value s2_25709, Value col_25710, Value kind3_25711) { Globals& G = *now_; if (missing(kind3_25711)) kind3_25711 = TX(2048); 
-Value g_25712 = element(({ const Value t48568 = G.TREES_2511; const Value t48569 = kind3_25711; Value t48567 = element(t48568, t48569); if (!truthy(t48567)) { t48567 = ({ const Value t48570 = G.shapes6_2495; const Value t48571 = element(t48570, kind3_25711); call(t48571, t48570, nullptr, uint32_t(0)); }); put(t48568, t48569, t48567); } t48567; }), Jmod(std::fabs(num(s2_25709)), 4.0)); Value l_25713 = ({ const Value t48573 = ({ const bool t48572 = ((num(get(P14_25706, NM(235), SITE(30691))) * num(h4_25708)) < 62.0); !t48572 ? Value(t48572) : get(g_25712, NM(553), SITE(30692)); }); truthy(t48573) ? t48573 : g_25712; }); const Value t48574 = K_25705; needObject(t48574); Value c2_25714 = get(t48574, NM(128), SITE(30693));
-(void)({ const Value t48575 = c2_25714; invoke(t48575, NM(159), SITE(30694), nullptr, uint32_t(0)); });
-for (Walk t48576(get(l_25713, NM(208), SITE(30695))); t48576.next();) { Value q2_25715 = t48576.now();
-(void)({ const Value t48577 = q2_25715; ({ const Value t48578[] = {Value(function(w2911, "", 2, {c2_25714, P14_25706, a2_25707, h4_25708}, 2))}; invoke(t48577, NM(21), SITE(30696), t48578, uint32_t(1)); }); });
-}
-(void)({ const Value t48579 = col_25710; set(c2_25714, NM(25), t48579, SITE(30697)); t48579; });
-(void)({ const Value t48580 = c2_25714; invoke(t48580, NM(161), SITE(30698), nullptr, uint32_t(0)); });
-if (truthy(get(g_25712, NM(209), SITE(30699)))) {
-{
-(void)({ const Value t48581 = c2_25714; invoke(t48581, NM(159), SITE(30700), nullptr, uint32_t(0)); });
-(void)({ const Value t48582 = get(g_25712, NM(209), SITE(30701)); ({ const Value t48583[] = {Value(function(w2912, "", 2, {c2_25714, P14_25706, a2_25707, h4_25708}, 2))}; invoke(t48582, NM(21), SITE(30702), t48583, uint32_t(1)); }); });
-(void)({ const Value t48590 = ({ const Value t48584 = K_25705; ({ const Value t48585[] = {({ const Value t48586 = K_25705; ({ const Value t48587[] = {({ const Value t48588 = get(K_25705, NM(171), SITE(30703)); ({ const Value t48589[] = {(equal(kind3_25711, TX(2049)) ? listed({Value(186.0), Value(182.0), Value(170.0)}) : listed({Value(152.0), Value(140.0), Value(122.0)}))}; invoke(t48588, NM(267), SITE(30704), t48589, uint32_t(1)); }); }), get(get(K_25705, NM(171), SITE(30705)), NM(78), SITE(30706)), Value(0.14)}; invoke(t48586, NM(234), SITE(30707), t48587, uint32_t(3)); }); })}; invoke(t48584, NM(233), SITE(30708), t48585, uint32_t(1)); }); }); set(c2_25714, NM(25), t48590, SITE(30709)); t48590; });
-(void)({ const Value t48591 = c2_25714; invoke(t48591, NM(161), SITE(30710), nullptr, uint32_t(0)); });
-}
-}
-if ((((num(get(P14_25706, NM(235), SITE(30711))) * num(h4_25708)) > 40.0) && !equal(kind3_25711, TX(2050)))) {
-{
-(void)({ const Value t48592 = c2_25714; invoke(t48592, NM(159), SITE(30712), nullptr, uint32_t(0)); });
-for (Walk t48593(get(l_25713, NM(208), SITE(30713))); t48593.next();) { Value q2_25722 = t48593.now();
-(void)({ const Value t48594 = q2_25722; ({ const Value t48595[] = {Value(function(w2913, "", 2, {c2_25714, P14_25706, a2_25707, h4_25708}, 2))}; invoke(t48594, NM(21), SITE(30714), t48595, uint32_t(1)); }); });
-}
-(void)({ const Value t48598 = ({ const Value t48596 = K_25705; ({ const Value t48597[] = {get(K_25705, NM(48), SITE(30715)), Value(0.28)}; invoke(t48596, NM(233), SITE(30716), t48597, uint32_t(2)); }); }); set(c2_25714, NM(158), t48598, SITE(30717)); t48598; });
-(void)({ const double t48599 = 0.8; set(c2_25714, NM(162), Value(t48599), SITE(30718)); t48599; });
-(void)({ const Value t48600 = c2_25714; invoke(t48600, NM(163), SITE(30719), nullptr, uint32_t(0)); });
-}
-}
-return undefined;
+// function 81626
+Value w2895(const Call& c) { (void)c;     Value b_25491 = c[0]; 
+return ({ const Value t48251 = get(b_25491, NM(371), SITE(30467)); !truthy(t48251) ? t48251 : Value(less(get(b_25491, NM(58), SITE(30468)), Value(1450.0), 1)); });
 }
 // conch 83494
 Value f2936(Value K_25876, Value P14_25877, Value r_25878, Value mat5_25879, Value i_25880, Value G16_25881, Value X_25882) { Globals& G = *now_; 
@@ -946,24 +1140,21 @@ if ((less(({ const Value t49032[] = {Value(14.0)}; call(r_25878, undefined, t490
 return undefined;
 }
 Value w2936(const Call& c) { (void)c;  return Value(f2936(c[0], c[1], c[2], c[3], c[4], c[5], c[6])); }
-// rooster 84261
-Value f2976(Value P14_26278, Value mat5_26279, Value a2_26280, double h4_26281, Value i_26282) { Globals& G = *now_; 
-double k_26283 = (h4_26281 / 1.9); Value q2_26284 = ({ Value t49901 = G.LOUD_2574; element(t49901, Jmod(double(i32(num(i_26282)) & i32(1023.0)), 8.0)); });
-(void)({ const Value t49902 = P14_26278; ({ const Value t49903[] = {Value((num(a2_26280) - (0.4 * k_26283))), Value(0.0), Value((0.8 * k_26283)), Value((0.25 * k_26283)), ({ const Value t49904[] = {G.CREAM3_2539}; call(mat5_26279, undefined, t49904, uint32_t(1)); })}; invoke(t49902, NM(82), SITE(31332), t49903, uint32_t(5)); }); });
-(void)({ const Value t49905 = P14_26278; ({ const Value t49906[] = {listed({listed({f2977((-0.1), 0.25, a2_26280, k_26283), f2977((-0.05), 0.7, a2_26280, k_26283)}), listed({f2977(0.12, 0.25, a2_26280, k_26283), f2977(0.05, 0.7, a2_26280, k_26283)})}), ({ const Value t49907[] = {listed({Value(222.0), Value(170.0), Value(70.0)})}; call(mat5_26279, undefined, t49907, uint32_t(1)); }), Value(1.6)}; invoke(t49905, NM(246), SITE(31333), t49906, uint32_t(3)); }); });
-(void)({ const Value t49908 = P14_26278; ({ const Value t49909[] = {listed({f2977(0.3, 1.25, a2_26280, k_26283), f2977(0.1, 0.6, a2_26280, k_26283), ({ Arr* t49910 = array(2); spread(t49910, f2977((-0.4), 0.55, a2_26280, k_26283)); spread(t49910, f2977((-0.45), 1.0, a2_26280, k_26283)); Value{t49910}; }), ({ Arr* t49911 = array(2); spread(t49911, f2977((-0.9), 1.1, a2_26280, k_26283)); spread(t49911, f2977((-0.8), 1.7, a2_26280, k_26283)); Value{t49911}; }), ({ Arr* t49912 = array(2); spread(t49912, f2977((-0.4), 1.5, a2_26280, k_26283)); spread(t49912, f2977((-0.3), 1.15, a2_26280, k_26283)); Value{t49912}; }), ({ Arr* t49913 = array(2); spread(t49913, f2977(0.0, 1.1, a2_26280, k_26283)); spread(t49913, f2977(0.1, 1.65, a2_26280, k_26283)); Value{t49913}; }), f2977(0.4, 1.7, a2_26280, k_26283)}), ({ const Value t49914[] = {q2_26284}; call(mat5_26279, undefined, t49914, uint32_t(1)); })}; invoke(t49908, NM(481), SITE(31334), t49909, uint32_t(2)); }); });
-(void)({ const Value t49915 = P14_26278; ({ const Value t49916[] = {add(a2_26280, Value((0.24 * k_26283))), Value((1.68 * k_26283)), Value((0.17 * k_26283)), ({ const Value t49917[] = {q2_26284}; call(mat5_26279, undefined, t49917, uint32_t(1)); })}; invoke(t49915, NM(231), SITE(31335), t49916, uint32_t(4)); }); });
-(void)({ const Value t49918 = P14_26278; ({ const Value t49919[] = {listed({f2977(0.12, 1.82, a2_26280, k_26283), f2977(0.16, 2.0, a2_26280, k_26283), f2977(0.24, 1.86, a2_26280, k_26283), f2977(0.32, 2.0, a2_26280, k_26283), f2977(0.38, 1.8, a2_26280, k_26283)}), ({ const Value t49920[] = {listed({Value(206.0), Value(62.0), Value(54.0)})}; call(mat5_26279, undefined, t49920, uint32_t(1)); })}; invoke(t49918, NM(245), SITE(31336), t49919, uint32_t(2)); }); });
-(void)({ const Value t49921 = P14_26278; ({ const Value t49922[] = {listed({f2977(0.38, 1.72, a2_26280, k_26283), f2977(0.56, 1.64, a2_26280, k_26283), f2977(0.38, 1.6, a2_26280, k_26283)}), ({ const Value t49923[] = {listed({Value(236.0), Value(190.0), Value(80.0)})}; call(mat5_26279, undefined, t49923, uint32_t(1)); })}; invoke(t49921, NM(245), SITE(31337), t49922, uint32_t(2)); }); });
-return undefined;
+// r 85942
+Value f2987(double n3_26381, double i_26365) { Globals& G = *now_; 
+return ({ const Value t50204[] = {Value(i_26365), Value(n3_26381), Value(91.0)}; call(G.hash_224, undefined, t50204, uint32_t(3)); });
 }
-// function 86049
-Value w2992(const Call& c) { (void)c;     Value __26430 = c[0]; Value e_26431 = c[1]; 
-return listed({listed({Value((6.0 + (num(e_26431) * 4.0))), Value(0.3)}), listed({Value((6.0 + (num(e_26431) * 4.0))), Value(5.1)})});
+// downs 87321
+Value f3012(Box* S37_26496) { 
+return ({ const Value t50811 = get(S37_26496->v, NM(112), SITE(31940)); ({ const Value t50812[] = {Value(function(w3013, "", 3, {Value(reinterpret_cast<uint64_t>(S37_26496), 0)}, 2)), Value(0.0)}; invoke(t50811, NM(498), SITE(31941), t50812, uint32_t(2)); }); });
 }
-// tree 88790
-Value w3033(const Call& c) { Globals& G = *now_; (void)c;   const Value U2_26683 = c.fn->held_()[0]; const double X_26685 = num(c.fn->held_()[1]); const double z_26686 = num(c.fn->held_()[2]);  Value x_26716 = c[0]; Value dz_26717 = c[1]; Value w_26718 = c[2]; Value h4_26719 = c[3]; Value sd_26720 = c[4]; 
-return ({ const Value t50970 = U2_26683; ({ const Value t50971[] = {TX(256), add(Value(X_26685), x_26716), add(Value(z_26686), dz_26717), w_26718, h4_26719, sd_26720, get(G.TOWER2_2697, NM(261), SITE(32053))}; invoke(t50970, NM(936), SITE(32054), t50971, uint32_t(7)); }); });
+// function 88767
+Value w3028(const Call& c) { (void)c;     Value v_26698 = c[0]; 
+return Value((num(v_26698) * 0.7));
+}
+// function 89519
+Value w3113(const Call& c) { (void)c;   const Value K_27104 = c.fn->held_()[0]; const Value Q2_27105 = c.fn->held_()[1];   
+return f3035(K_27104, Q2_27105, 46.3);
 }
 // inside7 89812
 Value f3149(Value K_27423, Value Q2_27424) { Globals& G = *now_; 
@@ -1116,121 +1307,72 @@ return undefined;
 (void)({ Value t52800 = ({ const Value t52799[] = {f3150(0.0, mixc16_27428, day17_27435), G.BLACK16_2735, Value(0.12)}; call(mixc16_27428, undefined, t52799, uint32_t(3)); }); f3055(K_27423, Q2_27424, Value(41.0), t52800, f3151(0.0, mixc16_27428, day17_27435)); });
 return undefined;
 }
-// function 90191
-Value w3182(const Call& c) { (void)c;     Value v_27683 = c[0]; 
-return Value((num(v_27683) * 0.5));
+// P14 89813
+Value f3152(Value q2_27447, Value mixc16_27428, Value L3_27426) { 
+return ({ const Value t52805[] = {({ const Value t52806 = L3_27426; ({ const Value t52807[] = {q2_27447}; invoke(t52806, NM(267), SITE(33167), t52807, uint32_t(1)); }); }), get(L3_27426, NM(78), SITE(33168)), Value(0.12)}; call(mixc16_27428, undefined, t52805, uint32_t(3)); });
 }
-// streetGlass 90466
-Value f3209(Value K_27884) { Globals& G = *now_; 
-for (Walk t53823(({ const Value t53824[] = {get(K_27884, NM(119), SITE(33808)), Value((num(get(K_27884, NM(77), SITE(33809))) - 3200.0)), add(get(K_27884, NM(77), SITE(33810)), Value(3200.0))}; call(G.domesNear_2673, undefined, t53824, uint32_t(3)); })); t53823.next();) { Value d_27885 = t53823.now();
+// r 89957
+Value f3162(double n3_27511, Value Q2_27491, double z_27504, Box* i_27507) { Globals& G = *now_; 
+return ({ const Value t52907[] = {get(Q2_27491, NM(106), SITE(33219)), Value((7120.0 + n3_27511)), Value(z_27504), i_27507->v}; call(G.hash_224, undefined, t52907, uint32_t(4)); });
+}
+// tone 91626
+Value w3294(const Call& c) { Globals& G = *now_; (void)c;   const Value K_28518 = c.fn->held_()[0];  Value v_28522 = c[0]; 
+return ({ const Value t55142[] = {K_28518, ({ const Value t55143[] = {v_28522}; call(G.hexa_2828, undefined, t55143, uint32_t(1)); }), Value(0.82)}; call(G.lit4_2813, undefined, t55142, uint32_t(3)); });
+}
+// suit 92692
+Value f3321(Value K_28706, Value x_28707, Value y_28708, double m3_28709, Value o_28710) { Globals& G = *now_; if (missing(o_28710)) o_28710 = Value(object()); 
+double id_28711 = std::fabs(std::floor(num(({ const Value t55607 = get(o_28710, NM(49), SITE(34891)); truthy(t55607) ? t55607 : Value(0.0); })))); bool she_28712 = less(({ const Value t55608[] = {Value(id_28711), Value(8131.0)}; call(G.hash_224, undefined, t55608, uint32_t(2)); }), Value(0.5), 0); const Value t55611 = listOf(({ Value t55610 = G.PERSON_2901; element(t55610, std::floor((6.0 * num(({ const Value t55609[] = {Value(id_28711), Value(8132.0)}; call(G.hash_224, undefined, t55609, uint32_t(2)); }))))); })); Value hair_28713 = element(t55611, 0.0); Value skin3_28714 = element(t55611, 1.0); Value base10_28715 = made(SHAPE(514), {hair_28713, skin3_28714, Value(she_28712), ({ const Value t55612 = get(o_28710, NM(135), SITE(34892)); truthy(t55612) ? t55612 : Value((she_28712 ? 0.95 : 1.02)); }), Value(((she_28712 && less(({ const Value t55613[] = {Value(id_28711), Value(8133.0)}; call(G.hash_224, undefined, t55613, uint32_t(2)); }), Value(0.6), 0)) ? 1.0 : 0.0)), Value(((she_28712 && less(({ const Value t55614[] = {Value(id_28711), Value(8133.0)}; call(G.hash_224, undefined, t55614, uint32_t(2)); }), Value(0.6), 3)) ? 1.0 : 0.0)), Value(((!she_28712 && less(({ const Value t55615[] = {Value(id_28711), Value(8134.0)}; call(G.hash_224, undefined, t55615, uint32_t(2)); }), Value(0.3), 0)) ? 1.0 : 0.0))}); const Value t55616 = K_28706; needObject(t55616); Value c2_28716 = get(t55616, NM(128), SITE(34893)); Value t_28717 = add(get(K_28706, NM(123), SITE(34894)), Value(Jmod(id_28711, 50.0)));
+(void)({ const Value t55617 = c2_28716; invoke(t55617, NM(31), SITE(34895), nullptr, uint32_t(0)); });
+if (truthy(get(o_28710, NM(639), SITE(34896)))) {
 {
-Value Q2_27886 = ({ const Value t53825[] = {get(K_27884, NM(119), SITE(33811)), d_27885}; call(G.domePlace_2745, undefined, t53825, uint32_t(2)); }); const Value t53827 = listOf(({ const Value t53826[] = {K_27884, Value(60.0), Value(60.0)}; call(G.span3_2737, undefined, t53826, uint32_t(3)); })); Value x02_27887 = element(t53827, 0.0); Value x12_27888 = element(t53827, 1.0);
-if ((less(get(d_27885, NM(75), SITE(33812)), x02_27887, 1) && less(get(d_27885, NM(77), SITE(33813)), x12_27888, 0))) {
-(void)f3081(K_27884, Q2_27886);
-}
-(void)f3197(K_27884, Q2_27886, TX(664));
+(void)({ const Value t55618 = c2_28716; ({ const Value t55619[] = {x_28707, y_28708}; invoke(t55618, NM(180), SITE(34897), t55619, uint32_t(2)); }); });
+(void)({ const Value t55620 = c2_28716; ({ const Value t55621[] = {Value(({ double t55623 = (-num(get(o_28710, NM(639), SITE(34898)))); (t55623 * num(({ const Value t55622 = get(o_28710, NM(114), SITE(34899)); truthy(t55622) ? t55622 : Value(1.0); }))); }))}; invoke(t55620, NM(556), SITE(34900), t55621, uint32_t(1)); }); });
+(void)(x_28707 = (y_28708 = Value(0.0)));
 }
 }
+(void)({ Value t55636 = x_28707; double t55637 = ({ Value t55625 = y_28708; (num(t55625) - (num(({ const Value t55624 = get(o_28710, NM(635), SITE(34901)); truthy(t55624) ? t55624 : Value(0.0); })) * m3_28709)); }); f523(c2_28716, t55636, Value(t55637), Value(m3_28709), ({ Obj* t55626 = object(13); copyInto(t55626, base10_28715); copyInto(t55626, f760(Value(id_28711), base10_28715)); t55626->put(NM(114), ({ const Value t55627 = get(o_28710, NM(114), SITE(34902)); truthy(t55627) ? t55627 : Value(1.0); })); t55626->put(NM(113), ({ const Value t55630 = ({ const Value t55629 = ({ Value t55628 = G.POSE_2902; element(t55628, get(o_28710, NM(113), SITE(34903))); }); truthy(t55629) ? t55629 : get(o_28710, NM(113), SITE(34904)); }); truthy(t55630) ? t55630 : (truthy(Jmod(id_28711, 3.0)) ? TX(60) : TX(762)); })); t55626->put(NM(111), get(o_28710, NM(397), SITE(34905))); t55626->put(NM(540), get(o_28710, NM(540), SITE(34906))); t55626->put(NM(499), get(o_28710, NM(499), SITE(34907))); t55626->put(NM(314), (truthy(get(o_28710, NM(540), SITE(34910))) ? Value(0.0) : get(get(K_28706, NM(171), SITE(34908)), NM(203), SITE(34909)))); t55626->put(NM(644), (less(get(get(K_28706, NM(171), SITE(34911)), NM(203), SITE(34912)), Value(0.02), 1) ? Value(function(w3322, "", 1, {K_28706}, 2)) : null)); t55626->put(NM(291), ({ const Value t55632 = get(o_28710, NM(284), SITE(34913)); truthy(t55632) ? t55632 : ({ const Value t55631[] = {K_28706}; call(G.tone__2903, undefined, t55631, uint32_t(1)); }); })); t55626->put(NM(48), ({ const Value t55635 = get(o_28710, NM(48), SITE(34914)); truthy(t55635) ? t55635 : ({ const Value t55633 = K_28706; ({ const Value t55634[] = {get(K_28706, NM(48), SITE(34915)), Value(0.8)}; invoke(t55633, NM(233), SITE(34916), t55634, uint32_t(2)); }); }); })); t55626->put(NM(123), t_28717); t55626->put(NM(122), t_28717); Value{t55626}; })); });
+(void)({ const Value t55638 = c2_28716; invoke(t55638, NM(38), SITE(34917), nullptr, uint32_t(0)); });
 return undefined;
 }
-// flash2 90985
-Value f3261(Value K_28233) { Globals& G = *now_; 
-const Value t54430 = K_28233; needObject(t54430); Value w_28234 = get(t54430, NM(119), SITE(34239)); Value time_28235 = get(t54430, NM(123), SITE(34240)); Value s2_28236 = get(t54430, NM(77), SITE(34241)); Value c2_28237 = get(t54430, NM(128), SITE(34242)); Value L3_28238 = get(t54430, NM(171), SITE(34243)); Value f3_28239 = get(t54430, NM(181), SITE(34244)); Value dz_28240 = get(t54430, NM(285), SITE(34245)); Value e_28241 = f3241(get(w_28234, NM(106), SITE(34246)), TX(2166), time_28235);
-if (!truthy(e_28241)) {
-return undefined;
+// mat5 93544
+Value f3361(Value q2_29038, Value K_29020, Box* mat5_29037) { 
+return ({ const Value t56236 = K_29020; ({ const Value t56237[] = {({ const Value t56238 = mat5_29037->v; ({ const Value t56239[] = {q2_29038}; invoke(t56238, NM(1630), SITE(35331), t56239, uint32_t(1)); }); })}; invoke(t56236, NM(233), SITE(35332), t56237, uint32_t(1)); }); });
 }
-Value m3_28242 = ({ const Value t54431 = G.kept6_2799; ({ const Value t54432[] = {w_28234}; invoke(t54431, NM(176), SITE(34247), t54432, uint32_t(1)); }); });
-if (!truthy(m3_28242)) {
-(void)({ const Value t54433 = G.kept6_2799; ({ const Value t54434[] = {w_28234, (m3_28242 = Value(object()))}; invoke(t54433, NM(179), SITE(34248), t54434, uint32_t(2)); }); });
-}
-if (({ Value t54438 = ({ Value t54436; t54436 = ({ const Value t54437 = get(m3_28242, NM(574), SITE(34249)); if (t54437.none()) goto L54435; get(t54437, NM(115), SITE(34250)); }); L54435: t54436; }); !equal(t54438, get(e_28241, NM(115), SITE(34251))); })) {
-(void)({ Value t54442 = m3_28242; ({ const Value t54441 = made(SHAPE(502), {get(e_28241, NM(115), SITE(34252)), add(s2_28236, Value(((num(({ const Value t54439 = e_28241; ({ const Value t54440[] = {Value(4.0)}; invoke(t54439, NM(126), SITE(34253), t54440, uint32_t(1)); }); })) - 0.15) * 1700.0)))}); set(t54442, NM(574), t54441, SITE(34254)); t54441; }); });
-}
-Value X_28243 = get(get(m3_28242, NM(574), SITE(34255)), NM(83), SITE(34256)); double z_28244 = 3300.0; Value x_28245 = ({ const Value t54443 = K_28233; ({ const Value t54444[] = {X_28243, Value(z_28244)}; invoke(t54443, NM(296), SITE(34257), t54444, uint32_t(2)); }); }); Value y_28246 = ({ const Value t54445 = K_28233; ({ const Value t54446[] = {({ const Value t54447 = get(K_28233, NM(78), SITE(34258)); ({ const Value t54448[] = {X_28243, Value(z_28244)}; invoke(t54447, NM(53), SITE(34259), t54448, uint32_t(2)); }); }), Value(z_28244)}; invoke(t54445, NM(297), SITE(34260), t54446, uint32_t(2)); }); }); double k_28247 = (num(f3_28239) / num(add(Value(z_28244), dz_28240))); Value t_28248 = get(e_28241, NM(122), SITE(34261));
-if ((std::fabs((num(X_28243) - num(s2_28236))) > 5000.0)) {
-return undefined;
-}
-if (less(t_28248, Value(0.5), 0)) {
-{
-double a2_28252 = (less(t_28248, Value(0.06), 0) ? (num(t_28248) / 0.06) : std::exp(((-(num(t_28248) - 0.06)) * 8.0)));
-(void)({ const Value t54449[] = {c2_28237, x_28245, Value((num(y_28246) - 1.0)), Value(34.0), listed({Value(255.0), Value(246.0), Value(226.0)}), Value(a2_28252)}; call(G.lamp6_2801, undefined, t54449, uint32_t(6)); });
-(void)({ const Value t54450[] = {c2_28237, x_28245, Value((num(y_28246) - 1.0)), Value(2.0), listed({Value(255.0), Value(255.0), Value(255.0)}), Value(a2_28252)}; call(G.dot_2802, undefined, t54450, uint32_t(6)); });
-}
-}
-Value col_28249 = ({ const Value t54451[] = {({ const Value t54452 = L3_28238; ({ const Value t54453[] = {listed({Value(196.0), Value(195.0), Value(190.0)})}; invoke(t54452, NM(267), SITE(34262), t54453, uint32_t(1)); }); }), get(L3_28238, NM(78), SITE(34263)), Value(0.1)}; call(G.mixc2_1626, undefined, t54451, uint32_t(3)); }); double V3_28250 = (34.0 + (16.0 * num(({ const Value t54454 = e_28241; ({ const Value t54455[] = {Value(5.0)}; invoke(t54454, NM(126), SITE(34264), t54455, uint32_t(1)); }); })))); double g_28251 = 1.62;
-{ Box* i_28253 = box(Value(0.0));
-for (bool t54456 = false;; t54456 = true) { if (t54456) { i_28253 = box(i_28253->v); (i_28253->v = Value((num(i_28253->v) + 1.0)));
- } if (!less(i_28253->v, Value(60.0), 0)) break;
-{
-double v_28255 = (V3_28250 * (0.35 + (0.65 * num(f3262(1.0, w_28234, e_28241, i_28253))))); double a2_28256 = (0.72 + (0.24 * (num(f3262(2.0, w_28234, e_28241, i_28253)) - 0.5))); double d_28257 = (truthy(double(i32(num(i_28253->v)) & i32(1.0))) ? 1.0 : (-1.0)); double h4_28258 = ({ double t54457 = ((v_28255 * std::sin(a2_28256)) * num(t_28248)); (t54457 - (((g_28251 / 2.0) * num(t_28248)) * num(t_28248))); });
-if ((h4_28258 < 0.0)) {
-continue;
-}
-double o_28259 = ({ double t54458 = (((v_28255 * std::cos(a2_28256)) * num(t_28248)) * d_28257); (t54458 * (0.25 + (0.75 * std::sqrt((1.0 - Jpow(num(f3262(3.0, w_28234, e_28241, i_28253)), 2.0)))))); });
-(void)({ const Value t54460 = ({ const Value t54459[] = {col_28249, Value((0.5 * (1.0 - ((0.5 * num(t_28248)) / 60.0))))}; call(G.css2_1625, undefined, t54459, uint32_t(2)); }); set(c2_28237, NM(25), t54460, SITE(34265)); t54460; });
-double q2_28260 = (1.1 + (num(t_28248) * 0.03));
-(void)({ const Value t54461 = c2_28237; ({ const Value t54462[] = {Value((num(add(x_28245, Value((o_28259 * k_28247)))) - (q2_28260 / 2.0))), Value(((num(y_28246) - (h4_28258 * k_28247)) - (q2_28260 / 2.0))), Value(q2_28260), Value(q2_28260)}; invoke(t54461, NM(44), SITE(34266), t54462, uint32_t(4)); }); });
-}
-} }
-return undefined;
-}
-// r 91615
-Value f3292(double k_28517, double sd_28513, Box* e_28514) { Globals& G = *now_; 
-return ({ const Value t55127[] = {Value(sd_28513), add(Value(40.0), e_28514->v), Value(k_28517)}; call(G.hash_224, undefined, t55127, uint32_t(3)); });
-}
-// function 91701
-Value w3302(const Call& c) { (void)c;     Value v_28582 = c[0]; 
-return Value((num(v_28582) * 0.72));
-}
-// function 92972
-Value w3349(const Call& c) { (void)c;   const Value x_28930 = c.fn->held_()[0]; const Value R3_28931 = c.fn->held_()[1]; const Value h4_28937 = c.fn->held_()[2];  Value __28944 = c[0]; Value i_28945 = c[1]; 
-double a2_28946 = (M_PI * (1.0 - (num(i_28945) / 24.0)));
-return listed({add(x_28930, Value((std::cos(a2_28946) * num(R3_28931)))), Value(((std::sin(a2_28946) * num(R3_28931)) * num(h4_28937)))});
-}
-// fronts13 93542
-Value f3360(Value K_29020) { Globals& G = *now_; 
-Box* mat5_29037 = box();
-if (!truthy(({ const Value t56212[] = {K_29020, TX(52)}; call(G.either2_2899, undefined, t56212, uint32_t(2)); }))) {
-return undefined;
-}
-const Value t56213 = K_29020; needObject(t56213); Value world_29021 = get(t56213, NM(119), SITE(35311)); Value right_29022 = get(t56213, NM(300), SITE(35312)); Value box10_29023 = get(t56213, NM(82), SITE(35313)); Value PX_29024 = get(t56213, NM(296), SITE(35314)); Value PY_29025 = get(t56213, NM(297), SITE(35315)); Value f3_29026 = get(t56213, NM(181), SITE(35316)); Value dz_29027 = get(t56213, NM(285), SITE(35317)); Value s2_29028 = get(t56213, NM(77), SITE(35318)); Value around_29029 = get(t56213, NM(197), SITE(35319)); Value clearOf_29030 = get(t56213, NM(305), SITE(35320)); Value c2_29031 = get(t56213, NM(128), SITE(35321)); Value L3_29032 = get(t56213, NM(171), SITE(35322)); double z_29033 = 60.0; double m3_29034 = (num(f3_29026) / num(add(Value(z_29033), dz_29027))); double G16_29035 = 21.0; Value ink_29036 = ({ const Value t56214 = K_29020; ({ const Value t56215[] = {get(K_29020, NM(48), SITE(35323)), Value(0.7)}; invoke(t56214, NM(233), SITE(35324), t56215, uint32_t(2)); }); }); mat5_29037->v = Value(function(w3361, "mat5", 1, {K_29020, Value(reinterpret_cast<uint64_t>(mat5_29037), 0)}, 2));
-(void)({ const Value t56216 = Value(function(w3362, "", 1, {K_29020, L3_29032}, 2)); set(mat5_29037->v, NM(1630), t56216, SITE(35325)); t56216; });
-{ Box* i_29040 = box(Value((std::floor(((num(s2_29028) - ((({ Value t56219 = ({ const Value t56218[] = {s2_29028, Value(z_29033)}; call(PX_29024, undefined, t56218, uint32_t(2)); }); (num(t56219) - num(get(box10_29023, NM(7), SITE(35326)))); }) + 60.0) / m3_29034)) / G16_29035)) - 1.0)));
-for (bool t56217 = false;; t56217 = true) { if (t56217) { i_29040 = box(i_29040->v); (i_29040->v = Value((num(i_29040->v) + 1.0)));
- } if (!({ Value t56221 = i_29040->v; less(t56221, Value(std::ceil((num(add(s2_29028, Value((((num(right_29022) - num(({ const Value t56220[] = {s2_29028, Value(z_29033)}; call(PX_29024, undefined, t56220, uint32_t(2)); }))) + 40.0) / m3_29034)))) / G16_29035))), 2); })) break;
-{
-double X_29041 = (num(i_29040->v) * G16_29035); Value r_29042 = Value(function(w3363, "r", 1, {world_29021, Value(reinterpret_cast<uint64_t>(i_29040), 0)}, 2)); Value t_29043 = ({ const Value t56222[] = {K_29020, Value(X_29041)}; call(G.homeAt_308, undefined, t56222, uint32_t(2)); });
-if (truthy(({ const bool t56226 = ((!truthy(t_29043) || less(f3363(Value(0.0), world_29021, i_29040), Value(0.92), 1)) || !truthy(({ const Value t56223[] = {Value((X_29041 + (G16_29035 / 2.0))), Value(28.0)}; call(clearOf_29030, undefined, t56223, uint32_t(2)); }))); t56226 ? Value(t56226) : ({ const Value t56224 = around_29029; ({ const Value t56225[] = {Value(function(w3364, "", 1, {Value(X_29041), Value(G16_29035)}, 2))}; invoke(t56224, NM(55), SITE(35327), t56225, uint32_t(1)); }); }); }))) {
-continue;
-}
-(void)({ const double t56227 = 0.9; set(c2_29031, NM(162), Value(t56227), SITE(35328)); t56227; });
-(void)({ const Value t56228 = ink_29036; set(c2_29031, NM(158), t56228, SITE(35329)); t56228; });
-Value P14_29044 = ({ const Value t56229[] = {K_29020, ({ const Value t56230[] = {Value(X_29041), Value(z_29033)}; call(PX_29024, undefined, t56230, uint32_t(2)); }), add(({ const Value t56231[] = {({ const Value t56232 = world_29021; ({ const Value t56233[] = {Value((X_29041 + (G16_29035 / 2.0)))}; invoke(t56232, NM(40), SITE(35330), t56233, uint32_t(1)); }); }), Value(z_29033)}; call(PY_29025, undefined, t56231, uint32_t(2)); }), Value(2.0)), Value(m3_29034), ink_29036}; call(G.pen5_2238, undefined, t56229, uint32_t(5)); });
-(void)({ Value t56235 = i_29040->v; f3365(K_29020, P14_29044, r_29042, mat5_29037->v, num(t56235), G16_29035, ({ Value t56234 = G.SIGNS3_2920; element(t56234, Jmod((Jmod((num(i_29040->v) * 7.0), 17.0) + 17.0), 17.0)); })); });
-}
-} }
-return undefined;
-}
-Value w3360(const Call& c) { (void)c;  return Value(f3360(c[0])); }
+Value w3361(const Call& c) { (void)c; const Value K_29020 = c.fn->held_()[0]; Box* mat5_29037 = reinterpret_cast<Box*>(c.fn->held_()[1].b); return Value(f3361(c[0], K_29020, mat5_29037)); }
 // function 93594
 Value w3373(const Call& c) { (void)c;   const double h4_29082 = num(c.fn->held_()[0]);  Value __29083 = c[0]; Value e_29084 = c[1]; 
 return listed({listed({Value((0.8 + (num(e_29084) * 0.12))), Value(((h4_29082 * num(add(e_29084, Value(1.0)))) / 9.0))}), listed({Value((17.4 - (num(e_29084) * 0.12))), Value(((h4_29082 * num(add(e_29084, Value(1.0)))) / 9.0))})});
 }
-// lo 94490
-Value f3384(double X_29191, Value PY_29175, Value land_29173, Value n3_29160, Value K_29159, double dx2_29181, Value z2_29178) { 
-return ({ const Value t56635[] = {({ Value t56639 = get(({ Value t56636 = get(land_29173, NM(611), SITE(35577)); element(t56636, add(n3_29160, Value(1.0))); }), NM(182), SITE(35578)); element(t56639, ({ const Value t56637 = land_29173; ({ const Value t56638[] = {add(n3_29160, Value(1.0)), get(K_29159, NM(181), SITE(35579)), Value(Jround((X_29191 / dx2_29181)))}; invoke(t56637, NM(1380), SITE(35580), t56638, uint32_t(3)); }); })); }), z2_29178}; call(PY_29175, undefined, t56635, uint32_t(2)); });
+// X2 94672
+Value f3407(double X_29377, Value K_29309, Value z_29311, Value p0_29349, Value z2_29345) { 
+return ({ Value t57002 = get(K_29309, NM(77), SITE(35775)); add(t57002, Value(({ double t57001 = ({ double t57000 = (num(({ const Value t56998 = K_29309; ({ const Value t56999[] = {Value(X_29377), z_29311}; invoke(t56998, NM(296), SITE(35776), t56999, uint32_t(2)); }); })) - num(p0_29349)); (t57000 * num(add(z2_29345, get(K_29309, NM(285), SITE(35777))))); }); (t57001 / num(get(K_29309, NM(181), SITE(35778)))); }))); });
 }
-// function 95609
-Value w3502(const Call& c) { (void)c;   const double d_30043 = num(c.fn->held_()[0]); const double H6_29988 = num(c.fn->held_()[1]); const Value a0_30011 = c.fn->held_()[2]; const Value b0_30012 = c.fn->held_()[3];  Value X_30044 = c[0]; 
-return Value((f3493(X_30044, H6_29988, a0_30011, b0_30012) + d_30043));
+// function 95285
+Value w3455(const Call& c) { (void)c;     Value v_29801 = c[0]; 
+return Value((num(v_29801) * 0.72));
 }
-// r 95688
-Value f3508(double n3_30110, double s2_30104) { Globals& G = *now_; 
-return ({ const Value t58814[] = {Value(s2_30104), Value(n3_30110), Value(71.0)}; call(G.hash_224, undefined, t58814, uint32_t(3)); });
+// r 95544
+Value f3486(double n3_29969, Value s2_29957) { Globals& G = *now_; 
+return ({ const Value t58408[] = {s2_29957, Value(n3_29969), Value(41.0)}; call(G.hash_224, undefined, t58408, uint32_t(3)); });
 }
-// Y 102208
-double f3765(Value v_32195, double h4_32165, double high4_32166, double k_32171) { 
-return ((h4_32165 + (high4_32166 * 0.2)) + (num(v_32195) * k_32171));
+// function 95961
+Value w3534(const Call& c) { (void)c;   const Value q2_30306 = c.fn->held_()[0];  Value e_30307 = c[0]; 
+return ({ const Value t59209 = q2_30306; ({ const Value t59210[] = {e_30307}; invoke(t59209, NM(277), SITE(36883), t59210, uint32_t(1)); }); });
+}
+// function 104855
+Value w3858(const Call& c) { (void)c;   const Value out10_32651 = c.fn->held_()[0];  Value i_32869 = c[0]; Value X_32870 = c[1]; 
+if ((less(X_32870, Value(6.0), 0) && less(X_32870, Value((-8.0)), 1))) {
+return undefined;
+}
+for (Walk t64228(listed({listed({Value((-3.7)), Value(1.0)}), listed({Value(0.0), Value(1.0)})})); t64228.next();) { const Value t64229 = listOf(t64228.now()); Value o_32871 = element(t64229, 0.0); Value g_32872 = element(t64229, 1.0);
+{
+Value c2_32873 = listed({Value(172.0), Value(172.0), Value(160.0)}); Value x_32874 = add(X_32870, Value(9.0));
+(void)({ const Value t64230 = out10_32651; ({ const Value t64231[] = {made(SHAPE(582), {listed({listed({x_32874, Value((num(o_32871) - 0.09))}), listed({add(x_32874, Value(1.9)), Value((num(o_32871) - 0.09))}), listed({add(x_32874, Value(1.9)), add(o_32871, Value(0.09))}), listed({x_32874, add(o_32871, Value(0.09))})}), c2_32873})}; invoke(t64230, NM(2), SITE(39267), t64231, uint32_t(1)); }); });
+(void)({ const Value t64232 = out10_32651; ({ const Value t64233[] = {made(SHAPE(582), {listed({listed({add(x_32874, Value(1.9)), Value((num(o_32871) - 0.32))}), listed({add(x_32874, Value(3.0)), o_32871}), listed({add(x_32874, Value(3.0)), o_32871}), listed({add(x_32874, Value(1.9)), add(o_32871, Value(0.32))})}), c2_32873})}; invoke(t64232, NM(2), SITE(39268), t64233, uint32_t(1)); }); });
+(void)({ g_32872; undefined; });
+}
+}
+return undefined;
 }
 // house6 105348
 Value f3910(Value sc_33275, Value L3_33276, Value i_33277, Value at14_33278, Value out10_33279) { Globals& G = *now_; 
@@ -1397,91 +1539,71 @@ for (; (e_33748 < N8_33703); (e_33748 = (e_33748 + 1.0))) {
 }
 return undefined;
 }
-// e 108324
-Value f4112(Value x_34453, Value g_34436, Value P14_34412, Value mid5_34433) { 
-return listed({({ Value t66930 = element(g_34436, 0.0); add(t66930, Value(({ Value t66929 = element(get(P14_34412, NM(1723), SITE(41457)), 0.0); (num(t66929) * (num(x_34453) - num(mid5_34433))); }))); }), ({ Value t66932 = element(g_34436, 2.0); add(t66932, Value(({ Value t66931 = element(get(P14_34412, NM(1723), SITE(41458)), 1.0); (num(t66931) * (num(x_34453) - num(mid5_34433))); }))); })});
+// cuts2 107623
+Value f3993(Value b_33764, Box* over21_33597, Value f3_33557, Value s2_33579) { Globals& G = *now_; 
+if (truthy(({ const Value t66086 = lengthOf(over21_33597->v, SITE(40734)); truthy(t66086) ? t66086 : get(over21_33597->v, NM(860), SITE(40735)); }))) {
+return over21_33597->v;
 }
-// plate5 108419
-Value f4116(double i_34481, double n3_34482, Value wide4_34483, Value x_34454, double X_34455, double s2_34460, Value Y_34456) { 
-(void)({ const Value t67013 = TX(2435); set(x_34454, NM(25), t67013, SITE(41515)); t67013; });
-(void)({ const Value t67014 = x_34454; invoke(t67014, NM(159), SITE(41516), nullptr, uint32_t(0)); });
-(void)({ const Value t67015 = x_34454; ({ const Value t67016[] = {Value(((X_34455 - num(wide4_34483)) - 13.0)), Value((num(f4114(Value(i_34481), Y_34456, s2_34460)) - 10.0)), add(wide4_34483, Value(11.0)), Value(((s2_34460 * (n3_34482 - 1.0)) + 20.0)), Value(5.0)}; invoke(t67015, NM(1507), SITE(41517), t67016, uint32_t(5)); }); });
-(void)({ const Value t67017 = x_34454; invoke(t67017, NM(161), SITE(41518), nullptr, uint32_t(0)); });
-return undefined;
-}
-// o 109464
-Value f4172(Value d_34804, Value s2_34797) { Globals& G = *now_; 
-return (less(s2_34797, Value(0.0), 0) ? Value(((G.EL2_3501 - 0.15) - num(d_34804))) : add(Value((G.ER2_3502 + 0.15)), d_34804));
-}
-// p 109569
-Value f4180(double q2_34845, double k_34846, double X_34836, Value o_34837, double r_34839, Value y_34838, Value out10_34755, Value cache2_34760, Value sc_34753, Value S03_34757) { 
-return ({ Value t68036 = add(o_34837, Value(((std::cos(q2_34845) * r_34839) * k_34846))); f4186(Value(X_34836), t68036, add(y_34838, Value(((std::sin(q2_34845) * r_34839) * k_34846))), out10_34755, cache2_34760, sc_34753, S03_34757); });
-}
-// W8 110310
-Value f4292(double a2_35603, Value h4_35604, double M7_35582, double wide4_35579, Value seed2_35581, double H6_35580) { 
-return listed({Value(((((a2_35603 / M7_35582) * wide4_35579) * 4.0) + double(i32(num(seed2_35581)) & i32(63.0)))), Value(((num(h4_35604) * H6_35580) * 1.4))});
-}
-// function 110268
-Value w4303(const Call& c) { (void)c;   const double M7_35643 = num(c.fn->held_()[0]); const double X_35636 = num(c.fn->held_()[1]); const double r_35639 = num(c.fn->held_()[2]); const double z_35637 = num(c.fn->held_()[3]); const double b_35640 = num(c.fn->held_()[4]); const Value side7_35638 = c.fn->held_()[5]; const double y_35644 = num(c.fn->held_()[6]); const Value sc_35559 = c.fn->held_()[7]; const Value out10_35563 = c.fn->held_()[8];  Value __35649 = c[0]; Value i_35650 = c[1]; 
-double g_35651 = ((num(i_35650) / M7_35643) * 6.2832); double x_35652 = (X_35636 + (r_35639 * std::cos(g_35651))); double v_35653 = (z_35637 + ((b_35640 * std::sin(g_35651)) * (1.0 + (0.16 * std::sin(((g_35651 * 3.0) + X_35636)))))); Value q2_35654 = f4296(x_35652, Value(v_35653), side7_35638, sc_35559, out10_35563);
-return listed({({ const Value t69147 = q2_35654; ({ const Value t69148[] = {add(get(q2_35654, NM(182), SITE(42847)), Value(y_35644))}; invoke(t69147, NM(216), SITE(42848), t69148, uint32_t(1)); }); }), Value(Jmod(x_35652, 4000.0)), Value((num(side7_35638) * v_35653))});
-}
-// r 110282
-Value f4306(double e_35679, Value sd_35567, bool swamp2_35671, Value n3_35670, double j_35673) { Globals& G = *now_; 
-return ({ const Value t69156[] = {sd_35567, Value((((swamp2_35671 ? 1750.0 : 1730.0) + e_35679) + (num(n3_35670) * 7.0))), Value(j_35673)}; call(G.hash_224, undefined, t69156, uint32_t(3)); });
-}
-// f3 113013
-Value f4378(double i2_36063, double H6_36035, Value top2_36038, double k_36033, Value d_36036, double W8_36034) { 
-double y_36064 = Jround(((H6_36035 - 2.0) - (num(element(top2_36038, i2_36063)) * k_36033)));
-return ({ Value t69626 = element(top2_36038, i2_36063); add(t69626, Value((({ double t69625 = (f4379(y_36064, H6_36035, d_36036, W8_36034, i2_36063) - 1.0); (t69625 + f4379((y_36064 - 1.0), H6_36035, d_36036, W8_36034, i2_36063)); }) / k_36033))); });
-}
-// top2 113170
-Value f4401(double m4_36197, Value Ol_36111, Value len2_36103) { Globals& G = *now_; 
-return element(({ const Value t70565 = Ol_36111; ({ const Value t70566[] = {({ const Value t70567[] = {Value((num(len2_36103) - m4_36197)), Value(1.0), Value((num(len2_36103) - 1.0))}; call(G.clamp4_220, undefined, t70567, uint32_t(3)); })}; invoke(t70565, NM(53), SITE(43669), t70566, uint32_t(1)); }); }), 0.0);
-}
-// sheetOf2 113443
-Value f4460(Value q2_36508, Value sx_36509, double i_36510, double j_36511, Box* trim_36093, Value E2_36091, Value kind3_36360, double M7_36343, Value skin3_36359, Value own8_36098, double zH_36123, Value bay4_36339, Value Hd_36121, Value uH_36128, Value put6_36142, Value V3_36141, Value len2_36103, double kS_36105, double S37_36097, double sideY_36106, double TT_36099, double tw_36107, double kE_36109, double th2_36108) { 
-if (truthy(({ const Value t70876 = ({ const Value t70863 = ({ const Value t70862 = trim_36093->v; !truthy(t70862) ? t70862 : get(E2_36091, NM(821), SITE(43801)); }); !truthy(t70863) ? t70863 : Value(!truthy(element(kind3_36360, i_36510))); }); !truthy(t70876) ? t70876 : Value(((j_36511 >= M7_36343) ? ({ Value t70866 = element(get(element(q2_36508, 0.0), NM(221), SITE(43802)), 2.0); less(t70866, element(({ const Value t70864 = get(E2_36091, NM(821), SITE(43803)); ({ const Value t70865[] = {Value((-1.0))}; invoke(t70864, NM(53), SITE(43804), t70865, uint32_t(1)); }); }), 0.0), 0); }) : ((({ Value t70869 = element(get(element(q2_36508, 2.0), NM(221), SITE(43805)), 2.0); less(t70869, Value((num(element(({ const Value t70867 = get(E2_36091, NM(821), SITE(43806)); ({ const Value t70868[] = {Value((-1.0))}; invoke(t70867, NM(53), SITE(43807), t70868, uint32_t(1)); }); }), 0.0)) - 20.0)), 0); }) && ({ Value t70872 = element(get(element(q2_36508, 0.0), NM(221), SITE(43808)), 1.0); less(t70872, Value((num(({ const Value t70871 = ({ const Value t70870 = get(E2_36091, NM(497), SITE(43809)); truthy(t70870) ? t70870 : get(E2_36091, NM(655), SITE(43810)); }); truthy(t70871) ? t70871 : Value(90.0); })) - 3.0)), 1); })) && ({ Value t70875 = element(get(element(q2_36508, 3.0), NM(221), SITE(43811)), 1.0); less(t70875, Value((num(({ const Value t70874 = ({ const Value t70873 = get(E2_36091, NM(497), SITE(43812)); truthy(t70873) ? t70873 : get(E2_36091, NM(655), SITE(43813)); }); truthy(t70874) ? t70874 : Value(90.0); })) - 3.0)), 1); })))); }))) {
+for (Walk t66087(get(f3_33557, NM(183), SITE(40736))); t66087.next();) { Value q2_33765 = t66087.now();
 {
-const Value t70877 = listOf(f4319(q2_36508, Value(function(w4461, "", 1, {E2_36091}, 2)))); Value a3_36514 = element(t70877, 0.0); Value r4_36515 = element(t70877, 1.0);
-(void)f4453(a3_36514, Value(0.0), sx_36509, Value(2.0), E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108);
-return f4453(r4_36515, Value(0.0), sx_36509, Value(1.0), E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108);
+if (((equal(q2_33765, s2_33579) || ({ Value t66088 = get(q2_33765, NM(115), SITE(40737)); less(t66088, get(s2_33579, NM(115), SITE(40738)), 0); })) || equal(get(q2_33765, NM(1713), SITE(40739)), TX(2414)))) {
+continue;
+}
+Value bs_33766 = ({ const Value t66089[] = {Value(({ Value t66090 = get(q2_33765, NM(224), SITE(40740)); Jmax(num(t66090), num(get(s2_33579, NM(224), SITE(40741)))); }))}; call(b_33764, undefined, t66089, uint32_t(1)); });
+bool level2_33767 = (less(({ const Value t66091[] = {Value((num(get(q2_33765, NM(96), SITE(40742))) - num(bs_33766)))}; call(G.abs10_3401, undefined, t66091, uint32_t(1)); }), Value(0.25), 0) && equal(({ const Value t66092[] = {get(q2_33765, NM(225), SITE(40743))}; call(b_33764, undefined, t66092, uint32_t(1)); }), bs_33766));
+for (Walk t66093(listed({(level2_33767 ? null : q2_33765), get(q2_33765, NM(249), SITE(40744))})); t66093.next();) { Value e_33768 = t66093.now();
+if (truthy(({ const Value t66095 = e_33768; !truthy(t66095) ? t66095 : Value(less(({ const Value t66094[] = {get(e_33768, NM(222), SITE(40745)), get(e_33768, NM(223), SITE(40746)), Value((num(get(s2_33579, NM(222), SITE(40747))) - 2.0)), add(get(s2_33579, NM(223), SITE(40748)), Value(2.0))}; call(G.cross3_3410, undefined, t66094, uint32_t(4)); }), Value(0.1), 1)); }))) {
+(void)({ const Value t66096 = over21_33597->v; ({ const Value t66097[] = {({ const Value t66098[] = {e_33768}; call(G.hull3_3422, undefined, t66098, uint32_t(1)); })}; invoke(t66096, NM(2), SITE(40749), t66097, uint32_t(1)); }); });
 }
 }
-if ((j_36511 >= M7_36343)) {
-return f4453(q2_36508, element(kind3_36360, i_36510), sx_36509, undefined, E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108);
 }
-const Value t70878 = listOf(f4319(q2_36508, Value(function(w4462, "", 1, {skin3_36359}, 2)))); Value a2_36512 = element(t70878, 0.0); Value r_36513 = element(t70878, 1.0);
-(void)f4453(a2_36512, Value(1.0), sx_36509, undefined, E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108);
-if (!truthy(r_36513)) {
+}
+(void)({ const double t66099 = 1.0; set(over21_33597->v, NM(860), Value(t66099), SITE(40750)); t66099; });
+return over21_33597->v;
+}
+// col 108223
+Value f4094(Value x_34345, Value cols_34339, Value sc_34330, Value mid5_34333, double sg_34335, Value out10_34332) { 
+double k_34346 = Jround((num(x_34345) * 50.0));
+Value p_34347 = ({ const Value t66802 = cols_34339; ({ const Value t66803[] = {Value(k_34346)}; invoke(t66802, NM(176), SITE(41340), t66803, uint32_t(1)); }); });
+if (!truthy(p_34347)) {
+(void)({ const Value t66804 = cols_34339; ({ const Value t66805[] = {Value(k_34346), (p_34347 = ({ const Value t66806 = sc_34330; ({ const Value t66807[] = {Value((num(mid5_34333) - (sg_34335 * num(x_34345)))), out10_34332}; invoke(t66806, NM(173), SITE(41341), t66807, uint32_t(2)); }); }))}; invoke(t66804, NM(179), SITE(41342), t66805, uint32_t(2)); }); });
+}
+return p_34347;
+}
+// sc 109055
+double f4143(Value d_34671) { 
+return (34.0 / (34.0 + Jmax(0.0, (num(d_34671) - 0.7))));
+}
+// disc 109567
+Value f4179(double X_34836, Value o_34837, Value y_34838, double r_34839, Value c2_34840, Value L3_34754, Value out10_34755, Value cache2_34760, Value sc_34753, Value S03_34757) { 
+{ double i_34841 = 0.0;
+for (; (i_34841 < 6.0); (i_34841 = (i_34841 + 1.0))) {
+{
+double t_34842 = ((i_34841 * M_PI) / 3.0); double u_34843 = (t_34842 + (M_PI / 3.0));
+(void)({ const Value t68034 = L3_34754; ({ const Value t68035[] = {f4180(t_34842, 1.0, X_34836, o_34837, r_34839, y_34838, out10_34755, cache2_34760, sc_34753, S03_34757), f4180(u_34843, 1.0, X_34836, o_34837, r_34839, y_34838, out10_34755, cache2_34760, sc_34753, S03_34757), f4180(u_34843, 0.02, X_34836, o_34837, r_34839, y_34838, out10_34755, cache2_34760, sc_34753, S03_34757), f4180(t_34842, 0.02, X_34836, o_34837, r_34839, y_34838, out10_34755, cache2_34760, sc_34753, S03_34757), c2_34840, Value(2.0)}; invoke(t68034, NM(1625), SITE(42091), t68035, uint32_t(6)); }); });
+}
+} }
 return undefined;
 }
-(void)({ const Value t70879 = ({ Value t70881 = r_36513; f4319(t70881, Value(function(w4463, "", 1, {skin3_36359}, 2))); }); const Value t70880 = listOf(t70879); a2_36512 = element(t70880, 0.0); r_36513 = element(t70880, 1.0); t70879; });
-(void)f4453(a2_36512, Value(2.0), sx_36509, undefined, E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108);
-if (!truthy(r_36513)) {
+// function 113556
+Value w4489(const Call& c) { (void)c;   const Value a2_36636 = c.fn->held_()[0];  Value q2_36644 = c[0]; 
+return Value(std::fabs(({ Value t70989 = element(q2_36644, 1.0); (num(t70989) - num(get(a2_36636, NM(126), SITE(43857)))); })));
+}
+// function 114693
+Value w4584(const Call& c) { Globals& G = *now_; (void)c;   const Value o_37190 = c.fn->held_()[0]; const Value P14_37187 = c.fn->held_()[1]; const Value v_37188 = c.fn->held_()[2]; const Value k_37192 = c.fn->held_()[3]; const Value side7_37189 = c.fn->held_()[4];   
+if (!equal(get(o_37190, NM(538), SITE(44139)), Value(0.0))) {
+(void)({ const Value t71598[] = {P14_37187, ({ const Value t71599 = get(o_37190, NM(7), SITE(44140)); !t71599.none() ? t71599 : Value((num(element(v_37188, 1.0)) * 0.5)); }), add(element(v_37188, 0.0), Value(9.0)), k_37192, Value(0.3)}; call(G.seat_3636, undefined, t71598, uint32_t(5)); });
+}
+(void)({ double t71605 = ({ double t71602 = (-num(({ const Value t71600[] = {P14_37187, made(SHAPE(663), {side7_37189})}; call(G.drv_3637, undefined, t71600, uint32_t(2)); }))); (t71602 * num(({ const Value t71601 = get(o_37190, NM(7), SITE(44141)); !t71601.none() ? t71601 : Value((num(element(v_37188, 1.0)) * 0.5)); }))); }); f4552(P14_37187, Value(t71605), ({ const Value t71604 = get(o_37190, NM(8), SITE(44142)); !t71604.none() ? t71604 : ({ const Value t71603[] = {element(v_37188, 0.0), element(v_37188, 2.0), Value(0.5)}; call(G.I_3623, undefined, t71603, uint32_t(3)); }); }), k_37192, 0.6); });
 return undefined;
 }
-if (truthy(({ const Value t70884 = ({ const Value t70883 = ({ const Value t70882 = own8_36098; !truthy(t70882) ? t70882 : get(get(E2_36091, NM(1279), SITE(43814)), NM(1802), SITE(43815)); }); !truthy(t70883) ? t70883 : Value((j_36511 >= (M7_36343 - num(get(get(E2_36091, NM(1279), SITE(43816)), NM(1802), SITE(43817)))))); }); !truthy(t70884) ? t70884 : Value(less(element(get(element(r_36513, 0.0), NM(221), SITE(43818)), 2.0), Value(zH_36123), 1)); }))) {
-return f4453(r_36513, Value(0.0), sx_36509, undefined, E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108);
-}
-(void)({ const Value t70885 = ({ Value t70887 = r_36513; f4319(t70887, Value(function(w4464, "", 1, {skin3_36359}, 2))); }); const Value t70886 = listOf(t70885); a2_36512 = element(t70886, 0.0); r_36513 = element(t70886, 1.0); t70885; });
-(void)({ Value t70888 = a2_36512; f4453(t70888, element(kind3_36360, i_36510), sx_36509, undefined, E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108); });
-(void)f4453(r_36513, Value(3.0), sx_36509, undefined, E2_36091, trim_36093, bay4_36339, Hd_36121, zH_36123, uH_36128, put6_36142, V3_36141, len2_36103, kS_36105, S37_36097, sideY_36106, TT_36099, tw_36107, kE_36109, th2_36108);
+// over21 151241
+Value f4818(Value s2_38681, Value k_38682) { 
+(void)({ const Value t74686 = ({ const Value t74685 = get(s2_38681, NM(1925), SITE(46097)); Value t74684 = get(t74685, NM(1931), SITE(46095)); if (!truthy(t74684)) { t74684 = Value(array()); set(t74685, NM(1931), t74684, SITE(46096)); } t74684; }); ({ const Value t74687[] = {k_38682}; invoke(t74686, NM(2), SITE(46098), t74687, uint32_t(1)); }); });
+(void)({ const Value t74688 = null; set(get(s2_38681, NM(1925), SITE(46099)), NM(1928), t74688, SITE(46100)); t74688; });
 return undefined;
 }
-// function 113655
-Value w4509(const Call& c) { (void)c;     Value q2_36826 = c[0]; 
-return Value((({ Value t71051 = element(q2_36826, 0.0); (num(t71051) - (num(element(q2_36826, 2.0)) / 2.0)); }) - 1.0));
-}
-// lit6 133617
-Value f4666(Value v_37670, Value k_37668) { 
-return ({ const Value t72762 = v_37670; ({ const Value t72763[] = {Value(function(w4667, "", 2, {k_37668}, 2))}; invoke(t72762, NM(16), SITE(44741), t72763, uint32_t(1)); }); });
-}
-// up6 141857
-Value f4746(Value k_38264) { 
-return Value(function(w4747, "", 2, {k_38264}, 2));
-}
-// page4 151349
+// page4 151368
 Value f4835(Value s2_38735, Value arg_38736, Box* own8_38569, Value K_38555, Box* ours3_38579, Box* cap4_38586, Box* sec7_38591, Box* par_38592, Box* ch2_38575, Box* go4_38576, Box* money2_38588, Box* stamp3_38568, Box* low9_38587, Box* HANDS2_38557, Box* ready7_38570, Box* cond2_38577, Box* round53_38589, Box* clamp52_38590, Box* needs2_38593, Box* GEAR2_38559, Box* die2_38574) { Globals& G = *now_; 
 const Value t74870 = listOf(({ const Value t74868 = Value(toStr(arg_38736)); ({ const Value t74869[] = {TX(115)}; invoke(t74868, NM(20), SITE(46297), t74869, uint32_t(1)); }); })); Value id_38737 = element(t74870, 0.0); Value key7_38738 = element(t74870, 1.0); Value c2_38739 = ({ const Value t74871[] = {s2_38735, id_38737}; call(own8_38569->v, undefined, t74871, uint32_t(2)); });
 if (!truthy(c2_38739)) {
@@ -1524,182 +1646,124 @@ if (truthy(({ const Value t74924 = l_38741; ({ const Value t74925[] = {Value(fun
 return ({ Obj* t74930 = object(2); copyInto(t74930, base10_38740); t74930->put(NM(37), (truthy(lengthOf(g_38742, SITE(46348))) ? TX(2839) : TX(2840))); Value{t74930}; });
 }
 Value w4835(const Call& c) { (void)c; Box* own8_38569 = reinterpret_cast<Box*>(c.fn->held_()[0].b); const Value K_38555 = c.fn->held_()[1]; Box* ours3_38579 = reinterpret_cast<Box*>(c.fn->held_()[2].b); Box* cap4_38586 = reinterpret_cast<Box*>(c.fn->held_()[3].b); Box* sec7_38591 = reinterpret_cast<Box*>(c.fn->held_()[4].b); Box* par_38592 = reinterpret_cast<Box*>(c.fn->held_()[5].b); Box* ch2_38575 = reinterpret_cast<Box*>(c.fn->held_()[6].b); Box* go4_38576 = reinterpret_cast<Box*>(c.fn->held_()[7].b); Box* money2_38588 = reinterpret_cast<Box*>(c.fn->held_()[8].b); Box* stamp3_38568 = reinterpret_cast<Box*>(c.fn->held_()[9].b); Box* low9_38587 = reinterpret_cast<Box*>(c.fn->held_()[10].b); Box* HANDS2_38557 = reinterpret_cast<Box*>(c.fn->held_()[11].b); Box* ready7_38570 = reinterpret_cast<Box*>(c.fn->held_()[12].b); Box* cond2_38577 = reinterpret_cast<Box*>(c.fn->held_()[13].b); Box* round53_38589 = reinterpret_cast<Box*>(c.fn->held_()[14].b); Box* clamp52_38590 = reinterpret_cast<Box*>(c.fn->held_()[15].b); Box* needs2_38593 = reinterpret_cast<Box*>(c.fn->held_()[16].b); Box* GEAR2_38559 = reinterpret_cast<Box*>(c.fn->held_()[17].b); Box* die2_38574 = reinterpret_cast<Box*>(c.fn->held_()[18].b); return Value(f4835(c[0], c[1], own8_38569, K_38555, ours3_38579, cap4_38586, sec7_38591, par_38592, ch2_38575, go4_38576, money2_38588, stamp3_38568, low9_38587, HANDS2_38557, ready7_38570, cond2_38577, round53_38589, clamp52_38590, needs2_38593, GEAR2_38559, die2_38574)); }
-// function 151212
-Value w4905(const Call& c) { Globals& G = *now_; (void)c;   Box* HANDS2_38557 = reinterpret_cast<Box*>(c.fn->held_()[0].b);  Value n3_38930 = c[0]; Value x_38931 = c[1]; 
-return ({ Value t75450 = add(n3_38930, get(x_38931, NM(477), SITE(46842))); add(t75450, Value(({ double t75449 = ({ Value t75448 = get(x_38931, NM(1957), SITE(46843)); (num(t75448) * G.HOURS3_4567); }); (t75449 * num(get(get(HANDS2_38557->v, NM(1978), SITE(46844)), NM(1589), SITE(46845)))); }))); });
+// shelf 150975
+Value f4852(Value s2_38799) { 
+return ({ const Value t75064 = ({ Value t75062; t75062 = ({ const Value t75063 = get(s2_38799, NM(1083), SITE(46519)); if (t75063.none()) goto L75061; get(t75063, NM(1969), SITE(46520)); }); L75061: t75062; }); truthy(t75064) ? t75064 : Value(array()); });
 }
-// function 152667
-Value w4974(const Call& c) { Globals& G = *now_; (void)c;     Value c2_39136 = c[0]; 
-return ({ const Value t75879[] = {get(c2_39136, NM(110), SITE(47297))}; call(G.kitOf_92, undefined, t75879, uint32_t(1)); });
+// function 151201
+Value w4899(const Call& c) { (void)c;   const Value eid_38913 = c.fn->held_()[0];  Value x_38916 = c[0]; 
+return Value(({ Value t75410 = get(x_38916, NM(49), SITE(46815)); equal(t75410, Value(num(eid_38913))); }));
 }
-// finish 153567
-Value f5066(Value s2_39480, Value car3_39481, Value what_39482, Value chance_39483, Value who4_39484) { Globals& G = *now_; 
-Value c2_39485 = ({ Value t76986 = G.CARS4_4610; element(t76986, get(car3_39481, NM(110), SITE(48214))); }); Value f3_39486 = element(G.FAULTS_4632, what_39482); Value bad_39487 = ({ const Value t76987[] = {s2_39480, chance_39483}; call(G.hit_4606, undefined, t76987, uint32_t(2)); }); double top2_39488 = (truthy(bad_39487) ? 80.0 : 97.0);
-Value t_39489 = TX(2);
-Value g_39490 = ({ const Value t76993 = ({ Value t76989; t76989 = ({ const Value t76992 = ({ const Value t76990 = get(car3_39481, NM(1911), SITE(48215)); ({ const Value t76991[] = {Value(function(w5067, "", 1, {what_39482}, 2))}; invoke(t76990, NM(355), SITE(48216), t76991, uint32_t(1)); }); }); if (t76992.none()) goto L76988; get(t76992, NM(236), SITE(48217)); }); L76988: t76989; }); !t76993.none() ? t76993 : Value(1.0); });
-if (truthy(({ const Value t76994 = listed({TX(3202), TX(3193), TX(3192)}); ({ const Value t76995[] = {what_39482}; invoke(t76994, NM(277), SITE(48218), t76995, uint32_t(1)); }); }))) {
-(void)({ const double t76996 = 0.0; set(car3_39481, NM(1056), Value(t76996), SITE(48219)); t76996; });
+// prace 153192
+Value w5014(const Call& c) { Globals& G = *now_; (void)c;   const Value r_39282 = c.fn->held_()[0]; const Value car3_39277 = c.fn->held_()[1]; const Value q2_39281 = c.fn->held_()[2];   
+return glue({({ const Value t76355[] = {({ const Value t76356[] = {r_39282}; call(G.he_4671, undefined, t76356, uint32_t(1)); })}; call(G.cap3_4673, undefined, t76355, uint32_t(1)); }), TX(3075), ({ const Value t76357[] = {get(car3_39277, NM(110), SITE(47644))}; call(G.ride4_4625, undefined, t76357, uint32_t(1)); }), TX(3076), ({ const Value t76358[] = {r_39282}; call(G.his_4672, undefined, t76358, uint32_t(1)); }), TX(3077), ({ const Value t76359[] = {r_39282}; call(G.he_4671, undefined, t76359, uint32_t(1)); }), TX(3078), ({ const Value t76360[] = {get(get(q2_39281, NM(236), SITE(47645)), NM(2066), SITE(47646))}; call(G.money_4599, undefined, t76360, uint32_t(1)); }), TX(3079)});
 }
-
-if (truthy(f3_39486)) {
-{
-(void)({ const Value t76999 = ({ const Value t76997 = get(car3_39481, NM(1911), SITE(48220)); ({ const Value t76998[] = {Value(function(w5070, "", 1, {what_39482}, 2))}; invoke(t76997, NM(52), SITE(48221), t76998, uint32_t(1)); }); }); set(car3_39481, NM(1911), t76999, SITE(48222)); t76999; });
-if (equal(what_39482, TX(2748))) {
-(void)({ const double t77000 = top2_39488; set(car3_39481, NM(1918), Value(t77000), SITE(48223)); t77000; });
+// function 155065
+Value w5129(const Call& c) { (void)c;   const Value car3_39707 = c.fn->held_()[0];  Value x_39724 = c[0]; 
+return Value(!equal(x_39724, car3_39707));
 }
-if (equal(what_39482, TX(1220))) {
-(void)({ const double t77001 = top2_39488; set(car3_39481, NM(1920), Value(t77001), SITE(48224)); t77001; });
-}
-if (equal(what_39482, TX(3026))) {
-(void)({ const double t77003 = Jround(({ Value t77002 = get(car3_39481, NM(1839), SITE(48225)); Jmax(num(t77002), (44.0 + (18.0 * num(g_39490)))); })); set(car3_39481, NM(1839), Value(t77003), SITE(48226)); t77003; });
-}
-(void)(t_39489 = glue({get(({ const Value t77004[] = {what_39482, get(car3_39481, NM(110), SITE(48227))}; call(G.faultOf_4642, undefined, t77004, uint32_t(2)); }), NM(64), SITE(48228)), TX(3203)}));
-}
-}
-if (equal(what_39482, TX(3202))) {
-{
-(void)f5068(TX(2751), car3_39481);
-(void)({ const double t77006 = Jround(({ Value t77005 = get(car3_39481, NM(1839), SITE(48229)); Jmax(num(t77005), (truthy(bad_39487) ? 66.0 : 80.0)); })); set(car3_39481, NM(1839), Value(t77006), SITE(48230)); t77006; });
-if (!equal(get(c2_39485, NM(56), SITE(48231)), TX(1159))) {
-(void)({ const double t77007 = Jmax(0.0, Jmin(num(get(car3_39481, NM(1500), SITE(48232))), 550.0)); set(car3_39481, NM(1500), Value(t77007), SITE(48233)); t77007; });
-}
-(void)(t_39489 = (equal(get(c2_39485, NM(56), SITE(48234)), TX(1159)) ? TX(3204) : TX(3205)));
-}
-}
-if (equal(what_39482, TX(3193))) {
-{
-(void)f5068(TX(2751), car3_39481);
-(void)({ const double t77008 = (truthy(bad_39487) ? 88.0 : 100.0); set(car3_39481, NM(1839), Value(t77008), SITE(48235)); t77008; });
-(void)({ const double t77009 = (equal(get(c2_39485, NM(56), SITE(48236)), TX(1159)) ? 9999.0 : 0.0); set(car3_39481, NM(1500), Value(t77009), SITE(48237)); t77009; });
-(void)({ const Value t77010 = null; set(car3_39481, NM(588), t77010, SITE(48238)); t77010; });
-(void)(t_39489 = (equal(get(c2_39485, NM(56), SITE(48240)), TX(1159)) ? TX(3206) : glue({TX(3207), ({ const Value t77011[] = {get(car3_39481, NM(110), SITE(48239)), TX(3208), TX(3209)}; call(G.by2_4627, undefined, t77011, uint32_t(3)); }), TX(2801)})));
-}
-}
-if (equal(what_39482, TX(3192))) {
-{
-(void)f5068(TX(2751), car3_39481);
-(void)eraseName(car3_39481, NM(1960));
-(void)({ const Value t77012 = null; set(car3_39481, NM(588), t77012, SITE(48241)); t77012; });
-(void)({ const double t77014 = Jround(num(({ const Value t77013[] = {s2_39480, Value(42.0), Value(78.0)}; call(G.between5_4605, undefined, t77013, uint32_t(3)); }))); set(car3_39481, NM(1839), Value(t77014), SITE(48242)); t77014; });
-(void)({ const double t77015 = 9999.0; set(car3_39481, NM(1500), Value(t77015), SITE(48243)); t77015; });
-if (truthy(({ const Value t77016[] = {s2_39480, Value(0.3)}; call(G.hit_4606, undefined, t77016, uint32_t(2)); }))) {
-(void)({ const Value t77017 = get(car3_39481, NM(1911), SITE(48244)); ({ const Value t77018[] = {made(SHAPE(696), {({ const Value t77019[] = {s2_39480, (truthy(({ const Value t77020 = get(get(G.FAULTS_4632, NM(1807), SITE(48245)), NM(295), SITE(48246)); ({ const Value t77021[] = {({ const Value t77022[] = {get(car3_39481, NM(110), SITE(48247))}; call(G.engineOf_88, undefined, t77022, uint32_t(1)); })}; invoke(t77020, NM(277), SITE(48248), t77021, uint32_t(1)); }); })) ? listed({TX(3210), TX(3026)}) : listed({TX(3211), TX(3212), TX(763), TX(3026)}))}; call(G.pick4_4604, undefined, t77019, uint32_t(2)); }), Value(false)})}; invoke(t77017, NM(2), SITE(48249), t77018, uint32_t(1)); }); });
-}
-if (truthy(({ const Value t77023[] = {car3_39481, TX(3026)}; call(G.has7_4681, undefined, t77023, uint32_t(2)); }))) {
-(void)({ const double t77024 = Jmin(num(get(car3_39481, NM(1839), SITE(48250))), 40.0); set(car3_39481, NM(1839), Value(t77024), SITE(48251)); t77024; });
-}
-(void)(t_39489 = TX(3213));
-}
-}
-if (equal(what_39482, TX(51))) {
-{
-(void)f5068(TX(51), car3_39481);
-(void)({ const double t77025 = top2_39488; set(car3_39481, NM(1846), Value(t77025), SITE(48252)); t77025; });
-(void)(t_39489 = TX(3214));
-}
-}
-if (equal(what_39482, TX(2728))) {
-{
-(void)f5068(TX(2908), car3_39481);
-(void)({ const double t77026 = top2_39488; set(car3_39481, NM(1918), Value(t77026), SITE(48253)); t77026; });
-(void)(t_39489 = TX(3215));
-}
-}
-if (equal(what_39482, TX(2726))) {
-{
-(void)f5068(TX(2752), car3_39481);
-(void)({ const double t77027 = top2_39488; set(car3_39481, NM(1920), Value(t77027), SITE(48254)); t77027; });
-(void)(t_39489 = TX(3216));
-}
-}
-if (equal(what_39482, TX(1446))) {
-{
-(void)({ const double t77030 = ({ Value t77029 = get(car3_39481, NM(6), SITE(48255)); Jmax(num(t77029), (truthy(({ const bool t77028 = equal(who4_39484, TX(2884)); t77028 ? Value(t77028) : bad_39487; })) ? 78.0 : 92.0)); }); set(car3_39481, NM(6), Value(t77030), SITE(48256)); t77030; });
-(void)({ const Value t77033 = ({ const Value t77031 = get(car3_39481, NM(1911), SITE(48257)); ({ const Value t77032[] = {Value(function(w5071, "", 1, {}, 2))}; invoke(t77031, NM(52), SITE(48258), t77032, uint32_t(1)); }); }); set(car3_39481, NM(1911), t77033, SITE(48259)); t77033; });
-(void)(t_39489 = TX(3217));
-}
-}
-if (truthy(({ const Value t77034 = listed({TX(3202), TX(3193), TX(3192)}); ({ const Value t77035[] = {what_39482}; invoke(t77034, NM(277), SITE(48260), t77035, uint32_t(1)); }); }))) {
-(void)({ const double t77036 = (equal(who4_39484, TX(2886)) ? 0.8 : ((equal(who4_39484, TX(2880)) && less(get(s2_39480, NM(1971), SITE(48261)), Value(70.0), 3)) ? 0.9 : 1.0)); set(car3_39481, NM(1919), Value(t77036), SITE(48262)); t77036; });
-}
-if (truthy(bad_39487)) {
-(void)({ const Value t77037 = get(car3_39481, NM(1911), SITE(48263)); ({ const Value t77038[] = {made(SHAPE(696), {TX(3218), Value(false)})}; invoke(t77037, NM(2), SITE(48264), t77038, uint32_t(1)); }); });
-}
-(void)({ const Value t77039[] = {s2_39480, who4_39484, get(car3_39481, NM(110), SITE(48265)), get(({ const Value t77040[] = {what_39482, get(car3_39481, NM(110), SITE(48266))}; call(G.jobOf_4643, undefined, t77040, uint32_t(2)); }), NM(64), SITE(48267)), ({ const Value t77041 = element(G.BENCH2_4782, what_39482); truthy(t77041) ? t77041 : listed({TX(3219)}); }), Value((5.0 + (3.0 * num(({ const Value t77042 = listed({TX(3193), TX(3192), TX(51), TX(1446)}); ({ const Value t77043[] = {what_39482}; invoke(t77042, NM(277), SITE(48268), t77043, uint32_t(1)); }); }))))), bad_39487}; call(G.show3_4783, undefined, t77039, uint32_t(7)); });
-return t_39489;
-}
-// function 155456
-Value w5169(const Call& c) { Globals& G = *now_; (void)c;     Value h4_39864 = c[0]; 
-return Value(!truthy(({ const Value t78755 = G.GONE_4317; ({ const Value t78756[] = {get(h4_39864, NM(110), SITE(50064))}; invoke(t78755, NM(57), SITE(50065), t78756, uint32_t(1)); }); })));
-}
-// boots 157483
-Value f5329(Value c2_40413, Value what_40414) { Globals& G = *now_; 
-const Value t80099 = c2_40413; needObject(t80099); Value G16_40415 = get(t80099, NM(425), SITE(51026)); Value X_40416 = ({ const Value t80100[] = {get(G16_40415, NM(82), SITE(51027)), Value((num(get(G16_40415, NM(128), SITE(51028))) - 1.1)), add(get(G16_40415, NM(128), SITE(51029)), Value(1.1))}; call(G.clamp34_4928, undefined, t80100, uint32_t(3)); }); bool clu_40417 = equal(what_40414, TX(2728)); Value mx_40418 = add(X_40416, Value(0.98));
-return made(SHAPE(852), {what_40414, listed({add(X_40416, Value(0.3)), Value(0.8), Value(1.9)}), Value(4.9), listed({Value(1.2), Value(3.9)}), listed({Value(1.15), Value(3.75)}), listed({listed({Value(1.9), ({ const Value t80101 = get(c2_40413, NM(1357), SITE(51030)); truthy(t80101) ? t80101 : get(c2_40413, NM(909), SITE(51031)); }), what_40414})}), ({ Arr* t80102 = array(2); spread(t80102, ({ const Value t80103[] = {({ const Value t80104[] = {Value(0.05), Value(1.1)}; call(G.backs2_4919, undefined, t80104, uint32_t(2)); }), TX(3932), Value((-2.0))}; call(G.cue_4923, undefined, t80103, uint32_t(3)); })); spread(t80102, ({ const Value t80105[] = {({ const Value t80106[] = {Value(3.8), Value(4.9)}; call(G.backs2_4919, undefined, t80106, uint32_t(2)); }), TX(3932), Value((-2.0))}; call(G.cue_4923, undefined, t80105, uint32_t(3)); })); Value{t80102}; }), Value(function(w5330, "at", 1, {X_40416, c2_40413, mx_40418, G16_40415, Value(clu_40417)}, 0))});
-}
-// function 157544
-Value w5350(const Call& c) { (void)c;   const Value x_40487 = c.fn->held_()[0]; const Value y_40485 = c.fn->held_()[1]; const bool old3_40484 = truthy(c.fn->held_()[2]); const Value i1_40470 = c.fn->held_()[3]; const Value i2_40471 = c.fn->held_()[4];  Value p_40491 = c[0]; 
-(void)({ const Value t80227 = p_40491; ({ const Value t80228[] = {x_40487, Value(0.0), Value(function(w5351, "", 1, {y_40485}, 2)), Value(0.0), Value((-1.0)), Value(1.0)}; invoke(t80227, NM(431), SITE(51092), t80228, uint32_t(6)); }); });
-(void)({ const Value t80229 = p_40491; ({ const Value t80230[] = {x_40487, y_40485, Value(function(w5352, "", 1, {Value(old3_40484), i1_40470, i2_40471}, 2))}; invoke(t80229, NM(431), SITE(51093), t80230, uint32_t(3)); }); });
+// work 155383
+Value w5159(const Call& c) { Globals& G = *now_; (void)c;   const Value s2_39838 = c.fn->held_()[0];   
+(void)f4979(s2_39838, Value(G.WINTERPAY_4660), TX(3603));
+(void)({ const Value t78664[] = {s2_39838, ({ const Value t78665[] = {s2_39838, TX(3604), listed({TX(3605), TX(3606), glue({TX(3607), (truthy(lengthOf(get(s2_39838, NM(1391), SITE(49996)), SITE(49997))) ? glue({TX(2935), ({ const Value t78666[] = {get(element(get(s2_39838, NM(1391), SITE(49994)), 0.0), NM(110), SITE(49995))}; call(G.ride4_4625, undefined, t78666, uint32_t(1)); })}) : TX(3608)), TX(3609)})})}; call(G.say2_4608, undefined, t78665, uint32_t(3)); })}; call(G.note_4676, undefined, t78664, uint32_t(2)); });
 return undefined;
 }
-// function 159493
-Value w5488(const Call& c) { (void)c;   const Value w_40964 = c.fn->held_()[0]; const Value k_40961 = c.fn->held_()[1]; const Value X_40962 = c.fn->held_()[2]; const Value P14_40958 = c.fn->held_()[3];  Value p2_40999 = c[0]; 
-double L3_41000 = (num(w_40964) / num(k_40961));
-(void)({ const Value t81787 = p2_40999; ({ const Value t81788[] = {Value(0.0), Value(0.0), Value(L3_41000), Value(0.13), TX(3820)}; invoke(t81787, NM(126), SITE(51903), t81788, uint32_t(5)); }); });
-(void)({ const Value t81789 = p2_40999; ({ const Value t81790[] = {listed({listed({Value(0.0), Value(0.015)}), listed({Value(L3_41000), Value(0.015)})}), TX(4231), Value(0.01)}; invoke(t81789, NM(183), SITE(51904), t81790, uint32_t(3)); }); });
-{ double a2_41001 = (Jmod((num(({ const Value t81792[] = {get(P14_40958, NM(128), SITE(51905))}; call(X_40962, undefined, t81792, uint32_t(1)); })) / num(k_40961)), 1.2) - 1.2);
-for (; (a2_41001 < L3_41000); (void)(a2_41001 = (a2_41001 + 1.2))) {
-(void)({ const Value t81793 = p2_40999; ({ const Value t81794[] = {Value(a2_41001), Value((-0.02)), Value(0.07), Value(0.15), TX(4232)}; invoke(t81793, NM(126), SITE(51906), t81794, uint32_t(5)); }); });
+// function 155484
+Value w5171(const Call& c) { Globals& G = *now_; (void)c;     Value n3_39867 = c[0]; 
+return (equal(n3_39867, TX(2880)) ? n3_39867 : add(TX(3320), ({ const Value t78764[] = {Value(23.0)}; call(G.carName_4616, undefined, t78764, uint32_t(1)); })));
+}
+// function 157171
+Value w5310(const Call& c) { (void)c;   const Value P14_40325 = c.fn->held_()[0];  Value p2_40341 = c[0]; 
+return ({ const Value t79952 = p2_40341; ({ const Value t79953[] = {Value((-0.05)), Value(0.0), add(get(get(get(P14_40325, NM(53), SITE(50934)), NM(528), SITE(50935)), NM(4), SITE(50936)), Value(0.1)), Value(0.05), TX(3908)}; invoke(t79952, NM(126), SITE(50937), t79953, uint32_t(5)); }); });
+}
+// function 157188
+Value w5316(const Call& c) { Globals& G = *now_; (void)c;     Value p2_40347 = c[0]; 
+return ({ const Value t79975 = p2_40347; ({ const Value t79976[] = {get(G.FIRES_1510, NM(2185), SITE(50950)), Value(0.42), Value(0.9), Value(0.045), TX(3911)}; invoke(t79975, NM(122), SITE(50951), t79976, uint32_t(5)); }); });
+}
+// lying3 157466
+Value f5322(Value id_40386, Value c2_40387, Value ACTS3_40388) { 
+const Value t80062 = c2_40387; needObject(t80062); Value G16_40389 = get(t80062, NM(425), SITE(51004));
+if (truthy(get(G16_40389, NM(1133), SITE(51005)))) {
+return null;
+}
+Value who4_40390 = get(c2_40387, NM(909), SITE(51006));
+if ((equal(id_40386, TX(2727)) || equal(id_40386, TX(2728)))) {
+return (equal(get(G16_40389, NM(56), SITE(51007)), TX(1285)) ? f5329(c2_40387, id_40386) : f5323(c2_40387, id_40386));
+}
+if (truthy(({ const bool t80063 = equal(id_40386, TX(3930)); !t80063 ? Value(t80063) : ACTS3_40388; }))) {
+return f5335(c2_40387, ACTS3_40388);
+}
+if (equal(id_40386, TX(3931))) {
+return f5341(c2_40387);
+}
+if (truthy(({ const Value t80066 = ({ const Value t80065 = ({ const bool t80064 = !equal(get(G16_40389, NM(56), SITE(51008)), TX(1285)); !t80064 ? Value(t80064) : get(G16_40389, NM(2168), SITE(51009)); }); !truthy(t80065) ? t80065 : Value((equal(id_40386, TX(1110)) || equal(id_40386, TX(2742)))); }); !truthy(t80066) ? t80066 : ACTS3_40388; }))) {
+return f5348(c2_40387, id_40386, ACTS3_40388);
+}
+return null;
+}
+// function 157978
+Value w5384(const Call& c) { (void)c;   const Value r_40610 = c.fn->held_()[0];  Value p3_40614 = c[0]; 
+return ({ const Value t80575 = p3_40614; ({ const Value t80576[] = {Value((-0.005)), Value((num(r_40610) - 0.003)), Value(0.01), Value(0.011), TX(4044), Value(0.0)}; invoke(t80575, NM(126), SITE(51270), t80576, uint32_t(6)); }); });
+}
+// function 158415
+Value w5423(const Call& c) { (void)c;   const Value X_40709 = c.fn->held_()[0]; const Value y_40717 = c.fn->held_()[1]; const Value G16_40707 = c.fn->held_()[2]; const double down5_40716 = num(c.fn->held_()[3]); const Value show4_40718 = c.fn->held_()[4]; const Value hx7_40722 = c.fn->held_()[5]; const double dir_40713 = num(c.fn->held_()[6]); const Value hy2_40723 = c.fn->held_()[7]; const bool clu_40714 = truthy(c.fn->held_()[8]); const bool fresh4_40720 = truthy(c.fn->held_()[9]); const double nose_40719 = num(c.fn->held_()[10]); const Value t_40715 = c.fn->held_()[11];  Value p_40724 = c[0]; 
+(void)({ const Value t80810 = p_40724; ({ const Value t80811[] = {X_40709, Value(0.0), Value(function(w5424, "", 1, {y_40717}, 2))}; invoke(t80810, NM(431), SITE(51399), t80811, uint32_t(3)); }); });
+(void)({ const Value t80812 = p_40724; ({ const Value t80813[] = {X_40709, y_40717, Value(function(w5425, "", 1, {G16_40707, Value(down5_40716)}, 2)), Value(0.0), get(G16_40707, NM(2179), SITE(51400)), Value(1.0)}; invoke(t80812, NM(431), SITE(51401), t80813, uint32_t(6)); }); });
+if (truthy(show4_40718)) {
+(void)({ const Value t80814 = p_40724; ({ const Value t80815[] = {add(hx7_40722, Value((dir_40713 * 0.04))), add(hy2_40723, Value(0.02)), Value(function(w5426, "", 1, {Value(clu_40714), Value(fresh4_40720)}, 2)), Value((clu_40714 ? 0.0 : (0.25 * dir_40713))), Value((clu_40714 ? 1.15 : 0.9))}; invoke(t80814, NM(431), SITE(51402), t80815, uint32_t(5)); }); });
+}
+if (truthy(({ const Value t80817 = ({ const Value t80816 = show4_40718; !truthy(t80816) ? t80816 : Value((nose_40719 > 0.5)); }); !truthy(t80817) ? t80817 : Value(!clu_40714); }))) {
+{ double n3_40728 = 0.0;
+for (; (n3_40728 < 3.0); (n3_40728 = (n3_40728 + 1.0))) {
+(void)({ const Value t80819 = p_40724; ({ const Value t80820[] = {listed({listed({add(hx7_40722, Value((dir_40713 * (0.02 + (n3_40728 * 0.03))))), add(hy2_40723, Value(0.06))}), listed({add(hx7_40722, Value((dir_40713 * (0.03 + (n3_40728 * 0.03))))), ({ Value t80822 = add(hy2_40723, Value(0.1)); add(t80822, Value((0.02 * std::sin(({ double t80821 = (num(t_40715) * 6.0); (t80821 + n3_40728); }))))); })})}), TX(4083), Value(0.006)}; invoke(t80819, NM(183), SITE(51403), t80820, uint32_t(3)); }); });
 } }
+}
 return undefined;
 }
-// function 161108
-Value w5684(const Call& c) { Globals& G = *now_; (void)c;   const Value P14_41518 = c.fn->held_()[0]; const Value t_41527 = c.fn->held_()[1];  Value p_41537 = c[0]; 
-return ({ const Value t83013[] = {p_41537, Value((num(get(P14_41518, NM(12), SITE(52633))) - 0.3)), add(get(P14_41518, NM(300), SITE(52634)), Value(0.3)), t_41527}; call(G.ridge2_1575, undefined, t83013, uint32_t(4)); });
+// fx 160973
+Value w5629(const Call& c) { Globals& G = *now_; (void)c;   const Value t_41358 = c.fn->held_()[0]; const bool v_41349 = truthy(c.fn->held_()[1]); const Value G16_41348 = c.fn->held_()[2]; const Value d_41346 = c.fn->held_()[3]; const double dx_41359 = num(c.fn->held_()[4]); const double dead2_41351 = num(c.fn->held_()[5]);  Value x__41364 = c[0]; Value V3_41365 = c[1]; 
+if ((less(t_41358, Value(4.5), 0) || !v_41349)) {
+(void)({ const Value t82748[] = {x__41364, V3_41365, G16_41348, get(d_41346, NM(110), SITE(52434)), t_41358, Value(dx_41359), (v_41349 ? listed({Value(206.0), Value(210.0), Value(222.0)}) : listed({Value(120.0), Value(122.0), Value(122.0)})), Value((v_41349 ? (0.7 * (1.0 - num(({ const Value t82749[] = {t_41358, Value(2.5), Value(4.5)}; call(G.S19_5083, undefined, t82749, uint32_t(3)); })))) : 0.5))}; call(G.hazyAt_5115, undefined, t82748, uint32_t(8)); });
 }
-// engineOut 161629
-Value f5799(Value c2_41969) { Globals& G = *now_; 
-const Value t83829 = c2_41969; needObject(t83829); Value G16_41970 = get(t83829, NM(425), SITE(53138));
-if (truthy(({ const Value t83830 = get(G16_41970, NM(2168), SITE(53139)); !truthy(t83830) ? t83830 : Value(!equal(get(G16_41970, NM(56), SITE(53140)), TX(1285))); }))) {
-return f5802(c2_41969, TX(1110));
+if (truthy(({ const bool t82751 = !v_41349; !t82751 ? Value(t82751) : ({ const Value t82750[] = {t_41358, Value((dead2_41351 + 0.5)), Value(4.0)}; call(G.on6_5084, undefined, t82750, uint32_t(3)); }); }))) {
+(void)({ const Value t82752[] = {x__41364, ({ const Value t82753 = V3_41365; ({ const Value t82754[] = {Value(((num(get(G16_41348, NM(532), SITE(52435))) - 0.3) + dx_41359))}; invoke(t82753, NM(83), SITE(52436), t82754, uint32_t(1)); }); }), Value(({ Value t82755 = get(V3_41365, NM(8), SITE(52437)); (num(t82755) - (0.05 * num(get(V3_41365, NM(135), SITE(52438))))); })), get(V3_41365, NM(135), SITE(52439)), t_41358, Value(14.0), Value(0.8)}; call(G.sparks2_4903, undefined, t82752, uint32_t(7)); });
 }
-double y02_41971 = (equal(get(G16_41970, NM(56), SITE(53141)), TX(1285)) ? 0.7 : 0.24); Value clear2_41972 = add(get(G16_41970, NM(2180), SITE(53142)), Value(0.12)); const Value t83832 = ({ const Value t83831[] = {G16_41970}; call(G.arch3_5150, undefined, t83831, uint32_t(1)); }); needObject(t83832); Value d_41973 = get(t83832, NM(217), SITE(53143)); Value i_41974 = get(G16_41970, NM(110), SITE(53144));
-return made(SHAPE(848), {TX(1110), listed({({ Value t83833 = get(G16_41970, NM(1915), SITE(53145)); add(t83833, Value((num(d_41973) * 0.9))); }), Value(1.25), Value(1.35)}), Value(5.0), listed({Value(1.4), Value(4.0)}), listed({listed({Value(1.0), get(c2_41969, NM(909), SITE(53146)), TX(1110)})}), ({ Arr* t83834 = array(3); t83834->push(listed({Value(0.3), TX(4511), Value((-4.0))})); spread(t83834, ({ const Value t83835[] = {({ const Value t83836[] = {Value(0.0), Value(2.5)}; call(G.strokes2_4920, undefined, t83836, uint32_t(2)); }), TX(204)}; call(G.cue_4923, undefined, t83835, uint32_t(2)); })); t83834->push(listed({Value(2.97), TX(3939), Value(0.0), Value(0.5), Value(4.24)})); Value{t83834}; }), Value(function(w5800, "at", 1, {Value(y02_41971), clear2_41972, c2_41969, G16_41970, d_41973, i_41974}, 0))});
+return undefined;
 }
-Value w5799(const Call& c) { (void)c;  return Value(f5799(c[0])); }
-// pipe4 161680
-Value f5813(Value c2_42022) { Globals& G = *now_; 
-const Value t83913 = c2_42022; needObject(t83913); Value G16_42023 = get(t83913, NM(425), SITE(53181)); bool lift6_42024 = equal(get(c2_42022, NM(909), SITE(53182)), TX(2886)); double up6_42025 = (lift6_42024 ? 1.55 : 0.0); double F6_42026 = (lift6_42024 ? 0.0 : (-G.DEEP4_4889)); double X_42027 = (lift6_42024 ? (({ Value t83914 = get(get(G16_42023, NM(533), SITE(53183)), NM(7), SITE(53184)); (num(t83914) - num(get(get(G16_42023, NM(533), SITE(53185)), NM(126), SITE(53186)))); }) - 0.02) : (num(get(G16_42023, NM(128), SITE(53187))) - 1.25)); double y02_42028 = (num(add(Value(up6_42025), get(G16_42023, NM(528), SITE(53188)))) - 0.08); double mx_42029 = (X_42027 + 0.75); Value HITS_42030 = listed({Value(0.16), Value(0.56)});
-return made(SHAPE(848), {TX(3931), listed({Value((X_42027 + 0.3)), Value((lift6_42024 ? 1.4 : 0.0)), Value(1.6)}), Value(4.6), listed({Value(0.8), Value(3.4)}), listed({listed({Value(1.2), get(c2_42022, NM(909), SITE(53189)), TX(3931)})}), ({ Arr* t83915 = array(3); spread(t83915, ({ const Value t83916[] = {HITS_42030, TX(3936)}; call(G.cue_4923, undefined, t83916, uint32_t(2)); })); t83915->push(listed({Value(1.28), TX(3937)})); spread(t83915, ({ const Value t83917[] = {({ const Value t83918[] = {Value(2.82), Value(4.6)}; call(G.backs2_4919, undefined, t83918, uint32_t(2)); }), TX(3932)}; call(G.cue_4923, undefined, t83917, uint32_t(2)); })); Value{t83915}; }), Value(function(w5814, "at", 1, {c2_42022, Value(mx_42029), Value(F6_42026), Value(y02_42028), Value(X_42027), HITS_42030, Value(up6_42025), Value(lift6_42024)}, 0))});
+// function 161158
+Value w5700(const Call& c) { Globals& G = *now_; (void)c;     Value p2_41570 = c[0]; 
+return ({ const Value t83078[] = {p2_41570, Value(0.36)}; call(G.packed_1579, undefined, t83078, uint32_t(2)); });
 }
-Value w5813(const Call& c) { (void)c;  return Value(f5813(c[0])); }
-// function 161811
-Value w5843(const Call& c) { Globals& G = *now_; (void)c;   const Value all6_42129 = c.fn->held_()[0]; const double u_42131 = num(c.fn->held_()[1]);  Value q2_42132 = c[0]; Value i_42133 = c[1]; 
-return ({ const Value t84088[] = {element(all6_42129, i_42133), q2_42132, Value(u_42131)}; call(G.mix27_5137, undefined, t84088, uint32_t(3)); });
+// fit2 161730
+Value f5824(Value c2_42053) { Globals& G = *now_; 
+const Value t83970 = c2_42053; needObject(t83970); Value G16_42054 = get(t83970, NM(425), SITE(53210)); Value d_42055 = ({ const Value t83971[] = {G16_42054}; call(G.side6_5148, undefined, t83971, uint32_t(1)); }); Value mx_42056 = ({ const Value t83972[] = {G16_42054}; call(G.lean4_5149, undefined, t83972, uint32_t(1)); }); bool gas_42057 = equal(get(c2_42053, NM(1273), SITE(53211)), TX(4516)); Value y_42058 = get(G16_42054, NM(2180), SITE(53212));
+if (truthy(({ const bool t83973 = gas_42057; !t83973 ? Value(t83973) : get(G16_42054, NM(861), SITE(53213)); }))) {
+return f5820(c2_42053);
 }
-// function 162645
-Value w5873(const Call& c) { (void)c;   Box* s2_42285 = reinterpret_cast<Box*>(c.fn->held_()[0].b);   
-(void)(s2_42285->v = Value(Jmod((num(s2_42285->v) * 16807.0), 2147483647.0)));
-return Value((num(s2_42285->v) / 2147483647.0));
+return made(SHAPE(848), {TX(4513), listed({Value((num(mx_42056) - (num(d_42055) * 0.2))), Value(1.1), Value(1.8)}), Value(4.0), listed({Value(0.6), Value(3.0)}), listed({listed({Value(1.0), get(c2_42053, NM(909), SITE(53214)), TX(4513)})}), ({ Arr* t83974 = array(3); t83974->push(listed({Value(0.06), TX(4512)})); spread(t83974, ({ const Value t83975[] = {({ const Value t83976[] = {Value(1.72), Value(3.2)}; call(G.backs2_4919, undefined, t83976, uint32_t(2)); }), TX(3932)}; call(G.cue_4923, undefined, t83975, uint32_t(2)); })); t83974->push(listed({Value(3.83), TX(4506)})); Value{t83974}; }), Value(function(w5825, "at", 1, {c2_42053, mx_42056, d_42055, y_42058, Value(gas_42057)}, 0))});
 }
-// function 164145
-Value w5883(const Call& c) { (void)c;     Value m4_42336 = c[0]; 
-return listed({Value((num(element(m4_42336, 1.0)) / 100.0)), Value((num(element(m4_42336, 2.0)) / 100.0))});
+Value w5824(const Call& c) { (void)c;  return Value(f5824(c[0])); }
+// function 161856
+Value w5851(const Call& c) { Globals& G = *now_; (void)c;   const bool old3_42162 = truthy(c.fn->held_()[0]); const Value i1_42147 = c.fn->held_()[1]; const Value i2_42148 = c.fn->held_()[2]; const Value c2_42146 = c.fn->held_()[3]; const Value G16_42149 = c.fn->held_()[4];  Value p2_42173 = c[0]; 
+return f1767(p2_42173, (old3_42162 ? i1_42147 : i2_42148), made(SHAPE(882), {Value(0.0), Value(((old3_42162 && equal(get(c2_42146, NM(909), SITE(53323)), TX(2884))) && equal(i1_42147, ({ const Value t84158[] = {get(G16_42149, NM(110), SITE(53324))}; call(G.bodyOf_87, undefined, t84158, uint32_t(1)); }))))}));
 }
-// at 164293
-Value w5892(const Call& c) { Globals& G = *now_; (void)c;   const Value D9_42378 = c.fn->held_()[0]; const Value y_42371 = c.fn->held_()[1]; const Value back5_42374 = c.fn->held_()[2]; const Value a2_42368 = c.fn->held_()[3]; const Value q2_42367 = c.fn->held_()[4]; const Value kick_42373 = c.fn->held_()[5]; const Value c2_42363 = c.fn->held_()[6]; const Value G16_42366 = c.fn->held_()[7]; const Value d_42364 = c.fn->held_()[8]; const Value A3_42375 = c.fn->held_()[9]; const Value B12_42376 = c.fn->held_()[10]; const Value f3_42369 = c.fn->held_()[11];  Value t_42382 = c[0]; 
-Value m3_42383 = (less(t_42382, D9_42378, 0) ? ({ const Value t84547 = y_42371; ({ const Value t84548[] = {Value(Jmin(num(t_42382), num(back5_42374)))}; invoke(t84547, NM(53), SITE(53607), t84548, uint32_t(1)); }); }) : made(SHAPE(921), {TX(2880), a2_42368, Value(1.0), (less(t_42382, add(D9_42378, Value(1.7)), 0) ? TX(941) : TX(988)), Value((num(t_42382) - num(D9_42378)))})); Value s2_42384 = ({ Obj* t84549 = object(7); t84549->put(NM(909), get(q2_42367, NM(909), SITE(53608))); t84549->put(NM(7), add(a2_42368, Value(1.0))); t84549->put(NM(114), Value((-1.0))); t84549->put(NM(113), (truthy(({ const Value t84550[] = {t_42382, add(kick_42373, Value(0.2)), add(kick_42373, Value(2.6))}; call(G.on10_5228, undefined, t84550, uint32_t(3)); })) ? get(q2_42367, NM(2270), SITE(53609)) : get(q2_42367, NM(458), SITE(53610)))); t84549->put(NM(122), t_42382); copyInto(t84549, (truthy(get(q2_42367, NM(499), SITE(53613))) ? made(SHAPE(107), {get(q2_42367, NM(499), SITE(53611)), get(q2_42367, NM(149), SITE(53612))}) : Value(0.0))); copyInto(t84549, (truthy(get(q2_42367, NM(667), SITE(53614))) ? made(SHAPE(259), {Value(1.0)}) : Value(0.0))); Value{t84549}; }); Value o_42385 = ({ const Value t84551[] = {q2_42367, c2_42363, t_42382, kick_42373}; call(G.props_5236, undefined, t84551, uint32_t(4)); }); Value z_42386 = ({ const Value t84552[] = {G16_42366, get(d_42364, NM(235), SITE(53615)), t_42382}; call(G.see2_5241, undefined, t84552, uint32_t(3)); });
-if (truthy(({ const Value t84554 = ({ const Value t84553[] = {t_42382, A3_42375, D9_42378}; call(G.on10_5228, undefined, t84553, uint32_t(3)); }); !truthy(t84554) ? t84554 : m3_42383; }))) {
-(void)({ const double t84555 = 1.0; set(m3_42383, NM(928), Value(t84555), SITE(53616)); t84555; });
+// haggle 164318
+Value f5894(Value c2_42388, Value d_42389) { Globals& G = *now_; 
+const Value t84561 = c2_42388; needObject(t84561); Value P14_42390 = get(t84561, NM(633), SITE(53624)); Value G16_42391 = get(t84561, NM(425), SITE(53625)); Value q2_42392 = ({ Value t84562 = G.SELLERS_5235; element(t84562, get(d_42389, NM(100), SITE(53626))); }); Value a2_42393 = ({ const Value t84563[] = {P14_42390}; call(G.spot4_5237, undefined, t84563, uint32_t(1)); }); double say5_42394 = 2.6; bool shut3_42395 = equal(get(d_42389, NM(75), SITE(53627)), TX(4557)); double len2_42396 = (shut3_42395 ? 9.6 : (equal(get(d_42389, NM(75), SITE(53628)), TX(4558)) ? 7.6 : 6.4)); Value door4_42397 = add(get(P14_42390, NM(128), SITE(53629)), Value(0.1)); Value line8_42398 = ({ Value t84564 = made(SHAPE(1005), {TX(4559), TX(4560), TX(4561), TX(4562)}); element(t84564, get(d_42389, NM(75), SITE(53630))); }); Value s2_42399 = ({ const Value t84565[] = {get(q2_42392, NM(909), SITE(53631)), add(a2_42393, Value(1.0))}; construct(G.Way2_4924, t84565, uint32_t(2)); });
+(void)({ const Value t84568 = ({ const Value t84566 = s2_42399; ({ const Value t84567[] = {Value((-1.0))}; invoke(t84566, NM(644), SITE(53632), t84567, uint32_t(1)); }); }); ({ const Value t84569[] = {TX(941), Value(say5_42394)}; invoke(t84568, NM(922), SITE(53633), t84569, uint32_t(2)); }); });
+if (shut3_42395) {
+(void)({ const Value t84574 = ({ const Value t84572 = ({ const Value t84570 = s2_42399; ({ const Value t84571[] = {TX(470), Value(0.9)}; invoke(t84570, NM(922), SITE(53634), t84571, uint32_t(2)); }); }); ({ const Value t84573[] = {door4_42397, Value(1.7)}; invoke(t84572, NM(918), SITE(53635), t84573, uint32_t(2)); }); }); ({ const Value t84575[] = {Value(1.0)}; invoke(t84574, NM(75), SITE(53636), t84575, uint32_t(1)); }); });
+} else {
+(void)({ const Value t84578 = ({ const Value t84576 = s2_42399; ({ const Value t84577[] = {(equal(get(d_42389, NM(75), SITE(53638)), TX(4563)) ? TX(792) : (equal(get(d_42389, NM(75), SITE(53637)), TX(4558)) ? TX(735) : TX(941))), Value(9.0), (equal(get(d_42389, NM(75), SITE(53639)), TX(4558)) ? made(SHAPE(104), {TX(59)}) : Value(object()))}; invoke(t84576, NM(922), SITE(53640), t84577, uint32_t(3)); }); }); invoke(t84578, NM(75), SITE(53641), nullptr, uint32_t(0)); });
 }
-return made(SHAPE(1003), {made(SHAPE(1004), {Value(Jmax(0.0, (0.02 - (std::fabs((num(t_42382) - num(kick_42373))) * 0.06))))}), ({ Arr* t84556 = array(3); spread(t84556, get(o_42385, NM(2189), SITE(53617))); t84556->push(s2_42384); spread(t84556, (truthy(({ const Value t84557 = m3_42383; !truthy(t84557) ? t84557 : Value(!truthy(get(m3_42383, NM(928), SITE(53618)))); })) ? listed({m3_42383}) : Value(array()))); Value{t84556}; }), get(o_42385, NM(533), SITE(53619)), get(z_42386, NM(450), SITE(53620)), ({ Arr* t84558 = array(3); spread(t84558, get(z_42386, NM(479), SITE(53621))); spread(t84558, (truthy(({ const Value t84559[] = {t_42382, A3_42375, B12_42376}; call(G.on10_5228, undefined, t84559, uint32_t(3)); })) ? listed({Value(function(w5893, "", 1, {f3_42369, d_42364}, 2))}) : Value(array()))); spread(t84558, get(o_42385, NM(359), SITE(53622))); Value{t84558}; })});
+Value in__42400 = get(s2_42399, NM(122), SITE(53642)); Value y_42401 = G.man_6843;
+return made(SHAPE(920), {Value(len2_42396), ({ const Value t84579[] = {P14_42390, G16_42391}; call(G.look5_5238, undefined, t84579, uint32_t(2)); }), listed({listed({Value((shut3_42395 ? (say5_42394 + 0.1) : say5_42394)), get(q2_42392, NM(909), SITE(53643)), line8_42398})}), ({ Arr* t84580 = array(2); t84580->push(listed({Value(0.1), TX(4399), Value(0.0), Value(0.5), Value(len2_42396)})); spread(t84580, (shut3_42395 ? listed({listed({add(in__42400, Value(1.88)), TX(1052), Value(0.0), Value(0.5)}), listed({add(in__42400, Value(2.64)), TX(151), Value(0.0), Value(0.5)})}) : Value(array()))); Value{t84580}; }), Value(function(w5895, "at", 1, {y_42401, a2_42393, Value(say5_42394), d_42389, Value(shut3_42395), in__42400, q2_42392, c2_42388, G16_42391, s2_42399, P14_42390}, 0))});
 }
-// function 164393
-Value w5910(const Call& c) { Globals& G = *now_; (void)c;   const Value G16_42451 = c.fn->held_()[0]; const Value d_42449 = c.fn->held_()[1];  Value p_42476 = c[0]; 
-return ({ const Value t84731[] = {p_42476, G16_42451, get(d_42449, NM(235), SITE(53764))}; call(G.floor8_5231, undefined, t84731, uint32_t(3)); });
+// function 164423
+Value w5916(const Call& c) { (void)c;   const Value l2_42487 = c.fn->held_()[0];  Value q2_42488 = c[0]; 
+return Value(({ Value t84784 = get(q2_42488, NM(49), SITE(53799)); equal(t84784, get(l2_42487, NM(49), SITE(53800))); }));
 }
-// planOf 166537
+// planOf 166556
 Value f5977(Value from3_42692, Value moves_42693) { Globals& G = *now_; 
 Value P14_42694 = made(SHAPE(1032), {Value(array()), listed({listed({Value((-1.0)), from3_42692})}), listed({listed({Value((-1.0)), from3_42692})}), Value(array()), Value(array()), Value(array()), listed({listed({Value((-1.0)), Value((less(from3_42692, Value(0.0), 2) ? 1.0 : 0.0))})}), Value(0.0)});
 Value T4_42695 = Value(0.35); Value v_42696 = from3_42692;
@@ -1790,149 +1854,53 @@ if (truthy(get(P14_42694, NM(2283), SITE(54086)))) {
 (void)({ const double t85143 = ({ double t85142 = (num(T4_42695) * f3_42697); (t85142 + (truthy(get(P14_42694, NM(2283), SITE(54089))) ? 3.0 : 0.9)); }); set(P14_42694, NM(75), Value(t85143), SITE(54090)); t85143; });
 return P14_42694;
 }
-// v 63
-Value w6119(const Call& c) { (void)c; Value self = c.self;    Value kmh_43181 = c[0]; Value t87395 = c[1]; if (t87395.undef()) t87395 = Value(0.0); Value d_43182 = t87395; 
-return ({ const Value t87396 = Value((num(kmh_43181) * num(get(self, NM(135), SITE(56510))))); ({ const Value t87397[] = {d_43182}; invoke(t87396, NM(174), SITE(56511), t87397, uint32_t(1)); }); });
+// set7 173191
+Value f6045(Value v_42996, Value key7_42991, Value el2_42990) { Globals& G = *now_; 
+(void)({ const Value t86039 = v_42996; put(G.S36_5579, key7_42991, t86039); t86039; });
+(void)({ const Value t86040 = get(el2_42990, NM(18), SITE(54969)); ({ const Value t86041[] = {TX(2958), Value(less(v_42996, Value(0.0), 1))}; invoke(t86040, NM(19), SITE(54970), t86041, uint32_t(2)); }); });
+(void)({ Value t86043 = get(get(el2_42990, NM(2356), SITE(54971)), NM(22), SITE(54972)); ({ const Value t86042 = add(Value((num(v_42996) * 100.0)), TX(4815)); set(t86043, NM(40), t86042, SITE(54973)); t86042; }); });
+(void)({ const Value t86044 = el2_42990; ({ const Value t86045[] = {TX(4816), Value(Jround((num(v_42996) * 100.0)))}; invoke(t86044, NM(2357), SITE(54974), t86045, uint32_t(2)); }); });
+(void)call(G.pedals_5626, undefined, nullptr, uint32_t(0));
+return undefined;
 }
-// at 447
-Value w6157(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value k_43282 = c[0]; Value v_43283 = c[1]; Value span7_43284 = c[2]; Value dec_43285 = c[3]; Value t87763 = c[4]; if (t87763.undef()) t87763 = ({ const Value t87764 = global(NM(1028), SITE(56892)); invoke(t87764, NM(939), SITE(56893), nullptr, uint32_t(0)); }); Value now4_43286 = t87763; 
-double unit3_43287 = Jpow(10.0, (-num(dec_43285)));
-Value o_43288 = element(get(self, NM(235), SITE(56894)), k_43282);
-if (((!truthy(o_43288) || ((num(now4_43286) - num(get(o_43288, NM(122), SITE(56895)))) > 400.0)) || less(now4_43286, get(o_43288, NM(122), SITE(56896)), 0))) {
-(void)(o_43288 = ({ Value t87768 = get(self, NM(235), SITE(56898)); ({ const Value t87767 = made(SHAPE(1082), {v_43283, Value(0.0), Value(0.0), v_43283, now4_43286, Value(num(({ const Value t87765 = v_43283; ({ const Value t87766[] = {dec_43285}; invoke(t87765, NM(174), SITE(56897), t87766, uint32_t(1)); }); }))), Value(0.0)}); put(t87768, k_43282, t87767); t87767; }); }));
+Value w6045(const Call& c) { (void)c; const Value key7_42991 = c.fn->held_()[0]; const Value el2_42990 = c.fn->held_()[1]; return Value(f6045(c[0], key7_42991, el2_42990)); }
+// watch 127
+Value w6131(const Call& c) { (void)c;      
+return undefined;
 }
-double dt_43289 = ((num(now4_43286) - num(get(o_43288, NM(122), SITE(56899)))) / 1000.0);
-if ((dt_43289 > 0.0)) {
+// live 2314
+Value w6356(const Call& c) { (void)c; Value self = c.self;  const Value oilT2_43688 = c.fn->held_()[0]; const Value volt2_43692 = c.fn->held_()[1]; const Value water5_43689 = c.fn->held_()[2]; const Value fuel2_43690 = c.fn->held_()[3]; const Value clk2_43684 = c.fn->held_()[4]; const Value clamp52_43686 = c.fn->held_()[5]; const Value SANS3_43698 = c.fn->held_()[6]; const Value TOP13_43706 = c.fn->held_()[7]; const Value bodyOf3_43696 = c.fn->held_()[8]; const Value U2_43695 = c.fn->held_()[9];  Value p_44404 = c[0]; Value S37_44405 = c[1]; Value D9_44406 = c[2]; Value v_44407 = c[3]; 
+Value t_44408 = get(v_44407, NM(122), SITE(58706)); Value N8_44409 = TX(5573); Value hub2_44410 = TX(5574);
+(void)({ const Value t90414 = listed({({ const Value t90410[] = {t_44408}; call(oilT2_43688, undefined, t90410, uint32_t(1)); }), ({ const Value t90411[] = {t_44408}; call(volt2_43692, undefined, t90411, uint32_t(1)); }), ({ const Value t90412[] = {t_44408}; call(water5_43689, undefined, t90412, uint32_t(1)); }), ({ const Value t90413[] = {t_44408, D9_44406}; call(fuel2_43690, undefined, t90413, uint32_t(2)); })}); ({ const Value t90415[] = {Value(function(w6357, "", 2, {p_44404, clk2_43684, clamp52_43686, N8_44409, hub2_44410, self}, 2))}; invoke(t90414, NM(21), SITE(58707), t90415, uint32_t(1)); }); });
+(void)({ const Value t90416 = p_44404; ({ const Value t90417[] = {get(v_44407, NM(35), SITE(58708)), Value((-66.0)), Value(40.6), Value(11.0), ({ const Value t90418 = v_44407; ({ const Value t90419[] = {TX(5573), TX(5575)}; invoke(t90418, NM(239), SITE(58709), t90419, uint32_t(2)); }); }), ({ Obj* t90420 = object(2); copyInto(t90420, SANS3_43698); t90420->put(NM(2462), Value(14.0)); Value{t90420}; })}; invoke(t90416, NM(2507), SITE(58710), t90417, uint32_t(6)); }); });
+(void)({ const Value t90421 = p_44404; ({ const Value t90422[] = {get(v_44407, NM(899), SITE(58711)), Value(66.0), Value(40.6), Value(11.0), ({ const Value t90423 = v_44407; ({ const Value t90424[] = {TX(5573), TX(5575)}; invoke(t90423, NM(239), SITE(58712), t90424, uint32_t(2)); }); }), ({ Obj* t90425 = object(2); copyInto(t90425, SANS3_43698); t90425->put(NM(2462), Value(32.0)); Value{t90425}; })}; invoke(t90421, NM(2507), SITE(58713), t90422, uint32_t(6)); }); });
+for (Walk t90426(listed({listed({Value(66.0), ({ const Value t90428[] = {Value(((-128.0) + (254.0 * num(f6259(v_44407, f6255(D9_44406, TOP13_43706, bodyOf3_43696), clamp52_43686, U2_43695)))))}; call(clk2_43684, undefined, t90428, uint32_t(1)); })}), listed({Value((-66.0)), ({ const Value t90429 = p_44404; ({ const Value t90430[] = {S37_44405, get(v_44407, NM(0), SITE(58714))}; invoke(t90429, NM(1385), SITE(58715), t90430, uint32_t(2)); }); })})})); t90426.next();) { const Value t90427 = listOf(t90426.now()); Value X_44416 = element(t90427, 0.0); Value w_44417 = element(t90427, 1.0);
 {
-double step4_43291 = (num(v_43283) - num(get(o_43288, NM(1630), SITE(56900))));
-(void)({ const Value t87769 = o_43288; const Value t87771 = get(t87769, NM(217), SITE(56901)); const Value t87772 = add(t87771, Value(({ double t87773 = ((step4_43291 / dt_43289) - num(get(o_43288, NM(217), SITE(56902)))); (t87773 * f6158(Value(2.2), dt_43289)); }))); set(t87769, NM(217), t87772, SITE(56903)); t87772; });
-(void)({ const Value t87774 = o_43288; const Value t87776 = get(t87774, NM(115), SITE(56904)); const Value t87777 = add(t87776, Value(({ double t87780 = ({ double t87779 = ({ double t87778 = std::fabs((step4_43291 - (num(get(o_43288, NM(217), SITE(56905))) * dt_43289))); Jmin(t87778, (num(span7_43284) * 0.1)); }); (t87779 - num(get(o_43288, NM(115), SITE(56906)))); }); (t87780 * f6158(Value(0.6), dt_43289)); }))); set(t87774, NM(115), t87777, SITE(56907)); t87777; });
-double real3_43292 = Jmax(0.0, ({ double t87781 = std::fabs(num(get(o_43288, NM(217), SITE(56908)))); (t87781 - ((num(get(o_43288, NM(115), SITE(56909))) * 0.25) / dt_43289)); }));
-double go4_43293 = ((Jsign(num(get(o_43288, NM(217), SITE(56910)))) * real3_43292) * dt_43289); double left_43294 = (num(v_43283) - num(get(o_43288, NM(7), SITE(56911))));
-if (((go4_43293 * left_43294) > 0.0)) {
-(void)({ const Value t87782 = o_43288; const Value t87784 = get(t87782, NM(7), SITE(56912)); const Value t87785 = add(t87784, Value(((std::fabs(go4_43293) < std::fabs(left_43294)) ? go4_43293 : left_43294))); set(t87782, NM(7), t87785, SITE(56913)); t87785; });
-}
-(void)({ const Value t87786 = o_43288; const Value t87788 = get(t87786, NM(7), SITE(56914)); const Value t87789 = add(t87788, Value(({ double t87791 = (num(v_43283) - num(get(o_43288, NM(7), SITE(56915)))); (t87791 * f6158(({ Value t87790 = get(self, NM(2467), SITE(56916)); add(t87790, Value(((num(get(self, NM(2468), SITE(56917))) * real3_43292) / num(span7_43284)))); }), dt_43289)); }))); set(t87786, NM(7), t87789, SITE(56918)); t87789; });
-(void)({ const Value t87792 = v_43283; set(o_43288, NM(1630), t87792, SITE(56919)); t87792; });
-(void)({ const Value t87793 = now4_43286; set(o_43288, NM(122), t87793, SITE(56920)); t87793; });
-}
-}
-if ((less(now4_43286, get(o_43288, NM(494), SITE(56921)), 3) && ({ double t87795 = std::fabs(({ Value t87794 = get(o_43288, NM(7), SITE(56922)); (num(t87794) - num(get(o_43288, NM(329), SITE(56923)))); })); (t87795 > Jmax((unit3_43287 * 0.7), (num(get(o_43288, NM(115), SITE(56924))) * 0.8))); }))) {
-{
-(void)({ Value t87799 = o_43288; ({ const double t87798 = num(({ const Value t87796 = get(o_43288, NM(7), SITE(56925)); ({ const Value t87797[] = {dec_43285}; invoke(t87796, NM(174), SITE(56926), t87797, uint32_t(1)); }); })); set(t87799, NM(329), Value(t87798), SITE(56927)); t87798; }); });
-(void)({ Value t87801 = o_43288; ({ const Value t87800 = add(now4_43286, get(self, NM(304), SITE(56928))); set(t87801, NM(494), t87800, SITE(56929)); t87800; }); });
-}
-}
-return get(o_43288, NM(329), SITE(56930));
-}
-// draw 701
-Value w6201(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value t_43420 = c[0]; 
-Value x_43421 = ({ const Value t88049 = get(self, NM(77), SITE(57161)); invoke(t88049, NM(1188), SITE(57162), nullptr, uint32_t(0)); });
-if (truthy(({ const bool t88053 = (!truthy(x_43421) || !truthy(get(self, NM(128), SITE(57163)))); t88053 ? Value(t88053) : ({ const Value t88052 = ({ const Value t88050 = get(G.HUD_63, NM(218), SITE(57164)); !truthy(t88050) ? t88050 : Value(!truthy(get(self, NM(568), SITE(57165)))); }); !truthy(t88052) ? t88052 : Value(!truthy(({ const Value t88051 = get(G.EYE_73, NM(1783), SITE(57166)); !truthy(t88051) ? t88051 : get(G.low_60, NM(2366), SITE(57167)); }))); }); }))) {
-return undefined;
-}
-if (truthy(({ const Value t88054 = get(self, NM(568), SITE(57168)); truthy(t88054) ? t88054 : get(G.low_60, NM(2366), SITE(57169)); }))) {
-return ({ const Value t88055 = self; ({ const Value t88056[] = {x_43421, t_43420}; invoke(t88055, NM(246), SITE(57170), t88056, uint32_t(2)); }); });
-}
-const Value t88057 = get(self, NM(77), SITE(57171)); needObject(t88057); Value w_43422 = get(t88057, NM(4), SITE(57172)); Value h4_43423 = get(t88057, NM(182), SITE(57173)); double L3_43424 = std::ceil((num(lengthOf(get(self, NM(128), SITE(57174)), SITE(57175))) / 2.0)); Value row7_43425 = ({ const Value t88058 = get(self, NM(1380), SITE(57176)); !truthy(t88058) ? t88058 : lengthOf(get(self, NM(128), SITE(57177)), SITE(57178)); }); Value cw_43426 = (truthy(row7_43425) ? Value(((num(w_43422) - (14.0 * (num(row7_43425) - 1.0))) / num(row7_43425))) : ({ const Value t88059[] = {w_43422}; call(G.flank_69, undefined, t88059, uint32_t(1)); })); double ch2_43427 = (truthy(row7_43425) ? 62.0 : Jmin(66.0, (num(h4_43423) / 4.0))); double y02_43428 = ((num(h4_43423) - (ch2_43427 * 4.0)) / 2.0); double fs_43430 = Jmin(Jmin(25.0, (ch2_43427 * 0.42)), Jmax(13.0, ((ch2_43427 - 31.0) / 0.82)));
-if (truthy(({ const Value t88060 = get(get(self, NM(77), SITE(57179)), NM(2362), SITE(57180)); truthy(t88060) ? t88060 : Value(!truthy(get(self, NM(2471), SITE(57181)))); }))) {
-{
-(void)({ const Value t88062 = ({ const Value t88061[] = {Value(100.0), Value(600.0)}; call(G.F_31, undefined, t88061, uint32_t(2)); }); set(x_43421, NM(24), t88062, SITE(57182)); t88062; });
-double n3_43432 = (num(get(({ const Value t88063 = x_43421; ({ const Value t88064[] = {TX(10)}; invoke(t88063, NM(26), SITE(57183), t88064, uint32_t(1)); }); }), NM(27), SITE(57184))) / 100.0); double dot3_43433 = (num(get(({ const Value t88065 = x_43421; ({ const Value t88066[] = {TX(2801)}; invoke(t88065, NM(26), SITE(57185), t88066, uint32_t(1)); }); }), NM(27), SITE(57186))) / 100.0); double minus_43434 = (num(get(({ const Value t88067 = x_43421; ({ const Value t88068[] = {TX(4796)}; invoke(t88067, NM(26), SITE(57187), t88068, uint32_t(1)); }); }), NM(27), SITE(57188))) / 100.0);
-(void)({ const Value t88070 = ({ const Value t88069[] = {Value(12.0)}; call(G.F_31, undefined, t88069, uint32_t(1)); }); set(x_43421, NM(24), t88070, SITE(57189)); t88070; });
-(void)({ const Value t88073 = ({ const Value t88071 = get(self, NM(128), SITE(57190)); ({ const Value t88072[] = {Value(function(w6203, "", 1, {Value(dot3_43433), Value(minus_43434), Value(n3_43432), Value(fs_43430), cw_43426, x_43421}, 2))}; invoke(t88071, NM(16), SITE(57191), t88072, uint32_t(1)); }); }); set(self, NM(2471), t88073, SITE(57192)); t88073; });
-}
-}
-(void)({ const Value t88074 = get(self, NM(77), SITE(57193)); ({ const Value t88075[] = {Value(function(w6206, "", 1, {Value(ch2_43427), Value(fs_43430), cw_43426, row7_43425, h4_43423, Value(L3_43424), w_43422, Value(y02_43428), self}, 2))}; invoke(t88074, NM(2470), SITE(57194), t88075, uint32_t(1)); }); });
-if (truthy(get(G.EYE_73, NM(101), SITE(57195)))) {
-{
-(void)({ const Value t88076 = TX(1869); set(x_43421, NM(220), t88076, SITE(57196)); t88076; });
-(void)({ const Value t88077 = glue({TX(5099), Value((1.0 - (0.72 * num(get(G.EYE_73, NM(101), SITE(57197)))))), TX(21)}); set(x_43421, NM(25), t88077, SITE(57198)); t88077; });
-(void)({ const Value t88078 = x_43421; ({ const Value t88079[] = {Value(0.0), Value(0.0), w_43422, h4_43423}; invoke(t88078, NM(44), SITE(57199), t88079, uint32_t(4)); }); });
-(void)({ const Value t88080 = TX(97); set(x_43421, NM(220), t88080, SITE(57200)); t88080; });
-}
-}
-(void)({ const Value t88081 = get(self, NM(128), SITE(57201)); ({ const Value t88082[] = {Value(function(w6208, "", 2, {Value(ch2_43427), t_43420, cw_43426, x_43421, row7_43425, h4_43423, Value(L3_43424), w_43422, Value(y02_43428), self}, 2))}; invoke(t88081, NM(21), SITE(57202), t88082, uint32_t(1)); }); });
-(void)({ const double t88083 = 1.0; set(x_43421, NM(45), Value(t88083), SITE(57203)); t88083; });
-return undefined;
-}
-// max 2522
-Value w6372(const Call& c) { (void)c;      
-return Value(9000.0);
-}
-// disc 4091
-Value w6472(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value px3_45221 = c[0]; Value py2_45222 = c[1]; Value r_45223 = c[2]; Value c2_45224 = c[3]; 
-if (truthy(({ const Value t92147 = self; ({ const Value t92148[] = {px3_45221, py2_45222}; invoke(t92147, NM(928), SITE(59726), t92148, uint32_t(2)); }); }))) {
-return undefined;
-}
-Value x_45225 = get(self, NM(7), SITE(59727));
-(void)({ const Value t92149 = c2_45224; set(x_45225, NM(25), t92149, SITE(59728)); t92149; });
-(void)({ const Value t92150 = x_45225; invoke(t92150, NM(159), SITE(59729), nullptr, uint32_t(0)); });
-(void)({ const Value t92151 = x_45225; ({ const Value t92152[] = {px3_45221, py2_45222, r_45223, Value(0.0), Value(G.TAU2_95)}; invoke(t92151, NM(175), SITE(59730), t92152, uint32_t(5)); }); });
-(void)({ const Value t92153 = x_45225; invoke(t92153, NM(161), SITE(59731), nullptr, uint32_t(0)); });
-return undefined;
-}
-// bright 4391
-Value w6507(const Call& c) { Globals& G = *now_; (void)c;     Value c2_45444 = c[0]; 
-return Value(less(get(({ const Value t92557[] = {c2_45444}; call(G.hue_109, undefined, t92557, uint32_t(1)); }), NM(183), SITE(60015)), Value(0.24), 1));
-}
-// live 4838
-Value w6566(const Call& c) { Globals& G = *now_; (void)c;     Value p_45681 = c[0]; Value S37_45682 = c[1]; Value D9_45683 = c[2]; Value v_45684 = c[3]; 
-(void)({ const Value t93228 = p_45681; ({ const Value t93229[] = {get(v_45684, NM(35), SITE(60442)), Value((-63.0)), Value(64.0), Value(19.0), ({ const Value t93230 = v_45684; ({ const Value t93231[] = {TX(5902), TX(5903)}; invoke(t93230, NM(239), SITE(60443), t93231, uint32_t(2)); }); }), TX(5904), made(SHAPE(1115), {Value(18.0)})}; invoke(t93228, NM(2515), SITE(60444), t93229, uint32_t(7)); }); });
-(void)({ const Value t93232 = p_45681; ({ const Value t93233[] = {get(v_45684, NM(899), SITE(60445)), Value((-31.0)), Value(60.5), Value(14.5), TX(5902), TX(5904), made(SHAPE(1116), {Value(3.0), Value(33.0)})}; invoke(t93232, NM(2515), SITE(60446), t93233, uint32_t(7)); }); });
-(void)({ const Value t93234 = p_45681; ({ const Value t93235[] = {get(v_45684, NM(2516), SITE(60447)), Value((-31.0)), Value(72.8), Value(6.4), TX(5905), made(SHAPE(1117), {Value(1.0), Value(33.0)})}; invoke(t93234, NM(37), SITE(60448), t93235, uint32_t(6)); }); });
-(void)({ const Value t93236 = p_45681; ({ const Value t93237[] = {Value((-44.0)), Value(0.0), ({ const Value t93238 = p_45681; ({ const Value t93239[] = {S37_45682, get(v_45684, NM(0), SITE(60449))}; invoke(t93238, NM(1385), SITE(60450), t93239, uint32_t(2)); }); }), TX(5178), Value(86.0), Value(5.6), TX(5906), Value(0.0)}; invoke(t93236, NM(552), SITE(60451), t93237, uint32_t(8)); }); });
-(void)({ const Value t93240 = p_45681; ({ const Value t93241[] = {Value((-44.0)), Value(0.0), Value(17.0), TX(5160)}; invoke(t93240, NM(231), SITE(60452), t93241, uint32_t(4)); }); });
-(void)({ const Value t93242 = p_45681; ({ const Value t93243[] = {Value((-44.0)), Value(0.0), Value(17.0), Value(1.0), TX(5907)}; invoke(t93242, NM(47), SITE(60453), t93243, uint32_t(5)); }); });
-(void)({ const Value t93244 = p_45681; ({ const Value t93245[] = {Value(94.0), Value((-55.0)), Value(26.0), Value((-120.0)), Value(120.0), ({ const Value t93246[] = {get(v_45684, NM(122), SITE(60454)), D9_45683}; call(G.press_118, undefined, t93246, uint32_t(2)); }), TX(5906)}; invoke(t93244, NM(2513), SITE(60455), t93245, uint32_t(7)); }); });
-(void)({ const Value t93247 = p_45681; ({ const Value t93248[] = {Value(109.0), Value(0.0), Value(26.0), Value((-120.0)), Value(120.0), ({ const Value t93249[] = {get(v_45684, NM(122), SITE(60456))}; call(G.water_116, undefined, t93249, uint32_t(1)); }), TX(5906)}; invoke(t93247, NM(2513), SITE(60457), t93248, uint32_t(7)); }); });
-(void)({ const Value t93250 = p_45681; ({ const Value t93251[] = {Value(94.0), Value(55.0), Value(26.0), Value((-120.0)), Value(120.0), ({ const Value t93252[] = {get(v_45684, NM(122), SITE(60458))}; call(G.oilP_114, undefined, t93252, uint32_t(1)); }), TX(5906)}; invoke(t93250, NM(2513), SITE(60459), t93251, uint32_t(7)); }); });
-return undefined;
-}
-// front 5253
-Value w6591(const Call& c) { Globals& G = *now_; (void)c;     Value p_45833 = c[0]; Value S37_45834 = c[1]; 
-Value R3_45835 = get(S37_45834, NM(1097), SITE(60849));
-(void)({ const double t93898 = 0.9; set(get(p_45833, NM(7), SITE(60850)), NM(45), Value(t93898), SITE(60851)); t93898; });
-(void)({ const Value t93899 = p_45833; ({ const Value t93900[] = {S37_45834, Value((num(R3_45835) * 0.54)), Value((num(R3_45835) * 0.86)), Value(81.6), Value(4.4), TX(6032)}; invoke(t93899, NM(901), SITE(60852), t93900, uint32_t(6)); }); });
-(void)({ const Value t93901 = p_45833; ({ const Value t93902[] = {S37_45834, Value((num(R3_45835) * 0.86)), R3_45835, Value(81.6), Value(4.4), TX(6033)}; invoke(t93901, NM(901), SITE(60853), t93902, uint32_t(6)); }); });
-Value a2_45836 = ({ const Value t93903 = p_45833; ({ const Value t93904[] = {S37_45834, R3_45835}; invoke(t93903, NM(1385), SITE(60854), t93904, uint32_t(2)); }); }); double c2_45837 = std::cos(num(a2_45836)); double s2_45838 = std::sin(num(a2_45836));
-(void)({ const Value t93905 = p_45833; ({ const Value t93906[] = {TX(6034), Value(4.4), Value((c2_45837 * 64.0)), Value((s2_45838 * 64.0)), Value((c2_45837 * 84.0)), Value((s2_45838 * 84.0))}; invoke(t93905, NM(48), SITE(60855), t93906, uint32_t(6)); }); });
-Value b_45839 = ({ const Value t93907[] = {Value((-149.0))}; call(G.clk_97, undefined, t93907, uint32_t(1)); }); double d_45840 = std::cos(num(b_45839)); double e_45841 = std::sin(num(b_45839));
-(void)({ const Value t93908 = p_45833; ({ const Value t93909[] = {TX(6035), Value(2.6), Value((d_45840 * 78.0)), Value((e_45841 * 78.0)), Value((d_45840 * 92.0)), Value((e_45841 * 92.0))}; invoke(t93908, NM(48), SITE(60856), t93909, uint32_t(6)); }); });
-(void)({ const double t93910 = 1.0; set(get(p_45833, NM(7), SITE(60857)), NM(45), Value(t93910), SITE(60858)); t93910; });
-return undefined;
-}
-// live 5557
-Value w6614(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self;    Value p_45980 = c[0]; Value S37_45981 = c[1]; Value D9_45982 = c[2]; Value v_45983 = c[3]; 
-Value t_45984 = get(v_45983, NM(122), SITE(61104)); Value V3_45985 = ({ const Value t94310 = self; ({ const Value t94311[] = {D9_45982}; invoke(t94310, NM(2205), SITE(61105), t94311, uint32_t(1)); }); }); Value R3_45986 = TX(6103);
-for (Walk t94312(listed({listed({Value((-74.0)), ({ const Value t94314[] = {t_45984}; call(G.water_116, undefined, t94314, uint32_t(1)); })}), listed({Value(74.0), ({ const Value t94315[] = {t_45984, D9_45982}; call(G.fuel_117, undefined, t94315, uint32_t(2)); })})})); t94312.next();) { const Value t94313 = listOf(t94312.now()); Value m3_45987 = element(t94313, 0.0); Value f3_45988 = element(t94313, 1.0);
-{
-Value w_45989 = ({ const Value t94316[] = {Value((212.0 - (64.0 * num(({ const Value t94317[] = {f3_45988, Value((-0.02)), Value(1.02)}; call(G.clamp2_96, undefined, t94317, uint32_t(3)); })))))}; call(G.clk_97, undefined, t94316, uint32_t(1)); }); double c2_45990 = std::cos(num(w_45989)); double s2_45991 = std::sin(num(w_45989));
-(void)({ const Value t94318 = p_45980; ({ const Value t94319[] = {R3_45986, Value(2.0), add(m3_45987, Value((c2_45990 * 59.0))), Value((s2_45991 * 59.0)), add(m3_45987, Value((c2_45990 * 51.0))), Value((s2_45991 * 51.0))}; invoke(t94318, NM(48), SITE(61106), t94319, uint32_t(6)); }); });
-}
-}
-(void)({ const Value t94320 = p_45980; ({ const Value t94321[] = {get(v_45983, NM(35), SITE(61107)), Value((-74.0)), Value(27.0), Value(19.0), ({ const Value t94322 = v_45983; ({ const Value t94323[] = {TX(6095), TX(1566)}; invoke(t94322, NM(239), SITE(61108), t94323, uint32_t(2)); }); }), made(SHAPE(1156), {Value(600.0), Value(26.0)})}; invoke(t94320, NM(37), SITE(61109), t94321, uint32_t(6)); }); });
-(void)({ const Value t94324[] = {p_45980, get(v_45983, NM(899), SITE(61110)), Value(74.0), Value(27.0), Value(17.0), TX(6095), Value(34.0)}; call(G.num2_133, undefined, t94324, uint32_t(7)); });
-(void)({ const Value t94330 = listed({listed({TX(5473), ({ const Value t94325 = get(v_45983, NM(101), SITE(61111)); !truthy(t94325) ? t94325 : Value(!truthy(get(t_45984, NM(2321), SITE(61112)))); })}), listed({TX(5473), ({ const Value t94328 = ({ const Value t94326 = get(v_45983, NM(101), SITE(61113)); !truthy(t94326) ? t94326 : get(t_45984, NM(2321), SITE(61114)); }); !truthy(t94328) ? t94328 : Value(less(({ const Value t94327 = get(t_45984, NM(2480), SITE(61115)); truthy(t94327) ? t94327 : Value(0.0); }), Value(0.4), 0)); })}), listed({TX(5198), ({ const Value t94329 = get(v_45983, NM(101), SITE(61116)); !truthy(t94329) ? t94329 : Value(!!truthy(get(t_45984, NM(2521), SITE(61117)))); })})}); ({ const Value t94331[] = {Value(function(w6615, "", 2, {p_45980}, 2))}; invoke(t94330, NM(21), SITE(61118), t94331, uint32_t(1)); }); });
-for (Walk t94332(listed({listed({Value((-74.0)), ({ const Value t94334 = p_45980; ({ const Value t94335[] = {S37_45981, get(v_45983, NM(0), SITE(61119))}; invoke(t94334, NM(1385), SITE(61120), t94335, uint32_t(2)); }); })}), listed({Value(74.0), ({ const Value t94336 = p_45980; ({ const Value t94337[] = {V3_45985, Value(({ Value t94338 = get(v_45983, NM(1829), SITE(61121)); (num(t94338) * num(get(G.U_21, NM(135), SITE(61122)))); }))}; invoke(t94336, NM(1385), SITE(61123), t94337, uint32_t(2)); }); })})})); t94332.next();) { const Value t94333 = listOf(t94332.now()); Value m3_45995 = element(t94333, 0.0); Value w_45996 = element(t94333, 1.0);
-{
-(void)({ const Value t94339 = p_45980; ({ const Value t94340[] = {m3_45995, Value(0.0), w_45996, TX(5178), Value(55.0), Value(3.6), R3_45986, Value(0.0)}; invoke(t94339, NM(552), SITE(61124), t94340, uint32_t(8)); }); });
-(void)({ const Value t94341 = p_45980; ({ const Value t94342[] = {m3_45995, Value(0.0), Value(10.0), TX(5209)}; invoke(t94341, NM(231), SITE(61125), t94342, uint32_t(4)); }); });
-(void)({ const Value t94343 = p_45980; ({ const Value t94344[] = {m3_45995, Value(0.0), Value(10.0), Value(0.9), TX(6104)}; invoke(t94343, NM(47), SITE(61126), t94344, uint32_t(5)); }); });
+(void)({ const Value t90431 = p_44404; ({ const Value t90432[] = {X_44416, Value(6.0), w_44417, TX(5207), Value(48.0), Value(3.0), N8_44409, Value(0.0)}; invoke(t90431, NM(552), SITE(58716), t90432, uint32_t(8)); }); });
+(void)({ const Value t90433 = p_44404; ({ const Value t90434[] = {X_44416, Value(6.0), Value(7.4), hub2_44410}; invoke(t90433, NM(231), SITE(58717), t90434, uint32_t(4)); }); });
+(void)({ const Value t90435 = p_44404; ({ const Value t90436[] = {X_44416, Value(6.0), Value(7.4), Value(1.0), TX(5576)}; invoke(t90435, NM(47), SITE(58718), t90436, uint32_t(5)); }); });
 }
 }
 return undefined;
 }
-// function 5724
-Value w6634(const Call& c) { (void)c; const Value self = c.fn->held_()[3];  const Value v_46062 = c.fn->held_()[0]; const Value S37_46060 = c.fn->held_()[1]; const Value p_46059 = c.fn->held_()[2];  Value i_46064 = c[0]; Value f3_46065 = c[1]; 
-if (truthy(({ const Value t94567 = v_46062; ({ const Value t94568[] = {Value((num(f3_46065) * num(get(S37_46060, NM(288), SITE(61282)))))}; invoke(t94567, NM(204), SITE(61283), t94568, uint32_t(1)); }); }))) {
-(void)({ const Value t94569 = self; ({ const Value t94570[] = {p_46059, f3_46065, (({ double t94571 = (num(f3_46065) * num(get(S37_46060, NM(288), SITE(61284)))); less(Value(t94571), get(S37_46060, NM(1097), SITE(61285)), 3); }) ? TX(5846) : TX(5902))}; invoke(t94569, NM(1601), SITE(61286), t94570, uint32_t(3)); }); });
+// max 2454
+Value w6367(const Call& c) { (void)c;     Value r_44502 = c[0]; 
+return Value((std::ceil(((num(r_44502) * 1.1) / 1000.0)) * 1000.0));
 }
+// function 3076
+Value w6427(const Call& c) { (void)c; const Value self = c.fn->held_()[4];  const Value clk2_43684 = c.fn->held_()[0]; const Value clamp52_43686 = c.fn->held_()[1]; const Value p_44906 = c.fn->held_()[2]; const Value N8_44911 = c.fn->held_()[3];  Value f3_44914 = c[0]; Value i_44915 = c[1]; 
+const Value t91619 = listOf(element(get(self, NM(1154), SITE(59396)), i_44915)); Value X_44916 = element(t91619, 0.0); Value y_44917 = element(t91619, 1.0); Value d_44918 = element(t91619, 2.0); Value w_44919 = ({ const Value t91620[] = {Value((num(d_44918) * (134.0 - (88.0 * num(({ const Value t91621[] = {f3_44914, Value((-0.02)), Value(1.02)}; call(clamp52_43686, undefined, t91621, uint32_t(3)); }))))))}; call(clk2_43684, undefined, t91620, uint32_t(1)); }); double c2_44920 = std::cos(num(w_44919)); double s2_44921 = std::sin(num(w_44919));
+(void)({ const Value t91622 = p_44906; ({ const Value t91623[] = {N8_44911, Value(1.9), add(X_44916, Value((c2_44920 * 17.0))), add(y_44917, Value((s2_44921 * 17.0))), add(X_44916, Value((c2_44920 * 31.5))), add(y_44917, Value((s2_44921 * 31.5)))}; invoke(t91622, NM(48), SITE(59397), t91623, uint32_t(6)); }); });
 return undefined;
 }
-// X 6056
-Value w6674(const Call& c) { (void)c;     Value f3_46219 = c[0]; 
-return Value(((-132.0) + (152.0 * num(f3_46219))));
+// X 5175
+Value w6584(const Call& c) { (void)c;     Value f3_45804 = c[0]; 
+return Value(((-98.0) + (196.0 * num(f3_45804))));
+}
+// each 6487
+Value w6720(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value x_46431 = c[0]; Value L3_46432 = c[1]; Value f3_46433 = c[2]; 
+(void)({ const Value t95613 = get(L3_46432, NM(2545), SITE(62005)); ({ const Value t95614[] = {Value(function(w6721, "", 2, {x_46431, f3_46433, self}, 2))}; invoke(t95613, NM(21), SITE(62006), t95614, uint32_t(1)); }); });
+return undefined;
 }
 // draw 6502
 Value w6722(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value t_46436 = c[0]; Value o_46437 = c[1]; Value dt_46438 = c[2]; 
@@ -2084,106 +2052,96 @@ if ((!truthy(get(self, NM(2472), SITE(62246))) || less(get(t_46436, NM(1846), SI
 (void)({ const Value t95829 = self; ({ const Value t95830[] = {x_46439, t_46436, L3_46449}; invoke(t95829, NM(520), SITE(62255), t95830, uint32_t(3)); }); });
 return undefined;
 }
-// function 7404
-Value w6810(const Call& c) { (void)c;     Value c2_46856 = c[0]; 
-return Value(!truthy(get(c2_46856, NM(539), SITE(62915))));
-}
-// step 8339
-Value w6942(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value q2_47381 = c[0]; Value dt_47382 = c[1]; 
-if (truthy(({ Value t97950; t97950 = ({ const Value t97951 = q2_47381; if (t97951.none()) goto L97949; get(t97951, NM(2638), SITE(64324)); }); L97949: t97950; }))) {
-(void)({ const Value t97952 = self; ({ const Value t97953[] = {get(q2_47381, NM(2638), SITE(64325))}; invoke(t97952, NM(967), SITE(64326), t97953, uint32_t(1)); }); });
-}
-if (less(get(self, NM(12), SITE(64327)), Value(0.0), 1)) {
-{
-(void)({ const Value t97954 = self; const Value t97956 = get(t97954, NM(12), SITE(64328)); const double t97957 = (num(t97956) - num(dt_47382)); set(t97954, NM(12), Value(t97957), SITE(64329)); t97957; });
-if (truthy(({ Value t97959; t97959 = ({ const Value t97960 = q2_47381; if (t97960.none()) goto L97958; get(t97960, NM(531), SITE(64330)); }); L97958: t97959; }))) {
-(void)({ const double t97961 = 0.0; set(self, NM(12), Value(t97961), SITE(64331)); t97961; });
-} else {
-return made(SHAPE(1215), {Value(true), Value(0.0), get(self, NM(2638), SITE(64332)), Value(true), Value(false)});
-}
-}
-}
-if (truthy(({ const Value t97963 = ({ const bool t97962 = !truthy(q2_47381); t97962 ? Value(t97962) : get(q2_47381, NM(101), SITE(64333)); }); truthy(t97963) ? t97963 : Value(!truthy(get(q2_47381, NM(531), SITE(64334)))); }))) {
-{
-if (truthy(({ const Value t97964 = get(self, NM(122), SITE(64335)); truthy(t97964) ? t97964 : get(self, NM(135), SITE(64336)); }))) {
-(void)({ const Value t97965 = self; invoke(t97965, NM(854), SITE(64337), nullptr, uint32_t(0)); });
-}
-return made(SHAPE(1215), {Value(false), Value((truthy(({ Value t97967; t97967 = ({ const Value t97968 = q2_47381; if (t97968.none()) goto L97966; get(t97968, NM(101), SITE(64338)); }); L97966: t97967; })) ? 1.0 : 0.0)), TX(2), Value(false), Value(false)});
-}
-}
-(void)({ const Value t97969 = self; const Value t97971 = get(t97969, NM(122), SITE(64339)); const Value t97972 = add(t97971, dt_47382); set(t97969, NM(122), t97972, SITE(64340)); t97972; });
-Value l_47383 = get(q2_47381, NM(531), SITE(64341)); double k_47384 = ({ Value t97977 = ({ const Value t97973 = l_47383; ({ const Value t97974[] = {Value(function(w6943, "", 2, {}, 2)), Value(0.0)}; invoke(t97973, NM(498), SITE(64342), t97974, uint32_t(2)); }); }); (num(t97977) / num(({ const Value t97975 = l_47383; ({ const Value t97976[] = {Value(function(w6944, "", 2, {}, 2)), Value(0.0)}; invoke(t97975, NM(498), SITE(64343), t97976, uint32_t(2)); }); }))); });
-if (less(Value(k_47384), add(get(self, NM(135), SITE(64344)), Value(0.0001)), 1)) {
-{
-(void)({ const double t97978 = Jmin(1.0, k_47384); set(self, NM(135), Value(t97978), SITE(64345)); t97978; });
-(void)({ const double t97979 = 0.0; set(self, NM(523), Value(t97979), SITE(64346)); t97979; });
-}
-} else {
-(void)({ const Value t97980 = self; const Value t97982 = get(t97980, NM(523), SITE(64347)); const Value t97983 = add(t97982, dt_47382); set(t97980, NM(523), t97983, SITE(64348)); t97983; });
-}
-Value i_47385 = ({ const Value t97984 = l_47383; ({ const Value t97985[] = {Value(function(w6945, "", 1, {}, 2))}; invoke(t97984, NM(500), SITE(64349), t97985, uint32_t(1)); }); });
-if (less(i_47385, Value(0.0), 0)) {
-(void)(i_47385 = Value((num(lengthOf(l_47383, SITE(64350))) - 1.0)));
-}
-(void)({ const double t97988 = ({ Value t97987 = get(self, NM(1515), SITE(64351)); Jmax(num(t97987), ({ Value t97986 = i_47385; Jmin(num(t97986), (num(lengthOf(l_47383, SITE(64352))) - 1.0)); })); }); set(self, NM(1515), Value(t97988), SITE(64353)); t97988; });
-(void)({ const Value t97993 = ({ const Value t97992 = ({ Value t97990; t97990 = ({ const Value t97991 = element(l_47383, get(self, NM(1515), SITE(64354))); if (t97991.none()) goto L97989; element(t97991, 0.0); }); L97989: t97990; }); truthy(t97992) ? t97992 : TX(2); }); set(self, NM(37), t97993, SITE(64355)); t97993; });
-if ((({ Value t97994 = get(self, NM(122), SITE(64356)); less(t97994, Value(G.LATE2_209), 1); }) && less(get(self, NM(135), SITE(64357)), Value(0.999), 0))) {
-(void)({ const bool t97995 = true; set(self, NM(1034), Value(t97995), SITE(64358)); t97995; });
-}
-return made(SHAPE(1216), {get(self, NM(1034), SITE(64359)), get(self, NM(135), SITE(64360)), get(self, NM(37), SITE(64361)), Value(false), Value(true), Value(({ Value t97996 = get(self, NM(523), SITE(64362)); less(t97996, Value(G.GIVE_UP_210), 1); }))});
-}
-// nearOf 8469
-Value w6964(const Call& c) { Globals& G = *now_; (void)c;     Value q2_47460 = c[0]; 
-return Value(({ double t98119 = ({ double t98118 = G.OURS_228; (t98118 - G.HALF_229); }); (t98119 - num(get(q2_47460, NM(1307), SITE(64433)))); }));
-}
-// once 9927
-Value w7060(const Call& c) { (void)c;     Value world_48036 = c[0]; Value t_48037 = c[1]; Value G16_48038 = c[2]; Value n3_48039 = c[3]; Value key7_48040 = c[4]; 
-Value m3_48041 = ({ const Value t99145 = t_48037; Value t99144 = get(t99145, NM(1113), SITE(65267)); if (!truthy(t99144)) { t99144 = Value(object()); set(t99145, NM(1113), t99144, SITE(65268)); } t99144; });
-return ({ const Value t99147 = m3_48041; const Value t99148 = key7_48040; Value t99146 = element(t99147, t99148); if (!truthy(t99146)) { t99146 = ({ const Value t99149 = global(NM(154), SITE(65269)); ({ const Value t99150[] = {made(SHAPE(11), {n3_48039}), Value(function(w7061, "", 2, {t_48037, G16_48038, world_48036, key7_48040, n3_48039}, 2))}; invoke(t99149, NM(100), SITE(65270), t99150, uint32_t(2)); }); }); put(t99147, t99148, t99146); } t99146; });
-}
-// function 9929
-Value w7061(const Call& c) { Globals& G = *now_; (void)c;   const Value t_48037 = c.fn->held_()[0]; const Value G16_48038 = c.fn->held_()[1]; const Value world_48036 = c.fn->held_()[2]; const Value key7_48040 = c.fn->held_()[3]; const Value n3_48039 = c.fn->held_()[4];  Value __48042 = c[0]; Value e_48043 = c[1]; 
-double a2_48044 = std::ceil((num(add(get(t_48037, NM(77), SITE(65271)), Value(170.0))) / num(G16_48038))); double b_48045 = std::floor(((num(get(t_48037, NM(75), SITE(65272))) - 190.0) / num(G16_48038)));
-return Value(std::floor((a2_48044 + (((b_48045 - a2_48044) * num(({ Value t99152 = add(e_48043, Value(0.2)); add(t99152, Value((0.6 * num(({ const Value t99151[] = {get(world_48036, NM(106), SITE(65273)), add(Value(1990.0), e_48043), key7_48040, Value(double(i32(num(get(t_48037, NM(77), SITE(65274)))) | i32(0.0)))}; call(G.hash_224, undefined, t99151, uint32_t(4)); }))))); }))) / num(n3_48039)))));
-}
-// function 9934
-Value w7063(const Call& c) { (void)c;   const Value X_48047 = c.fn->held_()[0];  Value q2_48048 = c[0]; 
-return Value(((equal(get(q2_48048, NM(56), SITE(65277)), TX(52)) && less(X_48047, get(q2_48048, NM(77), SITE(65278)), 1)) && less(X_48047, get(q2_48048, NM(75), SITE(65279)), 0)));
-}
-// arc 10955
-Value w7093(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self;    Value x_48173 = c[0]; Value y_48174 = c[1]; Value r_48175 = c[2]; Value a2_48176 = c[3]; Value b_48177 = c[4]; Value q2_48178 = c[5]; 
-if (G.held_420) {
-(void)call(G.flush_431, undefined, nullptr, uint32_t(0));
-}
-(void)(G.has_419 = false);
-(void)({ const Value t99334[] = {Value((num(x_48173) - num(r_48175))), Value((num(y_48174) - num(r_48175)))}; call(G.see_417, undefined, t99334, uint32_t(2)); });
-(void)({ const Value t99335[] = {add(x_48173, r_48175), add(y_48174, r_48175)}; call(G.see_417, undefined, t99335, uint32_t(2)); });
-(void)({ const Value t99336 = get(G.P2_404, NM(175), SITE(65376)); ({ const Value t99337[] = {self, x_48173, y_48174, r_48175, a2_48176, b_48177, q2_48178}; invoke(t99336, NM(226), SITE(65377), t99337, uint32_t(7)); }); });
+// icon 6957
+Value w6775(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value k_46696 = c[0]; Value x_46697 = c[1]; Value y_46698 = c[2]; Value h4_46699 = c[3]; Value c2_46700 = c[4]; 
+if (((num(h4_46699) * num(get(self, NM(2551), SITE(62660)))) < 6.5)) {
 return undefined;
 }
-// sun 11603
-Value w7142(const Call& c) { (void)c;   const Value K_48357 = c.fn->held_()[0];  Value q2_48359 = c[0]; 
-return ({ const Value t99663 = K_48357; ({ const Value t99664[] = {({ const Value t99665 = K_48357; ({ const Value t99666[] = {({ const Value t99667 = get(K_48357, NM(171), SITE(65688)); ({ const Value t99668[] = {q2_48359}; invoke(t99667, NM(377), SITE(65689), t99668, uint32_t(1)); }); }), get(get(K_48357, NM(171), SITE(65690)), NM(78), SITE(65691)), Value(0.14)}; invoke(t99665, NM(234), SITE(65692), t99666, uint32_t(3)); }); })}; invoke(t99663, NM(233), SITE(65693), t99664, uint32_t(1)); }); });
-}
-// function 12040
-Value w7190(const Call& c) { Globals& G = *now_; (void)c;   const Value world_48626 = c.fn->held_()[0];  Value q2_48712 = c[0]; 
-return ({ const Value t100556[] = {world_48626, element(q2_48712, 2.0)}; call(G.far2_475, undefined, t100556, uint32_t(2)); });
-}
-// dykewalk 12220
-Value w7195(const Call& c) { (void)c;     Value K_48745 = c[0]; Value q2_48746 = c[1]; Value T4_48747 = c[2]; 
-if ((less(get(get(K_48745, NM(171), SITE(66339)), NM(352), SITE(66340)), Value((-4.0)), 1) && less(get(get(K_48745, NM(120), SITE(66341)), NM(103), SITE(66342)), Value(0.4), 0))) {
-(void)({ const Value t100619 = K_48745; ({ const Value t100620[] = {q2_48746, Value(90.0), Value(1.3), ({ const Value t100621 = K_48745; ({ const Value t100622[] = {get(q2_48746, NM(110), SITE(66343))}; invoke(t100621, NM(353), SITE(66344), t100622, uint32_t(1)); }); }), (less(({ const Value t100623 = T4_48747; ({ const Value t100624[] = {Value(2.0)}; invoke(t100623, NM(126), SITE(66345), t100624, uint32_t(1)); }); }), Value(0.5), 0) ? TX(513) : null), (less(({ const Value t100627 = T4_48747; ({ const Value t100628[] = {Value(3.0)}; invoke(t100627, NM(126), SITE(66348), t100628, uint32_t(1)); }); }), Value(0.6), 0) ? ({ const Value t100625 = K_48745; ({ const Value t100626[] = {add(get(q2_48746, NM(110), SITE(66346)), Value(5.0))}; invoke(t100625, NM(353), SITE(66347), t100626, uint32_t(1)); }); }) : null)}; invoke(t100619, NM(1477), SITE(66349), t100620, uint32_t(6)); }); });
-}
+(void)({ Value t96234 = get(self, NM(7), SITE(62663)); ({ const Value t96233 = ({ const Value t96232 = TX(82); set(get(self, NM(7), SITE(62661)), NM(156), t96232, SITE(62662)); t96232; }); set(t96234, NM(157), t96233, SITE(62664)); t96233; }); });
+(void)({ const Value t96235 = c2_46700; set(get(self, NM(7), SITE(62665)), NM(158), t96235, SITE(62666)); t96235; });
+(void)({ Value t96238 = get(self, NM(7), SITE(62668)); ({ const double t96237 = ({ double t96236 = (num(h4_46699) * 0.1); Jmax(t96236, (0.7 / num(get(self, NM(2551), SITE(62667))))); }); set(t96238, NM(162), Value(t96237), SITE(62669)); t96237; }); });
+(void)({ const Value t96239 = G.icons_105; const Value t96240 = element(t96239, k_46696); ({ const Value t96241[] = {self, x_46697, y_46698, h4_46699, c2_46700, Value(({ double t96242 = (num(h4_46699) * 0.1); Jmax(t96242, (0.7 / num(get(self, NM(2551), SITE(62670))))); }))}; call(t96240, t96239, t96241, uint32_t(6)); }); });
+(void)({ const Value t96243 = TX(666); set(get(self, NM(7), SITE(62671)), NM(157), t96243, SITE(62672)); t96243; });
+(void)({ const Value t96244 = TX(1342); set(get(self, NM(7), SITE(62673)), NM(156), t96244, SITE(62674)); t96244; });
 return undefined;
 }
-// loop 13207
-Value w7287(const Call& c) { (void)c;     Value K_49258 = c[0]; Value i_49259 = c[1]; Value reach7_49260 = c[2]; Value speed_49261 = c[3]; Value t101984 = c[4]; if (t101984.undef()) t101984 = Value(0.0); Value ph_49262 = t101984; 
-double T4_49263 = ((num(reach7_49260) * 2.0) / num(speed_49261)); double u_49264 = Jmod(num(add(Value((num(get(K_49258, NM(123), SITE(67147))) / T4_49263)), ph_49262)), 2.0); double go4_49265 = ((u_49264 < 1.0) ? u_49264 : (2.0 - u_49264));
-return made(SHAPE(1228), {Value((((go4_49265 - 0.5) * 2.0) * num(reach7_49260))), Value(((u_49264 < 1.0) ? 1.0 : (-1.0))), Value(((go4_49265 * num(reach7_49260)) * 2.0))});
+// function 7409
+Value w6820(const Call& c) { (void)c;     Value c2_46872 = c[0]; 
+return Value(equal(element(c2_46872, 0.0), TX(5104)));
 }
-// soil 13771
-double f7331(Value a2_49550, Value K_49524, Value i_49525, double w_49535) { 
-return ({ Value t102762 = ({ const Value t102757 = get(K_49524, NM(78), SITE(67703)); ({ const Value t102758[] = {({ Value t102759 = get(i_49525, NM(77), SITE(67704)); add(t102759, Value((num(a2_49550) * w_49535))); }), get(i_49525, NM(108), SITE(67705))}; invoke(t102757, NM(53), SITE(67706), t102758, uint32_t(2)); }); }); (num(t102762) - num(({ const Value t102760 = get(K_49524, NM(78), SITE(67707)); ({ const Value t102761[] = {get(i_49525, NM(77), SITE(67708)), get(i_49525, NM(108), SITE(67709))}; invoke(t102760, NM(53), SITE(67710), t102761, uint32_t(2)); }); }))); });
+// parts2 8313
+Value w6936(const Call& c) { Globals& G = *now_; (void)c;     Value A3_47366 = c[0]; Value s2_47367 = c[1]; Value key7_47368 = c[2]; 
+if (!truthy(A3_47366)) {
+return G.START_208;
+}
+Value M7_47369 = get(A3_47366, NM(1667), SITE(64296)); Value sky2_47370 = get(M7_47369, NM(321), SITE(64297)); double land_47371 = ({ double t97923 = (0.67 * num(({ const Value t97921[] = {get(M7_47369, NM(197), SITE(64298)), Value((num(s2_47367) - 30.0)), add(s2_47367, Value(700.0)), Value(100.0)}; call(G.span_212, undefined, t97921, uint32_t(4)); }))); (t97923 + (0.33 * num(({ const Value t97922[] = {get(M7_47369, NM(621), SITE(64299)), Value((num(s2_47367) - 30.0)), add(s2_47367, Value(700.0)), Value(200.0)}; call(G.span_212, undefined, t97922, uint32_t(4)); })))); }); bool up6_47372 = less(get(M7_47369, NM(2616), SITE(64300)), Value(0.0), 1);
+Value v_47373 = listed({Value((equal(get(M7_47369, NM(2636), SITE(64301)), null) ? 0.0 : 1.0)), Value((up6_47372 ? land_47371 : 0.0)), (up6_47372 ? ({ const Value t97924[] = {get(M7_47369, NM(197), SITE(64302)), Value((num(s2_47367) - 30.0)), add(s2_47367, Value(260.0)), Value(100.0), G.built_213}; call(G.span_212, undefined, t97924, uint32_t(5)); }) : Value(0.0)), Value((!truthy(sky2_47370) ? 0.0 : (truthy(element(get(sky2_47370, NM(135), SITE(64304)), 0.0)) ? 1.0 : (0.96 * num(({ const Value t97925 = get(sky2_47370, NM(2637), SITE(64303)); truthy(t97925) ? t97925 : Value(0.0); })))))), Value((truthy(({ Value t97927; t97927 = ({ const Value t97930 = ({ const Value t97928 = get(M7_47369, NM(1391), SITE(64305)); ({ const Value t97929[] = {key7_47368}; invoke(t97928, NM(176), SITE(64306), t97929, uint32_t(1)); }); }); if (t97930.none()) goto L97926; get(t97930, NM(531), SITE(64307)); }); L97926: t97927; })) ? 1.0 : 0.0))});
+if (truthy(get(get(A3_47366, NM(4), SITE(64308)), NM(92), SITE(64309)))) {
+return ({ const Value t97931 = G.WORDS_207; ({ const Value t97932[] = {Value(function(w6937, "", 2, {v_47373}, 2))}; invoke(t97931, NM(16), SITE(64310), t97932, uint32_t(1)); }); });
+}
+return ({ const Value t97933 = G.WORDS_207; ({ const Value t97934[] = {Value(function(w6938, "", 2, {v_47373}, 2))}; invoke(t97933, NM(16), SITE(64311), t97934, uint32_t(1)); }); });
+}
+// wantOf 8512
+Value w6969(const Call& c) { Globals& G = *now_; (void)c;     Value land_47469 = c[0]; Value R3_47470 = c[1]; Value road6_47471 = c[2]; 
+Value a2_47472 = ({ const Value t98150 = ({ Value t98147; t98147 = ({ const Value t98149 = ({ Value t98148 = G.USE_240; element(t98148, get(land_47469, NM(49), SITE(64456))); }); if (t98149.none()) goto L98146; element(t98149, road6_47471); }); L98146: t98147; }); truthy(t98150) ? t98150 : Value(object()); }); Value b_47473 = ({ const Value t98152 = get(R3_47470, NM(2641), SITE(64457)); truthy(t98152) ? t98152 : ((equal(get(R3_47470, NM(407), SITE(64459)), Value(3.0)) && equal(road6_47471, TX(174))) ? made(SHAPE(1219), {Value(1.0)}) : ((equal(get(R3_47470, NM(407), SITE(64458)), Value(2.0)) && !equal(road6_47471, TX(174))) ? ({ Obj* t98151 = object(1); { const Name k_ = nameOf((equal(road6_47471, TX(52)) ? TX(2113) : TX(6454))); t98151->put(k_, Value(1.0)); } Value{t98151}; }) : null)); });
+return (truthy(b_47473) ? b_47473 : a2_47472);
+}
+// ball 9606
+Value w7049(const Call& c) { Globals& G = *now_; (void)c;     Value c2_47989 = c[0]; Value x_47990 = c[1]; Value y_47991 = c[2]; Value r_47992 = c[3]; Value col_47993 = c[4]; Value a2_47994 = c[5]; Value n3_47995 = c[6]; 
+Value M7_47996 = ({ const Value t99089 = c2_47989; invoke(t99089, NM(215), SITE(65240), nullptr, uint32_t(0)); }); double k_47997 = ({ Value t99090 = get(M7_47996, NM(95), SITE(65241)); Jhypot(num(t99090), num(get(M7_47996, NM(96), SITE(65242)))); }); Value X_47998 = ({ double t99092 = ({ double t99091 = (num(get(M7_47996, NM(95), SITE(65243))) * num(x_47990)); (t99091 + (num(get(M7_47996, NM(128), SITE(65244))) * num(y_47991))); }); add(Value(t99092), get(M7_47996, NM(216), SITE(65245))); }); Value Y_47999 = ({ double t99094 = ({ double t99093 = (num(get(M7_47996, NM(96), SITE(65246))) * num(x_47990)); (t99093 + (num(get(M7_47996, NM(217), SITE(65247))) * num(y_47991))); }); add(Value(t99094), get(M7_47996, NM(181), SITE(65248))); }); double R3_48000 = (num(r_47992) * k_47997); double A3_48001 = (num(a2_47994) * num(get(c2_47989, NM(45), SITE(65249))));
+if (truthy(({ const Value t99098 = ({ const Value t99095 = G.last_343; !truthy(t99095) ? t99095 : Value((std::fabs((num(n3_47995) - num(get(G.last_343, NM(115), SITE(65250))))) == 1.0)); }); !truthy(t99098) ? t99098 : Value(({ Value t99097 = ({ Value t99096 = G.list_342; element(t99096, (num(lengthOf(G.list_342, SITE(65251))) - 1.0)); }); equal(t99097, get(G.last_343, NM(554), SITE(65252))); })); }))) {
+{
+Value q3_48003 = get(G.last_343, NM(554), SITE(65253)); Value l_48004 = get(G.last_343, NM(183), SITE(65254));
+(void)({ const Value t99099 = l_48004; ({ const Value t99100[] = {listed({X_47998, Y_47999, Value(R3_48000)})}; invoke(t99099, NM(2), SITE(65255), t99100, uint32_t(1)); }); });
+Value a0_48005 = element(l_48004, 0.0); Value b0_48006 = element(l_48004, 0.0);
+for (Walk t99101(l_48004); t99101.next();) { Value p_48007 = t99101.now();
+if (({ Value t99102 = element(p_48007, 2.0); less(t99102, element(a0_48005, 2.0), 0); })) {
+(void)(a0_48005 = p_48007);
+}
+}
+for (Walk t99103(l_48004); t99103.next();) { Value p_48008 = t99103.now();
+if (({ double t99110 = ({ double t99106 = ({ Value t99104 = element(p_48008, 0.0); (num(t99104) - num(element(a0_48005, 0.0))); }); Jhypot(t99106, ({ Value t99105 = element(p_48008, 1.0); (num(t99105) - num(element(a0_48005, 1.0))); })); }); (t99110 > ({ double t99109 = ({ Value t99107 = element(b0_48006, 0.0); (num(t99107) - num(element(a0_48005, 0.0))); }); Jhypot(t99109, ({ Value t99108 = element(b0_48006, 1.0); (num(t99108) - num(element(a0_48005, 1.0))); })); })); })) {
+(void)(b0_48006 = p_48008);
+}
+}
+(void)({ const Value t99111 = element(a0_48005, 0.0); put(q3_48003, Value(0.0), t99111); t99111; });
+(void)({ const Value t99112 = element(a0_48005, 1.0); put(q3_48003, Value(1.0), t99112); t99112; });
+(void)({ const double t99114 = ({ Value t99113 = element(b0_48006, 0.0); (num(t99113) - num(element(a0_48005, 0.0))); }); put(q3_48003, Value(2.0), Value(t99114)); t99114; });
+(void)({ const double t99116 = ({ Value t99115 = element(b0_48006, 1.0); (num(t99115) - num(element(a0_48005, 1.0))); }); put(q3_48003, Value(3.0), Value(t99116)); t99116; });
+(void)({ const Value t99117 = element(a0_48005, 2.0); put(q3_48003, Value(4.0), t99117); t99117; });
+(void)({ const double t99119 = ({ Value t99118 = element(a0_48005, 2.0); Jmax(num(t99118), num(element(b0_48006, 2.0))); }); put(q3_48003, Value(5.0), Value(t99119)); t99119; });
+(void)({ const double t99120 = Jmax(num(element(q3_48003, 7.0)), A3_48001); put(q3_48003, Value(7.0), Value(t99120)); t99120; });
+(void)({ const Value t99121 = n3_47995; set(G.last_343, NM(115), t99121, SITE(65256)); t99121; });
+return undefined;
+}
+}
+Value q2_48002 = listed({X_47998, Y_47999, Value(0.0), Value(((-2.0) * R3_48000)), Value(R3_48000), Value((R3_48000 * 1.6)), col_47993, Value(A3_48001)});
+(void)({ const Value t99122 = G.list_342; ({ const Value t99123[] = {q2_48002}; invoke(t99122, NM(2), SITE(65257), t99123, uint32_t(1)); }); });
+(void)(G.last_343 = made(SHAPE(1227), {n3_47995, q2_48002, listed({listed({X_47998, Y_47999, Value(R3_48000)})})}));
+return undefined;
+}
+// function 12016
+Value w7188(const Call& c) { (void)c;     Value q2_48704 = c[0]; 
+return element(q2_48704, 1.0);
+}
+// onion 12252
+Value w7202(const Call& c) { Globals& G = *now_; (void)c;     Value P14_48782 = c[0]; Value a2_48783 = c[1]; Value b_48784 = c[2]; Value w_48785 = c[3]; Value q2_48786 = c[4]; 
+Value u_48787 = add(a2_48783, Value((num(w_48785) / 2.0))); Value l_48788 = listed({listed({Value(0.56), Value((-0.3))}), listed({Value(0.5), Value(0.5)}), listed({Value(0.36), Value(1.1)}), listed({Value(0.4), Value(1.8)}), listed({Value(0.52), Value(2.9)}), listed({Value(0.5), Value(4.0)}), listed({Value(0.34), Value(5.1)}), listed({Value(0.14), Value(6.0)}), listed({Value(0.06), Value(7.4)})}); double k_48789 = (num(w_48785) / 8.0);
+(void)({ const Value t100655 = P14_48782; ({ const Value t100656[] = {({ Arr* t100657 = array(2); spread(t100657, ({ const Value t100658 = l_48788; ({ const Value t100659[] = {Value(function(w7203, "", 1, {u_48787, w_48785, b_48784, Value(k_48789)}, 2))}; invoke(t100658, NM(16), SITE(66362), t100659, uint32_t(1)); }); })); spread(t100657, ({ const Value t100662 = ({ const Value t100660 = l_48788; ({ const Value t100661[] = {Value(function(w7204, "", 1, {u_48787, w_48785, b_48784, Value(k_48789)}, 2))}; invoke(t100660, NM(16), SITE(66363), t100661, uint32_t(1)); }); }); invoke(t100662, NM(201), SITE(66364), nullptr, uint32_t(0)); })); Value{t100657}; }), ({ const Value t100663 = P14_48782; ({ const Value t100664[] = {q2_48786}; invoke(t100663, NM(249), SITE(66365), t100664, uint32_t(1)); }); })}; invoke(t100655, NM(245), SITE(66366), t100656, uint32_t(2)); }); });
+(void)({ const Value t100665[] = {P14_48782, u_48787, add(b_48784, Value(((7.4 * k_48789) * 1.5))), Value(2.6)}; call(G.cross_490, undefined, t100665, uint32_t(4)); });
+return undefined;
+}
+// way3 13681
+Value f7318(double u2_49463, Value a0_49440, Value a1_49441, Value a2_49442) { 
+return ((u2_49463 < 0.52) ? f7317(a0_49440, a1_49441, (u2_49463 / 0.52), 9.0) : f7317(a1_49441, a2_49442, ((u2_49463 - 0.52) / 0.48), 6.0));
+}
+// function 13722
+Value w7326(const Call& c) { (void)c;   const Value c2_49483 = c.fn->held_()[0];  Value p_49499 = c[0]; Value e_49500 = c[1]; 
+return ({ const Value t102576 = c2_49483; const Value t102577 = element(t102576, (truthy(e_49500) ? TX(102) : TX(103))); ({ const Value t102578[] = {Value(({ Value t102579 = element(p_49499, 0.0); (num(t102579) - (num(element(p_49499, 2.0)) / 2.0)); })), element(p_49499, 1.0)}; call(t102577, t102576, t102578, uint32_t(2)); }); });
+}
+// top2 13771
+double f7330(Value a2_49549, double h4_49534, Value i_49525) { Globals& G = *now_; 
+return ((h4_49534 + (7.0 * num(({ const Value t102756[] = {get(i_49525, NM(106), SITE(67702)), Value(3.0), Value((num(a2_49549) * 5.0))}; call(G.noise_225, undefined, t102756, uint32_t(3)); })))) * (1.0 - Jpow(std::fabs(num(a2_49549)), 1.9)));
 }
 // marterl 14133
 Value w7353(const Call& c) { Globals& G = *now_; (void)c;     Value K_49671 = c[0]; Value q2_49672 = c[1]; Value T4_49673 = c[2]; 
@@ -2244,440 +2202,470 @@ if (less(get(L3_49675, NM(203), SITE(67921)), Value(0.01), 1)) {
 }
 return undefined;
 }
-// market 14658
-Value w7378(const Call& c) { Globals& G = *now_; (void)c;     Value K_49904 = c[0]; Value q2_49905 = c[1]; Value T4_49906 = c[2]; 
-const Value t103919 = K_49904; needObject(t103919); Value c2_49907 = get(t103919, NM(128), SITE(68588)); const Value t103920 = T4_49906; needObject(t103920); Value m3_49908 = get(t103920, NM(235), SITE(68589));
-{ double j_49909 = 0.0;
-for (; (j_49909 < 3.0); (j_49909 = (j_49909 + 1.0))) {
+// maypole 14638
+Value w7377(const Call& c) { Globals& G = *now_; (void)c;     Value K_49892 = c[0]; Value q2_49893 = c[1]; Value T4_49894 = c[2]; 
+const Value t103889 = K_49892; needObject(t103889); Value c2_49895 = get(t103889, NM(128), SITE(68568)); const Value t103890 = T4_49894; needObject(t103890); Value x_49896 = get(t103890, NM(7), SITE(68569)); Value y_49897 = get(t103890, NM(8), SITE(68570)); Value m3_49898 = get(t103890, NM(235), SITE(68571));
+(void)({ const double t103891 = Jmax(1.4, (0.2 * num(m3_49898))); set(c2_49895, NM(162), Value(t103891), SITE(68572)); t103891; });
+{ double e_49899 = 0.0;
+for (; (e_49899 < 12.0); (e_49899 = (e_49899 + 1.0))) {
 {
-const Value t103925 = listOf(({ const Value t103922 = T4_49906; ({ const Value t103923[] = {({ Value t103924 = get(q2_49905, NM(77), SITE(68590)); add(t103924, Value(((j_49909 - 1.0) * 4.4))); })}; invoke(t103922, NM(53), SITE(68591), t103923, uint32_t(1)); }); })); Value x_49910 = element(t103925, 0.0); Value y_49911 = element(t103925, 1.0); Value a2_49912 = ({ Value t103926 = listed({listed({Value(190.0), Value(60.0), Value(52.0)}), listed({Value(84.0), Value(124.0), Value(92.0)}), listed({Value(200.0), Value(160.0), Value(70.0)})}); element(t103926, j_49909); });
-(void)({ const Value t103927 = get(T4_49906, NM(239), SITE(68592)); set(c2_49907, NM(158), t103927, SITE(68593)); t103927; });
-(void)({ const double t103928 = 0.8; set(c2_49907, NM(162), Value(t103928), SITE(68594)); t103928; });
-(void)({ const Value t103931 = ({ const Value t103929 = T4_49906; ({ const Value t103930[] = {listed({Value(140.0), Value(104.0), Value(72.0)})}; invoke(t103929, NM(161), SITE(68595), t103930, uint32_t(1)); }); }); set(c2_49907, NM(25), t103931, SITE(68596)); t103931; });
-(void)({ const Value t103932 = c2_49907; invoke(t103932, NM(159), SITE(68597), nullptr, uint32_t(0)); });
-(void)({ const Value t103933 = c2_49907; ({ const Value t103934[] = {Value((num(x_49910) - (1.5 * num(m3_49908)))), Value((num(y_49911) - (0.9 * num(m3_49908)))), Value((3.0 * num(m3_49908))), Value((0.9 * num(m3_49908)))}; invoke(t103933, NM(214), SITE(68598), t103934, uint32_t(4)); }); });
-(void)({ const Value t103935 = c2_49907; invoke(t103935, NM(161), SITE(68599), nullptr, uint32_t(0)); });
-(void)({ const Value t103936 = c2_49907; invoke(t103936, NM(163), SITE(68600), nullptr, uint32_t(0)); });
-{ double e_49913 = 0.0;
-for (; (e_49913 < 6.0); (e_49913 = (e_49913 + 1.0))) {
-{
-(void)({ const Value t103940 = ({ const Value t103938 = T4_49906; ({ const Value t103939[] = {(truthy(double(i32(e_49913) & i32(1.0))) ? listed({Value(226.0), Value(222.0), Value(212.0)}) : a2_49912)}; invoke(t103938, NM(161), SITE(68601), t103939, uint32_t(1)); }); }); set(c2_49907, NM(25), t103940, SITE(68602)); t103940; });
-(void)({ const Value t103941 = c2_49907; invoke(t103941, NM(159), SITE(68603), nullptr, uint32_t(0)); });
-(void)({ const Value t103942 = c2_49907; ({ const Value t103943[] = {add(x_49910, Value((((-1.6) + (e_49913 * 0.535)) * num(m3_49908)))), Value((num(y_49911) - (2.6 * num(m3_49908))))}; invoke(t103942, NM(166), SITE(68604), t103943, uint32_t(2)); }); });
-(void)({ const Value t103944 = c2_49907; ({ const Value t103945[] = {add(x_49910, Value((((-1.6) + ((e_49913 + 1.0) * 0.535)) * num(m3_49908)))), Value((num(y_49911) - (2.6 * num(m3_49908))))}; invoke(t103944, NM(165), SITE(68605), t103945, uint32_t(2)); }); });
-(void)({ const Value t103946 = c2_49907; ({ const Value t103947[] = {add(x_49910, Value((((-1.9) + ((e_49913 + 1.0) * 0.635)) * num(m3_49908)))), Value((num(y_49911) - (2.0 * num(m3_49908))))}; invoke(t103946, NM(165), SITE(68606), t103947, uint32_t(2)); }); });
-(void)({ const Value t103948 = c2_49907; ({ const Value t103949[] = {add(x_49910, Value((((-1.9) + (e_49913 * 0.635)) * num(m3_49908)))), Value((num(y_49911) - (2.0 * num(m3_49908))))}; invoke(t103948, NM(165), SITE(68607), t103949, uint32_t(2)); }); });
-(void)({ const Value t103950 = c2_49907; invoke(t103950, NM(161), SITE(68608), nullptr, uint32_t(0)); });
+(void)({ const Value t103895 = ({ const Value t103893 = T4_49894; ({ const Value t103894[] = {(truthy(double(i32(e_49899) & i32(1.0))) ? listed({Value(80.0), Value(124.0), Value(176.0)}) : listed({Value(228.0), Value(228.0), Value(224.0)}))}; invoke(t103893, NM(161), SITE(68573), t103894, uint32_t(1)); }); }); set(c2_49895, NM(158), t103895, SITE(68574)); t103895; });
+(void)({ const Value t103896 = c2_49895; invoke(t103896, NM(159), SITE(68575), nullptr, uint32_t(0)); });
+(void)({ const Value t103897 = c2_49895; ({ const Value t103898[] = {x_49896, Value((num(y_49897) - (e_49899 * num(m3_49898))))}; invoke(t103897, NM(166), SITE(68576), t103898, uint32_t(2)); }); });
+(void)({ const Value t103899 = c2_49895; ({ const Value t103900[] = {x_49896, Value((num(y_49897) - ((e_49899 + 1.0) * num(m3_49898))))}; invoke(t103899, NM(165), SITE(68577), t103900, uint32_t(2)); }); });
+(void)({ const Value t103901 = c2_49895; invoke(t103901, NM(163), SITE(68578), nullptr, uint32_t(0)); });
 }
 } }
-(void)({ const Value t103951 = c2_49907; invoke(t103951, NM(159), SITE(68609), nullptr, uint32_t(0)); });
-(void)({ const Value t103952 = c2_49907; ({ const Value t103953[] = {Value((num(x_49910) - (1.5 * num(m3_49908)))), Value((num(y_49911) - (2.5 * num(m3_49908))))}; invoke(t103952, NM(166), SITE(68610), t103953, uint32_t(2)); }); });
-(void)({ const Value t103954 = c2_49907; ({ const Value t103955[] = {Value((num(x_49910) - (1.5 * num(m3_49908)))), y_49911}; invoke(t103954, NM(165), SITE(68611), t103955, uint32_t(2)); }); });
-(void)({ const Value t103956 = c2_49907; ({ const Value t103957[] = {add(x_49910, Value((1.5 * num(m3_49908)))), Value((num(y_49911) - (2.5 * num(m3_49908))))}; invoke(t103956, NM(166), SITE(68612), t103957, uint32_t(2)); }); });
-(void)({ const Value t103958 = c2_49907; ({ const Value t103959[] = {add(x_49910, Value((1.5 * num(m3_49908)))), y_49911}; invoke(t103958, NM(165), SITE(68613), t103959, uint32_t(2)); }); });
-(void)({ const Value t103960 = c2_49907; invoke(t103960, NM(163), SITE(68614), nullptr, uint32_t(0)); });
-{ double e_49914 = 0.0;
-for (; (e_49914 < 8.0); (e_49914 = (e_49914 + 1.0))) {
+(void)({ const Value t103904 = ({ const Value t103902 = T4_49894; ({ const Value t103903[] = {listed({Value(81.0), Value(100.0), Value(62.0)})}; invoke(t103902, NM(161), SITE(68579), t103903, uint32_t(1)); }); }); set(c2_49895, NM(158), t103904, SITE(68580)); t103904; });
+(void)({ const double t103905 = Jmax(1.4, (0.24 * num(m3_49898))); set(c2_49895, NM(162), Value(t103905), SITE(68581)); t103905; });
+for (Walk t103906(listed({listed({Value(8.6), Value(1.1)}), listed({Value(10.6), Value(0.75)})})); t103906.next();) { const Value t103907 = listOf(t103906.now()); Value b_49900 = element(t103907, 0.0); Value r_49901 = element(t103907, 1.0);
 {
-(void)({ const Value t103966 = ({ const Value t103962 = T4_49906; ({ const Value t103963[] = {({ Value t103965 = listed({listed({Value(206.0), Value(80.0), Value(60.0)}), listed({Value(226.0), Value(190.0), Value(80.0)}), listed({Value(126.0), Value(147.0), Value(90.0)})}); element(t103965, Jmod(({ double t103964 = e_49914; (t103964 + j_49909); }), 3.0)); })}; invoke(t103962, NM(161), SITE(68615), t103963, uint32_t(1)); }); }); set(c2_49907, NM(25), t103966, SITE(68616)); t103966; });
-(void)({ const Value t103967 = c2_49907; invoke(t103967, NM(159), SITE(68617), nullptr, uint32_t(0)); });
-(void)({ const Value t103968 = c2_49907; ({ const Value t103969[] = {add(x_49910, Value((((-1.2) + (e_49914 * 0.34)) * num(m3_49908)))), Value((num(y_49911) - (0.98 * num(m3_49908)))), Value((0.15 * num(m3_49908))), Value(0.0), Value(G.TAU11_537)}; invoke(t103968, NM(175), SITE(68618), t103969, uint32_t(5)); }); });
-(void)({ const Value t103970 = c2_49907; invoke(t103970, NM(161), SITE(68619), nullptr, uint32_t(0)); });
+(void)({ const Value t103908 = c2_49895; invoke(t103908, NM(159), SITE(68582), nullptr, uint32_t(0)); });
+(void)({ const Value t103909 = c2_49895; ({ const Value t103910[] = {x_49896, Value((num(y_49897) - (num(b_49900) * num(m3_49898)))), Value((num(r_49901) * num(m3_49898))), Value((0.26 * num(m3_49898))), Value(0.0), Value(0.0), Value(G.TAU11_537)}; invoke(t103909, NM(160), SITE(68583), t103910, uint32_t(7)); }); });
+(void)({ const Value t103911 = c2_49895; invoke(t103911, NM(163), SITE(68584), nullptr, uint32_t(0)); });
 }
-} }
-(void)({ const Value t103971 = K_49904; ({ const Value t103972[] = {add(({ Value t103973 = get(q2_49905, NM(77), SITE(68620)); add(t103973, Value(((j_49909 - 1.0) * 4.4))); }), Value(2.2)), get(q2_49905, NM(108), SITE(68621)), ({ Obj* t103974 = object(3); copyInto(t103974, ({ const Value t103975 = K_49904; ({ const Value t103976[] = {({ Value t103977 = get(q2_49905, NM(110), SITE(68622)); add(t103977, Value(j_49909)); })}; invoke(t103975, NM(353), SITE(68623), t103976, uint32_t(1)); }); })); t103974->put(NM(114), Value((-1.0))); t103974->put(NM(113), (truthy(double(i32(j_49909) & i32(1.0))) ? TX(61) : TX(625))); Value{t103974}; })}; invoke(t103971, NM(125), SITE(68624), t103972, uint32_t(3)); }); });
+}
+(void)({ const Value t103914 = ({ const Value t103912 = T4_49894; ({ const Value t103913[] = {listed({Value(206.0), Value(60.0), Value(52.0)})}; invoke(t103912, NM(161), SITE(68585), t103913, uint32_t(1)); }); }); set(c2_49895, NM(25), t103914, SITE(68586)); t103914; });
+{ double e_49902 = 0.0;
+for (; (e_49902 < 3.0); (e_49902 = (e_49902 + 1.0))) {
+for (Walk t103916(listed({Value((-1.0)), Value(1.0)})); t103916.next();) { Value d_49903 = t103916.now();
+(void)({ const Value t103917 = c2_49895; ({ const Value t103918[] = {add(x_49896, Value(((num(d_49903) * (0.5 + (e_49902 * 0.1))) * num(m3_49898)))), Value((num(y_49897) - ((4.0 + (e_49902 * 1.2)) * num(m3_49898)))), Value((0.5 * num(m3_49898))), Value((0.4 * num(m3_49898)))}; invoke(t103917, NM(44), SITE(68587), t103918, uint32_t(4)); }); });
 }
 } }
 return undefined;
 }
-// snowblower 14807
-Value w7387(const Call& c) { Globals& G = *now_; (void)c;     Value K_49972 = c[0]; Value q2_49973 = c[1]; Value T4_49974 = c[2]; 
-const Value t104174 = K_49972; needObject(t104174); Value c2_49975 = get(t104174, NM(128), SITE(68791)); Value css12_49976 = get(t104174, NM(233), SITE(68792)); Value L3_49977 = get(t104174, NM(171), SITE(68793)); Value a2_49978 = ({ const Value t104175[] = {K_49972, Value(0.0), Value(40.0), Value(0.7), Value((num(({ const Value t104176 = T4_49974; ({ const Value t104177[] = {Value(1.0)}; invoke(t104176, NM(126), SITE(68794), t104177, uint32_t(1)); }); })) * 2.0))}; call(G.loop_547, undefined, t104175, uint32_t(5)); }); Value X_49979 = ({ Value t104178 = get(q2_49973, NM(77), SITE(68795)); add(t104178, get(a2_49978, NM(7), SITE(68796))); });
-(void)({ const Value t104179 = K_49972; ({ const Value t104180[] = {made(SHAPE(1262), {TX(1798), X_49979, get(a2_49978, NM(114), SITE(68797)), Value(0.7), Value(4.0), TX(6569), get(a2_49978, NM(80), SITE(68798)), Value(less(get(L3_49977, NM(352), SITE(68799)), Value(1.5), 1))}), get(q2_49973, NM(108), SITE(68800)), get(T4_49974, NM(1434), SITE(68801))}; invoke(t104179, NM(1475), SITE(68802), t104180, uint32_t(3)); }); });
-const Value t104183 = listOf(({ const Value t104181 = T4_49974; ({ const Value t104182[] = {add(X_49979, Value((num(get(a2_49978, NM(114), SITE(68803))) * 2.4)))}; invoke(t104181, NM(53), SITE(68804), t104182, uint32_t(1)); }); })); Value x_49980 = element(t104183, 0.0); Value y_49981 = element(t104183, 1.0); Value m3_49982 = get(T4_49974, NM(235), SITE(68805));
-{ double e_49983 = 0.0;
-for (; (e_49983 < 22.0); (e_49983 = (e_49983 + 1.0))) {
-{
-Value u_49984 = ({ Value t104185 = get(K_49972, NM(123), SITE(68806)); f58(t104185, 0.9, e_49983, Value(22.0), undefined); });
-(void)({ Value t104189 = add(x_49980, Value((((num(get(a2_49978, NM(114), SITE(68807))) * num(u_49984)) * 8.0) * num(m3_49982)))); double t104190 = (num(y_49981) - ((1.0 + ({ double t104186 = (num(u_49984) * 10.0); (t104186 * (1.0 - num(u_49984))); })) * num(m3_49982))); double t104191 = ((0.22 + (num(u_49984) * 1.1)) * num(m3_49982)); Value t104192 = ({ const Value t104187 = K_49972; ({ const Value t104188[] = {get(L3_49977, NM(274), SITE(68808)), G.WHITE5_538, Value(0.6)}; invoke(t104187, NM(234), SITE(68809), t104188, uint32_t(3)); }); }); double t104193 = (0.7 * (1.0 - (num(u_49984) * 0.8))); f66(c2_49975, t104189, Value(t104190), t104191, t104192, Value(t104193), Value(e_49983)); });
-}
-} }
-(void)({ css12_49976; undefined; });
-return undefined;
-}
-// afloat 15197
-Value w7403(const Call& c) { Globals& G = *now_; (void)c;     Value K_50074 = c[0]; Value i_50075 = c[1]; Value T4_50076 = c[2]; Value v_50077 = c[3]; Value way3_50078 = c[4]; Value t104448 = c[5]; if (t104448.undef()) t104448 = get(i_50075, NM(108), SITE(68998)); Value z_50079 = t104448; 
-Value R3_50080 = ({ const Value t104449[] = {K_50074}; call(G.river2_569, undefined, t104449, uint32_t(1)); });
-if (!truthy(R3_50080)) {
-return null;
-}
-double dir_50081 = (less(({ const Value t104450 = T4_50076; ({ const Value t104451[] = {Value(2.0)}; invoke(t104450, NM(126), SITE(68999), t104451, uint32_t(1)); }); }), Value(0.5), 0) ? 1.0 : (-1.0)); Value x_50082 = ({ Value t104455 = get(i_50075, NM(77), SITE(69000)); add(t104455, (truthy(v_50077) ? ({ const Value t104452[] = {K_50074, way3_50078, v_50077, ({ const Value t104453 = T4_50076; ({ const Value t104454[] = {Value(3.0)}; invoke(t104453, NM(126), SITE(69001), t104454, uint32_t(1)); }); }), Value(dir_50081)}; call(G.run_398, undefined, t104452, uint32_t(5)); }) : Value(0.0))); }); double m3_50083 = ({ Value t104456 = get(K_50074, NM(181), SITE(69002)); (num(t104456) / num(add(z_50079, get(K_50074, NM(285), SITE(69003))))); }); Value X_50084 = ({ const Value t104457 = K_50074; ({ const Value t104458[] = {x_50082, z_50079}; invoke(t104457, NM(296), SITE(69004), t104458, uint32_t(2)); }); });
-Value deep4_50085 = ({ const Value t104459[] = {Value(({ Value t104462 = get(R3_50080, NM(422), SITE(69005)); (num(t104462) - num(({ const Value t104460 = get(K_50074, NM(78), SITE(69006)); ({ const Value t104461[] = {x_50082, z_50079}; invoke(t104460, NM(53), SITE(69007), t104461, uint32_t(2)); }); }))); })), Value(0.3), Value(1.6)}; call(G.ease_223, undefined, t104459, uint32_t(3)); });
-if (less(deep4_50085, Value(0.03), 0)) {
-return null;
-}
-(void)({ const Value t104463 = get(K_50074, NM(128), SITE(69008)); const Value t104465 = get(t104463, NM(45), SITE(69009)); const double t104466 = (num(t104465) * num(deep4_50085)); set(t104463, NM(45), Value(t104466), SITE(69010)); t104466; });
-return made(SHAPE(1265), {Value(dir_50081), X_50084, ({ const Value t104467 = K_50074; ({ const Value t104468[] = {get(R3_50080, NM(422), SITE(69011)), z_50079}; invoke(t104467, NM(297), SITE(69012), t104468, uint32_t(2)); }); }), Value(m3_50083), ({ Obj* t104469 = object(4); copyInto(t104469, T4_50076); t104469->put(NM(83), X_50084); t104469->put(NM(8), ({ const Value t104470 = K_50074; ({ const Value t104471[] = {get(R3_50080, NM(422), SITE(69013)), z_50079}; invoke(t104470, NM(297), SITE(69014), t104471, uint32_t(2)); }); })); t104469->put(NM(235), Value(m3_50083)); Value{t104469}; })});
-}
-// paddle 15919
-Value w7447(const Call& c) { Globals& G = *now_; (void)c;     Value K_50508 = c[0]; Value i_50509 = c[1]; Value T4_50510 = c[2]; 
-Value A3_50511 = ({ const Value t105735[] = {K_50508, i_50509, T4_50510, Value(4.0), Value(520.0)}; call(G.afloat_574, undefined, t105735, uint32_t(5)); });
-if (!truthy(A3_50511)) {
-return undefined;
-}
-Value P14_50512 = ({ Value t105736 = get(A3_50511, NM(830), SITE(69758)); f126(K_50508, t105736, made(SHAPE(183), {get(A3_50511, NM(114), SITE(69759))})); });
-(void)({ const Value t105737[] = {K_50508, P14_50512, Value((-31.0)), Value(34.0)}; call(G.wake2_573, undefined, t105737, uint32_t(4)); });
-(void)({ const Value t105738 = P14_50512; ({ const Value t105739[] = {listed({listed({Value((-31.0)), Value(0.1)}), listed({Value((-32.0)), Value(1.9)}), listed({Value(27.0), Value(1.9)}), listed({Value(33.0), Value(2.9)}), listed({Value(30.0), Value(0.1)})}), listed({Value(222.0), Value(222.0), Value(214.0)})}; invoke(t105738, NM(245), SITE(69760), t105739, uint32_t(2)); }); });
-(void)({ const Value t105740 = P14_50512; ({ const Value t105741[] = {listed({listed({listed({Value((-32.0)), Value(1.5)}), listed({Value(31.0), Value(2.1)})})}), listed({Value(70.0), Value(120.0), Value(84.0)}), Value(Jmax(1.0, (0.3 * num(get(A3_50511, NM(235), SITE(69761))))))}; invoke(t105740, NM(246), SITE(69762), t105741, uint32_t(3)); }); });
-(void)({ const Value t105742 = P14_50512; ({ const Value t105743[] = {Value((-25.0)), Value(1.9), Value(42.0), Value(2.3), listed({Value(230.0), Value(226.0), Value(212.0)})}; invoke(t105742, NM(82), SITE(69763), t105743, uint32_t(5)); }); });
-(void)({ const Value t105744 = P14_50512; ({ const Value t105745[] = {Value((-23.6)), Value(2.4), Value(14.0), Value(1.0), Value(2.9), Value(0.0), Value(1.8), Value(1.1), get(i_50509, NM(106), SITE(69764)), made(SHAPE(427), {Value(1.0)})}; invoke(t105744, NM(254), SITE(69765), t105745, uint32_t(10)); }); });
-(void)({ const Value t105746 = P14_50512; ({ const Value t105747[] = {Value((-26.0)), Value(4.2), Value(44.0), Value(0.4), listed({Value(150.0), Value(104.0), Value(66.0)})}; invoke(t105746, NM(82), SITE(69766), t105747, uint32_t(5)); }); });
-(void)({ const Value t105748 = P14_50512; ({ const Value t105749[] = {listed({listed({listed({Value((-25.0)), Value(6.8)}), listed({Value(15.0), Value(6.8)})}), listed({listed({Value((-25.0)), Value(4.4)}), listed({Value((-25.0)), Value(6.8)})}), listed({listed({Value((-12.0)), Value(4.4)}), listed({Value((-12.0)), Value(6.8)})}), listed({listed({Value(15.0), Value(4.4)}), listed({Value(15.0), Value(6.8)})})}), get(P14_50512, NM(239), SITE(69767)), Value(0.8)}; invoke(t105748, NM(246), SITE(69768), t105749, uint32_t(3)); }); });
-(void)({ const Value t105750 = P14_50512; ({ const Value t105751[] = {listed({listed({Value((-26.0)), Value(6.8)}), listed({Value((-25.0)), Value(7.4)}), listed({Value((-10.0)), Value(7.4)}), listed({Value((-9.0)), Value(6.8)})}), listed({Value(214.0), Value(206.0), Value(184.0)})}; invoke(t105750, NM(245), SITE(69769), t105751, uint32_t(2)); }); });
-(void)({ const Value t105752 = P14_50512; ({ const Value t105753[] = {listed({listed({Value((-6.0)), Value(0.1)}), listed({Value((-6.0)), Value(3.6)}), listed({Value((-3.4)), Value(5.6)}), listed({Value(2.4), Value(5.6)}), listed({Value(5.0), Value(3.6)}), listed({Value(5.0), Value(0.1)})}), listed({Value(216.0), Value(210.0), Value(194.0)})}; invoke(t105752, NM(245), SITE(69770), t105753, uint32_t(2)); }); });
-Value l_50513 = Value(array());
-{ double e_50514 = 0.0;
-for (; (e_50514 < 7.0); (e_50514 = (e_50514 + 1.0))) {
-{
-double u_50515 = ((e_50514 / 6.0) * M_PI);
-(void)({ const Value t105755 = l_50513; ({ const Value t105756[] = {listed({listed({Value((-0.5)), Value(1.2)}), listed({Value(((-0.5) + (std::cos(u_50515) * 4.2))), Value((1.2 + (std::sin(u_50515) * 3.6)))})})}; invoke(t105755, NM(2), SITE(69771), t105756, uint32_t(1)); }); });
-}
-} }
-(void)({ const Value t105757 = P14_50512; ({ const Value t105758[] = {l_50513, listed({Value(150.0), Value(62.0), Value(50.0)}), Value(0.8)}; invoke(t105757, NM(246), SITE(69772), t105758, uint32_t(3)); }); });
-(void)({ const Value t105759 = P14_50512; ({ const Value t105760[] = {Value(5.6), Value(4.6), Value(4.0), Value(2.6), listed({Value(226.0), Value(220.0), Value(204.0)})}; invoke(t105759, NM(82), SITE(69773), t105760, uint32_t(5)); }); });
-(void)({ const Value t105761 = P14_50512; ({ const Value t105762[] = {Value((-1.4)), Value(5.6), Value(1.9), Value(9.0), listed({Value(66.0), Value(68.0), Value(72.0)})}; invoke(t105761, NM(82), SITE(69774), t105762, uint32_t(5)); }); });
-(void)({ const Value t105763 = P14_50512; ({ const Value t105764[] = {Value((-1.4)), Value(11.4), Value(1.9), Value(1.2), listed({Value(206.0), Value(188.0), Value(130.0)}), Value(false)}; invoke(t105763, NM(82), SITE(69775), t105764, uint32_t(6)); }); });
-(void)({ const Value t105765 = P14_50512; ({ const Value t105766[] = {Value((-0.4)), Value(15.0), Value(0.7), Value(3.4), Value(13.0), Value(0.42), Value(9.0), listed({Value(120.0), Value(118.0), Value(116.0)})}; invoke(t105765, NM(260), SITE(69776), t105766, uint32_t(8)); }); });
-{ double e_50516 = 0.0;
-for (; (e_50516 < 13.0); (e_50516 = (e_50516 + 1.0))) {
-if (((less(({ const Value t105768 = T4_50510; ({ const Value t105769[] = {Value(5.0), Value(e_50516)}; invoke(t105768, NM(126), SITE(69777), t105769, uint32_t(2)); }); }), Value(0.75), 0) && less(get(get(K_50508, NM(120), SITE(69778)), NM(103), SITE(69779)), Value(0.1), 0)) && less(get(get(K_50508, NM(171), SITE(69780)), NM(352), SITE(69781)), Value((-3.0)), 1))) {
-(void)({ const Value t105770 = P14_50512; ({ const Value t105771[] = {Value(((-23.0) + (e_50516 * 1.4))), Value(4.6), Value(0.55), Value(1.4), ({ Value t105772 = listed({listed({Value(168.0), Value(74.0), Value(52.0)}), listed({Value(70.0), Value(104.0), Value(138.0)}), listed({Value(196.0), Value(178.0), Value(120.0)}), listed({Value(92.0), Value(122.0), Value(86.0)})}); element(t105772, Jmod(e_50516, 4.0)); }), Value(false)}; invoke(t105770, NM(82), SITE(69782), t105771, uint32_t(6)); }); });
-}
-} }
-(void)({ const Value t105773 = P14_50512; ({ const Value t105774[] = {listed({listed({listed({Value((-31.0)), Value(2.0)}), listed({Value((-31.0)), Value(5.0)})})}), get(P14_50512, NM(239), SITE(69783)), Value(0.8)}; invoke(t105773, NM(246), SITE(69784), t105774, uint32_t(3)); }); });
-(void)({ const Value t105775[] = {K_50508, P14_50512, Value((-31.0)), Value(31.0), Value(2.4)}; call(G.mirror_403, undefined, t105775, uint32_t(5)); });
-return undefined;
-}
-// has 16801
-Value w7529(const Call& c) { (void)c;     Value R3_51098 = c[0]; 
-return get(R3_51098, NM(2669), SITE(70756));
-}
-// has 16803
-Value w7532(const Call& c) { (void)c;     Value R3_51106 = c[0]; 
-return get(R3_51106, NM(390), SITE(70757));
-}
-// species 17589
-Value w7582(const Call& c) { (void)c;     Value r_51271 = c[0]; 
-return (less(r_51271, Value(0.5), 0) ? listed({TX(82), Value(9.0), Value(18.0)}) : (less(r_51271, Value(0.72), 0) ? listed({TX(107), Value(11.0), Value(19.0)}) : (less(r_51271, Value(0.86), 0) ? listed({TX(6575), Value(9.0), Value(15.0)}) : listed({TX(88), Value(1.5), Value(3.5)}))));
-}
-// fruitstall 17972
-Value w7612(const Call& c) { Globals& G = *now_; (void)c;     Value K_51420 = c[0]; Value q2_51421 = c[1]; Value T4_51422 = c[2]; 
-Value P14_51423 = f126(K_51420, T4_51422, undefined); Value doy_51424 = ({ const Value t108000[] = {K_51420}; call(G.doyOf_400, undefined, t108000, uint32_t(1)); }); Value what_51425 = ((less(doy_51424, Value(140.0), 1) && less(doy_51424, Value(176.0), 0)) ? listed({TX(6600), listed({Value(200.0), Value(40.0), Value(44.0)})}) : ((less(doy_51424, Value(215.0), 0) && less(doy_51424, Value(140.0), 1)) ? listed({TX(6601), listed({Value(130.0), Value(24.0), Value(40.0)})}) : ((less(doy_51424, Value(245.0), 0) && less(doy_51424, Value(140.0), 1)) ? listed({TX(6602), listed({Value(84.0), Value(60.0), Value(110.0)})}) : ((less(doy_51424, Value(90.0), 1) && less(doy_51424, Value(141.0), 0)) ? listed({TX(6603), listed({Value(226.0), Value(220.0), Value(196.0)})}) : listed({TX(6604), listed({Value(196.0), Value(66.0), Value(50.0)})})))));
-(void)({ const Value t108001 = T4_51422; ({ const Value t108002[] = {get(T4_51422, NM(7), SITE(71159)), get(T4_51422, NM(8), SITE(71160)), Value(2.0)}; invoke(t108001, NM(315), SITE(71161), t108002, uint32_t(3)); }); });
-(void)({ const Value t108003 = P14_51423; ({ const Value t108004[] = {Value((-1.8)), Value(0.0), Value(3.6), Value(0.85), listed({Value(150.0), Value(112.0), Value(76.0)})}; invoke(t108003, NM(82), SITE(71162), t108004, uint32_t(5)); }); });
-{ double e_51426 = 0.0;
-for (; (e_51426 < 6.0); (e_51426 = (e_51426 + 1.0))) {
-{
-(void)({ const Value t108006 = P14_51423; ({ const Value t108007[] = {Value(((-1.7) + (e_51426 * 0.58))), Value(0.85), Value(0.5), Value(0.2), listed({Value(186.0), Value(156.0), Value(110.0)}), Value(false)}; invoke(t108006, NM(82), SITE(71163), t108007, uint32_t(6)); }); });
-(void)({ const Value t108008 = P14_51423; ({ const Value t108009[] = {Value(((-1.45) + (e_51426 * 0.58))), Value(1.06), Value(0.23), Value(0.13), element(what_51425, 1.0), Value(false)}; invoke(t108008, NM(248), SITE(71164), t108009, uint32_t(6)); }); });
-}
-} }
-(void)({ const Value t108010 = P14_51423; ({ const Value t108011[] = {listed({listed({listed({Value((-1.8)), Value(0.8)}), listed({Value((-1.8)), Value(2.3)})}), listed({listed({Value(1.8), Value(0.8)}), listed({Value(1.8), Value(2.3)})})}), get(P14_51423, NM(239), SITE(71165)), Value(1.2)}; invoke(t108010, NM(246), SITE(71166), t108011, uint32_t(3)); }); });
-(void)({ const Value t108012[] = {P14_51423, Value((-1.8)), Value(2.1), Value(3.6), Value(0.3), Value(0.6), Value(8.0), listed({Value(70.0), Value(128.0), Value(84.0)}), listed({Value(232.0), Value(230.0), Value(220.0)})}; call(G.stripes_644, undefined, t108012, uint32_t(9)); });
-(void)({ const Value t108013 = P14_51423; ({ const Value t108014[] = {listed({listed({listed({Value(2.8), Value(0.0)}), listed({Value(2.8), Value(0.5)})}), listed({listed({Value(4.3), Value(0.0)}), listed({Value(4.3), Value(0.5)})})}), listed({Value(112.0), Value(90.0), Value(66.0)}), Value(Jmax(1.0, (0.08 * num(get(P14_51423, NM(235), SITE(71167))))))}; invoke(t108013, NM(246), SITE(71168), t108014, uint32_t(3)); }); });
-(void)({ const Value t108015 = P14_51423; ({ const Value t108016[] = {Value(2.5), Value(0.5), Value(2.1), Value(1.1), listed({Value(58.0), Value(70.0), Value(62.0)})}; invoke(t108015, NM(82), SITE(71169), t108016, uint32_t(5)); }); });
-(void)({ const Value t108017 = P14_51423; ({ const Value t108018[] = {element(what_51425, 0.0), Value(3.55), Value(0.88), Value(0.4)}; invoke(t108017, NM(37), SITE(71170), t108018, uint32_t(4)); }); });
-if (truthy(({ const bool t108022 = less(({ const Value t108019 = T4_51422; ({ const Value t108020[] = {Value(3.0)}; invoke(t108019, NM(126), SITE(71171), t108020, uint32_t(1)); }); }), Value(0.6), 0); !t108022 ? Value(t108022) : ({ const Value t108021[] = {K_51420}; call(G.out_640, undefined, t108021, uint32_t(1)); }); }))) {
-{
-(void)({ const Value t108023[] = {K_51420, q2_51421, Value((-2.6)), made(SHAPE(183), {Value(1.0)})}; call(G.one2_642, undefined, t108023, uint32_t(4)); });
-if (less(({ const Value t108024 = T4_51422; ({ const Value t108025[] = {Value(4.0)}; invoke(t108024, NM(126), SITE(71172), t108025, uint32_t(1)); }); }), Value(0.5), 0)) {
-(void)({ const Value t108026 = K_51420; ({ const Value t108027[] = {Value((num(get(q2_51421, NM(77), SITE(71173))) - 3.5)), get(q2_51421, NM(108), SITE(71174)), ({ const Value t108028[] = {K_51420, add(get(q2_51421, NM(110), SITE(71175)), Value(3.0)), made(SHAPE(183), {Value(1.0)})}; call(G.kids_401, undefined, t108028, uint32_t(3)); })}; invoke(t108026, NM(125), SITE(71176), t108027, uint32_t(3)); }); });
-}
-}
+// hull2 15189
+Value w7401(const Call& c) { (void)c;     Value P14_50063 = c[0]; Value len2_50064 = c[1]; Value up6_50065 = c[2]; Value col_50066 = c[3]; Value low9_50067 = c[4]; 
+double h4_50068 = (num(len2_50064) / 2.0);
+(void)({ const Value t104437 = P14_50063; ({ const Value t104438[] = {listed({listed({Value((-h4_50068)), Value(0.0)}), listed({Value(((-h4_50068) - (num(len2_50064) * 0.004))), up6_50065}), listed({Value((h4_50068 - (num(len2_50064) * 0.03))), Value((num(up6_50065) * 1.02))}), listed({Value((h4_50068 + (num(len2_50064) * 0.02))), Value((num(up6_50065) * 1.25))}), listed({Value((h4_50068 - (num(len2_50064) * 0.035))), Value(0.0)})}), col_50066}; invoke(t104437, NM(245), SITE(68989), t104438, uint32_t(2)); }); });
+if (truthy(low9_50067)) {
+(void)({ const Value t104439 = P14_50063; ({ const Value t104440[] = {listed({listed({Value((-h4_50068)), Value(0.0)}), listed({Value((-h4_50068)), Value((num(up6_50065) * 0.16))}), listed({Value((h4_50068 - (num(len2_50064) * 0.03))), Value((num(up6_50065) * 0.16))}), listed({Value((h4_50068 - (num(len2_50064) * 0.035))), Value(0.0)})}), low9_50067, Value(false)}; invoke(t104439, NM(245), SITE(68990), t104440, uint32_t(3)); }); });
 }
 return undefined;
 }
-// hunt 21391
-Value w7785(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value s2_52152 = c[0]; Value v_52153 = c[1]; Value here3_52154 = c[2]; Value st4_52155 = c[3]; 
-Value T4_52156 = get(self, NM(830), SITE(72616)); Value Q2_52157 = get(T4_52156, NM(830), SITE(72617)); Value P14_52158 = get(Q2_52157, NM(2702), SITE(72618)); Value S37_52159 = get(Q2_52157, NM(2724), SITE(72619)); Value e_52160 = ({ const Value t109955 = self; ({ const Value t109956[] = {S37_52159}; invoke(t109955, NM(930), SITE(72620), t109956, uint32_t(1)); }); }); Value k0_52161 = element(e_52160, 0.0);
-if ((equal(k0_52161, Value(12.0)) || equal(k0_52161, Value(1.0)))) {
+// summer 17308
+Value w7571(const Call& c) { (void)c;     Value e_51260 = c[0]; 
+return Value((less(get(e_51260, NM(333), SITE(70942)), Value(140.0), 1) && less(get(e_51260, NM(333), SITE(70943)), Value(262.0), 0)));
+}
+// pickers 17954
+Value w7610(const Call& c) { Globals& G = *now_; (void)c;     Value K_51407 = c[0]; Value q2_51408 = c[1]; Value T4_51409 = c[2]; 
+Value P14_51410 = f126(K_51407, T4_51409, undefined); Value doy_51411 = ({ const Value t107982[] = {K_51407}; call(G.doyOf_400, undefined, t107982, uint32_t(1)); }); bool on13_51412 = (less(doy_51411, Value(236.0), 1) && less(doy_51411, Value(300.0), 0));
+{ double e_51413 = 0.0;
+for (; (e_51413 < 3.0); (e_51413 = (e_51413 + 1.0))) {
+{
+(void)({ const Value t107984 = P14_51410; ({ const Value t107985[] = {Value((3.0 + (e_51413 * 1.35))), Value(0.0), Value(1.2), Value(0.75), listed({Value(176.0), Value(146.0), Value(100.0)})}; invoke(t107984, NM(82), SITE(71152), t107985, uint32_t(5)); }); });
+if (on13_51412) {
+(void)({ const Value t107986[] = {({ Obj* t107987 = object(2); copyInto(t107987, P14_51410); t107987->put(NM(231), Value(function(w7611, "disc", 5, {P14_51410}, 2))); Value{t107987}; }), Value((3.1 + (e_51413 * 1.35))), Value(1.0), Value(7.0), listed({listed({Value(196.0), Value(60.0), Value(48.0)}), listed({Value(206.0), Value(150.0), Value(60.0)})}), Value(0.15)}; call(G.heap_649, undefined, t107986, uint32_t(6)); });
+}
+}
+} }
+if (!truthy(({ const Value t107988[] = {K_51407}; call(G.out_640, undefined, t107988, uint32_t(1)); }))) {
+return undefined;
+}
+if (on13_51412) {
+{
+for (Walk t107989(listed({Value((-3.0)), Value(0.0)})); t107989.next();) { Value a2_51419 = t107989.now();
+(void)({ const Value t107990 = P14_51410; ({ const Value t107991[] = {listed({listed({listed({a2_51419, Value(0.0)}), listed({add(a2_51419, Value(0.7)), Value(3.0)})}), listed({listed({add(a2_51419, Value(1.4)), Value(0.0)}), listed({add(a2_51419, Value(0.7)), Value(3.0)})}), listed({listed({add(a2_51419, Value(0.2)), Value(1.0)}), listed({add(a2_51419, Value(1.2)), Value(1.0)})}), listed({listed({add(a2_51419, Value(0.45)), Value(2.0)}), listed({add(a2_51419, Value(0.95)), Value(2.0)})})}), listed({Value(170.0), Value(134.0), Value(88.0)}), Value(1.1)}; invoke(t107990, NM(246), SITE(71153), t107991, uint32_t(3)); }); });
+}
+(void)({ const Value t107992[] = {K_51407, q2_51408, Value(1.4), made(SHAPE(1294), {TX(625), TX(72), Value(1.0)})}; call(G.one2_642, undefined, t107992, uint32_t(4)); });
+(void)({ const Value t107993[] = {K_51407, q2_51408, Value((-1.4)), made(SHAPE(1291), {TX(959), Value((-1.0)), Value(2.0), TX(6598)}), Value(1.0)}; call(G.one2_642, undefined, t107993, uint32_t(5)); });
+(void)({ const Value t107994[] = {K_51407, q2_51408, Value(2.6), made(SHAPE(4), {TX(625), Value(1.0)}), Value(2.0)}; call(G.one2_642, undefined, t107994, uint32_t(5)); });
+}
+} else {
+{
+(void)({ const Value t107995[] = {K_51407, q2_51408, Value(0.0), made(SHAPE(1294), {TX(625), TX(934), Value(1.0)})}; call(G.one2_642, undefined, t107995, uint32_t(4)); });
+}
+}
+(void)({ const Value t107996 = K_51407; ({ const Value t107997[] = {made(SHAPE(434), {TX(1798), add(get(q2_51408, NM(77), SITE(71154)), Value(10.0)), Value(1.0), Value(0.0), Value(3.6), TX(6599), Value(0.0), Value(1.0), Value(true)}), get(q2_51408, NM(108), SITE(71155)), get(T4_51409, NM(1434), SITE(71156))}; invoke(t107996, NM(1475), SITE(71157), t107997, uint32_t(3)); }); });
+return undefined;
+}
+// ropes 18090
+Value w7621(const Call& c) { Globals& G = *now_; (void)c;     Value K_51484 = c[0]; Value q2_51485 = c[1]; Value T4_51486 = c[2]; 
+if (!truthy(({ const Value t108174[] = {K_51484}; call(G.out_640, undefined, t108174, uint32_t(1)); }))) {
+return undefined;
+}
+Value g_51487 = ({ const Value t108175[] = {K_51484, Value(70.0), Value(1.15), Value((num(({ const Value t108176 = T4_51486; ({ const Value t108177[] = {Value(1.0)}; invoke(t108176, NM(126), SITE(71264), t108177, uint32_t(1)); }); })) * 2.0))}; call(G.toFro_399, undefined, t108175, uint32_t(4)); });
+{ double e_51488 = 0.0;
+for (; (e_51488 < 2.0); (e_51488 = (e_51488 + 1.0))) {
+(void)({ const Value t108179 = K_51484; ({ const Value t108180[] = {Value(({ Value t108183 = ({ Value t108181 = get(q2_51485, NM(77), SITE(71265)); add(t108181, get(g_51487, NM(7), SITE(71266))); }); (num(t108183) - (({ Value t108182 = get(g_51487, NM(114), SITE(71267)); (num(t108182) * e_51488); }) * 1.4)); })), get(q2_51485, NM(108), SITE(71268)), ({ Obj* t108184 = object(7); copyInto(t108184, ({ const Value t108185 = K_51484; ({ const Value t108186[] = {({ Value t108187 = get(q2_51485, NM(110), SITE(71269)); add(t108187, Value(e_51488)); })}; invoke(t108185, NM(353), SITE(71270), t108186, uint32_t(1)); }); })); t108184->put(NM(111), Value(({ double t108188 = (num(get(g_51487, NM(80), SITE(71271))) * 4.4); (t108188 + e_51488); }))); t108184->put(NM(114), get(g_51487, NM(114), SITE(71272))); t108184->put(NM(57), TX(72)); t108184->put(NM(147), ({ Value t108189 = listed({TX(6561), TX(961)}); element(t108189, e_51488); })); t108184->put(NM(143), Value(4.0)); t108184->put(NM(144), ({ Value t108190 = listed({TX(6610), TX(6539)}); element(t108190, e_51488); })); Value{t108184}; })}; invoke(t108179, NM(125), SITE(71273), t108180, uint32_t(3)); }); });
+} }
+return undefined;
+}
+// species 18864
+Value w7677(const Call& c) { (void)c;     Value r_51812 = c[0]; Value d_51813 = c[1]; 
+return (less(r_51812, Value(0.34), 0) ? listed({TX(108), Value(1.8), Value(5.5)}) : (less(r_51812, Value(0.56), 0) ? listed({TX(6575), Value(8.0), Value(15.0)}) : (less(r_51812, Value(0.72), 0) ? listed({TX(107), Value(10.0), Value(17.0)}) : listed({TX(88), Value(0.6), Value(1.8)}))));
+}
+// from 19697
+Value w7695(const Call& c) { (void)c;     Value dx_51846 = c[0]; Value dy_51847 = c[1]; Value k_51848 = c[2]; Value c2_51849 = c[3]; 
+double l_51850 = ({ const double t109116 = Jhypot(num(dx_51846), num(dy_51847)); truthy(t109116) ? t109116 : 1.0; });
+return made(SHAPE(405), {Value((num(dx_51846) / l_51850)), Value((num(dy_51847) / l_51850)), k_51848, c2_51849});
+}
+// function 20990
+Value w7759(const Call& c) { Globals& G = *now_; (void)c; const Value self = c.fn->held_()[0];    Value q2_52055 = c[0]; 
+return ({ const Value t109639 = self; ({ const Value t109640[] = {q2_52055, Value(G.TAP_747), TX(6657)}; invoke(t109639, NM(2683), SITE(72278), t109640, uint32_t(3)); }); });
+}
+// plan 21500
+Value w7799(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value s2_52221 = c[0]; Value v_52222 = c[1]; Value c2_52223 = c[2]; 
+Value T4_52224 = get(self, NM(830), SITE(72790)); Value w_52225 = get(T4_52224, NM(4), SITE(72791));
+{ Box* x_52226 = box(add(s2_52221, Value(Jmax(1900.0, (num(v_52222) * num(({ const Value t110118 = self; ({ const Value t110119[] = {Value(55.0), Value(100.0)}; invoke(t110118, NM(431), SITE(72792), t110119, uint32_t(2)); }); }))))))); double n3_52227 = 0.0;
+for (bool t110117 = false;; t110117 = true) { if (t110117) { x_52226 = box(x_52226->v); (n3_52227 = (n3_52227 + 1.0));
+(void)(x_52226->v = add(x_52226->v, Value(130.0)));
+ } if (!(n3_52227 < 60.0)) break;
+{
+bool ok2_52228 = true;
+for (Walk t110120(listed({Value((-60.0)), Value(0.0), Value(60.0)})); t110120.next();) { Value a2_52229 = t110120.now();
+{
+Value q2_52230 = ({ const Value t110121 = get(T4_52224, NM(80), SITE(72793)); ({ const Value t110122[] = {add(x_52226->v, a2_52229)}; invoke(t110121, NM(53), SITE(72794), t110122, uint32_t(1)); }); });
+if (truthy(({ const Value t110130 = ({ const Value t110126 = ({ const Value t110125 = ({ const Value t110124 = ({ const Value t110123 = get(q2_52230, NM(99), SITE(72795)); truthy(t110123) ? t110123 : get(q2_52230, NM(453), SITE(72796)); }); truthy(t110124) ? t110124 : Value(less(get(q2_52230, NM(481), SITE(72797)), Value((1.0 / 420.0)), 1)); }); truthy(t110125) ? t110125 : Value((std::fabs(num(get(q2_52230, NM(391), SITE(72798)))) > 0.045)); }); truthy(t110126) ? t110126 : Value(equal(get(q2_52230, NM(412), SITE(72799)), TX(175))); }); truthy(t110130) ? t110130 : Value(({ Value t110129 = get(q2_52230, NM(1071), SITE(72800)); !equal(t110129, get(({ const Value t110127 = get(T4_52224, NM(80), SITE(72801)); ({ const Value t110128[] = {x_52226->v}; invoke(t110127, NM(53), SITE(72802), t110128, uint32_t(1)); }); }), NM(1071), SITE(72803))); })); }))) {
+(void)(ok2_52228 = false);
+}
+}
+}
+if (truthy(({ const bool t110131 = ok2_52228; !t110131 ? Value(t110131) : get(T4_52224, NM(289), SITE(72804)); }))) {
+{
+for (Walk t110132(listed({Value((-45.0)), Value((-20.0)), Value(0.0), Value(15.0)})); t110132.next();) { Value a2_52231 = t110132.now();
+if (truthy(({ const Value t110140 = ({ const Value t110137 = ({ const Value t110133 = get(T4_52224, NM(289), SITE(72805)); ({ const Value t110134[] = {add(x_52226->v, a2_52231), Value(1.0)}; invoke(t110133, NM(505), SITE(72806), t110134, uint32_t(2)); }); }); truthy(t110137) ? t110137 : ({ const Value t110135 = get(T4_52224, NM(289), SITE(72807)); ({ const Value t110136[] = {add(x_52226->v, a2_52231), Value(1.0)}; invoke(t110135, NM(382), SITE(72808), t110136, uint32_t(2)); }); }); }); truthy(t110140) ? t110140 : Value(less(({ const Value t110138 = get(T4_52224, NM(289), SITE(72809)); ({ const Value t110139[] = {add(x_52226->v, a2_52231), Value(1.0)}; invoke(t110138, NM(1291), SITE(72810), t110139, uint32_t(2)); }); }), Value(1.2), 0)); }))) {
+(void)(ok2_52228 = false);
+}
+}
+}
+}
+if (truthy(({ const bool t110145 = !ok2_52228; t110145 ? Value(t110145) : ({ const Value t110143 = ({ const Value t110141 = w_52225; ({ const Value t110142[] = {Value((num(x_52226->v) - 420.0)), add(x_52226->v, Value(420.0))}; invoke(t110141, NM(74), SITE(72811), t110142, uint32_t(2)); }); }); ({ const Value t110144[] = {Value(function(w7800, "", 1, {Value(reinterpret_cast<uint64_t>(x_52226), 0)}, 2))}; invoke(t110143, NM(55), SITE(72812), t110144, uint32_t(1)); }); }); }))) {
+continue;
+}
+(void)({ const Value t110146 = made(SHAPE(1321), {x_52226->v, get(c2_52223, NM(183), SITE(72813)), null}); set(self, NM(1988), t110146, SITE(72814)); t110146; });
+return undefined;
+}
+} }
+return undefined;
+}
+// do 21934
+Value w7847(const Call& c) { (void)c;   const Value T4_52464 = c.fn->held_()[0];  Value q2_52467 = c[0]; 
+(void)({ const double t110767 = 1.0; set(q2_52467, NM(204), Value(t110767), SITE(73482)); t110767; });
+(void)({ const Value t110768 = get(T4_52464, NM(1333), SITE(73483)); ({ const Value t110769[] = {q2_52467, ({ const Value t110770 = get(T4_52464, NM(1333), SITE(73484)); ({ const Value t110771[] = {Value(2.0)}; invoke(t110770, NM(1324), SITE(73485), t110771, uint32_t(1)); }); }), TX(6667)}; invoke(t110768, NM(2683), SITE(73486), t110769, uint32_t(3)); }); });
+return undefined;
+}
+// comes 23322
+Value w7967(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value o_53180 = c[0]; Value c2_53181 = c[1]; 
+Value T4_53182 = get(self, NM(830), SITE(75386)); double gap3_53183 = ({ double t112601 = ({ double t112599 = ({ Value t112598 = get(({ const Value t112596 = self; ({ const Value t112597[] = {c2_53181, get(o_53180, NM(114), SITE(75387))}; invoke(t112596, NM(1271), SITE(75388), t112597, uint32_t(2)); }); }), NM(77), SITE(75389)); (num(t112598) - num(get(o_53180, NM(77), SITE(75390)))); }); (t112599 * num(get(o_53180, NM(114), SITE(75391)))); }); (t112601 + (num(({ Value t112600 = get(o_53180, NM(58), SITE(75392)); add(t112600, get(c2_53181, NM(58), SITE(75393))); })) / 2.0)); }); double t_53184 = (gap3_53183 / Jmax(2.0, ({ Value t112602 = get(o_53180, NM(167), SITE(75394)); (num(t112602) - num(get(c2_53181, NM(167), SITE(75395)))); })));
+if ((({ double t112606 = ({ double t112604 = ({ Value t112603 = get(c2_53181, NM(77), SITE(75396)); (num(t112603) - num(get(o_53180, NM(77), SITE(75397)))); }); (t112604 * num(get(o_53180, NM(114), SITE(75398)))); }); (t112606 - (num(({ Value t112605 = get(o_53180, NM(58), SITE(75399)); add(t112605, get(c2_53181, NM(58), SITE(75400))); })) / 2.0)); }) < 0.5)) {
 return Value(false);
 }
-double top2_52162 = ((({ Value t109957 = get(P14_52158, NM(13), SITE(72621)); Jmin(num(t109957), num(element(element(G.CAN_755, k0_52161), 1.0))); }) / 3.6) * 0.97); double lim9_52163 = (num(get(here3_52154, NM(468), SITE(72622))) / 3.6); Value moto2_52164 = get(T4_52156, NM(1071), SITE(72623)); bool ours3_52165 = (({ Value t109959 = ({ const Value t109958 = self; invoke(t109958, NM(1269), SITE(72624), nullptr, uint32_t(0)); }); less(t109959, get(get(Q2_52157, NM(2714), SITE(72625)), NM(497), SITE(72626)), 1); }) && less(add(v_52153, Value(15.0)), Value(top2_52162), 0)); double base10_52166 = (truthy(moto2_52164) ? ({ double t109963 = ({ const double t109960 = lim9_52163; truthy(t109960) ? t109960 : 47.0; }); (t109963 * num(({ const Value t109961 = self; ({ const Value t109962[] = {Value(1.42), Value(1.62)}; invoke(t109961, NM(431), SITE(72627), t109962, uint32_t(2)); }); }))); }) : ({ Value t109968 = ({ const Value t109964 = T4_52156; ({ const Value t109965[] = {here3_52154}; invoke(t109964, NM(480), SITE(72628), t109965, uint32_t(1)); }); }); (num(t109968) * num(({ const Value t109966 = self; ({ const Value t109967[] = {Value(1.45), Value(1.6)}; invoke(t109966, NM(431), SITE(72629), t109967, uint32_t(2)); }); }))); })); Value V3_52167 = ({ const Value t109969[] = {Value((ours3_52165 ? Jmax(base10_52166, num(add(v_52153, ({ const Value t109970 = self; ({ const Value t109971[] = {Value(14.0), Value(20.0)}; invoke(t109970, NM(431), SITE(72630), t109971, uint32_t(2)); }); })))) : base10_52166)), Value(30.0), Value(top2_52162)}; call(G.clamp4_220, undefined, t109969, uint32_t(3)); }); double dir_52168 = (ours3_52165 ? 1.0 : (-1.0));
-Value D9_52169 = (ours3_52165 ? ({ const Value t109972[] = {Value(((num(V3_52167) - num(v_52153)) * 15.0)), Value(280.0), Value(640.0)}; call(G.clamp4_220, undefined, t109972, uint32_t(3)); }) : ({ const Value t109973[] = {Value((num(add(V3_52167, v_52153)) * 9.0)), Value(460.0), Value(900.0)}; call(G.clamp4_220, undefined, t109973, uint32_t(3)); })); Value at14_52170 = (ours3_52165 ? Value((num(s2_52152) - num(D9_52169))) : add(s2_52152, D9_52169)); double n3_52171 = (({ Value t109976 = ({ const Value t109974 = self; invoke(t109974, NM(1269), SITE(72631), nullptr, uint32_t(0)); }); less(t109976, ({ const Value t109975 = get(P14_52158, NM(497), SITE(72632)); !t109975.none() ? t109975 : Value(0.5); }), 0); }) ? 2.0 : 1.0); Value gaps_52172 = listed({Value(0.0), ({ const Value t109977 = self; ({ const Value t109978[] = {Value(30.0), Value(42.0)}; invoke(t109977, NM(431), SITE(72633), t109978, uint32_t(2)); }); })});
-(void)({ const Value t109979 = gaps_52172; ({ const Value t109980[] = {({ Value t109983 = element(gaps_52172, 1.0); add(t109983, ({ const Value t109981 = self; ({ const Value t109982[] = {Value(24.0), Value(34.0)}; invoke(t109981, NM(431), SITE(72634), t109982, uint32_t(2)); }); })); })}; invoke(t109979, NM(2), SITE(72635), t109980, uint32_t(1)); }); });
-{ double i_52177 = (num(lengthOf(get(T4_52156, NM(183), SITE(72636)), SITE(72637))) - 1.0);
-for (; (i_52177 >= 0.0); (i_52177 = (i_52177 - 1.0))) {
-{
-Value o_52178 = ({ Value t109985 = get(T4_52156, NM(183), SITE(72638)); element(t109985, i_52177); }); double x_52179 = (num(get(o_52178, NM(77), SITE(72639))) - num(s2_52152));
-if ((!truthy(get(o_52178, NM(1194), SITE(72640))) && (((equal(get(o_52178, NM(114), SITE(72641)), Value(dir_52168)) && (std::fabs(x_52179) > 130.0)) && ((std::fabs((num(get(o_52178, NM(77), SITE(72642))) - num(at14_52170))) < 190.0) || (!ours3_52165 && !truthy(moto2_52164)))) || (((!truthy(moto2_52164) && ours3_52165) && less(get(o_52178, NM(114), SITE(72643)), Value(0.0), 0)) && (x_52179 > 200.0))))) {
-(void)({ const Value t109986 = get(T4_52156, NM(183), SITE(72644)); ({ const Value t109987[] = {Value(i_52177), Value(1.0)}; invoke(t109986, NM(318), SITE(72645), t109987, uint32_t(2)); }); });
-}
-}
-} }
-Value L3_52173 = Value(array());
-Value a2_52175 = f7786(k0_52161, at14_52170, Value(function(w7788, "", 1, {k0_52161, e_52160, S37_52159, self}, 2)), T4_52156, dir_52168, moto2_52164, st4_52155, L3_52173, V3_52167);
-bool ok2_52176 = !!truthy(a2_52175);
-{ double i_52186 = 1.0;
-for (; (ok2_52176 && (i_52186 <= n3_52171)); (i_52186 = (i_52186 + 1.0))) {
-(void)(ok2_52176 = !!truthy(({ Value t109990 = element(({ Value t109989 = get(P14_52158, NM(1391), SITE(72646)); element(t109989, (i_52186 - 1.0)); }), 0.0); double t109991 = (num(at14_52170) - (dir_52168 * num(element(gaps_52172, i_52186)))); f7786(t109990, Value(t109991), Value(function(w7789, "", 1, {P14_52158, self}, 2)), T4_52156, dir_52168, moto2_52164, st4_52155, L3_52173, V3_52167); })));
-} }
-if (!ok2_52176) {
-{
-for (Walk t109992(L3_52173); t109992.next();) { Value o_52188 = t109992.now();
-(void)({ const Value t109993 = get(T4_52156, NM(183), SITE(72647)); ({ const Value t109994[] = {({ const Value t109995 = get(T4_52156, NM(183), SITE(72648)); ({ const Value t109996[] = {o_52188}; invoke(t109995, NM(357), SITE(72649), t109996, uint32_t(1)); }); }), Value(1.0)}; invoke(t109993, NM(318), SITE(72650), t109994, uint32_t(2)); }); });
-}
-return Value(false);
-}
-}
-(void)({ const Value t109997 = made(SHAPE(1320), {L3_52173, Value(dir_52168), V3_52167, Value(top2_52162), Value(0.0), Value(0.0)}); set(self, NM(2714), t109997, SITE(72651)); t109997; });
-({ const Value t109998 = get(self, NM(2277), SITE(72652)); const Value t110000 = get(t109998, NM(2714), SITE(72653)); const double t110001 = (num(t110000) + 1.0); set(t109998, NM(2714), Value(t110001), SITE(72654)); t110001; });
+
+for (Walk t112607(get(T4_53182, NM(183), SITE(75401))); t112607.next();) { Value q2_53190 = t112607.now();
+if ((((({ Value t112608 = get(q2_53190, NM(114), SITE(75402)); !equal(t112608, get(o_53180, NM(114), SITE(75403))); }) && !truthy(get(q2_53190, NM(523), SITE(75404)))) && !truthy(({ const Value t112609[] = {q2_53190}; call(G.slow_817, undefined, t112609, uint32_t(1)); }))) && ({ Value t112610 = get(q2_53190, NM(77), SITE(75405)); Value t112611 = get(q2_53190, NM(167), SITE(75406)); f7968(t112610, t112611, get(q2_53190, NM(58), SITE(75407)), o_53180, t_53184); }))) {
 return Value(true);
 }
-// out 22592
-Value w7917(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value y_52814 = c[0]; Value t111538 = c[1]; if (t111538.undef()) t111538 = get(get(self, NM(830), SITE(74231)), NM(467), SITE(74232)); Value q2_52815 = t111538; 
-double e_52816 = ({ Value t111539 = get(q2_52815, NM(1308), SITE(74233)); (num(t111539) / G.LANE_227); }); double n3_52817 = (num(get(q2_52815, NM(115), SITE(74234))) - 1.0);
-return (less(y_52814, Value(n3_52817), 2) ? y_52814 : Value((less(y_52814, Value(((n3_52817 + 1.0) + e_52816)), 3) ? (num(y_52814) - e_52816) : (num(add(y_52814, Value((e_52816 * n3_52817)))) / (1.0 + e_52816)))));
 }
-// place 22750
-Value w7930(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value o_52884 = c[0]; 
-return Value(({ double t111705 = ({ Value t111704 = ({ const Value t111702 = get(get(self, NM(830), SITE(74404)), NM(4), SITE(74405)); ({ const Value t111703[] = {get(o_52884, NM(77), SITE(74406)), get(o_52884, NM(53), SITE(74407)), get(o_52884, NM(114), SITE(74408))}; invoke(t111702, NM(108), SITE(74409), t111703, uint32_t(3)); }); }); (num(t111704) - G.OURS_228); }); (t111705 / G.LANE_227); }));
+return Value((((!equal(o_53180, T4_53182) && less(get(o_53180, NM(114), SITE(75408)), Value(0.0), 0)) && !equal(get(T4_53182, NM(2789), SITE(75409)), null)) && ({ Value t112612 = get(T4_53182, NM(77), SITE(75410)); double t112613 = Jmax(0.0, num(get(T4_53182, NM(167), SITE(75411)))); f7968(t112612, Value(t112613), get(T4_53182, NM(58), SITE(75412)), o_53180, t_53184); })));
 }
-// tell 22850
-Value w7934(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value o_52951 = c[0]; Value how_52952 = c[1]; Value why_52953 = c[2]; Value t111870 = c[3]; if (t111870.undef()) t111870 = Value(0.1); Value wait_52954 = t111870; 
-Value H6_52955 = get(get(self, NM(830), SITE(74580)), NM(1333), SITE(74581));
-(void)({ const double t111872 = Jmax(num(({ const Value t111871 = get(o_52951, NM(204), SITE(74582)); truthy(t111871) ? t111871 : Value(0.0); })), 0.9); set(o_52951, NM(204), Value(t111872), SITE(74583)); t111872; });
-(void)({ const Value t111873 = get(H6_52955, NM(1946), SITE(74584)); ({ const Value t111874[] = {made(SHAPE(1313), {o_52951, add(wait_52954, Value((0.25 * num(({ const Value t111875 = get(self, NM(830), SITE(74585)); invoke(t111875, NM(1269), SITE(74586), nullptr, uint32_t(0)); }))))), Value(function(w7935, "do", 1, {H6_52955, how_52952, why_52953}, 2))})}; invoke(t111873, NM(2), SITE(74587), t111874, uint32_t(1)); }); });
+// ease2 24811
+Value w8033(const Call& c) { Globals& G = *now_; (void)c;     Value x_53687 = c[0]; Value a2_53688 = c[1]; Value b_53689 = c[2]; 
+Value u_53690 = ({ const Value t114476[] = {Value(({ double t114477 = (num(x_53687) - num(a2_53688)); (t114477 / (num(b_53689) - num(a2_53688))); }))}; call(G.lim_852, undefined, t114476, uint32_t(1)); });
+return Value(({ double t114478 = (num(u_53690) * num(u_53690)); (t114478 * (3.0 - (2.0 * num(u_53690)))); }));
+}
+// shoulder 24962
+Value w8107(const Call& c) { Globals& G = *now_; (void)c;      
+return made(SHAPE(608), {listed({Value(0.08), Value(0.2)}), G.E_858, Value(0.06)});
+}
+// toss 24981
+Value w8126(const Call& c) { Globals& G = *now_; (void)c;     Value t_53806 = c[0]; 
+Value u_53807 = ({ const Value t114676[] = {t_53806, Value(2.4), Value(0.1), Value(0.4)}; call(G.tog_855, undefined, t114676, uint32_t(4)); });
+return made(SHAPE(608), {({ const Value t114677[] = {listed({Value((-0.3)), Value((-0.1))}), listed({Value(0.4), Value(0.3)}), u_53807}; call(G.mid2_856, undefined, t114677, uint32_t(3)); }), listed({Value(0.1), Value((-0.4))}), Value(((-0.08) + (0.22 * num(u_53807))))});
+}
+// locked 29606
+Value w8311(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;    
+return (truthy(get(get(self, NM(873), SITE(78364)), NM(917), SITE(78365))) ? ({ const Value t115865 = ({ const Value t115864 = get(self, NM(873), SITE(78361)); invoke(t115864, NM(270), SITE(78362), nullptr, uint32_t(0)); }); ({ const Value t115866[] = {Value(function(w8312, "", 1, {}, 2))}; invoke(t115865, NM(52), SITE(78363), t115866, uint32_t(1)); }); }) : Value(array()));
+}
+// front 30347
+Value w8348(const Call& c) { Globals& G = *now_; (void)c;     Value B12_54563 = c[0]; Value T4_54564 = c[1]; Value L3_54565 = c[2]; 
+for (Walk t116349(L3_54565); t116349.next();) { const Value t116350 = listOf(t116349.now()); Value k_54566 = element(t116350, 0.0); Value x_54567 = element(t116350, 1.0);
+{
+if (equal(k_54566, TX(1608))) {
+{
+(void)({ const Value t116351 = B12_54563; ({ const Value t116352[] = {x_54567, Value(0.0), Value(1.3), Value(1.9), ({ const Value t116353 = T4_54564; ({ const Value t116354[] = {listed({Value(206.0), Value(220.0), Value(226.0)})}; invoke(t116353, NM(633), SITE(78774), t116354, uint32_t(1)); }); })}; invoke(t116351, NM(214), SITE(78775), t116352, uint32_t(5)); }); });
+(void)({ const Value t116355 = B12_54563; ({ const Value t116356[] = {add(x_54567, Value(0.1)), Value(0.2), Value(1.1), Value(1.1), ({ const Value t116357 = T4_54564; ({ const Value t116358[] = {listed({Value(150.0), Value(178.0), Value(192.0)})}; invoke(t116357, NM(633), SITE(78776), t116358, uint32_t(1)); }); }), Value(false)}; invoke(t116355, NM(214), SITE(78777), t116356, uint32_t(6)); }); });
+(void)({ const Value t116359 = B12_54563; ({ const Value t116360[] = {TX(6714), add(x_54567, Value(0.65)), Value(1.48), Value(0.3), TX(6715), Value(700.0), TX(11)}; invoke(t116359, NM(37), SITE(78778), t116360, uint32_t(7)); }); });
+}
+} else {
+if (equal(k_54566, TX(4817))) {
+{
+(void)({ const Value t116361 = B12_54563; ({ const Value t116362[] = {x_54567, Value(0.0), Value(1.5), Value(1.2), null}; invoke(t116361, NM(214), SITE(78779), t116362, uint32_t(5)); }); });
+{ double e_54568 = 0.0;
+for (; (e_54568 < 2.0); (e_54568 = (e_54568 + 1.0))) {
+{ double q2_54569 = 0.0;
+for (; (q2_54569 < 4.0); (q2_54569 = (q2_54569 + 1.0))) {
+(void)({ const Value t116365 = B12_54563; ({ const Value t116366[] = {({ Value t116367 = add(x_54567, Value(0.08)); add(t116367, Value((q2_54569 * 0.35))); }), Value((0.06 + (e_54568 * 0.58))), Value(0.28), Value(0.46), ({ const Value t116368 = T4_54564; ({ const Value t116369[] = {(truthy(e_54568) ? listed({Value(176.0), Value(74.0), Value(50.0)}) : listed({Value(116.0), Value(128.0), Value(134.0)}))}; invoke(t116368, NM(633), SITE(78780), t116369, uint32_t(1)); }); }), Value(false)}; invoke(t116365, NM(214), SITE(78781), t116366, uint32_t(6)); }); });
+} }
+} }
+(void)({ const Value t116370 = B12_54563; ({ const Value t116371[] = {listed({listed({listed({x_54567, Value(0.6)}), listed({add(x_54567, Value(1.5)), Value(0.6)})})})}; invoke(t116370, NM(246), SITE(78782), t116371, uint32_t(1)); }); });
+}
+} else {
+if (equal(k_54566, TX(641))) {
+{
+(void)({ const Value t116372 = B12_54563; ({ const Value t116373[] = {x_54567, Value(0.0), Value(0.8), Value(1.25), ({ const Value t116374 = T4_54564; ({ const Value t116375[] = {listed({Value(84.0), Value(88.0), Value(92.0)})}; invoke(t116374, NM(633), SITE(78783), t116375, uint32_t(1)); }); })}; invoke(t116372, NM(214), SITE(78784), t116373, uint32_t(5)); }); });
+{ double e_54570 = 0.0;
+for (; (e_54570 < 3.0); (e_54570 = (e_54570 + 1.0))) {
+(void)({ const Value t116377 = B12_54563; ({ const Value t116378[] = {add(x_54567, Value(0.08)), Value((0.18 + (e_54570 * 0.36))), Value(0.64), Value(0.28), ({ const Value t116379 = T4_54564; ({ const Value t116380[] = {(truthy(double(i32(e_54570) & i32(1.0))) ? listed({Value(206.0), Value(198.0), Value(176.0)}) : listed({Value(190.0), Value(196.0), Value(198.0)}))}; invoke(t116379, NM(633), SITE(78785), t116380, uint32_t(1)); }); }), Value(false)}; invoke(t116377, NM(214), SITE(78786), t116378, uint32_t(6)); }); });
+} }
+}
+} else {
+if (equal(k_54566, TX(6716))) {
+{
+(void)({ const Value t116381 = B12_54563; ({ const Value t116382[] = {x_54567, Value(0.0), Value(0.6), Value(0.38), ({ const Value t116383 = T4_54564; ({ const Value t116384[] = {listed({Value(142.0), Value(90.0), Value(64.0)})}; invoke(t116383, NM(633), SITE(78787), t116384, uint32_t(1)); }); })}; invoke(t116381, NM(214), SITE(78788), t116382, uint32_t(5)); }); });
+{ double q2_54571 = 0.0;
+for (; (q2_54571 < 5.0); (q2_54571 = (q2_54571 + 1.0))) {
+(void)({ const Value t116386 = B12_54563; ({ const Value t116387[] = {({ Value t116388 = add(x_54567, Value(0.05)); add(t116388, Value((q2_54571 * 0.125))); }), Value((0.46 + (0.07 * double(i32(q2_54571) & i32(1.0))))), Value(0.1), ({ const Value t116389 = T4_54564; ({ const Value t116390[] = {(truthy(Jmod(q2_54571, 2.0)) ? listed({Value(84.0), Value(112.0), Value(66.0)}) : (less(({ const Value t116391 = T4_54564; ({ const Value t116392[] = {Value(80.0)}; invoke(t116391, NM(126), SITE(78789), t116392, uint32_t(1)); }); }), Value(0.5), 0) ? listed({Value(178.0), Value(74.0), Value(84.0)}) : listed({Value(206.0), Value(172.0), Value(80.0)})))}; invoke(t116389, NM(633), SITE(78790), t116390, uint32_t(1)); }); })}; invoke(t116386, NM(231), SITE(78791), t116387, uint32_t(4)); }); });
+} }
+}
+} else {
+if (equal(k_54566, TX(930))) {
+{
+(void)({ const Value t116393 = B12_54563; ({ const Value t116394[] = {x_54567, Value(0.0), Value(0.42), Value(0.85), ({ const Value t116395 = T4_54564; ({ const Value t116396[] = {listed({Value(70.0), Value(84.0), Value(78.0)})}; invoke(t116395, NM(633), SITE(78792), t116396, uint32_t(1)); }); })}; invoke(t116393, NM(214), SITE(78793), t116394, uint32_t(5)); }); });
+(void)({ const Value t116397 = B12_54563; ({ const Value t116398[] = {Value((num(x_54567) - 0.03)), Value(0.85), Value(0.48), Value(0.1), ({ const Value t116399 = T4_54564; ({ const Value t116400[] = {listed({Value(54.0), Value(62.0), Value(62.0)})}; invoke(t116399, NM(633), SITE(78794), t116400, uint32_t(1)); }); })}; invoke(t116397, NM(214), SITE(78795), t116398, uint32_t(5)); }); });
+}
+} else {
+if (equal(k_54566, TX(6717))) {
+{
+(void)({ const Value t116401 = B12_54563; ({ const Value t116402[] = {x_54567, Value(0.0), Value(0.95), Value(1.85), ({ const Value t116403 = T4_54564; ({ const Value t116404[] = {get(T4_54564, NM(867), SITE(78796))}; invoke(t116403, NM(633), SITE(78797), t116404, uint32_t(1)); }); })}; invoke(t116401, NM(214), SITE(78798), t116402, uint32_t(5)); }); });
+(void)({ const Value t116405 = B12_54563; ({ const Value t116406[] = {add(x_54567, Value(0.1)), Value(0.55), Value(0.55), Value(1.1), ({ const Value t116407 = T4_54564; ({ const Value t116408[] = {listed({Value(40.0), Value(48.0), Value(54.0)})}; invoke(t116407, NM(633), SITE(78799), t116408, uint32_t(1)); }); }), Value(false)}; invoke(t116405, NM(214), SITE(78800), t116406, uint32_t(6)); }); });
+{ double e_54572 = 0.0;
+for (; (e_54572 < 3.0); (e_54572 = (e_54572 + 1.0))) {
+{ double q2_54573 = 0.0;
+for (; (q2_54573 < 3.0); (q2_54573 = (q2_54573 + 1.0))) {
+(void)({ const Value t116411 = B12_54563; ({ const Value t116412[] = {({ Value t116413 = add(x_54567, Value(0.14)); add(t116413, Value((q2_54573 * 0.17))); }), Value((0.64 + (e_54572 * 0.33))), Value(0.11), Value(0.22), ({ const Value t116414 = T4_54564; ({ const Value t116415[] = {({ Value t116417 = G.GOODS2_1060; element(t116417, Jmod(({ double t116416 = (e_54572 * 3.0); (t116416 + q2_54573); }), 7.0)); })}; invoke(t116414, NM(633), SITE(78801), t116415, uint32_t(1)); }); }), Value(false)}; invoke(t116411, NM(214), SITE(78802), t116412, uint32_t(6)); }); });
+} }
+} }
+}
+}
+}
+}
+}
+}
+}
+}
+}
 return undefined;
 }
-// function 23472
-Value w7985(const Call& c) { (void)c; const Value self = c.fn->held_()[1];  const Value k_53229 = c.fn->held_()[0];  Value o_53230 = c[0]; 
-return ({ const Value t112844 = ({ const Value t112842 = ({ const Value t112840 = ({ const Value t112839 = get(o_53230, NM(523), SITE(75628)); truthy(t112839) ? t112839 : get(o_53230, NM(578), SITE(75629)); }); truthy(t112840) ? t112840 : get(o_53230, NM(1194), SITE(75630)); }); truthy(t112842) ? t112842 : Value((std::fabs(({ Value t112841 = get(o_53230, NM(77), SITE(75631)); (num(t112841) - num(get(self, NM(77), SITE(75632)))); })) < 90.0)); }); truthy(t112844) ? t112844 : Value(less(({ const Value t112843 = self; invoke(t112843, NM(1269), SITE(75633), nullptr, uint32_t(0)); }), k_53229, 0)); });
+// doorOf 30404
+Value w8352(const Call& c) { Globals& G = *now_; (void)c;     Value world_54589 = c[0]; Value i_54590 = c[1]; 
+Value R3_54591 = ({ const Value t116446[] = {world_54589, i_54590}; call(G.roomOf_1064, undefined, t116446, uint32_t(2)); });
+return (truthy(R3_54591) ? ({ Value t116447 = element(get(R3_54591, NM(861), SITE(78815)), 0.0); add(t116447, Value((num(element(get(R3_54591, NM(861), SITE(78816)), 1.0)) / 2.0))); }) : ({ const Value t116451 = ({ Value t116449; t116449 = ({ const Value t116450 = get(get(world_54589, NM(78), SITE(78817)), NM(522), SITE(78818)); if (t116450.none()) goto L116448; get(t116450, NM(861), SITE(78819)); }); L116448: t116449; }); !t116451.none() ? t116451 : Value(3.2); }));
 }
-// under 24903
-Value w8075(const Call& c) { Globals& G = *now_; (void)c;     Value t_53752 = c[0]; 
-return made(SHAPE(1377), {Value(0.14), Value(((-num(G.PI3_849)) / 2.0)), Value(1.0), listed({Value(0.46), Value((0.1 + (0.06 * num(({ const Value t114578[] = {Value((num(t_53752) * 5.0))}; call(G.sin2_844, undefined, t114578, uint32_t(1)); })))))}), listed({Value(0.42), Value(0.02)}), listed({listed({Value(0.3), Value((-0.6))}), listed({Value(0.06), Value((-0.74))})})});
+// function 30549
+Value w8384(const Call& c) { (void)c;     Value q2_54689 = c[0]; 
+return Value(equal(Value(kindOf(element(q2_54689, 0.0))), TX(100)));
 }
-// foot_ 26142
-Value w8178(const Call& c) { Globals& G = *now_; (void)c;     Value ph_53932 = c[0]; Value S37_53933 = c[1]; Value duty_53934 = c[2]; Value up6_53935 = c[3]; 
-double p_53936 = (num(ph_53932) - num(({ const Value t114902[] = {ph_53932}; call(G.floor_874, undefined, t114902, uint32_t(1)); })));
-if (less(Value(p_53936), duty_53934, 0)) {
-return listed({Value((num(S37_53933) * (1.0 - ((2.0 * p_53936) / num(duty_53934))))), Value(0.0)});
-}
-double q2_53937 = ({ double t114903 = (p_53936 - num(duty_53934)); (t114903 / (1.0 - num(duty_53934))); }); double e_53938 = ((q2_53937 * q2_53937) * (3.0 - (2.0 * q2_53937)));
-return listed({Value((num(S37_53933) * ((-1.0) + (2.0 * e_53938)))), Value((num(up6_53935) * Jpow(num(({ const Value t114904[] = {Value((q2_53937 * num(G.PI4_875)))}; call(G.sin3_866, undefined, t114904, uint32_t(1)); })), 1.2)))});
-}
-// function 29287
-Value w8269(const Call& c) { (void)c; const Value self = c.fn->held_()[2];  const Value s2_54334 = c.fn->held_()[0]; const Value side7_54335 = c.fn->held_()[1];   
-return ({ const Value t115619 = self; ({ const Value t115620[] = {Value(((std::floor((num(s2_54334) / 10.0)) * 10.0) + 5.0)), side7_54335}; invoke(t115619, NM(2814), SITE(78176), t115620, uint32_t(2)); }); });
-}
-// function 29612
-Value w8316(const Call& c) { (void)c;     Value a2_54464 = c[0]; 
-return ({ const bool t115891 = !truthy(get(a2_54464, NM(928), SITE(78401))); !t115891 ? Value(t115891) : lengthOf(get(get(a2_54464, NM(601), SITE(78402)), NM(1494), SITE(78403)), SITE(78404)); });
-}
-// group 31394
-Value w8449(const Call& c) { (void)c;     Value S37_54941 = c[0]; Value who4_54942 = c[1]; Value n3_54943 = c[2]; Value t117871 = c[3]; if (t117871.undef()) t117871 = TX(12); Value from3_54944 = t117871; Value t117872 = c[4]; if (t117872.undef()) t117872 = Value(0.9); Value gap3_54945 = t117872; 
-return ({ const Value t117873 = global(NM(154), SITE(80105)); ({ const Value t117874[] = {made(SHAPE(11), {n3_54943}), Value(function(w8450, "", 2, {S37_54941, who4_54942, from3_54944, gap3_54945}, 2))}; invoke(t117873, NM(100), SITE(80106), t117874, uint32_t(2)); }); });
-}
-// function 34552
-Value w8472(const Call& c) { (void)c;   const Value S37_54993 = c.fn->held_()[0]; const Value who4_54994 = c.fn->held_()[1]; const Value from3_54996 = c.fn->held_()[2]; const Value gap3_54997 = c.fn->held_()[3];  Value __54998 = c[0]; Value i_54999 = c[1]; 
-Value a2_55000 = ({ const Value t118059 = S37_54993; ({ const Value t118060[] = {(truthy(({ const Value t118063 = global(NM(154), SITE(80252)); ({ const Value t118064[] = {who4_54994}; invoke(t118063, NM(1466), SITE(80253), t118064, uint32_t(1)); }); })) ? ({ const Value t118061 = S37_54993; ({ const Value t118062[] = {who4_54994}; invoke(t118061, NM(919), SITE(80251), t118062, uint32_t(1)); }); }) : who4_54994), from3_54996}; invoke(t118059, NM(920), SITE(80254), t118060, uint32_t(2)); }); });
-(void)({ const Value t118065 = ({ 0.0; undefined; }); set(a2_55000, NM(57), t118065, SITE(80255)); t118065; });
-(void)({ const Value t118066 = a2_55000; const Value t118068 = get(t118066, NM(7), SITE(80256)); const double t118069 = (num(t118068) - ((num(get(a2_55000, NM(114), SITE(80257))) * num(i_54999)) * num(gap3_54997))); set(t118066, NM(7), Value(t118069), SITE(80258)); t118069; });
-return a2_55000;
-}
-// stop 35885
-Value w8521(const Call& c) { (void)c;      
-return Value(false);
+// function 33891
+Value w8460(const Call& c) { (void)c;   const Value Q2_54969 = c.fn->held_()[0];  Value a2_54977 = c[0]; Value i_54978 = c[1]; 
+return ({ const Value t118023 = Value(function(w8461, "", 0, {a2_54977, Q2_54969, i_54978}, 0)); call(t118023, undefined, nullptr, uint32_t(0)); });
 }
 // deepIn 36898
 Value w8577(const Call& c) { Globals& G = *now_; (void)c;     Value L3_55311 = c[0]; Value x_55312 = c[1]; Value z_55313 = c[2]; Value w_55314 = c[3]; Value d_55315 = c[4]; 
 return ({ const Value t120162 = ({ const Value t120159 = ({ const Value t120156 = get(L3_55311, NM(846), SITE(81734)); !truthy(t120156) ? t120156 : Value(!equal(get(get(L3_55311, NM(929), SITE(81735)), NM(56), SITE(81736)), TX(41))); }); !truthy(t120159) ? t120159 : Value(({ Value t120158 = ({ const Value t120157[] = {Value((num(x_55312) - num(get(get(L3_55311, NM(846), SITE(81737)), NM(7), SITE(81738)))))}; call(G.abs6_1142, undefined, t120157, uint32_t(1)); }); less(t120158, add(Value((num(get(get(L3_55311, NM(846), SITE(81739)), NM(58), SITE(81740))) / 2.0)), w_55314), 0); })); }); !truthy(t120162) ? t120162 : Value(({ Value t120161 = ({ const Value t120160[] = {Value((num(z_55313) - num(get(get(L3_55311, NM(846), SITE(81741)), NM(108), SITE(81742)))))}; call(G.abs6_1142, undefined, t120160, uint32_t(1)); }); less(t120161, add(Value(0.8), d_55315), 0); })); });
 }
-// function 41404
-Value w8912(const Call& c) { (void)c;   const Value g_56907 = c.fn->held_()[0];  const Value t123899 = listOf(c[0]); Value c2_56908 = element(t123899, 0.0); Value p_56909 = element(t123899, 1.0); 
-return ({ const Value t123900 = g_56907; ({ const Value t123901[] = {p_56909, c2_56908}; invoke(t123900, NM(43), SITE(84674), t123901, uint32_t(2)); }); });
+// function 37379
+Value w8614(const Call& c) { Globals& G = *now_; (void)c;   Box* X_55459 = reinterpret_cast<Box*>(c.fn->held_()[0].b); const Value P14_55458 = c.fn->held_()[1]; const Value z_55455 = c.fn->held_()[2];  Value g_55464 = c[0]; 
+return ({ const Value t120695[] = {g_55464, ({ Value t120696 = X_55459->v; add(t120696, get(P14_55458, NM(77), SITE(82193))); }), z_55455, Value(((num(({ const Value t120697[] = {g_55464}; call(G.width_1011, undefined, t120697, uint32_t(1)); })) / 2.0) + 0.3)), Value(0.5)}; call(G.near3_1178, undefined, t120695, uint32_t(5)); });
 }
-// function 44720
-Value w8971(const Call& c) { (void)c;     Value a2_57119 = c[0]; 
-return element(a2_57119, 1.0);
+// function 37868
+Value w8701(const Call& c) { (void)c;   const Value E2_55697 = c.fn->held_()[0]; const double near13_55698 = num(c.fn->held_()[1]);  Value q2_55710 = c[0]; 
+return (truthy(E2_55697) ? ({ Value t121516 = get(E2_55697, NM(77), SITE(82994)); add(t121516, Value(((num(q2_55710) - num(get(E2_55697, NM(77), SITE(82995)))) * near13_55698))); }) : q2_55710);
 }
-// mix5 44723
-Value w8972(const Call& c) { (void)c;     Value a2_57120 = c[0]; Value b_57121 = c[1]; Value t_57122 = c[2]; 
-Value x_57124 = f8973(a2_57120); Value y_57125 = f8973(b_57121);
-return add(TX(1341), ({ const Value t124357 = ({ const Value t124355 = x_57124; ({ const Value t124356[] = {Value(function(w8975, "", 2, {y_57125, t_57122}, 2))}; invoke(t124355, NM(16), SITE(84923), t124356, uint32_t(1)); }); }); ({ const Value t124358[] = {TX(2)}; invoke(t124357, NM(17), SITE(84924), t124358, uint32_t(1)); }); }));
+// room_ 37889
+Value w8703(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value x_55715 = c[0]; Value z_55716 = c[1]; Value w_55717 = c[2]; Value crowd4_55718 = c[3]; 
+Value h4_55719 = ({ const Value t121523[] = {Value(0.4), Value(((num(w_55717) / 2.0) - 0.2))}; call(G.max8_1161, undefined, t121523, uint32_t(2)); });
+return ({ const bool t121530 = !truthy(({ const Value t121525 = ({ const Value t121524 = self; invoke(t121524, NM(980), SITE(83005), nullptr, uint32_t(0)); }); ({ const Value t121526[] = {Value(function(w8704, "", 1, {x_55715, h4_55719, z_55716}, 2))}; invoke(t121525, NM(55), SITE(83006), t121526, uint32_t(1)); }); })); !t121530 ? Value(t121530) : ({ const Value t121529 = crowd4_55718; truthy(t121529) ? t121529 : Value(!truthy(({ const Value t121527 = f1474(self); ({ const Value t121528[] = {Value(function(w8705, "", 1, {x_55715, h4_55719, z_55716}, 2))}; invoke(t121527, NM(55), SITE(83007), t121528, uint32_t(1)); }); }))); }); });
 }
-// function 44751
-Value w8991(const Call& c) { (void)c;   const double x_57152 = num(c.fn->held_()[0]);  Value q2_57157 = c[0]; 
-return Value((std::fabs((num(element(q2_57157, 0.0)) - x_57152)) < 32.0));
+// function 37953
+Value w8717(const Call& c) { Globals& G = *now_; (void)c;   const Value x_55775 = c.fn->held_()[0]; const Value P14_55777 = c.fn->held_()[1]; const Value z_55776 = c.fn->held_()[2];  Value g_55778 = c[0]; 
+return ({ const bool t121632 = less(get(g_55778, NM(122), SITE(83120)), Value(0.0), 3); !t121632 ? Value(t121632) : ({ const Value t121630[] = {g_55778, add(x_55775, P14_55777), z_55776, Value(((num(({ const Value t121631[] = {g_55778}; call(G.width_1011, undefined, t121631, uint32_t(1)); })) / 2.0) - 0.35)), Value((-0.15))}; call(G.near3_1178, undefined, t121630, uint32_t(5)); }); });
 }
-// lumOf 44760
-Value w8997(const Call& c) { Globals& G = *now_; (void)c;     Value h4_57165 = c[0]; 
-return ({ const Value t124495 = G.lums_1327; const Value t124496 = h4_57165; Value t124494 = element(t124495, t124496); if (t124494.none()) { t124494 = Value((({ double t124507 = ({ double t124503 = (num(({ const Value t124497[] = {({ const Value t124498 = h4_57165; ({ const Value t124499[] = {Value(1.0), Value(3.0)}; invoke(t124498, NM(211), SITE(84998), t124499, uint32_t(2)); }); }), Value(16.0)}; call(global(NM(1106), SITE(84997)), undefined, t124497, uint32_t(2)); })) * 0.3); (t124503 + (num(({ const Value t124500[] = {({ const Value t124501 = h4_57165; ({ const Value t124502[] = {Value(3.0), Value(5.0)}; invoke(t124501, NM(211), SITE(85000), t124502, uint32_t(2)); }); }), Value(16.0)}; call(global(NM(1106), SITE(84999)), undefined, t124500, uint32_t(2)); })) * 0.59)); }); (t124507 + (num(({ const Value t124504[] = {({ const Value t124505 = h4_57165; ({ const Value t124506[] = {Value(5.0), Value(7.0)}; invoke(t124505, NM(211), SITE(85002), t124506, uint32_t(2)); }); }), Value(16.0)}; call(global(NM(1106), SITE(85001)), undefined, t124504, uint32_t(2)); })) * 0.11)); }) / 255.0)); put(t124495, t124496, t124494); } t124494; });
+// function 39754
+Value w8857(const Call& c) { (void)c;   const Value e_56602 = c.fn->held_()[0];  Value q2_56614 = c[0]; 
+return ({ const bool t123374 = !truthy(element(q2_56614, 2.0)); t123374 ? Value(t123374) : ({ const Value t123371 = q2_56614; const Value t123372 = element(t123371, Value(2.0)); ({ const Value t123373[] = {e_56602}; call(t123372, t123371, t123373, uint32_t(1)); }); }); });
 }
-// FIRES 46123
-Value w9028(const Call& c) { Globals& G = *now_; (void)c;      
-return G.FIRES_1510;
+// tins 46175
+Value w9080(const Call& c) { Globals& G = *now_; (void)c;      
+return G.tins_1540;
 }
-// compressor 46140
-Value w9045(const Call& c) { Globals& G = *now_; (void)c;      
-return G.compressor_1522;
+// function 46508
+Value w9159(const Call& c) { Globals& G = *now_; (void)c;   const Value own8_57525 = c.fn->held_()[0]; const Value k0_57376 = c.fn->held_()[1];  Value v_57527 = c[0]; Value i_57528 = c[1]; 
+return ({ const Value t125180[] = {Value(({ double t125183 = ({ double t125182 = (({ double t125181 = (num(v_57527) * 0.3); (t125181 + (num(element(own8_57525, i_57528)) * 0.7)); }) * 0.6); (t125182 + (num(element(get(k0_57376, NM(291), SITE(85324)), i_57528)) * 0.4)); }); (t125183 / num(element(get(k0_57376, NM(291), SITE(85325)), i_57528))); })), Value(0.7), Value(1.16)}; call(G.clamp4_220, undefined, t125180, uint32_t(3)); });
 }
-// function 46592
-Value w9173(const Call& c) { Globals& G = *now_; (void)c; const Value self = c.fn->held_()[6];  const Value S03_57602 = c.fn->held_()[0]; const Value near13_57607 = c.fn->held_()[1]; const Value far7_57608 = c.fn->held_()[2]; const Value dirt2_57609 = c.fn->held_()[3]; const Value area5_57605 = c.fn->held_()[4]; const Value j_57601 = c.fn->held_()[5];  Value h4_57623 = c[0]; Value i_57624 = c[1]; 
-Value X_57625 = add(S03_57602, Value(({ Value t125342 = ({ const Value t125341[] = {Value(0.0)}; call(h4_57623, undefined, t125341, uint32_t(1)); }); (num(t125342) * G.CELL7_1338); }))); Value o_57626 = ({ Value t125346 = listed({add(({ const Value t125343[] = {X_57625}; call(near13_57607, undefined, t125343, uint32_t(1)); }), Value(0.6)), Value(1.85), Value((num(({ const Value t125344[] = {X_57625}; call(far7_57608, undefined, t125344, uint32_t(1)); })) - 0.6))}); element(t125346, double(i32((num(({ const Value t125345[] = {Value(1.0)}; call(h4_57623, undefined, t125345, uint32_t(1)); })) * 3.0)) | i32(0.0))); });
-if (truthy(({ const Value t125347[] = {X_57625}; call(dirt2_57609, undefined, t125347, uint32_t(1)); }))) {
-{ double e_57627 = 0.0;
-for (; (e_57627 < 3.0); (e_57627 = (e_57627 + 1.0))) {
-(void)({ const Value t125349[] = {({ const Value t125350 = self; ({ const Value t125351[] = {add(X_57625, Value(({ double t125353 = (e_57627 - 1.0); (t125353 * (0.5 + (1.2 * num(({ const Value t125352[] = {Value(2.0)}; call(h4_57623, undefined, t125352, uint32_t(1)); }))))); }))), add(o_57626, Value(((num(({ const Value t125354 = self; ({ const Value t125355[] = {Value(210.0), add(Value((num(j_57601) * 8.0)), i_57624), Value(e_57627)}; invoke(t125354, NM(182), SITE(85363), t125355, uint32_t(3)); }); })) - 0.5) * 0.7))), Value((0.07 + (0.09 * num(({ const Value t125356 = self; ({ const Value t125357[] = {Value(211.0), add(Value((num(j_57601) * 8.0)), i_57624), Value(e_57627)}; invoke(t125356, NM(182), SITE(85364), t125357, uint32_t(3)); }); }))))), Value(1.2), Value(({ double t125359 = ({ double t125358 = (num(j_57601) * 64.0); (t125358 + (num(i_57624) * 4.0)); }); (t125359 + e_57627); }))}; invoke(t125350, NM(1794), SITE(85365), t125351, uint32_t(5)); }); }), Value((truthy(double(i32(e_57627) & i32(1.0))) ? 1.16 : 0.74)), made(SHAPE(196), {Value(0.3)})}; call(area5_57605, undefined, t125349, uint32_t(3)); });
+// side2 47844
+Value w9265(const Call& c) { Globals& G = *now_; (void)c;     Value v_58324 = c[0]; Value most_58325 = c[1]; 
+(void)(v_58324 = Value(Jmin(num(v_58324), num(most_58325))));
+for (Walk t126264(G.SIDES_1429); t126264.next();) { Value q2_58326 = t126264.now();
+if (less(q2_58326, v_58324, 3)) {
+return q2_58326;
+}
+}
+return Value(640.0);
+}
+// trampoline 49408
+Value w9359(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value K_58808 = c[0]; Value e_58809 = c[1]; Value c2_58810 = c[2]; Value P14_58811 = c[3]; Value t_58812 = c[4]; 
+(void)({ const Value t128033 = c2_58810; ({ const Value t128034[] = {Value(0.0), Value(1.8)}; invoke(t128033, NM(180), SITE(87168), t128034, uint32_t(2)); }); });
+double a2_58813 = ({ double t128035 = ((-num(t_58812)) * 1.9); (t128035 * Jsign(num(get(e_58809, NM(2918), SITE(87169))))); }); double sq_58814 = (0.42 + (0.2 * std::sin(num(({ double t128036 = (num(t_58812) * 0.8); add(Value(t128036), get(e_58809, NM(49), SITE(87170))); })))));
+(void)({ const Value t128037 = c2_58810; ({ const Value t128038[] = {Value(1.0), Value(1.0)}; invoke(t128037, NM(155), SITE(87171), t128038, uint32_t(2)); }); });
+(void)({ const Value t128039 = c2_58810; ({ const Value t128040[] = {Value((0.15 * std::sin(num(t_58812))))}; invoke(t128039, NM(556), SITE(87172), t128040, uint32_t(1)); }); });
+(void)({ const Value t128041 = c2_58810; invoke(t128041, NM(31), SITE(87173), nullptr, uint32_t(0)); });
+(void)({ const Value t128042 = c2_58810; ({ const Value t128043[] = {Value(sq_58814), Value(1.0)}; invoke(t128042, NM(155), SITE(87174), t128043, uint32_t(2)); }); });
+(void)({ const Value t128044 = c2_58810; invoke(t128044, NM(159), SITE(87175), nullptr, uint32_t(0)); });
+(void)({ const Value t128045 = c2_58810; ({ const Value t128046[] = {Value(0.0), Value(0.0), Value(1.8), Value(0.0), Value(G.TAU26_1468)}; invoke(t128045, NM(175), SITE(87176), t128046, uint32_t(5)); }); });
+(void)({ const Value t128048 = ({ const Value t128047[] = {listed({Value(40.0), Value(46.0), Value(50.0)})}; call(P14_58811, undefined, t128047, uint32_t(1)); }); set(c2_58810, NM(25), t128048, SITE(87177)); t128048; });
+(void)({ const Value t128049 = c2_58810; const Value t128051 = get(t128049, NM(45), SITE(87178)); const double t128052 = (num(t128051) * 0.75); set(t128049, NM(45), Value(t128052), SITE(87179)); t128052; });
+(void)({ const Value t128053 = c2_58810; invoke(t128053, NM(161), SITE(87180), nullptr, uint32_t(0)); });
+(void)({ const Value t128054 = c2_58810; const Value t128056 = get(t128054, NM(45), SITE(87181)); const double t128057 = (num(t128056) / 0.75); set(t128054, NM(45), Value(t128057), SITE(87182)); t128057; });
+(void)({ const Value t128059 = ({ const Value t128058[] = {listed({Value(64.0), Value(108.0), Value(160.0)})}; call(P14_58811, undefined, t128058, uint32_t(1)); }); set(c2_58810, NM(158), t128059, SITE(87183)); t128059; });
+(void)({ const double t128060 = 0.24; set(c2_58810, NM(162), Value(t128060), SITE(87184)); t128060; });
+(void)({ const Value t128061 = c2_58810; invoke(t128061, NM(159), SITE(87185), nullptr, uint32_t(0)); });
+(void)({ const Value t128062 = c2_58810; ({ const Value t128063[] = {Value(0.0), Value(0.0), Value(1.68), Value(0.0), Value(G.TAU26_1468)}; invoke(t128062, NM(175), SITE(87186), t128063, uint32_t(5)); }); });
+(void)({ const Value t128064 = c2_58810; invoke(t128064, NM(163), SITE(87187), nullptr, uint32_t(0)); });
+(void)({ const Value t128065 = c2_58810; invoke(t128065, NM(38), SITE(87188), nullptr, uint32_t(0)); });
+(void)({ const Value t128066 = get(K_58808, NM(239), SITE(87189)); set(c2_58810, NM(158), t128066, SITE(87190)); t128066; });
+(void)({ const double t128067 = 0.06; set(c2_58810, NM(162), Value(t128067), SITE(87191)); t128067; });
+(void)({ const Value t128068 = c2_58810; invoke(t128068, NM(159), SITE(87192), nullptr, uint32_t(0)); });
+{ double i_58815 = 0.0;
+for (; (i_58815 < 4.0); (i_58815 = (i_58815 + 1.0))) {
+{
+double b_58816 = (a2_58813 + (({ double t128070 = i_58815; (t128070 * G.TAU26_1468); }) / 4.0)); double X_58817 = ((std::cos(b_58816) * 1.75) * sq_58814); double Y_58818 = (std::sin(b_58816) * 1.75);
+(void)({ const Value t128071 = c2_58810; ({ const Value t128072[] = {Value(X_58817), Value(Y_58818)}; invoke(t128071, NM(166), SITE(87193), t128072, uint32_t(2)); }); });
+(void)({ const Value t128073 = c2_58810; ({ const Value t128074[] = {Value((X_58817 + 0.75)), Value((Y_58818 * 0.96))}; invoke(t128073, NM(165), SITE(87194), t128074, uint32_t(2)); }); });
+}
 } }
+(void)({ const Value t128075 = c2_58810; invoke(t128075, NM(163), SITE(87195), nullptr, uint32_t(0)); });
+return undefined;
+}
+// function 50451
+Value w9444(const Call& c) { (void)c;   const Value R3_59301 = c.fn->held_()[0];  Value i_59353 = c[0]; 
+return add(element(get(R3_59301, NM(1386), SITE(88456)), i_59353), Value(0.1));
+}
+// fires 51317
+Value w9520(const Call& c) { Globals& G = *now_; (void)c;     Value place9_60156 = c[0]; 
+Value i_60157 = ({ const Value t130916[] = {place9_60156}; call(G.engineOf_88, undefined, t130916, uint32_t(1)); });
+if (truthy(element(G.OWN5_1511, i_60157))) {
+return element(G.OWN5_1511, i_60157);
+}
+const Value t130918 = listOf(({ const Value t130917 = element(G.ENGINES_1509, i_60157); truthy(t130917) ? t130917 : listed({Value(4.0), TX(1621)}); })); Value n3_60158 = element(t130918, 0.0); Value k_60159 = element(t130918, 1.0);
+return ({ const Value t130920 = ({ Value t130919 = G.FIRES_1510; element(t130919, add(k_60159, n3_60158)); }); truthy(t130920) ? t130920 : TX(2); });
+}
+// hand7 51733
+Value f9561(double u_60309, double l_60310, double w_60311, Value c2_60312, Value p_60303) { Globals& G = *now_; if (missing(c2_60312)) c2_60312 = G.INK3_1489; 
+return ({ const Value t131460 = p_60303; ({ const Value t131461[] = {listed({listed({Value(0.0), Value(0.0)}), listed({Value((std::sin((u_60309 * G.TAU28_1485)) * l_60310)), Value((std::cos((u_60309 * G.TAU28_1485)) * l_60310))})}), c2_60312, Value(w_60311)}; invoke(t131460, NM(183), SITE(89772), t131461, uint32_t(3)); }); });
+}
+// function 51768
+Value w9565(const Call& c) { Globals& G = *now_; (void)c;   const Value s2_60319 = c.fn->held_()[0]; const Value f3_60320 = c.fn->held_()[1]; const Value d_60321 = c.fn->held_()[2]; const Value w_60322 = c.fn->held_()[3];  Value p2_60327 = c[0]; 
+return ({ const Value t131532[] = {p2_60327, s2_60319, f3_60320, d_60321, w_60322}; call(G.head2_1544, undefined, t131532, uint32_t(5)); });
+}
+// function 52117
+Value w9625(const Call& c) { Globals& G = *now_; (void)c;     Value p3_60476 = c[0]; 
+(void)({ const Value t131863 = p3_60476; ({ const Value t131864[] = {listed({listed({Value(0.0), Value(0.0)}), listed({Value(0.0), Value(1.4)})}), TX(4230), Value(0.03)}; invoke(t131863, NM(183), SITE(90010), t131864, uint32_t(3)); }); });
+(void)({ const Value t131865 = p3_60476; ({ const Value t131866[] = {listed({listed({Value(0.0), Value(1.36)}), listed({Value(0.42), Value(1.3)}), listed({Value(0.42), Value(1.22)}), listed({Value(0.0), Value(1.14)})}), TX(1719), G.INK4_1558, Value(0.008)}; invoke(t131865, NM(221), SITE(90011), t131866, uint32_t(4)); }); });
+(void)({ const Value t131867 = p3_60476; ({ const Value t131868[] = {listed({listed({Value(0.14), Value(1.342)}), listed({Value(0.28), Value(1.32)}), listed({Value(0.28), Value(1.19)}), listed({Value(0.14), Value(1.165)})}), TX(7197), Value(0.0)}; invoke(t131867, NM(221), SITE(90012), t131868, uint32_t(3)); }); });
+return undefined;
+}
+// function 52218
+Value w9637(const Call& c) { (void)c;     Value p3_60520 = c[0]; 
+(void)({ const Value t131964 = p3_60520; ({ const Value t131965[] = {listed({listed({Value(0.0), Value(0.0)}), listed({Value(0.0), Value(2.3)})}), TX(5805), Value(0.05)}; invoke(t131964, NM(183), SITE(90065), t131965, uint32_t(3)); }); });
+(void)({ const Value t131966 = p3_60520; ({ const Value t131967[] = {Value((-0.16)), Value(2.25), Value(0.32), Value(0.1), TX(1636)}; invoke(t131966, NM(126), SITE(90066), t131967, uint32_t(5)); }); });
+(void)({ const Value t131968 = p3_60520; ({ const Value t131969[] = {Value(0.0), Value(2.3), Value(0.9), listed({Value(255.0), Value(236.0), Value(190.0)}), Value(0.5)}; invoke(t131968, NM(314), SITE(90067), t131969, uint32_t(5)); }); });
+return undefined;
+}
+// function 53601
+Value w9702(const Call& c) { Globals& G = *now_; (void)c;     Value r_60865 = c[0]; 
+Value o_60866 = Value(array());
+{ double i_60867 = 1.0;
+for (; ({ double t132558 = i_60867; less(Value(t132558), lengthOf(r_60865, SITE(90434)), 0); }); (void)(i_60867 = (i_60867 + 3.0))) {
+(void)({ const Value t132559 = o_60866; ({ const Value t132560[] = {element(r_60865, i_60867), Value(({ Value t132562 = element(r_60865, (i_60867 + 1.0)); (num(t132562) * std::cos(({ Value t132561 = element(r_60865, (i_60867 + 2.0)); (num(t132561) * G.RAD6_1628); }))); })), Value(({ Value t132564 = element(r_60865, (i_60867 + 1.0)); (num(t132564) * std::sin(({ Value t132563 = element(r_60865, (i_60867 + 2.0)); (num(t132563) * G.RAD6_1628); }))); }))}; invoke(t132559, NM(2), SITE(90435), t132560, uint32_t(3)); }); });
+} }
+return o_60866;
+}
+// turning 54809
+Value w9776(const Call& c) { (void)c;     Value l_61266 = c[0]; 
+return ({ const Value t133362 = l_61266; ({ const Value t133363[] = {Value(function(w9777, "", 3, {l_61266}, 2)), Value(0.0)}; invoke(t133362, NM(498), SITE(90995), t133363, uint32_t(2)); }); });
+}
+// across 59252
+Value w9800(const Call& c) { Globals& G = *now_; (void)c;     Value K_61355 = c[0]; Value i_61356 = c[1]; Value T4_61357 = c[2]; Value t133603 = c[3]; if (t133603.undef()) t133603 = Value(14.0); Value off3_61358 = t133603; 
+Value R3_61359 = ({ const Value t133604[] = {K_61355}; call(G.river3_1760, undefined, t133604, uint32_t(1)); });
+if (!truthy(R3_61359)) {
+return null;
+}
+Value z_61360 = add(({ const Value t133605[] = {get(K_61355, NM(119), SITE(91122)), get(i_61356, NM(77), SITE(91123))}; call(G.far2_475, undefined, t133605, uint32_t(2)); }), off3_61358);
+if (less(z_61360, Value(210.0), 0)) {
+return null;
+}
+double m3_61361 = ({ Value t133606 = get(K_61355, NM(181), SITE(91124)); (num(t133606) / num(add(z_61360, get(K_61355, NM(285), SITE(91125))))); });
+return made(SHAPE(1579), {R3_61359, z_61360, ({ Obj* t133607 = object(4); copyInto(t133607, T4_61357); t133607->put(NM(83), ({ const Value t133608 = K_61355; ({ const Value t133609[] = {get(i_61356, NM(77), SITE(91126)), z_61360}; invoke(t133608, NM(296), SITE(91127), t133609, uint32_t(2)); }); })); t133607->put(NM(8), ({ const Value t133610 = K_61355; ({ const Value t133611[] = {add(get(R3_61359, NM(422), SITE(91128)), Value(1.2)), z_61360}; invoke(t133610, NM(297), SITE(91129), t133611, uint32_t(2)); }); })); t133607->put(NM(235), Value(m3_61361)); Value{t133607}; })});
+}
+// observatory 60070
+Value w9862(const Call& c) { Globals& G = *now_; (void)c;     Value K_61913 = c[0]; Value i_61914 = c[1]; Value T4_61915 = c[2]; 
+Value P14_61916 = f126(K_61913, T4_61915, made(SHAPE(807), {({ const Value t135142 = K_61913; ({ const Value t135143[] = {Value(0.8), get(T4_61915, NM(235), SITE(92042))}; invoke(t135142, NM(30), SITE(92043), t135143, uint32_t(2)); }); })}));
+(void)({ const Value t135144 = P14_61916; ({ const Value t135145[] = {listed({listed({Value((-30.0)), Value((-8.0))}), listed({Value((-20.0)), Value(2.0)}), listed({Value(26.0), Value(2.0)}), listed({Value(36.0), Value((-8.0))})}), G.GRANITE_1765}; invoke(t135144, NM(245), SITE(92044), t135145, uint32_t(2)); }); });
+(void)({ const Value t135146 = P14_61916; ({ const Value t135147[] = {Value((-16.0)), Value(1.0), Value(15.0), Value(8.0), listed({Value(196.0), Value(186.0), Value(168.0)})}; invoke(t135146, NM(82), SITE(92045), t135147, uint32_t(5)); }); });
+(void)({ const Value t135148 = P14_61916; ({ const Value t135149[] = {listed({listed({Value((-17.0)), Value(9.0)}), listed({Value((-8.5)), Value(13.0)}), listed({Value(0.0), Value(9.0)})}), ({ const Value t135150 = P14_61916; ({ const Value t135151[] = {listed({Value(110.0), Value(96.0), Value(88.0)})}; invoke(t135150, NM(249), SITE(92046), t135151, uint32_t(1)); }); })}; invoke(t135148, NM(245), SITE(92047), t135149, uint32_t(2)); }); });
+(void)({ const Value t135152 = P14_61916; ({ const Value t135153[] = {Value((-14.0)), Value(3.0), Value(4.0), Value(1.0), Value(3.2), Value(0.0), Value(1.4), Value(2.0), get(i_61914, NM(106), SITE(92048))}; invoke(t135152, NM(254), SITE(92049), t135153, uint32_t(9)); }); });
+(void)({ const Value t135154 = P14_61916; ({ const Value t135155[] = {Value(6.0), Value(1.0), Value(12.0), Value(9.0), listed({Value(216.0), Value(214.0), Value(206.0)})}; invoke(t135154, NM(255), SITE(92050), t135155, uint32_t(5)); }); });
+Value l_61917 = Value(array());
+{ double e_61918 = 0.0;
+for (; (e_61918 <= 12.0); (e_61918 = (e_61918 + 1.0))) {
+{
+double u_61919 = ((M_PI * e_61918) / 12.0);
+(void)({ const Value t135157 = l_61917; ({ const Value t135158[] = {listed({Value((12.0 + (std::cos(u_61919) * 6.6))), Value((10.0 + (std::sin(u_61919) * 6.4)))})}; invoke(t135157, NM(2), SITE(92051), t135158, uint32_t(1)); }); });
+}
+} }
+(void)({ const Value t135159 = P14_61916; ({ const Value t135160[] = {l_61917, listed({Value(222.0), Value(224.0), Value(222.0)})}; invoke(t135159, NM(245), SITE(92052), t135160, uint32_t(2)); }); });
+(void)({ const Value t135161 = P14_61916; ({ const Value t135162[] = {listed({listed({listed({Value(12.0), Value(10.0)}), listed({Value(12.0), Value(16.4)})}), listed({listed({Value(10.0), Value(10.0)}), listed({Value(10.6), Value(16.2)})})}), get(P14_61916, NM(239), SITE(92053)), Value(0.8)}; invoke(t135161, NM(246), SITE(92054), t135162, uint32_t(3)); }); });
+return undefined;
+}
+// paddle 60090
+Value w9864(const Call& c) { Globals& G = *now_; (void)c;     Value K_61923 = c[0]; Value i_61924 = c[1]; Value T4_61925 = c[2]; 
+for (Walk t135167(listed({Value(0.0), Value(1.0)})); t135167.next();) { Value e_61926 = t135167.now();
+{
+(void)({ const Value t135168 = get(K_61923, NM(128), SITE(92060)); invoke(t135168, NM(31), SITE(92061), nullptr, uint32_t(0)); });
+(void)({ const Value t135169 = G.sights2_577; ({ const Value t135170[] = {K_61923, i_61924, ({ Obj* t135171 = object(2); copyInto(t135171, T4_61925); t135171->put(NM(126), Value(function(w9865, "r", 1, {T4_61925, e_61926}, 2))); Value{t135171}; })}; invoke(t135169, NM(2973), SITE(92062), t135170, uint32_t(3)); }); });
+(void)({ const Value t135172 = get(K_61923, NM(128), SITE(92063)); invoke(t135172, NM(38), SITE(92064), nullptr, uint32_t(0)); });
+}
 }
 return undefined;
 }
-// function 46644
-Value w9185(const Call& c) { (void)c;     Value m3_57675 = c[0]; 
-return get(m3_57675, NM(1972), SITE(85406));
+// function 60178
+Value w9888(const Call& c) { (void)c;     Value a2_62023 = c[0]; Value b_62024 = c[1]; 
+return Value(({ Value t135391 = element(b_62024, 0.0); (num(t135391) - num(element(a2_62023, 0.0))); }));
 }
-// frac 47181
-Value w9229(const Call& c) { Globals& G = *now_; (void)c;     Value W8_58084 = c[0]; Value seed2_58085 = c[1]; Value ph_58086 = c[2]; 
-Value r_58087 = ({ const Value t125999[] = {seed2_58085, Value(25.0)}; call(G.dice3_1382, undefined, t125999, uint32_t(2)); }); Value s2_58088 = ({ const Value t126000[] = {Value(0.0), Value(9.0)}; call(r_58087, undefined, t126000, uint32_t(2)); }); Value s22_58089 = ({ const Value t126001[] = {Value(0.0), Value(9.0)}; call(r_58087, undefined, t126001, uint32_t(2)); }); Value lean5_58090 = ({ const Value t126002[] = {Value(0.25), Value(0.6)}; call(r_58087, undefined, t126002, uint32_t(2)); });
-return Value(function(w9230, "", 2, {lean5_58090, s2_58088, ph_58086, s22_58089, W8_58084}, 2));
+// function 60342
+Value w9901(const Call& c) { (void)c;   const Value a2_62071 = c.fn->held_()[0];  Value __62074 = c[0]; Value e_62075 = c[1]; 
+return listed({listed({({ Value t135591 = add(a2_62071, Value(0.44)); add(t135591, Value((num(e_62075) * 0.62))); }), Value(0.0)}), listed({({ Value t135592 = add(a2_62071, Value(0.4)); add(t135592, Value((num(e_62075) * 0.62))); }), Value(1.66)})});
 }
-// cc 47203
-Value w9233(const Call& c) { Globals& G = *now_; (void)c;     Value s2_58110 = c[0]; Value ph_58111 = c[1]; Value r_58112 = c[2]; 
-Value a2_58113 = ({ const Value t126026[] = {Value((-0.6)), Value(0.6)}; call(r_58112, undefined, t126026, uint32_t(2)); }); double ca_58114 = std::cos(num(a2_58113)); double sa_58115 = std::sin(num(a2_58113)); Value k_58116 = ({ const Value t126027[] = {Value(9.0), Value(12.0)}; call(r_58112, undefined, t126027, uint32_t(2)); }); Value s0_58117 = ({ const Value t126028[] = {s2_58110, Value(7.0)}; call(G.hash_224, undefined, t126028, uint32_t(2)); }); Value s1_58118 = ({ const Value t126029[] = {s2_58110, Value(8.0)}; call(G.hash_224, undefined, t126029, uint32_t(2)); });
-return Value(function(w9234, "", 3, {s0_58117, s1_58118, ph_58111, Value(ca_58114), Value(sa_58115), k_58116}, 2));
+// has 60629
+Value w9949(const Call& c) { (void)c;     Value R3_62310 = c[0]; 
+return get(R3_62310, NM(1823), SITE(92615));
 }
-// when 49148
-Value w9331(const Call& c) { Globals& G = *now_; (void)c;     Value q2_58684 = c[0]; 
-return Value(({ Value t127642 = ({ const Value t127641[] = {get(q2_58684, NM(121), SITE(86849)), Value(0.2), Value(0.6)}; call(G.ease_223, undefined, t127641, uint32_t(3)); }); (num(t127642) * (1.0 - (0.7 * num(get(q2_58684, NM(103), SITE(86850)))))); }));
-}
-// function 51117
-Value w9492(const Call& c) { (void)c;   const Value x_60031 = c.fn->held_()[0];  Value p_60032 = c[0]; Value i_60033 = c[1]; 
-return (truthy(i_60033) ? ({ const Value t130680 = x_60031; ({ const Value t130681[] = {element(p_60032, 0.0), element(p_60032, 1.0)}; invoke(t130680, NM(165), SITE(89336), t130681, uint32_t(2)); }); }) : ({ const Value t130682 = x_60031; ({ const Value t130683[] = {element(p_60032, 0.0), element(p_60032, 1.0)}; invoke(t130682, NM(166), SITE(89337), t130683, uint32_t(2)); }); }));
-}
-// function 51822
-Value w9574(const Call& c) { Globals& G = *now_; (void)c;     Value p2_60356 = c[0]; 
-return ({ const Value t131605[] = {p2_60356, made(SHAPE(570), {TX(3909)})}; call(G.mug_1529, undefined, t131605, uint32_t(2)); });
-}
-// function 51834
-Value w9578(const Call& c) { (void)c;     Value p2_60361 = c[0]; 
-(void)({ const Value t131621 = p2_60361; ({ const Value t131622[] = {Value(0.0), Value(0.0), Value(0.02), Value(0.23), TX(2629)}; invoke(t131621, NM(126), SITE(89870), t131622, uint32_t(5)); }); });
-return undefined;
-}
-// rest 51871
-Value w9587(const Call& c) { (void)c;      
-return Value(0.0);
-}
-// function 52074
-Value w9612(const Call& c) { Globals& G = *now_; (void)c;   const Value o_60433 = c.fn->held_()[0];  Value p3_60436 = c[0]; 
-(void)({ const Value t131773 = p3_60436; ({ const Value t131774[] = {TX(7172), ({ const Value t131775 = get(o_60433, NM(1021), SITE(89946)); truthy(t131775) ? t131775 : TX(7173); }), G.INK4_1558, Value(0.012)}; invoke(t131773, NM(217), SITE(89947), t131774, uint32_t(4)); }); });
-for (Walk t131776(listed({Value((-0.3)), Value(0.3)})); t131776.next();) { Value a2_60437 = t131776.now();
-(void)({ const Value t131777 = p3_60436; ({ const Value t131778[] = {listed({listed({a2_60437, Value((-0.02))}), listed({a2_60437, Value(0.085)})}), TX(1674), Value(0.012)}; invoke(t131777, NM(183), SITE(89948), t131778, uint32_t(3)); }); });
-}
-return undefined;
-}
-// state 52094
-Value w9619(const Call& c) { (void)c;      
-return made(SHAPE(1569), {Value(0.0)});
-}
-// casa 59314
-Value w9809(const Call& c) { Globals& G = *now_; (void)c;     Value P14_61433 = c[0]; Value a2_61434 = c[1]; Value b_61435 = c[2]; Value w_61436 = c[3]; Value f3_61437 = c[4]; Value s2_61438 = c[5]; Value t133719 = c[6]; if (t133719.undef()) t133719 = Value(object()); Value o_61439 = t133719; 
-double h4_61440 = ((num(f3_61437) * 3.0) + 0.8); Value q2_61441 = ({ Value t133721 = G.SKIN4_1761; element(t133721, double(i32((num(({ const Value t133720[] = {s2_61438, Value(1.0)}; call(G.hash_224, undefined, t133720, uint32_t(2)); })) * 6.0)) | i32(0.0))); });
-(void)({ const Value t133722 = P14_61433; ({ const Value t133723[] = {a2_61434, b_61435, w_61436, Value(h4_61440), q2_61441}; invoke(t133722, NM(82), SITE(91192), t133723, uint32_t(5)); }); });
-(void)({ const Value t133724 = P14_61433; ({ const Value t133725[] = {listed({listed({Value((num(a2_61434) - 0.6)), Value((num(add(b_61435, Value(h4_61440))) - 0.1))}), listed({add(a2_61434, Value(1.6)), add(add(b_61435, Value(h4_61440)), Value(1.7))}), listed({Value((num(add(a2_61434, w_61436)) - 1.6)), add(add(b_61435, Value(h4_61440)), Value(1.7))}), listed({add(add(a2_61434, w_61436), Value(0.6)), Value((num(add(b_61435, Value(h4_61440))) - 0.1))})}), ({ const Value t133726 = P14_61433; ({ const Value t133727[] = {G.TERRA_1762}; invoke(t133726, NM(249), SITE(91193), t133727, uint32_t(1)); }); })}; invoke(t133724, NM(245), SITE(91194), t133725, uint32_t(2)); }); });
-double n3_61442 = Jmax(2.0, Jround((num(w_61436) / 3.0))); double d_61443 = (num(w_61436) / n3_61442);
-if (less(get(P14_61433, NM(235), SITE(91195)), Value(1.6), 1)) {
+// crystals 61465
+Value w10036(const Call& c) { Globals& G = *now_; (void)c;     Value K_62654 = c[0]; Value q2_62655 = c[1]; Value T4_62656 = c[2]; 
+Value P14_62657 = f126(K_62654, T4_62656, undefined);
+(void)({ const Value t136700[] = {P14_62657, Value((-1.4)), Value(2.8)}; call(G.table4_1858, undefined, t136700, uint32_t(3)); });
+{ double e_62658 = 0.0;
+for (; (e_62658 < 7.0); (e_62658 = (e_62658 + 1.0))) {
 {
-Value sh3_61444 = ({ Value t133729 = listed({listed({Value(74.0), Value(110.0), Value(84.0)}), listed({Value(90.0), Value(78.0), Value(62.0)}), listed({Value(70.0), Value(96.0), Value(116.0)})}); element(t133729, double(i32((num(({ const Value t133728[] = {s2_61438, Value(2.0)}; call(G.hash_224, undefined, t133728, uint32_t(2)); })) * 3.0)) | i32(0.0))); });
-{ double e_61445 = 0.0;
-for (; (e_61445 < n3_61442); (e_61445 = (e_61445 + 1.0))) {
-{ double g_61446 = 0.0;
-for (; less(Value(g_61446), f3_61437, 0); (g_61446 = (g_61446 + 1.0))) {
-(void)({ const Value t133732 = P14_61433; ({ const Value t133733[] = {Value((num(add(a2_61434, Value((d_61443 * (e_61445 + 0.5))))) - 1.0)), add(add(b_61435, Value((g_61446 * 3.0))), Value(1.0)), Value(2.0), Value(1.6), sh3_61444, Value(false)}; invoke(t133732, NM(82), SITE(91196), t133733, uint32_t(6)); }); });
-} }
-} }
-}
-}
-(void)({ const Value t133734 = P14_61433; ({ const Value t133735[] = {Value((num(add(a2_61434, Value((d_61443 * 0.5)))) - 0.5)), add(b_61435, Value(1.0)), Value(n3_61442), f3_61437, Value(d_61443), Value(3.0), Value(1.0), Value(1.6), s2_61438}; invoke(t133734, NM(254), SITE(91197), t133735, uint32_t(9)); }); });
-if (truthy(get(o_61439, NM(175), SITE(91198)))) {
-{ double e_61447 = 0.0;
-for (; (e_61447 < n3_61442); (e_61447 = (e_61447 + 1.0))) {
-{
-Value x_61448 = add(a2_61434, Value((d_61443 * (e_61447 + 0.5))));
-(void)({ const Value t133737 = P14_61433; ({ const Value t133738[] = {listed({listed({Value((num(x_61448) - 0.9)), b_61435}), listed({Value((num(x_61448) - 0.9)), add(b_61435, Value(1.8))}), listed({x_61448, add(b_61435, Value(2.6))}), listed({add(x_61448, Value(0.9)), add(b_61435, Value(1.8))}), listed({add(x_61448, Value(0.9)), b_61435})}), listed({Value(70.0), Value(58.0), Value(52.0)}), Value(false)}; invoke(t133737, NM(245), SITE(91199), t133738, uint32_t(3)); }); });
+double a2_62659 = ((-1.2) + (e_62658 * 0.38)); double h4_62660 = (0.16 + (0.22 * num(({ const Value t136702[] = {get(q2_62655, NM(110), SITE(93032)), Value(e_62658)}; call(G.hash_224, undefined, t136702, uint32_t(2)); }))));
+(void)({ const Value t136703 = P14_62657; ({ const Value t136704[] = {listed({listed({Value((a2_62659 - 0.09)), Value(0.8)}), listed({Value((a2_62659 - 0.06)), Value((0.8 + (h4_62660 * 0.7)))}), listed({Value(a2_62659), Value((0.8 + h4_62660))}), listed({Value((a2_62659 + 0.08)), Value((0.8 + (h4_62660 * 0.66)))}), listed({Value((a2_62659 + 0.1)), Value(0.8)})}), (truthy(Jmod(e_62658, 3.0)) ? listed({Value(206.0), Value(214.0), Value(222.0)}) : listed({Value(150.0), Value(120.0), Value(170.0)}))}; invoke(t136703, NM(245), SITE(93033), t136704, uint32_t(2)); }); });
 }
 } }
-}
-return Value(h4_61440);
-}
-// function 59435
-Value w9817(const Call& c) { (void)c;     Value __61522 = c[0]; Value e_61523 = c[1]; 
-return listed({add(Value(6.0), e_61523), Value((8.0 - (double(i32(num(e_61523)) & i32(1.0)) * 0.5)))});
-}
-// lift6 59847
-double f9847(Value x_61788, Value a2_61780, double flat10_61783, Value w_61781, Value h4_61782, Value i_61773) { Globals& G = *now_; 
-double d_61789 = ({ double t134790 = Jmax(0.0, (std::fabs((num(x_61788) - num(a2_61780))) - flat10_61783)); (t134790 / (num(w_61781) - flat10_61783)); }); double n3_61790 = Jmin(1.0, (d_61789 * 6.0));
-return ({ double t134792 = ((num(h4_61782) * (0.98 - (0.98 * Jpow(d_61789, 1.15)))) - 8.0); (t134792 + ((n3_61790 * (1.0 - d_61789)) * ((9.0 * num(({ const Value t134791[] = {get(i_61773, NM(106), SITE(91791)), add(a2_61780, Value(200.0)), Value((num(x_61788) / 13.0))}; call(G.noise_225, undefined, t134791, uint32_t(3)); }))) - 4.0))); });
-}
-// r 60093
-Value w9865(const Call& c) { (void)c;   const Value T4_61925 = c.fn->held_()[0]; const Value e_61926 = c.fn->held_()[1];  Value n3_61927 = c[0]; 
-return (equal(n3_61927, Value(3.0)) ? ({ Value t135175 = ({ const Value t135173 = T4_61925; ({ const Value t135174[] = {Value(3.0)}; invoke(t135173, NM(126), SITE(92065), t135174, uint32_t(1)); }); }); add(t135175, Value((num(e_61926) * 0.5))); }) : ({ const Value t135176 = T4_61925; ({ const Value t135177[] = {n3_61927}; invoke(t135176, NM(126), SITE(92066), t135177, uint32_t(1)); }); }));
-}
-// X 60208
-Value w9892(const Call& c) { Globals& G = *now_; (void)c;   const Value i_62038 = c.fn->held_()[0]; const double d_62039 = num(c.fn->held_()[1]); const Value sd_62040 = c.fn->held_()[2];  Value z_62041 = c[0]; 
-return ({ Value t135397 = ({ Value t135393 = get(i_62038, NM(77), SITE(92219)); add(t135393, Value(((d_62039 * (num(z_62041) - 70.0)) * 0.1))); }); add(t135397, Value(({ double t135396 = (34.0 * std::sin(({ double t135394 = ((num(z_62041) - 70.0) / 150.0); (t135394 + Jmod(num(sd_62040), 6.0)); }))); (t135396 * num(({ const Value t135395[] = {Value(((num(z_62041) - 70.0) / 260.0))}; call(G.clamp4_220, undefined, t135395, uint32_t(1)); }))); }))); });
-}
-// chest 60868
-Value w9976(const Call& c) { (void)c;     Value e_62406 = c[0]; 
-return Value((less(get(e_62406, NM(333), SITE(92731)), Value(270.0), 1) && less(get(e_62406, NM(333), SITE(92732)), Value(358.0), 0)));
-}
-// function 61097
-Value w9991(const Call& c) { Globals& G = *now_; (void)c;     Value e_62439 = c[0]; 
-return ({ const Value t136250 = ({ const Value t136249[] = {e_62439}; call(G.open3_1839, undefined, t136249, uint32_t(1)); }); !truthy(t136250) ? t136250 : Value(less(get(get(e_62439, NM(120), SITE(92766)), NM(40), SITE(92767)), Value(1450.0), 1)); });
-}
-// scooters 61206
-Value w10011(const Call& c) { Globals& G = *now_; (void)c;     Value K_62505 = c[0]; Value q2_62506 = c[1]; Value T4_62507 = c[2]; 
-Value P14_62508 = f126(K_62505, T4_62507, undefined);
-{ double e_62509 = 0.0;
-for (; (e_62509 < 4.0); (e_62509 = (e_62509 + 1.0))) {
+(void)({ const Value t136705[] = {P14_62657, TX(7383), Value(0.0), Value(1.7), Value(0.5), listed({Value(84.0), Value(96.0), Value(120.0)}), Value(0.8)}; call(G.board3_1862, undefined, t136705, uint32_t(7)); });
+if (truthy(({ const Value t136706[] = {K_62654}; call(G.out4_1853, undefined, t136706, uint32_t(1)); }))) {
 {
-double a2_62510 = ((-4.0) + (e_62509 * 1.9)); Value c2_62511 = ({ Value t136353 = listed({listed({Value(170.0), Value(206.0), Value(196.0)}), listed({Value(196.0), Value(60.0), Value(50.0)}), listed({Value(232.0), Value(224.0), Value(200.0)}), listed({Value(90.0), Value(130.0), Value(160.0)})}); element(t136353, double(i32(num(({ double t136352 = e_62509; add(Value(t136352), get(q2_62506, NM(110), SITE(92834))); }))) & i32(3.0))); });
-for (Walk t136354(listed({Value((-0.55)), Value(0.6)})); t136354.next();) { Value b_62512 = t136354.now();
-(void)({ const Value t136355 = P14_62508; ({ const Value t136356[] = {add(Value(a2_62510), b_62512), Value(0.22), Value(0.22), listed({Value(44.0), Value(44.0), Value(46.0)})}; invoke(t136355, NM(231), SITE(92835), t136356, uint32_t(4)); }); });
-}
-(void)({ const Value t136357 = P14_62508; ({ const Value t136358[] = {listed({listed({Value((a2_62510 - 0.9)), Value(0.4)}), listed({Value((a2_62510 - 0.75)), Value(0.85)}), listed({Value((a2_62510 - 0.1)), Value(0.8)}), listed({Value((a2_62510 + 0.05)), Value(0.38)}), listed({Value((a2_62510 + 0.35)), Value(0.36)}), listed({Value((a2_62510 + 0.5)), Value(1.02)}), listed({Value((a2_62510 + 0.64)), Value(0.98)}), listed({Value((a2_62510 + 0.55)), Value(0.24)}), listed({Value((a2_62510 - 0.3)), Value(0.22)})}), c2_62511}; invoke(t136357, NM(245), SITE(92836), t136358, uint32_t(2)); }); });
-(void)({ const Value t136359 = P14_62508; ({ const Value t136360[] = {listed({listed({Value((a2_62510 - 0.75)), Value(0.85)}), listed({Value((a2_62510 - 0.7)), Value(0.98)}), listed({Value((a2_62510 - 0.05)), Value(0.95)}), listed({Value((a2_62510 - 0.08)), Value(0.82)})}), listed({Value(58.0), Value(48.0), Value(44.0)})}; invoke(t136359, NM(245), SITE(92837), t136360, uint32_t(2)); }); });
-(void)({ const Value t136361 = P14_62508; ({ const Value t136362[] = {listed({listed({listed({Value((a2_62510 + 0.5)), Value(1.02)}), listed({Value((a2_62510 + 0.36)), Value(1.12)})})}), get(P14_62508, NM(239), SITE(92838)), Value(1.1)}; invoke(t136361, NM(246), SITE(92839), t136362, uint32_t(3)); }); });
-}
-} }
-if (truthy(({ const Value t136363[] = {K_62505}; call(G.out4_1853, undefined, t136363, uint32_t(1)); }))) {
-{
-(void)({ const Value t136364[] = {K_62505, q2_62506, Value(4.0), made(SHAPE(187), {Value((-1.0)), TX(623)})}; call(G.one3_1856, undefined, t136364, uint32_t(4)); });
-(void)({ const Value t136365[] = {K_62505, q2_62506, Value(4.9), made(SHAPE(1288), {Value((-1.0)), TX(959)}), Value(1.0)}; call(G.one3_1856, undefined, t136365, uint32_t(5)); });
+(void)({ const Value t136707[] = {K_62654, q2_62655, Value((-2.3)), made(SHAPE(1596), {Value(1.0), Value(2.0), TX(6554)})}; call(G.one3_1856, undefined, t136707, uint32_t(4)); });
+(void)({ const Value t136708[] = {K_62654, q2_62655, Value(2.4), made(SHAPE(183), {Value((-1.0))}), Value(1.0)}; call(G.one3_1856, undefined, t136708, uint32_t(5)); });
 }
 }
 return undefined;
 }
-// skischool 61564
-Value w10047(const Call& c) { Globals& G = *now_; (void)c;     Value K_62714 = c[0]; Value q2_62715 = c[1]; Value T4_62716 = c[2]; 
-if ((!truthy(({ const Value t136825[] = {K_62714}; call(G.snowy3_1855, undefined, t136825, uint32_t(1)); })) || !truthy(({ const Value t136826[] = {K_62714}; call(G.out4_1853, undefined, t136826, uint32_t(1)); })))) {
-return undefined;
+// cars 62627
+Value w10133(const Call& c) { (void)c;     Value K_63042 = c[0]; Value i_63043 = c[1]; Value z_63044 = c[2]; Value list5_63045 = c[3]; 
+for (Walk t137447(list5_63045); t137447.next();) { const Value t137448 = listOf(t137447.now()); Value x_63046 = element(t137448, 0.0); Value k_63047 = element(t137448, 1.0); Value col_63048 = element(t137448, 2.0); Value dir_63049 = element(t137448, 3.0);
+(void)({ const Value t137449 = K_63042; ({ const Value t137450[] = {made(SHAPE(434), {k_63047, add(get(i_63043, NM(77), SITE(93441)), x_63046), ({ const Value t137451 = dir_63049; truthy(t137451) ? t137451 : Value(1.0); }), Value(0.0), Value(5.0), col_63048, Value(0.0), Value(1.0), Value(true)}), z_63044, Value(function(w10134, "", 1, {K_63042, z_63044}, 2))}; invoke(t137449, NM(1475), SITE(93442), t137450, uint32_t(3)); }); });
 }
-Value g_62717 = ({ const Value t136827[] = {K_62714, Value(16.0), Value(0.7), Value((num(({ const Value t136828 = T4_62716; ({ const Value t136829[] = {Value(1.0)}; invoke(t136828, NM(126), SITE(93117), t136829, uint32_t(1)); }); })) * 2.0))}; call(G.toFro_399, undefined, t136827, uint32_t(4)); });
-{ double e_62718 = 0.0;
-for (; (e_62718 < 7.0); (e_62718 = (e_62718 + 1.0))) {
-{
-double X_62719 = ({ Value t136833 = ({ Value t136831 = get(q2_62715, NM(77), SITE(93118)); add(t136831, get(g_62717, NM(7), SITE(93119))); }); (num(t136833) - (({ Value t136832 = get(g_62717, NM(114), SITE(93120)); (num(t136832) * e_62718); }) * 1.5)); }); const Value t136836 = listOf(({ const Value t136834 = T4_62716; ({ const Value t136835[] = {Value(X_62719)}; invoke(t136834, NM(53), SITE(93121), t136835, uint32_t(1)); }); })); Value x_62720 = element(t136836, 0.0); Value y_62721 = element(t136836, 1.0); const Value t136837 = K_62714; needObject(t136837); Value c2_62722 = get(t136837, NM(128), SITE(93122));
-(void)({ const Value t136838 = c2_62722; invoke(t136838, NM(159), SITE(93123), nullptr, uint32_t(0)); });
-(void)({ const Value t136839 = c2_62722; ({ const Value t136840[] = {Value((num(x_62720) - (0.6 * num(get(T4_62716, NM(235), SITE(93124)))))), y_62721}; invoke(t136839, NM(166), SITE(93125), t136840, uint32_t(2)); }); });
-(void)({ const Value t136841 = c2_62722; ({ const Value t136842[] = {add(x_62720, Value((0.65 * num(get(T4_62716, NM(235), SITE(93126)))))), y_62721}; invoke(t136841, NM(165), SITE(93127), t136842, uint32_t(2)); }); });
-(void)({ const Value t136845 = ({ const Value t136843 = T4_62716; ({ const Value t136844[] = {listed({Value(200.0), Value(60.0), Value(60.0)})}; invoke(t136843, NM(161), SITE(93128), t136844, uint32_t(1)); }); }); set(c2_62722, NM(158), t136845, SITE(93129)); t136845; });
-(void)({ const double t136846 = 1.4; set(c2_62722, NM(162), Value(t136846), SITE(93130)); t136846; });
-(void)({ const Value t136847 = c2_62722; invoke(t136847, NM(163), SITE(93131), nullptr, uint32_t(0)); });
-(void)({ const Value t136848 = K_62714; ({ const Value t136849[] = {Value(X_62719), get(q2_62715, NM(108), SITE(93132)), (truthy(e_62718) ? ({ Obj* t136850 = object(7); copyInto(t136850, ({ const Value t136851 = K_62714; ({ const Value t136852[] = {({ Value t136853 = get(q2_62715, NM(110), SITE(93133)); add(t136853, Value(e_62718)); })}; invoke(t136851, NM(353), SITE(93134), t136852, uint32_t(1)); }); })); t136850->put(NM(135), Value(0.6)); t136850->put(NM(143), Value(1.0)); t136850->put(NM(144), ({ Value t136854 = listed({TX(7380), TX(7381), TX(7390)}); element(t136854, Jmod(e_62718, 3.0)); })); t136850->put(NM(130), TX(7391)); t136850->put(NM(114), get(g_62717, NM(114), SITE(93135))); t136850->put(NM(113), TX(959)); Value{t136850}; }) : ({ Obj* t136855 = object(5); copyInto(t136855, ({ const Value t136856 = K_62714; ({ const Value t136857[] = {get(q2_62715, NM(110), SITE(93136))}; invoke(t136856, NM(353), SITE(93137), t136857, uint32_t(1)); }); })); t136855->put(NM(130), TX(7392)); t136855->put(NM(114), get(g_62717, NM(114), SITE(93138))); t136855->put(NM(143), Value(3.0)); t136855->put(NM(144), TX(7392)); Value{t136855}; }))}; invoke(t136848, NM(125), SITE(93139), t136849, uint32_t(3)); }); });
-}
-} }
 return undefined;
 }
 // motel 62668
@@ -2738,531 +2726,557 @@ if (less(({ const Value t137547[] = {Value(6.0)}; call(r_63068, undefined, t1375
 }
 return undefined;
 }
-// skull 63297
-Value w10190(const Call& c) { Globals& G = *now_; (void)c;     Value K_63449 = c[0]; Value q2_63450 = c[1]; Value T4_63451 = c[2]; 
-Value P14_63452 = ({ const Value t138945[] = {K_63449, q2_63450, T4_63451}; call(G.at4_1925, undefined, t138945, uint32_t(3)); }); Value bone2_63453 = ({ const Value t138946 = K_63449; ({ const Value t138947[] = {({ const Value t138948 = K_63449; ({ const Value t138949[] = {({ const Value t138950 = get(K_63449, NM(171), SITE(94409)); ({ const Value t138951[] = {listed({Value(232.0), Value(222.0), Value(200.0)})}; invoke(t138950, NM(267), SITE(94410), t138951, uint32_t(1)); }); }), get(get(K_63449, NM(171), SITE(94411)), NM(78), SITE(94412)), Value(0.08)}; invoke(t138948, NM(234), SITE(94413), t138949, uint32_t(3)); }); })}; invoke(t138946, NM(233), SITE(94414), t138947, uint32_t(1)); }); });
-(void)({ const Value t138952 = T4_63451; ({ const Value t138953[] = {get(T4_63451, NM(7), SITE(94415)), get(T4_63451, NM(8), SITE(94416)), Value(0.8)}; invoke(t138952, NM(315), SITE(94417), t138953, uint32_t(3)); }); });
-(void)({ const Value t138954 = P14_63452; ({ const Value t138955[] = {listed({listed({Value((-0.5)), Value(0.0)}), listed({Value((-0.42)), Value(0.16)}), listed({Value((-0.1)), Value(0.1)}), listed({Value(0.4), Value(0.14)}), listed({Value(0.52), Value(0.0)})}), ({ const Value t138956 = T4_63451; ({ const Value t138957[] = {listed({Value(150.0), Value(116.0), Value(86.0)})}; invoke(t138956, NM(161), SITE(94418), t138957, uint32_t(1)); }); })}; invoke(t138954, NM(245), SITE(94419), t138955, uint32_t(2)); }); });
-(void)({ const Value t138958 = P14_63452; ({ const Value t138959[] = {listed({listed({listed({Value((-0.62)), Value(0.72)}), listed({Value((-0.5)), Value(0.52)}), listed({Value((-0.24)), Value(0.42)}), listed({Value(0.1), Value(0.42)}), listed({Value(0.36), Value(0.52)}), listed({Value(0.48), Value(0.74)})})}), get(T4_63451, NM(239), SITE(94420)), Value(Jmax(2.6, (0.11 * num(get(T4_63451, NM(235), SITE(94421))))))}; invoke(t138958, NM(246), SITE(94422), t138959, uint32_t(3)); }); });
-(void)({ const Value t138960 = P14_63452; ({ const Value t138961[] = {listed({listed({listed({Value((-0.62)), Value(0.72)}), listed({Value((-0.5)), Value(0.52)}), listed({Value((-0.24)), Value(0.42)}), listed({Value(0.1), Value(0.42)}), listed({Value(0.36), Value(0.52)}), listed({Value(0.48), Value(0.74)})})}), bone2_63453, Value(Jmax(1.5, (0.075 * num(get(T4_63451, NM(235), SITE(94423))))))}; invoke(t138960, NM(246), SITE(94424), t138961, uint32_t(3)); }); });
-(void)({ const Value t138962 = P14_63452; ({ const Value t138963[] = {listed({listed({Value((-0.22)), Value(0.48)}), listed({Value(0.08), Value(0.48)}), listed({Value(0.1), Value(0.34)}), listed({Value(0.02), Value(0.22)}), listed({Value(0.03), Value(0.06)}), listed({Value((-0.07)), Value(0.02)}), listed({Value((-0.17)), Value(0.06)}), listed({Value((-0.16)), Value(0.22)}), listed({Value((-0.24)), Value(0.34)})}), bone2_63453}; invoke(t138962, NM(245), SITE(94425), t138963, uint32_t(2)); }); });
-(void)({ const Value t138964 = P14_63452; ({ const Value t138965[] = {Value((-0.15)), Value(0.34), Value(0.045), ({ const Value t138966 = K_63449; ({ const Value t138967[] = {G.BLACK8_1884, Value(0.8)}; invoke(t138966, NM(233), SITE(94426), t138967, uint32_t(2)); }); })}; invoke(t138964, NM(231), SITE(94427), t138965, uint32_t(4)); }); });
-(void)({ const Value t138968 = P14_63452; ({ const Value t138969[] = {Value(0.02), Value(0.34), Value(0.045), ({ const Value t138970 = K_63449; ({ const Value t138971[] = {G.BLACK8_1884, Value(0.8)}; invoke(t138970, NM(233), SITE(94428), t138971, uint32_t(2)); }); })}; invoke(t138968, NM(231), SITE(94429), t138969, uint32_t(4)); }); });
-if (less(({ const Value t138972 = T4_63451; ({ const Value t138973[] = {Value(3.0)}; invoke(t138972, NM(126), SITE(94430), t138973, uint32_t(1)); }); }), Value(0.5), 0)) {
-for (Walk t138974(listed({listed({Value(0.7), Value(0.1)}), listed({Value(0.86), Value(0.16)})})); t138974.next();) { const Value t138975 = listOf(t138974.now()); Value a2_63454 = element(t138975, 0.0); Value b_63455 = element(t138975, 1.0);
+// function 64520
+Value w10310(const Call& c) { (void)c;   const Value f3_64009 = c.fn->held_()[0]; const Value r_64019 = c.fn->held_()[1]; Box* i_64016 = reinterpret_cast<Box*>(c.fn->held_()[2].b); const double X_64017 = num(c.fn->held_()[3]); const Value on13_64022 = c.fn->held_()[4];  Value K2_64025 = c[0]; Value P14_64026 = c[1]; 
+return ({ const Value t140146[] = {P14_64026, r_64019, i_64016->v, Value(X_64017), get(P14_64026, NM(1154), SITE(95148)), K2_64025, on13_64022}; call(f3_64009, undefined, t140146, uint32_t(7)); });
+}
+// rise 65669
+double f10369(Value d_64171, double L3_64163, double R3_64164) { 
+double a2_64172 = Jmin(1.0, Jmax(0.0, ((std::fabs(num(d_64171)) - 105.0) / ((L3_64163 + R3_64164) - 105.0))));
+return (5.0 + (((30.0 * a2_64172) * a2_64172) * (3.0 - (2.0 * a2_64172))));
+}
+// creek 67203
+Value w10529(const Call& c) { Globals& G = *now_; (void)c;     Value K_65155 = c[0]; Value P14_65156 = c[1]; Value a2_65157 = c[2]; Value b_65158 = c[3]; Value s2_65159 = c[4]; 
+double n3_65160 = 16.0; Value up6_65161 = Value(array()); Value low9_65162 = Value(array());
+{ double e_65163 = 0.0;
+for (; (e_65163 <= n3_65160); (e_65163 = (e_65163 + 1.0))) {
 {
-(void)({ const Value t138976 = P14_63452; ({ const Value t138977[] = {a2_63454, b_63455, Value(0.1), ({ const Value t138978 = T4_63451; ({ const Value t138979[] = {listed({Value(103.0), Value(119.0), Value(79.0)})}; invoke(t138978, NM(161), SITE(94431), t138979, uint32_t(1)); }); }), Value(true)}; invoke(t138976, NM(231), SITE(94432), t138977, uint32_t(5)); }); });
-(void)({ const Value t138980 = P14_63452; ({ const Value t138981[] = {a2_63454, add(b_63455, Value(0.1)), Value(0.05), ({ const Value t138982 = T4_63451; ({ const Value t138983[] = {listed({Value(226.0), Value(90.0), Value(130.0)})}; invoke(t138982, NM(161), SITE(94433), t138983, uint32_t(1)); }); })}; invoke(t138980, NM(231), SITE(94434), t138981, uint32_t(4)); }); });
+double u_65164 = (e_65163 / n3_65160); Value x_65165 = add(a2_65157, Value(((num(b_65158) - num(a2_65157)) * u_65164))); double w_65166 = (0.17 * Jpow(std::sin((M_PI * u_65164)), 0.5));
+(void)({ const Value t143071 = up6_65161; ({ const Value t143072[] = {listed({x_65165, Value((0.05 + (w_65166 * (0.7 + (0.6 * num(({ const Value t143073[] = {s2_65159, Value(e_65163), Value(1.0)}; call(G.hash_224, undefined, t143073, uint32_t(3)); })))))))})}; invoke(t143071, NM(2), SITE(96910), t143072, uint32_t(1)); }); });
+(void)({ const Value t143074 = low9_65162; ({ const Value t143075[] = {listed({x_65165, Value((0.02 - (w_65166 * (0.7 + (0.6 * num(({ const Value t143076[] = {s2_65159, Value(e_65163), Value(2.0)}; call(G.hash_224, undefined, t143076, uint32_t(3)); })))))))})}; invoke(t143074, NM(2), SITE(96911), t143075, uint32_t(1)); }); });
 }
-}
-}
-return undefined;
-}
-// share 64217
-Value w10287(const Call& c) { Globals& G = *now_; (void)c;   const Value K_63903 = c.fn->held_()[0]; const Value sd_63912 = c.fn->held_()[1]; const Value n3_63904 = c.fn->held_()[2]; const Value z_63905 = c.fn->held_()[3];  Value X_63921 = c[0]; 
-return Value(({ Value t139979 = ({ const Value t139975 = ({ const Value t139974[] = {K_63903, TX(6394)}; call(G.share_1953, undefined, t139974, uint32_t(2)); }); ({ const Value t139976[] = {X_63921}; call(t139975, undefined, t139976, uint32_t(1)); }); }); (num(t139979) * num(({ const Value t139977[] = {({ const Value t139978[] = {sd_63912, add(Value(1757.0), n3_63904), Value((num(X_63921) / (num(z_63905) * 0.5)))}; call(G.noise_225, undefined, t139978, uint32_t(3)); }), Value((-0.3)), Value(0.1)}; call(G.ease_223, undefined, t139977, uint32_t(3)); }))); }));
-}
-// function 64420
-Value w10298(const Call& c) { (void)c;   const Value busy3_63975 = c.fn->held_()[0];  Value q2_63986 = c[0]; Value i_63987 = c[1]; Value a2_63988 = c[2]; 
-return Value((!truthy(({ const Value t140089 = busy3_63975; ({ const Value t140090[] = {Value(function(w10299, "", 1, {q2_63986}, 2))}; invoke(t140089, NM(55), SITE(95080), t140090, uint32_t(1)); }); })) && (!truthy(i_63987) || (({ Value t140091 = get(q2_63986, NM(77), SITE(95081)); (num(t140091) - num(get(element(a2_63988, (num(i_63987) - 1.0)), NM(77), SITE(95082)))); }) > 200.0))));
-}
-// rim 65247
-Value w10349(const Call& c) { Globals& G = *now_; (void)c;     Value X_64093 = c[0]; Value z_64094 = c[1]; Value base10_64095 = c[2]; Value k_64096 = c[3]; Value sd_64097 = c[4]; 
-if (less(z_64094, Value(55.0), 0)) {
-return base10_64095;
-}
-Value e_64098 = ({ const Value t140243[] = {sd_64097, X_64093}; call(G.edge3_2017, undefined, t140243, uint32_t(2)); }); Value top2_64099 = (less(z_64094, Value(300.0), 0) ? base10_64095 : Value((num(base10_64095) - 3.0))); double low9_64100 = (G.RIM2_2010 - num(top2_64099));
-if (less(z_64094, e_64098, 0)) {
-return Value(({ Value t140248 = add(base10_64095, Value(({ double t140245 = (0.4 + (0.012 * (num(z_64094) - 53.0))); (t140245 * num(({ const Value t140244[] = {sd_64097, k_64096, Value((num(X_64093) / 60.0))}; call(G.noise_225, undefined, t140244, uint32_t(3)); }))); }))); (num(t140248) - ({ double t140247 = (num(z_64094) * 0.055); (t140247 * num(({ const Value t140246[] = {Value((num(z_64094) - num(e_64098))), Value((-34.0)), Value(0.0)}; call(G.ease_223, undefined, t140246, uint32_t(3)); }))); })); }));
-}
-if (less(z_64094, Value(5000.0), 0)) {
-{
-double at14_64101 = (less(z_64094, Value(100.0), 0) ? 0.0 : (less(z_64094, Value(1000.0), 0) ? 1.0 : 2.0)); double w_64102 = ((num(z_64094) * num(element(listed({Value(0.6), Value(0.8), Value(0.7)}), at14_64101))) + 220.0); double q2_64103 = ({ double t140253 = ({ double t140251 = (Jpow(num(({ const Value t140249[] = {sd_64097, add(Value(1964.0), k_64096), Value((num(X_64093) / w_64102))}; call(G.ridge3_2015, undefined, t140249, uint32_t(3)); })), 1.5) * 0.8); (t140251 + (0.24 * num(({ const Value t140250[] = {sd_64097, add(Value(1970.0), k_64096), Value((num(X_64093) / (w_64102 * 0.3)))}; call(G.ridge3_2015, undefined, t140250, uint32_t(3)); })))); }); (t140253 + (0.05 * num(({ const Value t140252[] = {sd_64097, add(Value(1975.0), k_64096), Value((num(X_64093) / (w_64102 * 0.08)))}; call(G.noise_225, undefined, t140252, uint32_t(3)); })))); }); double u_64104 = (less(z_64094, Value(100.0), 0) ? (-0.4) : (less(z_64094, Value(1000.0), 0) ? ((-0.5) + (1.62 * q2_64103)) : (less(z_64094, Value(2000.0), 0) ? (0.1 + (0.95 * q2_64103)) : (0.28 + (0.72 * q2_64103)))));
-return Value(((num(({ const Value t140254[] = {Value(u_64104)}; call(G.strat_2014, undefined, t140254, uint32_t(1)); })) - low9_64100) - ((u_64104 >= 0.925) ? 0.0 : 10.0)));
-}
-}
-if (less(z_64094, Value(9000.0), 0)) {
-{
-double q2_64105 = ({ double t140259 = ({ double t140257 = (Jpow(num(({ const Value t140255[] = {sd_64097, Value(1980.0), Value((num(X_64093) / 3300.0))}; call(G.ridge3_2015, undefined, t140255, uint32_t(3)); })), 1.4) * 0.62); (t140257 + (0.34 * num(({ const Value t140256[] = {sd_64097, Value(1981.0), Value((num(X_64093) / 1250.0))}; call(G.ridge3_2015, undefined, t140256, uint32_t(3)); })))); }); (t140259 + (0.1 * num(({ const Value t140258[] = {sd_64097, Value(1982.0), Value((num(X_64093) / 420.0))}; call(G.ridge3_2015, undefined, t140258, uint32_t(3)); })))); });
-return ({ const Value t140260[] = {Value((0.12 + (0.82 * q2_64105)))}; call(G.strat_2014, undefined, t140260, uint32_t(1)); });
-}
-}
-if (less(z_64094, Value(20000.0), 0)) {
-{
-double q2_64106 = (0.5 + (0.5 * num(({ const Value t140261[] = {sd_64097, Value(1983.0), Value((num(X_64093) / 5200.0))}; call(G.noise_225, undefined, t140261, uint32_t(3)); })))); double g_64107 = ({ double t140264 = (num(({ const Value t140262[] = {sd_64097, Value(1984.0), Value((num(X_64093) / 1700.0))}; call(G.ridge3_2015, undefined, t140262, uint32_t(3)); })) * 0.5); (t140264 + (0.5 * num(({ const Value t140263[] = {sd_64097, Value(1985.0), Value((num(X_64093) / 620.0))}; call(G.ridge3_2015, undefined, t140263, uint32_t(3)); })))); });
-return ({ Value t140267 = ({ const Value t140265[] = {Value(((0.74 + (0.42 * q2_64106)) - (0.3 * (1.0 - g_64107))))}; call(G.strat_2014, undefined, t140265, uint32_t(1)); }); add(t140267, ({ const Value t140266[] = {z_64094}; call(G.dip_2016, undefined, t140266, uint32_t(1)); })); });
-}
-}
-return Value(({ double t140271 = ({ double t140269 = (G.RIM2_2010 + 262.0); (t140269 + (40.0 * num(({ const Value t140268[] = {sd_64097, Value(1986.0), Value((num(X_64093) / 16000.0))}; call(G.noise_225, undefined, t140268, uint32_t(3)); })))); }); (t140271 + (12.0 * num(({ const Value t140270[] = {sd_64097, Value(1987.0), Value((num(X_64093) / 3000.0))}; call(G.noise_225, undefined, t140270, uint32_t(3)); })))); }));
-}
-// warm9 65476
-Value w10359(const Call& c) { Globals& G = *now_; (void)c;     Value e_64130 = c[0]; 
-return ({ const Value t140300 = ({ const Value t140299[] = {e_64130}; call(G.dry2_2024, undefined, t140299, uint32_t(1)); }); !truthy(t140300) ? t140300 : Value(less(get(get(e_64130, NM(120), SITE(95227)), NM(104), SITE(95228)), Value(14.0), 1)); });
-}
-// function 65700
-Value w10377(const Call& c) { (void)c;   const Value K_64191 = c.fn->held_()[0]; const Value z_64193 = c.fn->held_()[1];  Value X_64200 = c[0]; 
-return ({ const Value t140355 = get(K_64191, NM(78), SITE(95264)); ({ const Value t140356[] = {X_64200, z_64193}; invoke(t140355, NM(53), SITE(95265), t140356, uint32_t(2)); }); });
-}
-// function 66484
-Value w10453(const Call& c) { (void)c;   const Value a2_64703 = c.fn->held_()[0]; const Value b_64704 = c.fn->held_()[1]; const Value w_64705 = c.fn->held_()[2];  Value __64706 = c[0]; Value e_64707 = c[1]; 
-return listed({listed({a2_64703, ({ Value t141800 = add(b_64704, Value(0.5)); add(t141800, Value((num(e_64707) * 0.55))); })}), listed({add(a2_64703, w_64705), ({ Value t141801 = add(b_64704, Value(0.5)); add(t141801, Value((num(e_64707) * 0.55))); })})});
-}
-// function 66950
-Value w10495(const Call& c) { (void)c;     Value e_64991 = c[0]; 
-return listed({listed({Value((1.0 + (num(e_64991) * 0.8))), Value(4.1)}), listed({Value((1.2 + (num(e_64991) * 0.8))), Value(2.4)})});
-}
-// tint 67196
-Value w10527(const Call& c) { (void)c;   const Value K_65138 = c.fn->held_()[0]; const Value z_65139 = c.fn->held_()[1];  Value q2_65145 = c[0]; 
-return (equal(element(q2_65145, 0.0), TX(1341)) ? ({ const Value t143048 = K_65138; ({ const Value t143049[] = {({ const Value t143050 = K_65138; ({ const Value t143051[] = {({ const Value t143052 = K_65138; ({ const Value t143053[] = {z_65139, ({ const Value t143054 = get(K_65138, NM(171), SITE(96887)); ({ const Value t143055[] = {({ const Value t143056 = K_65138; ({ const Value t143057[] = {q2_65145}; invoke(t143056, NM(1473), SITE(96888), t143057, uint32_t(1)); }); })}; invoke(t143054, NM(267), SITE(96889), t143055, uint32_t(1)); }); })}; invoke(t143052, NM(284), SITE(96890), t143053, uint32_t(2)); }); }), get(get(K_65138, NM(171), SITE(96891)), NM(78), SITE(96892)), Value((0.3 * num(get(get(K_65138, NM(171), SITE(96893)), NM(203), SITE(96894)))))}; invoke(t143050, NM(234), SITE(96895), t143051, uint32_t(3)); }); })}; invoke(t143048, NM(233), SITE(96896), t143049, uint32_t(1)); }); }) : q2_65145);
-}
-// goldcar 67667
-Value w10583(const Call& c) { Globals& G = *now_; (void)c;     Value K_65465 = c[0]; Value q2_65466 = c[1]; Value T4_65467 = c[2]; 
-Value P14_65468 = f126(K_65465, T4_65467, made(SHAPE(183), {Value((less(({ const Value t143746 = T4_65467; ({ const Value t143747[] = {Value(1.0)}; invoke(t143746, NM(126), SITE(97363), t143747, uint32_t(1)); }); }), Value(0.5), 0) ? 1.0 : (-1.0)))}));
-(void)({ const Value t143748 = T4_65467; ({ const Value t143749[] = {get(T4_65467, NM(7), SITE(97364)), get(T4_65467, NM(8), SITE(97365)), Value(2.4)}; invoke(t143748, NM(315), SITE(97366), t143749, uint32_t(3)); }); });
-(void)({ const Value t143750 = P14_65468; ({ const Value t143751[] = {listed({listed({Value((-2.3)), Value(0.28)}), listed({Value((-2.35)), Value(0.8)}), listed({Value((-1.6)), Value(0.95)}), listed({Value((-0.9)), Value(1.16)}), listed({Value(0.1), Value(1.14)}), listed({Value(1.2), Value(0.72)}), listed({Value(2.3), Value(0.5)}), listed({Value(2.3), Value(0.28)})}), listed({Value(214.0), Value(170.0), Value(70.0)})}; invoke(t143750, NM(245), SITE(97367), t143751, uint32_t(2)); }); });
-(void)({ const Value t143752 = P14_65468; ({ const Value t143753[] = {listed({listed({Value((-1.0)), Value(1.0)}), listed({Value((-0.8)), Value(1.1)}), listed({Value(0.05), Value(1.08)}), listed({Value(0.7), Value(0.84)})}), listed({Value(50.0), Value(54.0), Value(60.0)})}; invoke(t143752, NM(245), SITE(97368), t143753, uint32_t(2)); }); });
-for (Walk t143754(listed({Value((-1.4)), Value(1.4)})); t143754.next();) { Value a2_65469 = t143754.now();
-(void)({ const Value t143755 = P14_65468; ({ const Value t143756[] = {a2_65469, Value(0.34), Value(0.34), listed({Value(40.0), Value(40.0), Value(42.0)})}; invoke(t143755, NM(231), SITE(97369), t143756, uint32_t(4)); }); });
-}
-{ double e_65470 = 0.0;
-for (; (e_65470 < 5.0); (e_65470 = (e_65470 + 1.0))) {
-(void)({ const Value t143758[] = {K_65465, q2_65466, Value(((e_65470 < 3.0) ? ((-4.4) + (e_65470 * 0.8)) : (1.2 + (e_65470 * 0.8)))), made(SHAPE(1676), {Value(((e_65470 < 3.0) ? 1.0 : (-1.0))), (truthy(double(i32(e_65470) & i32(1.0))) ? TX(624) : ({ 0.0; undefined; })), ((e_65470 == 2.0) ? TX(59) : ({ 0.0; undefined; }))}), Value(e_65470)}; call(G.one4_2065, undefined, t143758, uint32_t(5)); });
 } }
-return undefined;
-}
-// orecarts 68069
-Value w10632(const Call& c) { (void)c;     Value K_65711 = c[0]; Value q2_65712 = c[1]; Value T4_65713 = c[2]; 
-Value P14_65714 = f126(K_65711, T4_65713, undefined);
-(void)({ const Value t144370 = P14_65714; ({ const Value t144371[] = {listed({listed({listed({Value((-4.6)), Value(0.08)}), listed({Value(4.6), Value(0.08)})})}), listed({Value(120.0), Value(100.0), Value(86.0)}), Value(1.6)}; invoke(t144370, NM(246), SITE(97727), t144371, uint32_t(3)); }); });
-{ double e_65715 = 0.0;
-for (; (e_65715 < 3.0); (e_65715 = (e_65715 + 1.0))) {
+(void)({ const Value t143077 = P14_65156; ({ const Value t143078[] = {({ Arr* t143079 = array(2); spread(t143079, up6_65161); spread(t143079, ({ const Value t143080 = low9_65162; invoke(t143080, NM(201), SITE(96912), nullptr, uint32_t(0)); })); Value{t143079}; }), ({ const Value t143081 = K_65155; ({ const Value t143082[] = {({ const Value t143083 = K_65155; ({ const Value t143084[] = {get(get(K_65155, NM(171), SITE(96913)), NM(274), SITE(96914)), get(get(K_65155, NM(171), SITE(96915)), NM(78), SITE(96916)), Value(0.4)}; invoke(t143083, NM(234), SITE(96917), t143084, uint32_t(3)); }); })}; invoke(t143081, NM(233), SITE(96918), t143082, uint32_t(1)); }); }), Value(false)}; invoke(t143077, NM(245), SITE(96919), t143078, uint32_t(3)); }); });
+(void)({ const Value t143085 = P14_65156; ({ const Value t143086[] = {listed({listed({listed({add(a2_65157, Value(((num(b_65158) - num(a2_65157)) * 0.2))), Value(0.06)}), listed({add(a2_65157, Value(((num(b_65158) - num(a2_65157)) * 0.42))), Value(0.04)})}), listed({listed({add(a2_65157, Value(((num(b_65158) - num(a2_65157)) * 0.55))), Value((-0.03))}), listed({add(a2_65157, Value(((num(b_65158) - num(a2_65157)) * 0.8))), Value(0.0)})})}), ({ const Value t143087 = K_65155; ({ const Value t143088[] = {({ const Value t143089 = K_65155; ({ const Value t143090[] = {get(get(K_65155, NM(171), SITE(96920)), NM(274), SITE(96921)), G.WHITE2_391, Value((0.4 * num(get(get(K_65155, NM(171), SITE(96922)), NM(263), SITE(96923)))))}; invoke(t143089, NM(234), SITE(96924), t143090, uint32_t(3)); }); }), Value(0.7)}; invoke(t143087, NM(233), SITE(96925), t143088, uint32_t(2)); }); }), Value(0.8)}; invoke(t143085, NM(246), SITE(96926), t143086, uint32_t(3)); }); });
+{ double e_65167 = 0.0;
+for (; (e_65167 < 7.0); (e_65167 = (e_65167 + 1.0))) {
 {
-double a2_65716 = ((-2.8) + (e_65715 * 2.3));
-(void)({ const Value t144373 = P14_65714; ({ const Value t144374[] = {listed({listed({Value((a2_65716 - 0.9)), Value(0.5)}), listed({Value((a2_65716 - 1.0)), Value(1.4)}), listed({Value((a2_65716 + 1.0)), Value(1.4)}), listed({Value((a2_65716 + 0.9)), Value(0.5)})}), listed({Value(150.0), Value(92.0), Value(66.0)})}; invoke(t144373, NM(245), SITE(97728), t144374, uint32_t(2)); }); });
-(void)({ const Value t144375 = P14_65714; ({ const Value t144376[] = {listed({listed({Value((a2_65716 - 0.9)), Value(1.4)}), listed({Value((a2_65716 - 0.3)), Value(1.8)}), listed({Value((a2_65716 + 0.5)), Value(1.7)}), listed({Value((a2_65716 + 0.9)), Value(1.4)})}), ({ Value t144377 = listed({listed({Value(116.0), Value(150.0), Value(134.0)}), listed({Value(176.0), Value(116.0), Value(84.0)}), listed({Value(150.0), Value(130.0), Value(116.0)})}); element(t144377, e_65715); })}; invoke(t144375, NM(245), SITE(97729), t144376, uint32_t(2)); }); });
-for (Walk t144378(listed({Value((-0.5)), Value(0.5)})); t144378.next();) { Value b_65717 = t144378.now();
-(void)({ const Value t144379 = P14_65714; ({ const Value t144380[] = {add(Value(a2_65716), b_65717), Value(0.3), Value(0.24), listed({Value(70.0), Value(66.0), Value(64.0)})}; invoke(t144379, NM(231), SITE(97730), t144380, uint32_t(4)); }); });
-}
+Value x_65168 = add(a2_65157, Value(({ double t143093 = (num(b_65158) - num(a2_65157)); (t143093 * (0.06 + (0.88 * num(({ const Value t143092[] = {s2_65159, Value(e_65167), Value(3.0)}; call(G.hash_224, undefined, t143092, uint32_t(3)); }))))); }))); double y_65169 = (truthy(double(i32(e_65167) & i32(1.0))) ? 0.12 : (-0.16)); double k_65170 = (0.14 + (0.16 * num(({ const Value t143094[] = {s2_65159, Value(e_65167), Value(4.0)}; call(G.hash_224, undefined, t143094, uint32_t(3)); }))));
+(void)({ const Value t143095 = P14_65156; ({ const Value t143096[] = {listed({listed({Value((num(x_65168) - k_65170)), Value(y_65169)}), listed({Value((num(x_65168) - (k_65170 * 0.6))), Value((y_65169 + (k_65170 * 0.8)))}), listed({add(x_65168, Value((k_65170 * 0.5))), Value((y_65169 + (k_65170 * 0.7)))}), listed({add(x_65168, Value(k_65170)), Value(y_65169)})}), listed({Value(164.0), Value(152.0), Value(138.0)})}; invoke(t143095, NM(245), SITE(96927), t143096, uint32_t(2)); }); });
 }
 } }
 return undefined;
 }
-// over32 69186
-Value w10729(const Call& c) { (void)c;     Value first3_66361 = c[0]; 
-return Value(function(w10730, "", 9, {first3_66361}, 2));
+// h4 67536
+Value f10572(double j_65405, Value q2_65390, Box* e_65396) { Globals& G = *now_; 
+return ({ const Value t143602[] = {get(q2_65390, NM(110), SITE(97259)), e_65396->v, Value((j_65405 + 80.0))}; call(G.hash_224, undefined, t143602, uint32_t(3)); });
 }
-// mango 69933
-Value w10798(const Call& c) { Globals& G = *now_; (void)c;      
-return ({ const Value t146489[] = {Value(5.0), Value(function(w10799, "", 1, {}, 2))}; call(G.set5_2114, undefined, t146489, uint32_t(2)); });
+// ranger 68170
+Value w10641(const Call& c) { Globals& G = *now_; (void)c;     Value K_65771 = c[0]; Value q2_65772 = c[1]; Value T4_65773 = c[2]; 
+(void)({ const Value t144525[] = {K_65771, q2_65772, Value((-4.6)), TX(2056), Value(4.9), TX(2097)}; call(G.lying2_2070, undefined, t144525, uint32_t(6)); });
+(void)({ const Value t144526[] = {K_65771, q2_65772, Value(0.2), made(SHAPE(1699), {Value(1.0), Value(2.0), TX(7866), TX(7867), TX(7868), TX(625)})}; call(G.one4_2065, undefined, t144526, uint32_t(4)); });
+{ double e_65774 = 0.0;
+for (; (e_65774 < 4.0); (e_65774 = (e_65774 + 1.0))) {
+(void)({ const Value t144528[] = {K_65771, q2_65772, Value((2.0 + (e_65774 * 0.9))), made(SHAPE(1672), {Value((-1.0)), Value((((e_65774 == 1.0) || (e_65774 == 3.0)) ? 0.7 : 1.0)), ((e_65774 == 2.0) ? TX(624) : ({ 0.0; undefined; }))}), Value((e_65774 + 1.0))}; call(G.one4_2065, undefined, t144528, uint32_t(5)); });
+} }
+return undefined;
 }
-// panes3 70125
-Value w10824(const Call& c) { (void)c;     Value a2_66707 = c[0]; Value b_66708 = c[1]; Value n3_66709 = c[2]; Value y02_66710 = c[3]; Value y12_66711 = c[4]; Value t146570 = c[5]; if (t146570.undef()) t146570 = Value(0.08); Value gap3_66712 = t146570; 
-Value t_66713 = TX(2);
-double w_66714 = (({ double t146571 = (num(b_66708) - num(a2_66707)); (t146571 - (num(gap3_66712) * (num(n3_66709) - 1.0))); }) / num(n3_66709));
-{ double i_66715 = 0.0;
-for (; less(Value(i_66715), n3_66709, 0); (i_66715 = (i_66715 + 1.0))) {
+// species 69567
+Value w10747(const Call& c) { (void)c;     Value r_66411 = c[0]; 
+return (less(r_66411, Value(0.4), 0) ? listed({TX(7538), Value(0.8), Value(2.0)}) : (less(r_66411, Value(0.6), 0) ? listed({TX(7540), Value(0.6), Value(1.4)}) : (less(r_66411, Value(0.74), 0) ? listed({TX(7905), Value(2.2), Value(4.0)}) : (less(r_66411, Value(0.86), 0) ? listed({TX(7539), Value(0.8), Value(1.6)}) : listed({TX(110), Value(0.7), Value(2.6)})))));
+}
+// gum 69820
+Value w10771(const Call& c) { Globals& G = *now_; (void)c;     Value s2_66547 = c[0]; 
+Value L3_66549 = Value(array()); Value W8_66550 = listed({({ const Value t146353[] = {Value(0.0), Value(0.0), Value(0.03), Value(0.5), Value(0.02), Value(0.014)}; call(G.stick2_2116, undefined, t146353, uint32_t(6)); }), ({ const Value t146354[] = {Value(0.03), Value(0.5), Value((-0.01)), Value(0.86), Value(0.014), Value(0.005)}; call(G.stick2_2116, undefined, t146354, uint32_t(6)); })});
+{ double i_66552 = 0.0;
+for (; (i_66552 < 7.0); (i_66552 = (i_66552 + 1.0))) {
 {
-Value x_66716 = add(a2_66707, Value(({ double t146573 = i_66715; (t146573 * num(add(Value(w_66714), gap3_66712))); })));
-(void)(t_66713 = ({ Value t146578 = t_66713; add(t146578, glue({TX(1643), ({ const Value t146574 = x_66716; ({ const Value t146575[] = {Value(2.0)}; invoke(t146574, NM(174), SITE(98958), t146575, uint32_t(1)); }); }), TX(197), y02_66710, TX(1622), y12_66711, TX(1891), ({ const Value t146576 = add(x_66716, Value(w_66714)); ({ const Value t146577[] = {Value(2.0)}; invoke(t146576, NM(174), SITE(98959), t146577, uint32_t(1)); }); }), TX(1622), y02_66710, TX(3696)})); }));
+double y_66553 = (0.42 + (i_66552 * 0.08)); double d_66554 = (truthy(double(i32(i_66552) & i32(1.0))) ? 1.0 : (-1.0)); double x_66555 = ({ double t146356 = (d_66554 * (0.1 + (0.1 * num(f10772(i_66552, s2_66547))))); (t146356 * (1.0 - (i_66552 * 0.06))); });
+(void)({ const Value t146357 = W8_66550; ({ const Value t146358[] = {({ const Value t146359[] = {Value(0.02), Value((y_66553 - 0.08)), Value(x_66555), Value(y_66553), Value(0.009), Value(0.004)}; call(G.stick2_2116, undefined, t146359, uint32_t(6)); })}; invoke(t146357, NM(2), SITE(98899), t146358, uint32_t(1)); }); });
+(void)({ const Value t146360 = L3_66549; ({ const Value t146361[] = {({ const Value t146362[] = {Value(({ double t146363 = (num(s2_66547) * 5.0); (t146363 + i_66552); })), Value(x_66555), Value((y_66553 + 0.03)), Value((0.11 + (0.05 * num(f10772((20.0 + i_66552), s2_66547))))), Value((0.07 + (0.03 * num(f10772((30.0 + i_66552), s2_66547))))), Value(10.0), Value(0.2)}; call(G.lobe_2117, undefined, t146362, uint32_t(7)); })}; invoke(t146360, NM(2), SITE(98900), t146361, uint32_t(1)); }); });
 }
 } }
-return t_66713;
+(void)({ const Value t146364 = L3_66549; ({ const Value t146365[] = {({ const Value t146366[] = {Value(((num(s2_66547) * 5.0) + 9.0)), Value(0.0), Value(0.92), Value(0.11), Value(0.08), Value(10.0), Value(0.2)}; call(G.lobe_2117, undefined, t146366, uint32_t(7)); })}; invoke(t146364, NM(2), SITE(98901), t146365, uint32_t(1)); }); });
+return ({ const Value t146367[] = {({ const Value t146368[] = {L3_66549, W8_66550}; call(G.many2_2115, undefined, t146368, uint32_t(2)); }), listed({listed({Value((-0.02)), Value(0.0)}), listed({Value((-0.02)), Value(0.36)}), listed({Value((-0.2)), Value(0.5)}), listed({Value((-0.16)), Value(0.84)}), listed({Value(0.0), Value(1.0)}), listed({Value(0.17), Value(0.8)}), listed({Value(0.2), Value(0.48)}), listed({Value(0.03), Value(0.36)}), listed({Value(0.02), Value(0.0)})})}; call(G.far3_2119, undefined, t146367, uint32_t(2)); });
 }
-// sacks 70187
-Value w10828(const Call& c) { (void)c;     Value c2_66741 = c[0]; Value a2_66742 = c[1]; Value b_66743 = c[2]; Value y_66744 = c[3]; 
-{ double r_66745 = 0.0;
-for (; (r_66745 < 3.0); (r_66745 = (r_66745 + 1.0))) {
-{ Value x_66746 = add(a2_66742, Value((r_66745 * 0.22)));
-for (; ({ Value t146640 = x_66746; less(t146640, Value(({ double t146639 = (num(b_66743) - 0.4); (t146639 - (r_66745 * 0.2)); })), 0); }); (void)(x_66746 = add(x_66746, Value(0.56)))) {
+// h4 69895
+Value f10783(double n4_66624, Value s2_66618) { Globals& G = *now_; 
+return ({ const Value t146458[] = {s2_66618, Value(n4_66624)}; call(G.hash_224, undefined, t146458, uint32_t(2)); });
+}
+// thorn 69933
+Value w10790(const Call& c) { Globals& G = *now_; (void)c;      
+return ({ const Value t146481[] = {Value(6.0), G.thorn_2124}; call(G.set5_2114, undefined, t146481, uint32_t(2)); });
+}
+// each 70288
+Value w10847(const Call& c) { (void)c;   const Value K_66817 = c.fn->held_()[0];  Value j_66825 = c[0]; 
+return made(SHAPE(1717), {Value((0.3 + (0.3 * std::sin(num(add(Value((num(get(K_66817, NM(123), SITE(99040))) * 0.7)), j_66825))))))});
+}
+// ferry 71229
+Value w10984(const Call& c) { Globals& G = *now_; (void)c;     Value K_67514 = c[0]; Value i_67515 = c[1]; Value T4_67516 = c[2]; 
+if (!truthy(({ const Value t148737[] = {K_67514, i_67515, Value((-230.0)), Value(230.0)}; call(G.wide2_2179, undefined, t148737, uint32_t(4)); }))) {
+return undefined;
+}
+double t_67517 = Jmod(num(({ double t148740 = (num(get(K_67514, NM(123), SITE(100367))) / 130.0); add(Value(t148740), ({ const Value t148738 = T4_67516; ({ const Value t148739[] = {Value(1.0)}; invoke(t148738, NM(126), SITE(100368), t148739, uint32_t(1)); }); })); })), 2.0); Value u_67518 = ({ const Value t148741[] = {Value(((t_67517 < 1.0) ? t_67517 : (2.0 - t_67517))), Value(0.06), Value(0.94)}; call(G.ease_223, undefined, t148741, uint32_t(3)); }); double a2_67519 = ((num(u_67518) - 0.5) * 380.0); Value y_67520 = ({ const Value t148742 = K_67514; ({ const Value t148743[] = {Value(G.RIVER2_2187), get(i_67515, NM(108), SITE(100369))}; invoke(t148742, NM(297), SITE(100370), t148743, uint32_t(2)); }); }); Value P14_67521 = ({ const Value t148744[] = {K_67514, ({ const Value t148745 = K_67514; ({ const Value t148746[] = {add(get(i_67515, NM(77), SITE(100371)), Value(a2_67519)), get(i_67515, NM(108), SITE(100372))}; invoke(t148745, NM(296), SITE(100373), t148746, uint32_t(2)); }); }), y_67520, get(T4_67516, NM(235), SITE(100374)), get(T4_67516, NM(48), SITE(100375))}; call(G.pen4_1889, undefined, t148744, uint32_t(5)); });
+(void)({ const Value t148747[] = {K_67514, ({ const Value t148748 = P14_67521; ({ const Value t148749[] = {Value(0.0)}; invoke(t148748, NM(83), SITE(100376), t148749, uint32_t(1)); }); }), add(y_67520, Value(2.0)), Value((10.0 * num(get(T4_67516, NM(235), SITE(100377))))), Value(3.0)}; call(G.ripple_2185, undefined, t148747, uint32_t(5)); });
+(void)({ const Value t148750 = P14_67521; ({ const Value t148751[] = {listed({listed({Value((-10.0)), Value(0.9)}), listed({Value((-12.4)), Value(1.8)}), listed({Value(12.4), Value(1.8)}), listed({Value(10.0), Value(0.9)}), listed({Value(9.4), Value((-0.1))}), listed({Value((-9.4)), Value((-0.1))})}), ({ const Value t148752 = T4_67516; ({ const Value t148753[] = {listed({Value(78.0), Value(104.0), Value(122.0)})}; invoke(t148752, NM(240), SITE(100378), t148753, uint32_t(1)); }); })}; invoke(t148750, NM(245), SITE(100379), t148751, uint32_t(2)); }); });
+for (Walk t148754(listed({listed({TX(1051), Value((-4.6)), TX(7745)}), listed({TX(1287), Value(2.2), TX(7974)})})); t148754.next();) { const Value t148755 = listOf(t148754.now()); Value k_67522 = element(t148755, 0.0); Value x_67523 = element(t148755, 1.0); Value c2_67524 = element(t148755, 2.0);
+(void)({ const Value t148756 = K_67514; ({ const Value t148757[] = {made(SHAPE(1750), {k_67522, add(add(get(i_67515, NM(77), SITE(100380)), Value(a2_67519)), x_67523), Value(1.0), Value(0.0), Value(5.0), c2_67524, Value(0.0), Value(1.0), Value(true), (equal(k_67522, TX(1051)) ? TX(7978) : TX(7975))}), get(i_67515, NM(108), SITE(100381)), Value(function(w10985, "", 0, {}, 2))}; invoke(t148756, NM(1475), SITE(100382), t148757, uint32_t(3)); }); });
+}
+(void)({ const Value t148758 = P14_67521; ({ const Value t148759[] = {Value(6.4), Value(0.9), Value(2.6), Value(4.4), ({ const Value t148760 = T4_67516; ({ const Value t148761[] = {listed({Value(232.0), Value(228.0), Value(214.0)})}; invoke(t148760, NM(240), SITE(100383), t148761, uint32_t(1)); }); })}; invoke(t148758, NM(82), SITE(100384), t148759, uint32_t(5)); }); });
+(void)({ const Value t148762 = P14_67521; ({ const Value t148763[] = {Value(6.7), Value(3.5), Value(2.0), Value(1.1), ({ const Value t148764 = T4_67516; ({ const Value t148765[] = {listed({Value(70.0), Value(92.0), Value(104.0)})}; invoke(t148764, NM(240), SITE(100385), t148765, uint32_t(1)); }); })}; invoke(t148762, NM(82), SITE(100386), t148763, uint32_t(5)); }); });
+(void)({ const Value t148766 = P14_67521; ({ const Value t148767[] = {Value(6.7), Value(3.5), Value(2.0), Value(1.1), ({ const Value t148768 = K_67514; ({ const Value t148769[] = {G.WARM10_2147, Value((0.85 * num(({ const Value t148770[] = {K_67514, get(i_67515, NM(106), SITE(100387))}; call(G.lamp4_2142, undefined, t148770, uint32_t(2)); }))))}; invoke(t148768, NM(233), SITE(100388), t148769, uint32_t(2)); }); }), Value(false)}; invoke(t148766, NM(82), SITE(100389), t148767, uint32_t(6)); }); });
+(void)({ const Value t148771 = P14_67521; ({ const Value t148772[] = {listed({listed({listed({Value((-10.0)), Value(1.9)}), listed({Value(6.4), Value(1.9)})}), listed({listed({Value((-10.0)), Value(0.9)}), listed({Value((-10.0)), Value(1.9)})}), listed({listed({Value((-2.0)), Value(0.9)}), listed({Value((-2.0)), Value(1.9)})})}), get(T4_67516, NM(48), SITE(100390)), Value(0.9)}; invoke(t148771, NM(246), SITE(100391), t148772, uint32_t(3)); }); });
+return undefined;
+}
+// seals 71589
+Value w11016(const Call& c) { Globals& G = *now_; (void)c;     Value K_67744 = c[0]; Value i_67745 = c[1]; Value T03_67746 = c[2]; 
+if (!truthy(({ const Value t149496[] = {K_67744, i_67745, Value((-40.0)), Value(40.0)}; call(G.wide2_2179, undefined, t149496, uint32_t(4)); }))) {
+return undefined;
+}
+Value T4_67747 = ({ const Value t149497[] = {K_67744, i_67745, T03_67746, Value((-4.0))}; call(G.shoreline_2191, undefined, t149497, uint32_t(4)); }); Value y_67748 = ({ const Value t149498 = K_67744; ({ const Value t149499[] = {Value(1.3), get(T4_67747, NM(108), SITE(100879))}; invoke(t149498, NM(297), SITE(100880), t149499, uint32_t(2)); }); }); Value P14_67749 = ({ const Value t149500[] = {K_67744, get(T4_67747, NM(83), SITE(100881)), y_67748, get(T4_67747, NM(235), SITE(100882)), get(T4_67747, NM(48), SITE(100883))}; call(G.pen4_1889, undefined, t149500, uint32_t(5)); });
+(void)({ const Value t149501 = P14_67749; ({ const Value t149502[] = {listed({listed({Value((-38.0)), Value((-1.4))}), listed({Value((-33.0)), Value(0.4)}), listed({Value((-12.0)), Value(1.1)}), listed({Value(10.0), Value(0.9)}), listed({Value(30.0), Value(1.3)}), listed({Value(37.0), Value((-1.4))})}), ({ const Value t149503 = T4_67747; ({ const Value t149504[] = {listed({Value(140.0), Value(116.0), Value(100.0)})}; invoke(t149503, NM(240), SITE(100884), t149504, uint32_t(1)); }); })}; invoke(t149501, NM(245), SITE(100885), t149502, uint32_t(2)); }); });
+{ double j_67750 = 0.0;
+for (; (j_67750 < 34.0); (j_67750 = (j_67750 + 1.0))) {
 {
-Value Y_66747 = add(y_66744, Value((r_66745 * 0.24)));
-(void)({ const Value t146641 = c2_66741; ({ const Value t146642[] = {add(x_66746, Value(0.06)), Y_66747}; invoke(t146641, NM(166), SITE(98983), t146642, uint32_t(2)); }); });
-(void)({ const Value t146643 = c2_66741; ({ const Value t146644[] = {Value((num(x_66746) - 0.03)), add(Y_66747, Value(0.12)), add(x_66746, Value(0.08)), add(Y_66747, Value(0.24))}; invoke(t146643, NM(212), SITE(98984), t146644, uint32_t(4)); }); });
-(void)({ const Value t146645 = c2_66741; ({ const Value t146646[] = {add(x_66746, Value(0.48)), add(Y_66747, Value(0.24))}; invoke(t146645, NM(165), SITE(98985), t146646, uint32_t(2)); }); });
-(void)({ const Value t146647 = c2_66741; ({ const Value t146648[] = {add(x_66746, Value(0.58)), add(Y_66747, Value(0.12)), add(x_66746, Value(0.48)), Y_66747}; invoke(t146647, NM(212), SITE(98986), t146648, uint32_t(4)); }); });
-(void)({ const Value t146649 = c2_66741; invoke(t146649, NM(164), SITE(98987), nullptr, uint32_t(0)); });
+double x_67751 = ((-31.0) + (63.0 * num(({ const Value t149506 = T4_67747; ({ const Value t149507[] = {Value((j_67750 + 100.0))}; invoke(t149506, NM(126), SITE(100886), t149507, uint32_t(1)); }); })))); double b_67752 = (0.9 - (1.4 * num(({ const Value t149508 = T4_67747; ({ const Value t149509[] = {Value((j_67750 + 140.0))}; invoke(t149508, NM(126), SITE(100887), t149509, uint32_t(1)); }); })))); double d_67753 = (less(({ const Value t149510 = T4_67747; ({ const Value t149511[] = {Value((j_67750 + 180.0))}; invoke(t149510, NM(126), SITE(100888), t149511, uint32_t(1)); }); }), Value(0.5), 0) ? 1.0 : (-1.0)); double up6_67754 = (less(({ const Value t149513 = T4_67747; ({ const Value t149514[] = {Value((j_67750 + 220.0))}; invoke(t149513, NM(126), SITE(100890), t149514, uint32_t(1)); }); }), Value(0.45), 0) ? (0.7 + (0.12 * std::sin(({ double t149512 = (num(get(K_67744, NM(123), SITE(100889))) * 1.4); (t149512 + j_67750); })))) : 0.16); double k_67755 = (less(({ const Value t149515 = T4_67747; ({ const Value t149516[] = {Value((j_67750 + 260.0))}; invoke(t149515, NM(126), SITE(100891), t149516, uint32_t(1)); }); }), Value(0.25), 0) ? 1.35 : 0.9);
+(void)({ const Value t149517 = P14_67749; ({ const Value t149518[] = {listed({f11017((-1.0), 0.0, x_67751, d_67753, k_67755, b_67752), f11017((-0.8), 0.3, x_67751, d_67753, k_67755, b_67752), f11017((-0.1), 0.5, x_67751, d_67753, k_67755, b_67752), f11017(0.3, (0.42 + (up6_67754 * 0.6)), x_67751, d_67753, k_67755, b_67752), f11017(0.42, (0.55 + up6_67754), x_67751, d_67753, k_67755, b_67752), f11017(0.62, (0.56 + up6_67754), x_67751, d_67753, k_67755, b_67752), f11017(0.8, (0.42 + up6_67754), x_67751, d_67753, k_67755, b_67752), f11017(0.62, (0.3 + (up6_67754 * 0.4)), x_67751, d_67753, k_67755, b_67752), f11017(0.7, 0.0, x_67751, d_67753, k_67755, b_67752)}), ({ const Value t149519 = T4_67747; ({ const Value t149520[] = {({ Value t149521 = listed({listed({Value(74.0), Value(60.0), Value(54.0)}), listed({Value(98.0), Value(78.0), Value(66.0)}), listed({Value(56.0), Value(46.0), Value(44.0)})}); element(t149521, Jmod(j_67750, 3.0)); })}; invoke(t149519, NM(240), SITE(100892), t149520, uint32_t(1)); }); }), Value(less(get(T4_67747, NM(235), SITE(100893)), Value(2.4), 1))}; invoke(t149517, NM(245), SITE(100894), t149518, uint32_t(3)); }); });
 }
 } }
-} }
-return Value(true);
-}
-// inside6 70845
-Value w10935(const Call& c) { Globals& G = *now_; (void)c;     Value K_67238 = c[0]; Value s2_67239 = c[1]; 
-return ({ const Value t147884 = get(K_67238, NM(171), SITE(99759)); ({ const Value t147885[] = {({ const Value t147886[] = {s2_67239, Value(773.0)}; call(G.hash_224, undefined, t147886, uint32_t(2)); }), ({ const Value t147887[] = {s2_67239, Value(774.0)}; call(G.hash_224, undefined, t147887, uint32_t(2)); })}; invoke(t147884, NM(269), SITE(99760), t147885, uint32_t(2)); }); });
-}
-// bathing 71240
-Value w10986(const Call& c) { Globals& G = *now_; (void)c;     Value K_67525 = c[0]; Value i_67526 = c[1]; Value T4_67527 = c[2]; 
-if (!truthy(({ const Value t148773[] = {K_67525, i_67526, Value((-20.0)), Value(20.0)}; call(G.wide2_2179, undefined, t148773, uint32_t(4)); }))) {
 return undefined;
 }
-Value y_67528 = ({ const Value t148774 = K_67525; ({ const Value t148775[] = {Value(G.RIVER2_2187), get(i_67526, NM(108), SITE(100392))}; invoke(t148774, NM(297), SITE(100393), t148775, uint32_t(2)); }); }); Value P14_67529 = ({ const Value t148776[] = {K_67525, get(T4_67527, NM(83), SITE(100394)), y_67528, get(T4_67527, NM(235), SITE(100395)), get(T4_67527, NM(48), SITE(100396))}; call(G.pen4_1889, undefined, t148776, uint32_t(5)); });
-Value lit6_67530 = ({ const Value t148777[] = {K_67525, get(i_67526, NM(106), SITE(100397)), Value((-1.0))}; call(G.day10_2141, undefined, t148777, uint32_t(3)); });
-(void)({ const Value t148778[] = {K_67525, Value((1.0 - num(lit6_67530))), Value(function(w10987, "", 0, {K_67525, i_67526, T4_67527}, 2))}; call(G.show_2143, undefined, t148778, uint32_t(3)); });
-(void)({ const Value t148779[] = {K_67525, lit6_67530, Value(function(w10988, "", 0, {i_67526, K_67525, y_67528, T4_67527, P14_67529}, 2))}; call(G.show_2143, undefined, t148779, uint32_t(3)); });
-return undefined;
+// function 72113
+Value w11043(const Call& c) { (void)c;   const Value K_67842 = c.fn->held_()[0]; const Value X_67861 = c.fn->held_()[1]; const Value z_67862 = c.fn->held_()[2]; const Value o_67863 = c.fn->held_()[3];   
+return ({ const Value t149832 = K_67842; ({ const Value t149833[] = {X_67861, z_67862, o_67863}; invoke(t149832, NM(125), SITE(101112), t149833, uint32_t(3)); }); });
 }
-// quivers 71526
-Value w11011(const Call& c) { Globals& G = *now_; (void)c;     Value K_67695 = c[0]; Value i_67696 = c[1]; Value T4_67697 = c[2]; 
-if (!truthy(({ const Value t149347[] = {K_67695, i_67696, Value((-40.0)), Value(40.0)}; call(G.wide2_2179, undefined, t149347, uint32_t(4)); }))) {
-return undefined;
+// function 72133
+Value w11057(const Call& c) { Globals& G = *now_; (void)c;   const Value paint4_67894 = c.fn->held_()[0];  Value k_67896 = c[0]; Value P14_67897 = c[1]; 
+return ({ const Value t149867[] = {({ const Value t149868[] = {k_67896}; call(G.onPavement_2204, undefined, t149868, uint32_t(1)); }), P14_67897}; call(paint4_67894, undefined, t149867, uint32_t(2)); });
 }
-Value P14_67698 = ({ const Value t149348[] = {K_67695, i_67696, T4_67697}; call(G.at5_2178, undefined, t149348, uint32_t(3)); }); Value l_67699 = Value(array());
-{ double e_67700 = 0.0;
-for (; (e_67700 < 11.0); (e_67700 = (e_67700 + 1.0))) {
+// function 72140
+Value w11059(const Call& c) { (void)c;   const Value heap5_67904 = c.fn->held_()[0]; const Value land_67898 = c.fn->held_()[1]; const Value k_67900 = c.fn->held_()[2];   
+return ({ const Value t149914 = ({ const Value t149910 = ({ const Value t149905 = heap5_67904; !truthy(t149905) ? t149905 : Value(!truthy(({ Value t149902; t149902 = ({ const Value t149903 = get(land_67898, NM(1428), SITE(101148)); if (t149903.none()) goto L149901; ({ const Value t149904[] = {k_67900}; invoke(t149903, NM(57), SITE(101149), t149904, uint32_t(1)); }); }); L149901: t149902; }))); }); !truthy(t149910) ? t149910 : Value(!truthy(({ Value t149907; t149907 = ({ const Value t149908 = get(land_67898, NM(1424), SITE(101150)); if (t149908.none()) goto L149906; ({ const Value t149909[] = {k_67900}; invoke(t149908, NM(57), SITE(101151), t149909, uint32_t(1)); }); }); L149906: t149907; }))); }); !truthy(t149914) ? t149914 : Value(!truthy(({ Value t149912; t149912 = ({ const Value t149913 = get(land_67898, NM(1493), SITE(101152)); if (t149913.none()) goto L149911; element(t149913, k_67900); }); L149911: t149912; }))); });
+}
+// lanterns 72581
+Value w11112(const Call& c) { Globals& G = *now_; (void)c;     Value S37_68065 = c[0]; 
+const Value t150431 = S37_68065; needObject(t150431); Value P14_68066 = get(t150431, NM(633), SITE(101449)); Value mat5_68067 = get(t150431, NM(240), SITE(101450)); Value K_68068 = get(t150431, NM(988), SITE(101451));
+(void)({ const Value t150432 = P14_68066; ({ const Value t150433[] = {listed({listed({listed({Value((-1.9)), Value(0.0)}), listed({Value((-1.9)), Value(2.4)})}), listed({listed({Value(1.9), Value(0.0)}), listed({Value(1.9), Value(2.4)})}), listed({listed({Value((-2.0)), Value(2.35)}), listed({Value(2.0), Value(2.35)})})}), get(S37_68065, NM(621), SITE(101452)), get(S37_68065, NM(546), SITE(101453))}; invoke(t150432, NM(246), SITE(101454), t150433, uint32_t(3)); }); });
+{ double e_68069 = 0.0;
+for (; (e_68069 < 5.0); (e_68069 = (e_68069 + 1.0))) {
 {
-bool big3_67701 = less(({ const Value t149350 = T4_67697; ({ const Value t149351[] = {Value((e_67700 + 50.0))}; invoke(t149350, NM(126), SITE(100791), t149351, uint32_t(1)); }); }), Value(0.35), 0);
-(void)({ const Value t149352 = l_67699; ({ const Value t149353[] = {listed({Value(((-31.0) + (62.0 * Jmod(num(({ double t149356 = (e_67700 * 0.618); add(Value(t149356), ({ const Value t149354 = T4_67697; ({ const Value t149355[] = {Value(70.0)}; invoke(t149354, NM(126), SITE(100792), t149355, uint32_t(1)); }); })); })), 1.0)))), Value(0.2), Value((big3_67701 ? (3.0 + (2.4 * num(({ const Value t149357 = T4_67697; ({ const Value t149358[] = {Value(e_67700)}; invoke(t149357, NM(126), SITE(100793), t149358, uint32_t(1)); }); })))) : (0.8 + (1.2 * num(({ const Value t149359 = T4_67697; ({ const Value t149360[] = {Value(e_67700)}; invoke(t149359, NM(126), SITE(100794), t149360, uint32_t(1)); }); }))))))})}; invoke(t149352, NM(2), SITE(100795), t149353, uint32_t(1)); }); });
+double x_68070 = ((-1.5) + (e_68069 * 0.76)); double h4_68071 = (1.9 - (0.28 * double(i32(e_68069) & i32(1.0)))); Value q2_68072 = ({ Value t150435 = listed({listed({Value(206.0), Value(164.0), Value(84.0)}), listed({Value(186.0), Value(120.0), Value(74.0)}), listed({Value(120.0), Value(150.0), Value(150.0)})}); element(t150435, Jmod(e_68069, 3.0)); });
+(void)({ const Value t150436 = P14_68066; ({ const Value t150437[] = {listed({listed({listed({Value(x_68070), Value(2.35)}), listed({Value(x_68070), Value((h4_68071 + 0.26))})})}), get(S37_68065, NM(239), SITE(101455)), Value(0.8)}; invoke(t150436, NM(246), SITE(101456), t150437, uint32_t(3)); }); });
+(void)({ const Value t150438 = P14_68066; ({ const Value t150439[] = {listed({listed({Value((x_68070 - 0.09)), Value((h4_68071 - 0.3))}), listed({Value((x_68070 - 0.2)), Value(h4_68071)}), listed({Value((x_68070 - 0.1)), Value((h4_68071 + 0.26))}), listed({Value((x_68070 + 0.1)), Value((h4_68071 + 0.26))}), listed({Value((x_68070 + 0.2)), Value(h4_68071)}), listed({Value((x_68070 + 0.09)), Value((h4_68071 - 0.3))})}), ({ const Value t150440 = K_68068; ({ const Value t150441[] = {({ const Value t150442 = K_68068; ({ const Value t150443[] = {({ const Value t150444 = get(K_68068, NM(171), SITE(101457)); ({ const Value t150445[] = {q2_68072}; invoke(t150444, NM(267), SITE(101458), t150445, uint32_t(1)); }); }), listed({Value(255.0), Value(200.0), Value(110.0)}), Value(({ double t150446 = (0.8 * num(get(S37_68065, NM(204), SITE(101459)))); (t150446 * num(get(S37_68065, NM(924), SITE(101460)))); }))}; invoke(t150442, NM(234), SITE(101461), t150443, uint32_t(3)); }); })}; invoke(t150440, NM(233), SITE(101462), t150441, uint32_t(1)); }); })}; invoke(t150438, NM(245), SITE(101463), t150439, uint32_t(2)); }); });
+if (less(get(S37_68065, NM(204), SITE(101464)), Value(0.03), 1)) {
+(void)({ const Value t150447[] = {K_68068, ({ const Value t150448 = P14_68066; ({ const Value t150449[] = {Value(x_68070)}; invoke(t150448, NM(83), SITE(101465), t150449, uint32_t(1)); }); }), ({ const Value t150450 = P14_68066; ({ const Value t150451[] = {Value(h4_68071)}; invoke(t150450, NM(241), SITE(101466), t150451, uint32_t(1)); }); }), Value((1.3 * num(get(S37_68065, NM(235), SITE(101467))))), listed({Value(255.0), Value(180.0), Value(90.0)}), Value(({ double t150452 = (0.34 * num(get(S37_68065, NM(204), SITE(101468)))); (t150452 * num(get(S37_68065, NM(924), SITE(101469)))); }))}; call(G.glow_1890, undefined, t150447, uint32_t(6)); });
+}
 }
 } }
-(void)({ const Value t149361[] = {K_67695, P14_67698, get(T4_67697, NM(240), SITE(100796)), l_67699, get(i_67696, NM(106), SITE(100797)), listed({Value(150.0), Value(100.0), Value(78.0)})}; call(G.rocks2_2183, undefined, t149361, uint32_t(6)); });
-{ double e_67702 = 0.0;
-for (; (e_67702 < 8.0); (e_67702 = (e_67702 + 1.0))) {
-(void)({ double t149370 = ({ double t149366 = ({ double t149363 = (num(get(i_67696, NM(77), SITE(100798))) - 30.0); (t149363 + (e_67702 * 8.4)); }); (t149366 + (3.0 * num(({ const Value t149364 = T4_67697; ({ const Value t149365[] = {Value((e_67702 + 20.0))}; invoke(t149364, NM(126), SITE(100799), t149365, uint32_t(1)); }); })))); }); double t149371 = (num(get(i_67696, NM(108), SITE(100800))) - 1.0); double t149372 = (4.5 + (3.0 * num(({ const Value t149367 = T4_67697; ({ const Value t149368[] = {Value((e_67702 + 30.0))}; invoke(t149367, NM(126), SITE(100801), t149368, uint32_t(1)); }); })))); Value t149373 = ({ Value t149369 = get(i_67696, NM(106), SITE(100802)); add(t149369, Value(e_67702)); }); f2606(K_67695, TX(8012), Value(t149370), Value(t149371), Value(t149372), t149373, get(T4_67697, NM(240), SITE(100803)), undefined, undefined); });
-} }
+(void)({ const Value t150453 = S37_68065; ({ const Value t150454[] = {Value(function(w11113, "", 0, {P14_68066, mat5_68067, S37_68065}, 2))}; invoke(t150453, NM(1034), SITE(101470), t150454, uint32_t(1)); }); });
+(void)({ const Value t150455[] = {S37_68065, Value(0.0), Value(3.8), Value(0.5)}; call(G.board5_2206, undefined, t150455, uint32_t(4)); });
+(void)({ const Value t150456[] = {S37_68065, Value(2.5)}; call(G.seller_2215, undefined, t150456, uint32_t(2)); });
+(void)({ const Value t150457[] = {S37_68065, listed({Value((-0.6))})}; call(G.buyers_2216, undefined, t150457, uint32_t(2)); });
 return undefined;
 }
-// function 72114
-Value w11044(const Call& c) { (void)c;   const Value K_67842 = c.fn->held_()[0]; const Value c2_67848 = c.fn->held_()[1]; const Value i_67843 = c.fn->held_()[2];  Value n3_67864 = c[0]; Value X_67865 = c[1]; Value z_67866 = c[2]; Value o_67867 = c[3]; 
-return f11041(X_67865, z_67866, Value(function(w11045, "", 0, {K_67842, n3_67864, X_67865, z_67866, o_67867}, 2)), c2_67848, K_67842, i_67843);
+// function 73744
+Value w11193(const Call& c) { (void)c;   const Value G16_68418 = c.fn->held_()[0];  Value g_68423 = c[0]; 
+return Value(!equal(g_68423, get(G16_68418, NM(209), SITE(101870))));
 }
-// seller 72268
-Value w11062(const Call& c) { (void)c;     Value S37_67913 = c[0]; Value t149925 = c[1]; if (t149925.undef()) t149925 = Value(0.0); Value x_67914 = t149925; Value t149926 = c[2]; if (t149926.undef()) t149926 = Value(0.0); Value e_67915 = t149926; 
-return ({ const Value t149927 = S37_67913; ({ const Value t149928[] = {Value(function(w11063, "", 0, {S37_67913, x_67914, e_67915}, 2))}; invoke(t149927, NM(1034), SITE(101162), t149928, uint32_t(1)); }); });
-}
-// function 72552
-Value w11109(const Call& c) { Globals& G = *now_; (void)c;   const Value S37_68053 = c.fn->held_()[0]; const Value P14_68054 = c.fn->held_()[1]; const Value mat5_68055 = c.fn->held_()[2];   
-{ double e_68056 = 0.0;
-for (; (e_68056 < 7.0); (e_68056 = (e_68056 + 1.0))) {
+// kmstone 74610
+Value w11254(const Call& c) { Globals& G = *now_; (void)c;     Value K_69037 = c[0]; Value q2_69038 = c[1]; Value T4_69039 = c[2]; 
+const Value t153143 = T4_69039; needObject(t153143); Value m3_69040 = get(t153143, NM(235), SITE(103136)); Value P14_69041 = ({ const Value t153144[] = {K_69037, get(T4_69039, NM(7), SITE(103137)), get(T4_69039, NM(8), SITE(103138)), m3_69040, get(T4_69039, NM(239), SITE(103139))}; call(G.pen5_2238, undefined, t153144, uint32_t(5)); }); Value f3_69042 = get(T4_69039, NM(161), SITE(103140)); double km_69043 = (1.0 + Jmod(std::fabs(Jround((num(get(q2_69038, NM(77), SITE(103141))) / 1000.0))), 98.0));
+(void)({ const Value t153145 = T4_69039; ({ const Value t153146[] = {get(T4_69039, NM(7), SITE(103142)), get(T4_69039, NM(8), SITE(103143)), Value(0.4)}; invoke(t153145, NM(315), SITE(103144), t153146, uint32_t(3)); }); });
+(void)({ const double t153147 = 1.0; set(get(K_69037, NM(128), SITE(103145)), NM(162), Value(t153147), SITE(103146)); t153147; });
+(void)({ const Value t153148 = P14_69041; ({ const Value t153149[] = {listed({listed({Value((-0.32)), Value(0.0)}), listed({Value((-0.32)), Value(0.72)}), listed({Value((-0.32)), Value(1.02), Value(0.0), Value(1.02)}), listed({Value(0.32), Value(1.02), Value(0.32), Value(0.72)}), listed({Value(0.32), Value(0.0)})}), ({ const Value t153150[] = {listed({Value(224.0), Value(222.0), Value(212.0)})}; call(f3_69042, undefined, t153150, uint32_t(1)); })}; invoke(t153148, NM(481), SITE(103147), t153149, uint32_t(2)); }); });
+(void)({ const Value t153151 = P14_69041; ({ const Value t153152[] = {listed({listed({Value((-0.32)), Value(0.68)}), listed({Value((-0.32)), Value(1.02), Value(0.0), Value(1.02)}), listed({Value(0.32), Value(1.02), Value(0.32), Value(0.68)})}), ({ const Value t153153[] = {listed({Value(190.0), Value(56.0), Value(46.0)})}; call(f3_69042, undefined, t153153, uint32_t(1)); })}; invoke(t153151, NM(481), SITE(103148), t153152, uint32_t(2)); }); });
+(void)({ const Value t153154 = P14_69041; ({ const Value t153155[] = {Value(toStr(Value(km_69043))), Value(0.0), Value(0.3), Value(0.32), ({ const Value t153156 = K_69037; ({ const Value t153157[] = {G.BLACK11_2230, Value(0.8)}; invoke(t153156, NM(233), SITE(103149), t153157, uint32_t(2)); }); })}; invoke(t153154, NM(37), SITE(103150), t153155, uint32_t(5)); }); });
+if (less(({ const Value t153158 = T4_69039; ({ const Value t153159[] = {Value(1.0)}; invoke(t153158, NM(126), SITE(103151), t153159, uint32_t(1)); }); }), Value(0.5), 0)) {
+{ double e_69044 = 0.0;
+for (; (e_69044 < 5.0); (e_69044 = (e_69044 + 1.0))) {
 {
-double x_68057 = ((-1.5) + (e_68056 * 0.5)); Value q2_68058 = ({ Value t150395 = G.SPICE_2213; element(t150395, Jmod(double(i32(num(({ double t150394 = e_68056; add(Value(t150394), get(S37_68053, NM(110), SITE(101432))); }))) & i32(15.0)), 5.0)); });
-(void)({ const Value t150396 = P14_68054; ({ const Value t150397[] = {listed({listed({Value((x_68057 - 0.22)), Value(0.62)}), listed({Value(x_68057), Value(1.12)}), listed({Value((x_68057 + 0.22)), Value(0.62)})}), ({ const Value t150398[] = {q2_68058}; call(mat5_68055, undefined, t150398, uint32_t(1)); })}; invoke(t150396, NM(245), SITE(101433), t150397, uint32_t(2)); }); });
-(void)({ const Value t150399 = P14_68054; ({ const Value t150400[] = {listed({listed({Value((x_68057 - 0.24)), Value(0.6)}), listed({Value((x_68057 - 0.24)), Value(0.72)}), listed({Value((x_68057 + 0.24)), Value(0.72)}), listed({Value((x_68057 + 0.24)), Value(0.6)})}), ({ const Value t150401[] = {listed({Value(206.0), Value(190.0), Value(156.0)})}; call(mat5_68055, undefined, t150401, uint32_t(1)); }), Value(false)}; invoke(t150399, NM(245), SITE(101434), t150400, uint32_t(3)); }); });
+double a2_69045 = (0.34 + (e_69044 * 0.07)); double h4_69046 = (0.16 + (0.2 * num(({ const Value t153161[] = {get(q2_69038, NM(110), SITE(103152)), Value(e_69044)}; call(G.hash_224, undefined, t153161, uint32_t(2)); })))); double s2_69047 = ((e_69044 - 2.0) * 0.05);
+(void)({ const Value t153162 = P14_69041; ({ const Value t153163[] = {listed({listed({Value((a2_69045 - 0.025)), Value(0.0)}), listed({Value((a2_69045 + s2_69047)), Value(h4_69046)}), listed({Value((a2_69045 + 0.025)), Value(0.0)})}), ({ const Value t153164[] = {listed({Value(110.0), Value(131.0), Value(79.0)})}; call(f3_69042, undefined, t153164, uint32_t(1)); }), Value(false)}; invoke(t153162, NM(245), SITE(103153), t153163, uint32_t(3)); }); });
 }
 } }
-{ double e_68059 = 0.0;
-for (; (e_68059 < 4.0); (e_68059 = (e_68059 + 1.0))) {
-(void)({ double t150405 = ((-1.4) + (e_68059 * 0.9)); f2675(S37_68053, t150405, ({ Value t150404 = G.SPICE_2213; element(t150404, Jmod(double(i32(num(({ double t150403 = (e_68059 * 2.0); add(Value(t150403), get(S37_68053, NM(110), SITE(101435))); }))) & i32(15.0)), 5.0)); }), 0.6, 0.42); });
+}
+return undefined;
+}
+// fumaroles 76356
+Value w11350(const Call& c) { Globals& G = *now_; (void)c;     Value K_69748 = c[0]; Value i_69749 = c[1]; Value T4_69750 = c[2]; 
+Value P14_69751 = ({ const Value t155123[] = {K_69748, T4_69750, Value(1.0), Value(2.0)}; call(G.P0_2309, undefined, t155123, uint32_t(4)); }); const Value t155124 = T4_69750; needObject(t155124); Value r_69752 = get(t155124, NM(126), SITE(104443)); const Value t155125 = K_69748; needObject(t155125); Value c2_69753 = get(t155125, NM(128), SITE(104444)); Value L3_69754 = get(t155125, NM(171), SITE(104445)); Value time_69755 = get(t155125, NM(123), SITE(104446));
+(void)({ const Value t155126 = P14_69751; ({ const Value t155127[] = {listed({listed({Value((-30.0)), Value(0.0)}), listed({Value((-26.0)), Value(2.4)}), listed({Value((-17.0)), Value(3.4)}), listed({Value((-9.0)), Value(2.4)}), listed({Value((-2.0)), Value(4.6)}), listed({Value(8.0), Value(5.4)}), listed({Value(15.0), Value(3.4)}), listed({Value(24.0), Value(3.6)}), listed({Value(31.0), Value(0.0)})}), ({ const Value t155128 = T4_69750; ({ const Value t155129[] = {listed({Value(156.0), Value(146.0), Value(126.0)})}; invoke(t155128, NM(240), SITE(104447), t155129, uint32_t(1)); }); })}; invoke(t155126, NM(245), SITE(104448), t155127, uint32_t(2)); }); });
+{ double e_69756 = 0.0;
+for (; (e_69756 < 7.0); (e_69756 = (e_69756 + 1.0))) {
+(void)({ const Value t155131 = P14_69751; ({ const Value t155132[] = {({ const Value t155133[] = {({ Value t155134 = get(i_69749, NM(106), SITE(104449)); add(t155134, Value(e_69756)); }), Value(({ double t155136 = ((-21.0) + (e_69756 * 7.0)); (t155136 + (2.0 * num(({ const Value t155135[] = {Value(e_69756)}; call(r_69752, undefined, t155135, uint32_t(1)); })))); })), Value((1.4 + (1.8 * num(({ const Value t155137[] = {Value((10.0 + e_69756))}; call(r_69752, undefined, t155137, uint32_t(1)); }))))), Value(2.6), Value(0.8), Value(11.0), Value(0.4)}; call(G.blob2_2252, undefined, t155133, uint32_t(7)); }), ({ const Value t155138 = T4_69750; ({ const Value t155139[] = {(truthy(double(i32(e_69756) & i32(1.0))) ? listed({Value(206.0), Value(190.0), Value(92.0)}) : listed({Value(222.0), Value(212.0), Value(138.0)}))}; invoke(t155138, NM(240), SITE(104450), t155139, uint32_t(1)); }); }), Value(false)}; invoke(t155131, NM(245), SITE(104451), t155132, uint32_t(3)); }); });
 } }
-return undefined;
-}
-// mirrorOf 73785
-Value w11196(const Call& c) { Globals& G = *now_; (void)c;     Value K_68442 = c[0]; Value x_68443 = c[1]; Value y_68444 = c[2]; Value w_68445 = c[3]; Value h4_68446 = c[4]; Value t151199 = c[5]; if (t151199.undef()) t151199 = Value(0.3); Value a2_68447 = t151199; 
-const Value t151200 = K_68442; needObject(t151200); Value c2_68448 = get(t151200, NM(128), SITE(101878)); double r_68449 = (num(w_68445) / 2.0);
-(void)(h4_68446 = Value(Jmax(1.0, num(h4_68446))));
-(void)({ const Value t151205 = ({ const Value t151201 = K_68442; ({ const Value t151202[] = {({ const Value t151203 = K_68442; ({ const Value t151204[] = {get(get(K_68442, NM(171), SITE(101879)), NM(78), SITE(101880)), G.BLACK11_2230, Value(0.2)}; invoke(t151203, NM(234), SITE(101881), t151204, uint32_t(3)); }); }), a2_68447}; invoke(t151201, NM(233), SITE(101882), t151202, uint32_t(2)); }); }); set(c2_68448, NM(25), t151205, SITE(101883)); t151205; });
-(void)({ const Value t151206 = c2_68448; invoke(t151206, NM(159), SITE(101884), nullptr, uint32_t(0)); });
-(void)({ const Value t151207 = c2_68448; ({ const Value t151208[] = {Value((num(x_68443) - r_68449)), y_68444}; invoke(t151207, NM(166), SITE(101885), t151208, uint32_t(2)); }); });
-(void)({ const Value t151209 = c2_68448; ({ const Value t151210[] = {Value((num(x_68443) - (r_68449 * 0.94))), add(y_68444, Value((num(h4_68446) * 0.9))), Value((num(x_68443) - (r_68449 * 0.62))), add(y_68444, h4_68446)}; invoke(t151209, NM(212), SITE(101886), t151210, uint32_t(4)); }); });
-(void)({ const Value t151211 = c2_68448; ({ const Value t151212[] = {add(x_68443, Value((r_68449 * 0.62))), add(y_68444, h4_68446)}; invoke(t151211, NM(165), SITE(101887), t151212, uint32_t(2)); }); });
-(void)({ const Value t151213 = c2_68448; ({ const Value t151214[] = {add(x_68443, Value((r_68449 * 0.94))), add(y_68444, Value((num(h4_68446) * 0.9))), add(x_68443, Value(r_68449)), y_68444}; invoke(t151213, NM(212), SITE(101888), t151214, uint32_t(4)); }); });
-(void)({ const Value t151215 = c2_68448; invoke(t151215, NM(164), SITE(101889), nullptr, uint32_t(0)); });
-(void)({ const Value t151216 = c2_68448; invoke(t151216, NM(161), SITE(101890), nullptr, uint32_t(0)); });
-return undefined;
-}
-// pagoda 73859
-Value w11202(const Call& c) { Globals& G = *now_; (void)c;     Value K_68510 = c[0]; Value i_68511 = c[1]; Value T4_68512 = c[2]; 
-const Value t151362 = T4_68512; needObject(t151362); Value r_68513 = get(t151362, NM(126), SITE(101985)); double n3_68514 = (less(({ const Value t151363[] = {Value(1.0)}; call(r_68513, undefined, t151363, uint32_t(1)); }), Value(0.4), 0) ? 7.0 : 5.0); double m3_68515 = ({ Value t151365 = get(T4_68512, NM(235), SITE(101986)); (num(t151365) * (1.0 + (0.4 * num(({ const Value t151364[] = {Value(2.0)}; call(r_68513, undefined, t151364, uint32_t(1)); }))))); }); Value P14_68516 = ({ const Value t151366[] = {K_68510, get(T4_68512, NM(83), SITE(101987)), add(get(T4_68512, NM(8), SITE(101988)), Value(1.0)), Value(m3_68515), get(T4_68512, NM(48), SITE(101989))}; call(G.pen5_2238, undefined, t151366, uint32_t(5)); }); Value wall4_68517 = ({ const Value t151367 = T4_68512; ({ const Value t151368[] = {listed({Value(206.0), Value(176.0), Value(122.0)})}; invoke(t151367, NM(240), SITE(101990), t151368, uint32_t(1)); }); }); Value roof4_68518 = ({ const Value t151369 = T4_68512; ({ const Value t151370[] = {listed({Value(152.0), Value(78.0), Value(54.0)})}; invoke(t151369, NM(240), SITE(101991), t151370, uint32_t(1)); }); }); Value red_68519 = ({ const Value t151371 = T4_68512; ({ const Value t151372[] = {listed({Value(138.0), Value(54.0), Value(44.0)})}; invoke(t151371, NM(240), SITE(101992), t151372, uint32_t(1)); }); }); const Value t151373 = K_68510; needObject(t151373); Value c2_68520 = get(t151373, NM(128), SITE(101993));
-(void)({ const double t151374 = 0.9; set(c2_68520, NM(162), Value(t151374), SITE(101994)); t151374; });
-(void)({ const Value t151375 = P14_68516; ({ const Value t151376[] = {Value((-9.0)), Value(0.0), Value(18.0), Value(1.2), ({ const Value t151377 = T4_68512; ({ const Value t151378[] = {listed({Value(160.0), Value(152.0), Value(136.0)})}; invoke(t151377, NM(240), SITE(101995), t151378, uint32_t(1)); }); })}; invoke(t151375, NM(82), SITE(101996), t151376, uint32_t(5)); }); });
-for (Walk t151379(listed({Value((-1.0)), Value(1.0)})); t151379.next();) { Value d_68523 = t151379.now();
+{ double e_69757 = 0.0;
+for (; (e_69757 < 14.0); (e_69757 = (e_69757 + 1.0))) {
 {
-(void)({ const Value t151380 = P14_68516; ({ const Value t151381[] = {Value(((num(d_68523) * 15.0) - 5.0)), Value(0.0), Value(10.0), Value(3.0), wall4_68517}; invoke(t151380, NM(82), SITE(101997), t151381, uint32_t(5)); }); });
-(void)({ const Value t151382 = P14_68516; ({ const Value t151383[] = {listed({listed({Value(((num(d_68523) * 15.0) - 6.6)), Value(3.4)}), listed({Value(((num(d_68523) * 15.0) - 5.0)), Value(3.1), Value(((num(d_68523) * 15.0) - 3.6)), Value(5.0)}), listed({Value(((num(d_68523) * 15.0) + 3.6)), Value(5.0)}), listed({Value(((num(d_68523) * 15.0) + 5.0)), Value(3.1), Value(((num(d_68523) * 15.0) + 6.6)), Value(3.4)}), listed({Value(((num(d_68523) * 15.0) + 5.4)), Value(2.7)}), listed({Value(((num(d_68523) * 15.0) - 5.4)), Value(2.7)})}), roof4_68518}; invoke(t151382, NM(481), SITE(101998), t151383, uint32_t(2)); }); });
-}
-}
-Box* y_68521 = box(Value(1.2)); Box* w_68522 = box(Value(5.4));
-{ double e_68524 = 0.0;
-for (; (e_68524 < n3_68514); (e_68524 = (e_68524 + 1.0))) {
-{
-double h4_68525 = (3.0 - (e_68524 * 0.16));
-(void)({ const Value t151385 = P14_68516; ({ const Value t151386[] = {Value((-num(w_68522->v))), y_68521->v, Value((num(w_68522->v) * 2.0)), Value(h4_68525), wall4_68517}; invoke(t151385, NM(82), SITE(101999), t151386, uint32_t(5)); }); });
-(void)({ const Value t151387 = P14_68516; ({ const Value t151388[] = {Value(((-num(w_68522->v)) * 0.32)), add(y_68521->v, Value(0.2)), Value((num(w_68522->v) * 0.64)), Value((h4_68525 * 0.72)), ({ const Value t151389[] = {K_68510, ({ const Value t151390[] = {Value((20.0 + e_68524))}; call(r_68513, undefined, t151390, uint32_t(1)); }), G.KEROSENE_2275}; call(G.pane3_2237, undefined, t151389, uint32_t(3)); })}; invoke(t151387, NM(82), SITE(102000), t151388, uint32_t(5)); }); });
-if ((m3_68515 > 2.0)) {
-(void)({ const Value t151391 = P14_68516; ({ const Value t151392[] = {({ const Value t151393 = listed({Value((-0.66)), Value(0.66)}); ({ const Value t151394[] = {Value(function(w11203, "", 1, {Value(reinterpret_cast<uint64_t>(w_68522), 0), Value(reinterpret_cast<uint64_t>(y_68521), 0), Value(h4_68525)}, 2))}; invoke(t151393, NM(16), SITE(102001), t151394, uint32_t(1)); }); }), red_68519, Value(Jmax(1.0, (0.2 * m3_68515)))}; invoke(t151391, NM(246), SITE(102002), t151392, uint32_t(3)); }); });
-}
-(void)({ const Value t151395 = P14_68516; ({ const Value t151396[] = {listed({listed({Value(((-num(w_68522->v)) - 2.2)), add(add(y_68521->v, Value(h4_68525)), Value(0.9))}), listed({Value(((-num(w_68522->v)) - 0.6)), add(add(y_68521->v, Value(h4_68525)), Value(0.1)), Value(((-num(w_68522->v)) + 0.5)), add(add(y_68521->v, Value(h4_68525)), Value(1.5))}), listed({Value((num(w_68522->v) - 0.5)), add(add(y_68521->v, Value(h4_68525)), Value(1.5))}), listed({add(w_68522->v, Value(0.6)), add(add(y_68521->v, Value(h4_68525)), Value(0.1)), add(w_68522->v, Value(2.2)), add(add(y_68521->v, Value(h4_68525)), Value(0.9))}), listed({add(w_68522->v, Value(0.8)), Value((num(add(y_68521->v, Value(h4_68525))) - 0.3))}), listed({Value(((-num(w_68522->v)) - 0.8)), Value((num(add(y_68521->v, Value(h4_68525))) - 0.3))})}), roof4_68518}; invoke(t151395, NM(481), SITE(102003), t151396, uint32_t(2)); }); });
-(void)(y_68521->v = add(y_68521->v, Value((h4_68525 + 1.3))));
-(void)(w_68522->v = Value((num(w_68522->v) * 0.84)));
+double a2_69758 = ({ double t155142 = ((-30.0) + (e_69757 * 4.6)); (t155142 + (2.0 * num(({ const Value t155141[] = {Value((20.0 + e_69757))}; call(r_69752, undefined, t155141, uint32_t(1)); })))); }); double s2_69759 = (0.7 + (1.5 * num(({ const Value t155143[] = {Value((40.0 + e_69757))}; call(r_69752, undefined, t155143, uint32_t(1)); }))));
+(void)({ const Value t155144 = P14_69751; ({ const Value t155145[] = {listed({listed({Value((a2_69758 - (s2_69759 * 1.3))), Value((-0.2))}), listed({Value((a2_69758 - (s2_69759 * 0.9))), Value((s2_69759 * 0.5))}), listed({Value((a2_69758 - (s2_69759 * 0.3))), Value((s2_69759 * (0.7 + (0.5 * num(({ const Value t155146[] = {Value((60.0 + e_69757))}; call(r_69752, undefined, t155146, uint32_t(1)); }))))))}), listed({Value((a2_69758 + (s2_69759 * 0.4))), Value((s2_69759 * 0.8))}), listed({Value((a2_69758 + (s2_69759 * 0.9))), Value((s2_69759 * 0.3))}), listed({Value((a2_69758 + (s2_69759 * 1.4))), Value((-0.2))})}), ({ const Value t155147 = T4_69750; ({ const Value t155148[] = {(truthy(double(i32(e_69757) & i32(1.0))) ? listed({Value(78.0), Value(74.0), Value(74.0)}) : listed({Value(96.0), Value(90.0), Value(86.0)}))}; invoke(t155147, NM(240), SITE(104452), t155148, uint32_t(1)); }); }), Value(false)}; invoke(t155144, NM(245), SITE(104453), t155145, uint32_t(3)); }); });
 }
 } }
-(void)({ const Value t151397 = P14_68516; ({ const Value t151398[] = {listed({listed({listed({Value(0.0), y_68521->v}), listed({Value(0.0), add(y_68521->v, Value(4.0))})})}), ({ const Value t151399 = T4_68512; ({ const Value t151400[] = {listed({Value(206.0), Value(170.0), Value(88.0)})}; invoke(t151399, NM(240), SITE(102004), t151400, uint32_t(1)); }); }), Value(Jmax(1.2, (0.3 * m3_68515)))}; invoke(t151397, NM(246), SITE(102005), t151398, uint32_t(3)); }); });
-(void)({ const Value t151401 = P14_68516; ({ const Value t151402[] = {Value(0.0), add(y_68521->v, Value(1.4)), Value(0.5), ({ const Value t151403 = T4_68512; ({ const Value t151404[] = {listed({Value(206.0), Value(170.0), Value(88.0)})}; invoke(t151403, NM(240), SITE(102006), t151404, uint32_t(1)); }); })}; invoke(t151401, NM(231), SITE(102007), t151402, uint32_t(4)); }); });
-if (less(get(get(K_68510, NM(171), SITE(102008)), NM(203), SITE(102009)), Value(0.01), 1)) {
+{ double j_69760 = 0.0;
+for (; (j_69760 < 4.0); (j_69760 = (j_69760 + 1.0))) {
+{ double e_69761 = 0.0;
+for (; (e_69761 < 7.0); (e_69761 = (e_69761 + 1.0))) {
 {
-(void)({ const Value t151405[] = {K_68510, ({ const Value t151406 = P14_68516; ({ const Value t151407[] = {Value(0.0)}; invoke(t151406, NM(83), SITE(102010), t151407, uint32_t(1)); }); }), ({ const Value t151408 = P14_68516; ({ const Value t151409[] = {Value((num(y_68521->v) * 0.5))}; invoke(t151408, NM(241), SITE(102011), t151409, uint32_t(1)); }); }), Value(((num(y_68521->v) * 0.6) * m3_68515)), G.WARM12_2229, Value((0.14 * num(get(get(K_68510, NM(171), SITE(102012)), NM(203), SITE(102013)))))}; call(G.glow2_2239, undefined, t151405, uint32_t(6)); });
-}
-}
-return undefined;
-}
-// glow 74790
-Value w11269(const Call& c) { Globals& G = *now_; (void)c;     Value K_69185 = c[0]; Value q2_69186 = c[1]; Value T4_69187 = c[2]; 
-const Value t153528 = K_69185; needObject(t153528); Value c2_69188 = get(t153528, NM(128), SITE(103415)); Value css12_69189 = get(t153528, NM(233), SITE(103416)); Value L3_69190 = get(t153528, NM(171), SITE(103417)); Value time_69191 = get(t153528, NM(123), SITE(103418));
-if (less(get(get(K_69185, NM(120), SITE(103419)), NM(103), SITE(103420)), Value(0.3), 1)) {
-return undefined;
-}
-{ double j_69192 = 0.0;
-for (; (j_69192 < 26.0); (j_69192 = (j_69192 + 1.0))) {
-{
-double p_69193 = Jpow(Jmax(0.0, std::sin(({ double t153533 = ({ double t153530 = (num(time_69191) * 1.9); (t153530 + (truthy(Jmod(j_69192, 5.0)) ? 0.0 : 1.6)); }); (t153533 + (0.3 * num(({ const Value t153531 = T4_69187; ({ const Value t153532[] = {Value((60.0 + j_69192))}; invoke(t153531, NM(126), SITE(103421), t153532, uint32_t(1)); }); })))); }))), 3.0);
-if ((p_69193 < 0.05)) {
-continue;
-}
-const Value t153541 = listOf(({ const Value t153534 = T4_69187; ({ const Value t153535[] = {({ Value t153540 = ({ Value t153538 = get(q2_69186, NM(77), SITE(103422)); add(t153538, Value(((num(({ const Value t153536 = T4_69187; ({ const Value t153537[] = {Value((3.0 + j_69192))}; invoke(t153536, NM(126), SITE(103423), t153537, uint32_t(1)); }); })) - 0.5) * 34.0))); }); add(t153540, Value((0.8 * std::sin(({ double t153539 = (num(time_69191) * 0.3); (t153539 + j_69192); }))))); })}; invoke(t153534, NM(53), SITE(103424), t153535, uint32_t(1)); }); })); Value x_69194 = element(t153541, 0.0); Value y_69195 = element(t153541, 1.0); double h4_69196 = ({ double t153546 = ({ double t153544 = (0.6 + (5.5 * num(({ const Value t153542 = T4_69187; ({ const Value t153543[] = {Value((30.0 + j_69192))}; invoke(t153542, NM(126), SITE(103425), t153543, uint32_t(1)); }); })))); (t153544 * num(get(T4_69187, NM(235), SITE(103426)))); }); (t153546 + (std::sin(({ double t153545 = (num(time_69191) * 0.5); (t153545 + (j_69192 * 2.0)); })) * 2.0)); });
-(void)({ const Value t153548 = ({ const Value t153547[] = {listed({Value(206.0), Value(255.0), Value(130.0)}), Value(((0.16 * p_69193) * num(get(L3_69190, NM(203), SITE(103427)))))}; call(css12_69189, undefined, t153547, uint32_t(2)); }); set(c2_69188, NM(25), t153548, SITE(103428)); t153548; });
-(void)({ const Value t153549 = c2_69188; invoke(t153549, NM(159), SITE(103429), nullptr, uint32_t(0)); });
-(void)({ const Value t153550 = c2_69188; ({ const Value t153551[] = {x_69194, Value((num(y_69195) - h4_69196)), Value(2.8), Value(0.0), Value(G.TAU39_2227)}; invoke(t153550, NM(175), SITE(103430), t153551, uint32_t(5)); }); });
-(void)({ const Value t153552 = c2_69188; invoke(t153552, NM(161), SITE(103431), nullptr, uint32_t(0)); });
-(void)({ const Value t153554 = ({ const Value t153553[] = {listed({Value(230.0), Value(255.0), Value(170.0)}), Value(((0.95 * p_69193) * num(get(L3_69190, NM(203), SITE(103432)))))}; call(css12_69189, undefined, t153553, uint32_t(2)); }); set(c2_69188, NM(25), t153554, SITE(103433)); t153554; });
-(void)({ const Value t153555 = c2_69188; ({ const Value t153556[] = {Value((num(x_69194) - 0.7)), Value(((num(y_69195) - h4_69196) - 0.7)), Value(1.4), Value(1.4)}; invoke(t153555, NM(44), SITE(103434), t153556, uint32_t(4)); }); });
-}
-} }
-return undefined;
-}
-// function 77904
-Value w11464(const Call& c) { (void)c;     Value a2_70631 = c[0]; 
-return listed({listed({a2_70631, Value(0.0)}), listed({a2_70631, Value(1.1)})});
-}
-// teeth 78226
-Value f11495(double a2_70871, Value b_70872, Value y_70873, Value q2_70874, Value P14_70867) { 
-{ double x_70875 = a2_70871;
-for (; ({ double t158370 = x_70875; (t158370 < (num(b_70872) - 0.5)); }); (void)(x_70875 = (x_70875 + 1.6))) {
-(void)({ const Value t158371 = P14_70867; ({ const Value t158372[] = {Value(x_70875), y_70873, Value(0.9), Value(1.0), q2_70874}; invoke(t158371, NM(82), SITE(106344), t158372, uint32_t(5)); }); });
-} }
-return undefined;
-}
-// harvest 78697
-Value w11567(const Call& c) { Globals& G = *now_; (void)c;     Value e_71286 = c[0]; 
-return ({ const Value t159324 = ({ const Value t159322[] = {e_71286}; call(G.dryDay2_2386, undefined, t159322, uint32_t(1)); }); !truthy(t159324) ? t159324 : Value((({ Value t159323 = get(e_71286, NM(333), SITE(106921)); equal(t159323, ({ 0.0; undefined; })); }) || (less(get(e_71286, NM(333), SITE(106922)), Value(22.0), 1) && less(get(e_71286, NM(333), SITE(106923)), Value(105.0), 0)))); });
-}
-// snowline 79820
-Value w11603(const Call& c) { Globals& G = *now_; (void)c;     Value d_71325 = c[0]; 
-return Value(((less(d_71325, Value(150.0), 1) && less(d_71325, Value(262.0), 0)) ? (3050.0 - (500.0 * num(({ const Value t159337[] = {Value(std::fabs((num(d_71325) - 206.0))), Value(56.0), Value(20.0)}; call(G.ease_223, undefined, t159337, uint32_t(3)); })))) : 9000.0));
-}
-// panthersign 83168
-Value w11887(const Call& c) { Globals& G = *now_; (void)c;     Value K_72848 = c[0]; Value q2_72849 = c[1]; Value T4_72850 = c[2]; 
-Value P14_72851 = ({ const Value t163583[] = {K_72848, T4_72850}; call(G.small6_2477, undefined, t163583, uint32_t(2)); });
-(void)({ const Value t163584 = P14_72851; ({ const Value t163585[] = {listed({listed({listed({Value(0.0), Value(0.0)}), listed({Value(0.0), Value(1.6)})})}), ({ const Value t163586 = T4_72850; ({ const Value t163587[] = {listed({Value(160.0), Value(162.0), Value(160.0)})}; invoke(t163586, NM(161), SITE(109455), t163587, uint32_t(1)); }); }), Value(1.7)}; invoke(t163584, NM(246), SITE(109456), t163585, uint32_t(3)); }); });
-(void)({ const Value t163588 = P14_72851; ({ const Value t163589[] = {listed({listed({Value((-1.0)), Value(2.6)}), listed({Value(0.0), Value(3.6)}), listed({Value(1.0), Value(2.6)}), listed({Value(0.0), Value(1.6)})}), ({ const Value t163590 = T4_72850; ({ const Value t163591[] = {listed({Value(228.0), Value(186.0), Value(62.0)})}; invoke(t163590, NM(161), SITE(109457), t163591, uint32_t(1)); }); })}; invoke(t163588, NM(245), SITE(109458), t163589, uint32_t(2)); }); });
-(void)({ const Value t163592 = P14_72851; ({ const Value t163593[] = {listed({listed({Value((-0.5)), Value(2.4)}), listed({Value((-0.52)), Value(2.7), Value((-0.3)), Value(2.72)}), listed({Value(0.2), Value(2.74)}), listed({Value(0.3), Value(2.86), Value(0.48), Value(2.8)}), listed({Value(0.5), Value(2.64)}), listed({Value(0.3), Value(2.56)}), listed({Value(0.3), Value(2.28)}), listed({Value(0.2), Value(2.28)}), listed({Value(0.14), Value(2.5)}), listed({Value((-0.2)), Value(2.5)}), listed({Value((-0.34)), Value(2.28)}), listed({Value((-0.42)), Value(2.28)})}), ({ const Value t163594 = K_72848; ({ const Value t163595[] = {G.BLACK14_2467, Value(0.9)}; invoke(t163594, NM(233), SITE(109459), t163595, uint32_t(2)); }); }), Value(false)}; invoke(t163592, NM(481), SITE(109460), t163593, uint32_t(3)); }); });
-(void)({ const Value t163596 = P14_72851; ({ const Value t163597[] = {Value((-0.7)), Value(1.0), Value(1.4), Value(0.5), ({ const Value t163598 = T4_72850; ({ const Value t163599[] = {listed({Value(228.0), Value(186.0), Value(62.0)})}; invoke(t163598, NM(161), SITE(109461), t163599, uint32_t(1)); }); })}; invoke(t163596, NM(82), SITE(109462), t163597, uint32_t(5)); }); });
-(void)({ const Value t163600 = P14_72851; ({ const Value t163601[] = {TX(8313), Value(0.0), Value(1.14), Value(0.24), ({ const Value t163602 = K_72848; ({ const Value t163603[] = {G.BLACK14_2467}; invoke(t163602, NM(233), SITE(109463), t163603, uint32_t(1)); }); })}; invoke(t163600, NM(37), SITE(109464), t163601, uint32_t(5)); }); });
-return undefined;
-}
-// S_2 83291
-Value f11903(Value l_72962, double k_72959) { 
-return ({ const Value t163932 = l_72962; ({ const Value t163933[] = {Value(function(w11904, "", 1, {Value(k_72959)}, 2))}; invoke(t163932, NM(16), SITE(109692), t163933, uint32_t(1)); }); });
-}
-// function 84603
-Value w11977(const Call& c) { (void)c;     Value __73369 = c[0]; Value e_73370 = c[1]; 
-return listed({Value(((-11.0) + (num(e_73370) * 1.8))), Value(3.3)});
-}
-// blackbear 85778
-Value w12096(const Call& c) { Globals& G = *now_; (void)c;     Value K_74211 = c[0]; Value q2_74212 = c[1]; Value T4_74213 = c[2]; 
-double dir_74214 = (less(({ const Value t167748 = T4_74213; ({ const Value t167749[] = {Value(1.0)}; invoke(t167748, NM(126), SITE(111771), t167749, uint32_t(1)); }); }), Value(0.5), 0) ? 1.0 : (-1.0)); const Value t167751 = listOf(({ const Value t167750[] = {K_74211, T4_74213, Value(0.7), Value(26.0)}; call(G.pace3_2583, undefined, t167750, uint32_t(4)); })); Value u_74215 = element(t167751, 0.0); Value a2_74216 = element(t167751, 1.0); Value f3_74217 = get(T4_74213, NM(161), SITE(111772));
-(void)({ const Value t167752[] = {K_74211, a2_74216, Value(function(w12097, "", 0, {K_74211, q2_74212, Value(dir_74214), u_74215, T4_74213, f3_74217}, 2))}; call(G.faded2_2584, undefined, t167752, uint32_t(3)); });
-return undefined;
-}
-// r 86065
-Value f12124(Value n3_74327, Value K_74319, Value i_74320) { Globals& G = *now_; 
-return ({ const Value t168012[] = {get(get(K_74319, NM(119), SITE(111931)), NM(106), SITE(111932)), add(Value(2780.0), n3_74327), i_74320}; call(G.hash_224, undefined, t168012, uint32_t(3)); });
-}
-// r 87897
-Value f12285(double q2_74875, Value sd_74868, Box* i_74870) { Globals& G = *now_; 
-return ({ const Value t168926[] = {sd_74868, Value((9.0 + q2_74875)), i_74870->v}; call(G.hash_224, undefined, t168926, uint32_t(3)); });
-}
-// door2 88049
-Value w12304(const Call& c) { Globals& G = *now_; (void)c;     Value B12_74994 = c[0]; Value x_74995 = c[1]; Value w_74996 = c[2]; Value h4_74997 = c[3]; Value q2_74998 = c[4]; 
-(void)({ const Value t169144 = B12_74994; ({ const Value t169145[] = {Value((num(x_74995) - 0.1)), Value(0.0), add(w_74996, Value(0.2)), add(h4_74997, Value(0.1)), listed({Value(236.0), Value(232.0), Value(220.0)}), Value(0.3)}; invoke(t169144, NM(82), SITE(112596), t169145, uint32_t(6)); }); });
-(void)({ const Value t169146 = B12_74994; ({ const Value t169147[] = {x_74995, Value(0.0), w_74996, h4_74997, q2_74998, Value(0.5)}; invoke(t169146, NM(82), SITE(112597), t169147, uint32_t(6)); }); });
-(void)({ const Value t169148 = B12_74994; ({ const Value t169149[] = {add(x_74995, Value((num(w_74996) * 0.2))), Value((num(h4_74997) * 0.55)), Value((num(w_74996) * 0.6)), Value((num(h4_74997) * 0.32)), ({ const Value t169150 = B12_74994; ({ const Value t169151[] = {G.WARM18_2680, Value(0.9), Value(0.4)}; invoke(t169150, NM(101), SITE(112598), t169151, uint32_t(3)); }); }), Value(0.4)}; invoke(t169148, NM(82), SITE(112599), t169149, uint32_t(6)); }); });
-(void)({ const Value t169152 = B12_74994; ({ const Value t169153[] = {add(x_74995, Value((num(w_74996) * 0.85))), Value((num(h4_74997) * 0.45)), Value(0.05), listed({Value(230.0), Value(200.0), Value(120.0)})}; invoke(t169152, NM(231), SITE(112600), t169153, uint32_t(4)); }); });
-return undefined;
-}
-// boat 88397
-Value w12343(const Call& c) { Globals& G = *now_; (void)c;     Value B12_75200 = c[0]; Value w_75201 = c[1]; Value h4_75202 = c[2]; Value sd_75203 = c[3]; 
-Value q2_75204 = ({ Value t169659 = listed({listed({Value(196.0), Value(84.0), Value(60.0)}), listed({Value(62.0), Value(116.0), Value(142.0)}), listed({Value(230.0), Value(224.0), Value(210.0)}), listed({Value(214.0), Value(164.0), Value(72.0)})}); element(t169659, double(i32(num(sd_75203)) & i32(3.0))); });
-(void)({ const Value t169660 = B12_75200; ({ const Value t169661[] = {listed({listed({Value((-3.2)), Value(0.9)}), listed({Value((-2.7)), Value(0.1)}), listed({Value(2.4), Value(0.1)}), listed({Value(3.4), Value(1.15)})}), q2_75204}; invoke(t169660, NM(245), SITE(112798), t169661, uint32_t(2)); }); });
-(void)({ const Value t169662 = B12_75200; ({ const Value t169663[] = {listed({listed({Value((-3.2)), Value(0.86)}), listed({Value(3.4), Value(1.1)})}), G.WHITE17_2700, Value(0.12)}; invoke(t169662, NM(48), SITE(112799), t169663, uint32_t(3)); }); });
-(void)({ const Value t169664 = B12_75200; ({ const Value t169665[] = {listed({listed({Value(0.2), Value(0.9)}), listed({Value(0.2), Value(6.0)})}), G.POST_2720, Value(0.11)}; invoke(t169664, NM(48), SITE(112800), t169665, uint32_t(3)); }); });
-(void)({ const Value t169666 = B12_75200; ({ const Value t169667[] = {listed({listed({Value(0.35), Value(1.6)}), listed({Value(0.35), Value(5.8)}), listed({Value(2.6), Value(1.8)})}), listed({Value(240.0), Value(236.0), Value(224.0)}), Value(0.5)}; invoke(t169666, NM(245), SITE(112801), t169667, uint32_t(3)); }); });
-return undefined;
-}
-// ramp 88637
-Value w12376(const Call& c) { Globals& G = *now_; (void)c;     Value E2_75341 = c[0]; 
-(void)({ const Value t170014 = E2_75341; ({ const Value t170015[] = {TX(1358), Value(0.0), Value(0.0), Value(9.4), Value(4.2)}; invoke(t170014, NM(448), SITE(113047), t170015, uint32_t(5)); }); });
-if ((less(get(E2_75341, NM(923), SITE(113048)), Value(0.3), 0) || !truthy(get(E2_75341, NM(263), SITE(113049))))) {
-return undefined;
-}
-double T4_75342 = 9.0; double u_75343 = Jmod(num(({ double t170018 = (num(get(E2_75341, NM(122), SITE(113050))) / T4_75342); add(Value(t170018), ({ const Value t170016 = E2_75341; ({ const Value t170017[] = {Value(5.0)}; invoke(t170016, NM(126), SITE(113051), t170017, uint32_t(1)); }); })); })), 1.0); double s2_75344 = ((u_75343 < 0.5) ? 1.0 : (-1.0)); double q2_75345 = Jmod((u_75343 * 2.0), 1.0);
-Value x_75346 = undefined; Value y_75347 = undefined; double up6_75348 = 0.0; double rot_75349 = 0.0;
-if ((q2_75345 < 0.45)) {
-{
-Value a2_75353 = ({ const Value t170019[] = {Value((-1.0)), Value(1.0), Value((q2_75345 / 0.45))}; call(G.mix3_221, undefined, t170019, uint32_t(3)); });
-(void)(x_75346 = Value((num(a2_75353) * 3.4)));
-(void)(y_75347 = Value((0.14 + (2.7 * Jpow(std::fabs(num(a2_75353)), 3.4)))));
-(void)(rot_75349 = ((num(a2_75353) * std::fabs(num(a2_75353))) * 1.1));
-}
-} else {
-{
-double f3_75354 = ((q2_75345 - 0.45) / 0.55);
-(void)(x_75346 = Value(3.55));
-(void)(y_75347 = Value(2.95));
-(void)(up6_75348 = (((((G.G8_2699 / 2.0) * 2.7) * 2.7) * f3_75354) * (1.0 - f3_75354)));
-(void)(rot_75349 = (1.2 - (2.4 * f3_75354)));
-}
-}
-const Value t170020 = get(E2_75341, NM(988), SITE(113052)); needObject(t170020); Value c2_75350 = get(t170020, NM(128), SITE(113053)); Value X_75351 = ({ const Value t170021 = get(E2_75341, NM(633), SITE(113054)); ({ const Value t170022[] = {Value((s2_75344 * num(x_75346)))}; invoke(t170021, NM(83), SITE(113055), t170022, uint32_t(1)); }); }); Value Y_75352 = ({ const Value t170023 = get(E2_75341, NM(633), SITE(113056)); ({ const Value t170024[] = {({ Value t170025 = y_75347; add(t170025, Value(up6_75348)); })}; invoke(t170023, NM(241), SITE(113057), t170024, uint32_t(1)); }); });
-(void)({ const Value t170026 = c2_75350; invoke(t170026, NM(31), SITE(113058), nullptr, uint32_t(0)); });
-(void)({ const Value t170027 = c2_75350; ({ const Value t170028[] = {X_75351, Y_75352}; invoke(t170027, NM(180), SITE(113059), t170028, uint32_t(2)); }); });
-(void)({ const Value t170029 = c2_75350; ({ const Value t170030[] = {Value((((-rot_75349) * s2_75344) * 0.8))}; invoke(t170029, NM(556), SITE(113060), t170030, uint32_t(1)); }); });
-(void)({ const Value t170033 = ({ const Value t170031 = E2_75341; ({ const Value t170032[] = {listed({Value(60.0), Value(50.0), Value(44.0)})}; invoke(t170031, NM(173), SITE(113061), t170032, uint32_t(1)); }); }); set(c2_75350, NM(25), t170033, SITE(113062)); t170033; });
-(void)({ const Value t170034 = c2_75350; ({ const Value t170035[] = {Value(((-0.4) * num(get(E2_75341, NM(235), SITE(113063))))), Value(((-0.12) * num(get(E2_75341, NM(235), SITE(113064))))), Value((0.8 * num(get(E2_75341, NM(235), SITE(113065))))), Value(Jmax(1.4, (0.05 * num(get(E2_75341, NM(235), SITE(113066))))))}; invoke(t170034, NM(44), SITE(113067), t170035, uint32_t(4)); }); });
-(void)({ const Value t170036 = E2_75341; ({ const Value t170037[] = {Value(1.0), Value(0.0), Value(((-0.12) * num(get(E2_75341, NM(235), SITE(113068))))), made(SHAPE(1858), {TX(1004), Value(s2_75344), Value(4.0), TX(2190), Value(0.0), Value(0.0), Value(0.86)})}; invoke(t170036, NM(1595), SITE(113069), t170037, uint32_t(4)); }); });
-(void)({ const Value t170038 = c2_75350; invoke(t170038, NM(38), SITE(113070), nullptr, uint32_t(0)); });
-(void)({ const Value t170039 = E2_75341; ({ const Value t170040[] = {Value(2.0), Value((-4.05)), made(SHAPE(1859), {TX(60), Value(1.0), Value(3.0), Value(0.0)})}; invoke(t170039, NM(909), SITE(113071), t170040, uint32_t(3)); }); });
-return undefined;
-}
-// tubesAt 88879
-Value w12399(const Call& c) { Globals& G = *now_; (void)c;     Value Q2_75419 = c[0]; Value z_75420 = c[1]; Value time_75421 = c[2]; Value t170185 = c[3]; if (t170185.undef()) t170185 = Value(2.0); Value many4_75422 = t170185; 
-Value a2_75423 = ({ const Value t170186 = Q2_75419; ({ const Value t170187[] = {z_75420}; invoke(t170186, NM(95), SITE(113169), t170187, uint32_t(1)); }); }); Value b_75424 = ({ const Value t170188 = Q2_75419; ({ const Value t170189[] = {z_75420}; invoke(t170188, NM(96), SITE(113170), t170189, uint32_t(1)); }); }); double T4_75425 = (num(add(Value(700.0), b_75424)) - num(a2_75423)); double n3_75426 = Jmax(1.0, Jround((T4_75425 / 1600.0))); Value l_75427 = Value(array());
-{ double j_75428 = 0.0;
-for (; less(Value(j_75428), many4_75422, 0); (j_75428 = (j_75428 + 1.0))) {
-{ double i_75429 = 0.0;
-for (; (i_75429 < n3_75426); (i_75429 = (i_75429 + 1.0))) {
-{
-double u_75430 = (num(({ const Value t170192[] = {({ Value t170194 = ({ Value t170193 = add(time_75421, Value((j_75428 * 23.0))); add(t170193, Value(Jmod(num(get(Q2_75419, NM(106), SITE(113171))), 40.0))); }); add(t170194, Value((((i_75429 * T4_75425) / n3_75426) / 34.0))); }), Value(34.0), Value(T4_75425)}; call(G.flow_2739, undefined, t170192, uint32_t(3)); })) - 300.0);
-(void)({ const Value t170195 = l_75427; ({ const Value t170196[] = {made(SHAPE(1865), {(truthy(double(i32(j_75428) & i32(1.0))) ? Value((num(b_75424) - u_75430)) : add(a2_75423, Value(u_75430))), Value((truthy(double(i32(j_75428) & i32(1.0))) ? (-1.0) : 1.0)), Value(j_75428)})}; invoke(t170195, NM(2), SITE(113172), t170196, uint32_t(1)); }); });
+Value u_69762 = ({ double t155151 = e_69761; f58(time_69755, 0.1, t155151, Value(7.0), Value((j_69760 * 0.13))); });
+(void)({ Value t155164 = ({ const Value t155152 = P14_69751; ({ const Value t155153[] = {Value(({ double t155156 = ({ double t155154 = ((-20.0) + (j_69760 * 13.0)); (t155154 + ((9.0 * num(u_69762)) * num(u_69762))); }); (t155156 + (std::sin(({ double t155155 = (num(u_69762) * 6.0); (t155155 + j_69760); })) * 0.8)); }))}; invoke(t155152, NM(83), SITE(104454), t155153, uint32_t(1)); }); }); Value t155165 = ({ const Value t155157 = P14_69751; ({ const Value t155158[] = {Value((3.0 + (14.0 * num(u_69762))))}; invoke(t155157, NM(241), SITE(104455), t155158, uint32_t(1)); }); }); double t155166 = ({ double t155159 = (1.0 + (4.4 * num(u_69762))); (t155159 * num(get(T4_69750, NM(235), SITE(104456)))); }); Value t155167 = ({ const Value t155160 = K_69748; ({ const Value t155161[] = {get(L3_69754, NM(274), SITE(104457)), G.WHITE13_2305, Value((0.3 + (0.4 * num(get(L3_69754, NM(263), SITE(104458))))))}; invoke(t155160, NM(234), SITE(104459), t155161, uint32_t(3)); }); }); double t155168 = ({ double t155163 = (0.55 * (1.0 - num(u_69762))); (t155163 * num(({ const Value t155162[] = {u_69762, Value(0.0), Value(0.08)}; call(G.ease_223, undefined, t155162, uint32_t(3)); }))); }); f66(c2_69753, t155164, t155165, t155166, t155167, Value(t155168), Value(e_69761)); });
 }
 } }
 } }
-return l_75427;
-}
-// FAKE 91660
-Value w12508(const Call& c) { (void)c;     Value c2_75767 = c[0]; Value w_75768 = c[1]; Value t170895 = c[2]; if (t170895.undef()) t170895 = Value(3.0); Value time_75769 = t170895; Value t170896 = c[3]; if (t170896.undef()) t170896 = Value(20.0); Value S37_75770 = t170896; Value t170897 = c[4]; if (t170897.undef()) t170897 = Value(0.0); Value X_75771 = t170897; Value t170898 = c[5]; if (t170898.undef()) t170898 = Value(1.0); Value z_75772 = t170898; 
-return made(SHAPE(1876), {c2_75767, Value((num(S37_75770) * num(z_75772))), Value(0.0), Value(0.0), time_75769, Value((-1000000000.0)), Value(0.0), Value(13.0), Value(function(w12509, "PX", 1, {X_75771, S37_75770}, 2)), Value(function(w12510, "PY", 1, {S37_75770}, 2)), made(SHAPE(79), {Value((-1000000000.0)), Value((-1000000000.0))}), Value(1000000000.0), listed({Value(20.0), Value(24.0), Value(28.0)}), Value(function(w12511, "F", 1, {}, 2)), Value(function(w12512, "css", 1, {}, 2)), Value(function(w12513, "mixc", 3, {}, 2)), ({ const Value t170899 = w_75768; truthy(t170899) ? t170899 : made(SHAPE(1870), {Value(function(w12514, "height", 0, {}, 2))}); }), made(SHAPE(1871), {Value(function(w12515, "paint", 1, {}, 2)), listed({Value(40.0), Value(40.0), Value(40.0)}), Value(0.0), Value(1.0), Value(0.0)})});
-}
-// function 91813
-Value w12534(const Call& c) { (void)c;     Value x_75869 = c[0]; 
-return listed({listed({x_75869, Value(11.0)}), listed({add(x_75869, Value(3.0)), Value(9.8)})});
-}
-// add5 92102
-Value w12552(const Call& c) { Globals& G = *now_; (void)c;     Value name_76021 = c[0]; Value q2_76022 = c[1]; Value can5_76023 = c[2]; 
-for (Walk t171633(listed({TX(572), TX(6647), TX(1356), TX(3343), TX(2212), TX(6648), TX(6649)})); t171633.next();) { Value k_76024 = t171633.now();
-if (equal(Value(kindOf(element(q2_76022, k_76024))), TX(100))) {
-(void)({ const Value t171635 = ({ const Value t171634[] = {element(q2_76022, k_76024)}; call(G.P23_1876, undefined, t171634, uint32_t(1)); }); put(q2_76022, k_76024, t171635); t171635; });
-}
-}
-(void)({ const Value t171637 = G.CARS_723; const Value t171638 = name_76021; Value t171636 = element(t171637, t171638); if (!truthy(t171636)) { t171636 = q2_76022; put(t171637, t171638, t171636); } t171636; });
-(void)({ const Value t171640 = G.CAN_755; const Value t171641 = name_76021; Value t171639 = element(t171640, t171641); if (!truthy(t171639)) { t171639 = can5_76023; put(t171640, t171641, t171639); } t171639; });
 return undefined;
 }
-// function 92306
-Value w12562(const Call& c) { (void)c;     Value v_76097 = c[0]; 
-return Value(Jmin(255.0, (num(v_76097) * 1.25)));
+// brickshrines 76506
+Value w11364(const Call& c) { Globals& G = *now_; (void)c;     Value K_69870 = c[0]; Value i_69871 = c[1]; Value T4_69872 = c[2]; 
+const Value t155499 = T4_69872; needObject(t155499); Value r_69873 = get(t155499, NM(126), SITE(104647)); Value P14_69874 = ({ const Value t155500[] = {K_69870, T4_69872, Value((less(({ const Value t155501[] = {Value(1.0)}; call(r_69873, undefined, t155501, uint32_t(1)); }), Value(0.5), 0) ? 1.0 : (-1.0))), Value(2.0)}; call(G.P0_2309, undefined, t155500, uint32_t(4)); }); double n3_69875 = (3.0 + double(i32((num(({ const Value t155502[] = {Value(2.0)}; call(r_69873, undefined, t155502, uint32_t(1)); })) * 3.0)) | i32(0.0)));
+{ double e_69876 = (n3_69875 - 1.0);
+for (; (e_69876 >= 0.0); (e_69876 = (e_69876 - 1.0))) {
+(void)({ double t155511 = ({ double t155505 = ((e_69876 - ((n3_69875 - 1.0) / 2.0)) * 10.5); (t155505 + (2.0 * num(({ const Value t155504[] = {Value((3.0 + e_69876))}; call(r_69873, undefined, t155504, uint32_t(1)); })))); }); double t155512 = ((e_69876 == 1.0) ? (13.0 + (4.0 * num(({ const Value t155506[] = {Value(10.0)}; call(r_69873, undefined, t155506, uint32_t(1)); })))) : (5.5 + (4.5 * num(({ const Value t155507[] = {Value((11.0 + e_69876))}; call(r_69873, undefined, t155507, uint32_t(1)); }))))); Value t155513 = ((e_69876 == 1.0) ? Value((less(({ const Value t155508[] = {Value(12.0)}; call(r_69873, undefined, t155508, uint32_t(1)); }), Value(0.5), 0) ? 1.0 : 0.0)) : ({ Value t155510 = listed({Value(2.0), Value(0.0), Value(4.0), Value(2.0), Value(1.0)}); element(t155510, Jmod(num(({ double t155509 = e_69876; add(Value(t155509), get(i_69871, NM(106), SITE(104648))); })), 5.0)); })); Value t155514 = get(T4_69872, NM(240), SITE(104649)); f2782(K_69870, P14_69874, t155511, Value(t155512), t155513, t155514, r_69873, (20.0 + (e_69876 * 3.0)), true); });
+} }
+if (((less(get(T4_69872, NM(235), SITE(104650)), Value(3.0), 1) && less(get(get(K_69870, NM(171), SITE(104651)), NM(203), SITE(104652)), Value(0.7), 0)) && less(({ const Value t155515[] = {Value(5.0)}; call(r_69873, undefined, t155515, uint32_t(1)); }), Value(0.7), 0))) {
+{
+Value X_69877 = ({ Value t155516 = get(i_69871, NM(77), SITE(104653)); add(t155516, Value((num(get(P14_69874, NM(114), SITE(104654))) * 16.0))); });
+(void)({ const Value t155517 = K_69870; ({ const Value t155518[] = {X_69877, Value((num(get(i_69871, NM(108), SITE(104655))) - 1.5)), ({ Obj* t155519 = object(3); copyInto(t155519, ({ const Value t155520 = K_69870; ({ const Value t155521[] = {get(i_69871, NM(106), SITE(104656))}; invoke(t155520, NM(353), SITE(104657), t155521, uint32_t(1)); }); })); t155519->put(NM(114), Value((-num(get(P14_69874, NM(114), SITE(104658)))))); t155519->put(NM(57), TX(624)); Value{t155519}; })}; invoke(t155517, NM(125), SITE(104659), t155518, uint32_t(3)); }); });
+(void)({ const Value t155522[] = {K_69870, add(X_69877, Value(3.0)), Value((num(get(i_69871, NM(108), SITE(104660))) - 1.5)), Value(double(i32(num(get(i_69871, NM(106), SITE(104661)))) & i32(7.0)))}; call(G.scoot_2296, undefined, t155522, uint32_t(4)); });
 }
-// function 94053
-Value w12713(const Call& c) { (void)c;     Value s2_76850 = c[0]; Value q3_76851 = c[1]; 
-return add(s2_76850, Value((less(({ const Value t173698 = q3_76851; ({ const Value t173699[] = {Value(0.0)}; invoke(t173698, NM(150), SITE(115251), t173699, uint32_t(1)); }); }), Value(255.0), 1) ? 1.0 : 0.52)));
+}
+return undefined;
+}
+// function 76738
+Value w11383(const Call& c) { (void)c;     Value __70044 = c[0]; Value e_70045 = c[1]; 
+return listed({Value(((-22.0) + (num(e_70045) * 4.4))), Value(2.0)});
+}
+// faded 78384
+Value w11512(const Call& c) { (void)c;     Value K_70968 = c[0]; Value a2_70969 = c[1]; Value f3_70970 = c[2]; 
+Value g_70971 = get(get(K_70968, NM(128), SITE(106540)), NM(45), SITE(106541));
+(void)({ Value t158693 = get(K_70968, NM(128), SITE(106542)); ({ const double t158692 = (num(g_70971) * num(a2_70969)); set(t158693, NM(45), Value(t158692), SITE(106543)); t158692; }); });
+(void)call(f3_70970, undefined, nullptr, uint32_t(0));
+(void)({ const Value t158694 = g_70971; set(get(K_70968, NM(128), SITE(106544)), NM(45), t158694, SITE(106545)); t158694; });
+return undefined;
+}
+// function 78426
+Value w11519(const Call& c) { (void)c;   const double n3_71012 = num(c.fn->held_()[0]); const Value K_71006 = c.fn->held_()[1]; const Value q2_71007 = c.fn->held_()[2]; const double dir_71009 = num(c.fn->held_()[3]); const Value u_71010 = c.fn->held_()[4]; const Value S37_71013 = c.fn->held_()[5];   
+{ double j_71014 = 0.0;
+for (; (j_71014 < n3_71012); (j_71014 = (j_71014 + 1.0))) {
+(void)({ const Value t158775 = K_71006; ({ const Value t158776[] = {({ Value t158777 = get(q2_71007, NM(77), SITE(106596)); add(t158777, Value((dir_71009 * (num(u_71010) - (j_71014 * 1.5))))); }), ({ Value t158778 = get(q2_71007, NM(108), SITE(106597)); add(t158778, Value((double(i32(j_71014) & i32(1.0)) * 0.8))); }), ({ Obj* t158779 = object(7); copyInto(t158779, ({ const Value t158780 = K_71006; ({ const Value t158781[] = {({ Value t158782 = get(q2_71007, NM(110), SITE(106598)); add(t158782, Value(j_71014)); })}; invoke(t158780, NM(353), SITE(106599), t158781, uint32_t(1)); }); })); t158779->put(NM(130), element(S37_71013, Jmod(double(i32(num(({ Value t158783 = get(q2_71007, NM(110), SITE(106600)); add(t158783, Value(j_71014)); }))) & i32(255.0)), 5.0))); t158779->put(NM(131), TX(979)); t158779->put(NM(114), Value(dir_71009)); t158779->put(NM(111), Value(({ double t158784 = (num(u_71010) * 2.4); (t158784 + (j_71014 * 0.6)); }))); t158779->put(NM(336), Value(true)); t158779->put(NM(135), Value(0.98)); Value{t158779}; })}; invoke(t158775, NM(125), SITE(106601), t158776, uint32_t(3)); }); });
+} }
+return undefined;
+}
+// byCape 78695
+Value w11563(const Call& c) { (void)c;     Value a2_71278 = c[0]; Value b_71279 = c[1]; Value t159316 = c[2]; if (t159316.undef()) t159316 = Value(1.0); Value most_71280 = t159316; 
+return Value(function(w11564, "", 1, {a2_71278, b_71279, most_71280}, 2));
+}
+// room3 80179
+Value w11648(const Call& c) { (void)c;     Value K_71449 = c[0]; Value X_71450 = c[1]; Value w_71451 = c[2]; 
+return ({ const Value t159758 = ({ const Value t159754 = K_71449; ({ const Value t159755[] = {X_71450, add(Value(9.0), w_71451)}; invoke(t159754, NM(305), SITE(107177), t159755, uint32_t(2)); }); }); !truthy(t159758) ? t159758 : Value(!truthy(({ const Value t159756 = get(K_71449, NM(197), SITE(107178)); ({ const Value t159757[] = {Value(function(w11649, "", 1, {X_71450, w_71451}, 2))}; invoke(t159756, NM(55), SITE(107179), t159757, uint32_t(1)); }); }))); });
+}
+// baldcypress 81404
+Value w11743(const Call& c) { Globals& G = *now_; (void)c;     Value s2_71807 = c[0]; 
+Value bark2_71808 = listed({listed({Value((-0.075)), Value(0.0)}), listed({Value((-0.03)), Value(0.1)}), listed({Value((-0.014)), Value(0.3)}), listed({Value((-0.006)), Value(0.92)}), listed({Value(0.006), Value(0.92)}), listed({Value(0.014), Value(0.3)}), listed({Value(0.03), Value(0.1)}), listed({Value(0.075), Value(0.0)}), listed({Value(0.03), Value(0.03)}), listed({Value(0.0), Value(0.0)}), listed({Value((-0.03)), Value(0.03)})}); Value m3_71809 = listed({bark2_71808});
+{ double i_71811 = 0.0;
+for (; (i_71811 < 9.0); (i_71811 = (i_71811 + 1.0))) {
+{
+double y_71812 = (0.42 + ((0.5 * i_71811) / 8.0)); double d_71813 = (truthy(double(i32(i_71811) & i32(1.0))) ? 1.0 : (-1.0)); double w_71814 = ({ double t160401 = (0.17 - ((0.1 * i_71811) / 8.0)); (t160401 * (0.6 + (0.6 * num(({ const Value t160400[] = {s2_71807, Value(i_71811)}; call(G.hash_224, undefined, t160400, uint32_t(2)); }))))); });
+(void)({ const Value t160402 = m3_71809; ({ const Value t160403[] = {({ const Value t160404[] = {Value(0.0), Value((y_71812 - 0.02)), Value((d_71813 * w_71814)), Value((y_71812 + 0.03)), Value(0.006), Value(0.003)}; call(G.stick3_2249, undefined, t160404, uint32_t(6)); })}; invoke(t160402, NM(2), SITE(107535), t160403, uint32_t(1)); }); });
+(void)({ const Value t160405 = m3_71809; ({ const Value t160406[] = {({ const Value t160407[] = {Value(({ double t160408 = (num(s2_71807) * 9.0); (t160408 + i_71811); })), Value(((d_71813 * w_71814) * 0.8)), Value((y_71812 + 0.03)), Value(0.08), Value(0.03), Value(8.0), Value(0.5)}; call(G.blob2_2252, undefined, t160407, uint32_t(7)); })}; invoke(t160405, NM(2), SITE(107536), t160406, uint32_t(1)); }); });
+if (less(({ const Value t160409[] = {s2_71807, Value(i_71811), Value(4.0)}; call(G.hash_224, undefined, t160409, uint32_t(3)); }), Value(0.6), 0)) {
+(void)({ const Value t160410 = m3_71809; ({ const Value t160411[] = {listed({listed({Value((((d_71813 * w_71814) * 0.7) - 0.01)), Value((y_71812 + 0.01))}), listed({Value(((d_71813 * w_71814) * 0.7)), Value((y_71812 - 0.1))}), listed({Value((((d_71813 * w_71814) * 0.7) + 0.01)), Value((y_71812 + 0.01))})})}; invoke(t160410, NM(2), SITE(107537), t160411, uint32_t(1)); }); });
+}
+}
+} }
+for (Walk t160412(listed({Value((-0.13)), Value(0.1), Value(0.15)})); t160412.next();) { Value x_71815 = t160412.now();
+(void)({ const Value t160413 = m3_71809; ({ const Value t160414[] = {listed({listed({Value((num(x_71815) - 0.012)), Value(0.0)}), listed({Value((num(x_71815) - 0.004)), Value(0.05)}), listed({add(x_71815, Value(0.005)), Value(0.05)}), listed({add(x_71815, Value(0.012)), Value(0.0)})})}; invoke(t160413, NM(2), SITE(107538), t160414, uint32_t(1)); }); });
+}
+Value g_71810 = ({ const Value t160415[] = {m3_71809}; call(G.many3_2248, undefined, t160415, uint32_t(1)); });
+(void)({ const Value t160416 = bark2_71808; set(g_71810, NM(209), t160416, SITE(107539)); t160416; });
+(void)({ const double t160417 = 14.0; set(g_71810, NM(1419), Value(t160417), SITE(107540)); t160417; });
+(void)({ const Value t160418 = listed({listed({Value((-0.06)), Value(0.0)}), listed({Value((-0.015)), Value(0.3)}), listed({Value((-0.18)), Value(0.42)}), listed({Value((-0.15)), Value(0.66)}), listed({Value((-0.06)), Value(0.92)}), listed({Value(0.0), Value(1.0)}), listed({Value(0.07), Value(0.9)}), listed({Value(0.16), Value(0.64)}), listed({Value(0.17), Value(0.42)}), listed({Value(0.015), Value(0.3)}), listed({Value(0.06), Value(0.0)})}); set(g_71810, NM(337), t160418, SITE(107541)); t160418; });
+return g_71810;
+}
+// function 82802
+Value w11845(const Call& c) { (void)c;     Value __72543 = c[0]; Value e_72544 = c[1]; 
+return listed({listed({Value(((-0.7) + (num(e_72544) * 0.175))), Value((1.6 - (num(e_72544) * 0.025)))}), listed({Value(((-0.7) + (num(e_72544) * 0.175))), Value((2.5 - (num(e_72544) * 0.025)))})});
+}
+// man4 83047
+Value f11872(double a2_72754, double b_72755, Value col_72756, Value P14_72751, Value f3_72752, double m3_72750) { 
+(void)({ const Value t163306 = P14_72751; ({ const Value t163307[] = {listed({listed({listed({Value(a2_72754), Value(b_72755)}), listed({Value(a2_72754), Value((b_72755 + 0.8))})})}), ({ const Value t163308[] = {listed({Value(200.0), Value(186.0), Value(156.0)})}; call(f3_72752, undefined, t163308, uint32_t(1)); }), Value(Jmax(1.3, (0.2 * m3_72750)))}; invoke(t163306, NM(246), SITE(109268), t163307, uint32_t(3)); }); });
+(void)({ const Value t163309 = P14_72751; ({ const Value t163310[] = {listed({listed({listed({Value(a2_72754), Value((b_72755 + 0.8))}), listed({Value((a2_72754 + 0.05)), Value((b_72755 + 1.4))})})}), ({ const Value t163311[] = {col_72756}; call(f3_72752, undefined, t163311, uint32_t(1)); }), Value(Jmax(1.5, (0.26 * m3_72750)))}; invoke(t163309, NM(246), SITE(109269), t163310, uint32_t(3)); }); });
+(void)({ const Value t163312 = P14_72751; ({ const Value t163313[] = {Value((a2_72754 + 0.06)), Value((b_72755 + 1.62)), Value(0.15), ({ const Value t163314[] = {listed({Value(190.0), Value(144.0), Value(110.0)})}; call(f3_72752, undefined, t163314, uint32_t(1)); }), Value(false)}; invoke(t163312, NM(231), SITE(109270), t163313, uint32_t(5)); }); });
+(void)({ const Value t163315 = P14_72751; ({ const Value t163316[] = {Value((a2_72754 - 0.16)), Value((b_72755 + 1.7)), Value(0.5), Value(0.08), ({ const Value t163317[] = {listed({Value(226.0), Value(214.0), Value(180.0)})}; call(f3_72752, undefined, t163317, uint32_t(1)); }), Value(false)}; invoke(t163315, NM(82), SITE(109271), t163316, uint32_t(6)); }); });
+return undefined;
+}
+// x 85580
+double f12074(double u_74066, double a2_74060, double d_74063) { 
+return (a2_74060 + (u_74066 * d_74063));
+}
+// function 85740
+Value w12091(const Call& c) { Globals& G = *now_; (void)c;   const Value K_74179 = c.fn->held_()[0]; const Value q2_74180 = c.fn->held_()[1]; const double dir_74182 = num(c.fn->held_()[2]); const Value u_74183 = c.fn->held_()[3]; const Value T4_74181 = c.fn->held_()[4];   
+{ double e_74189 = 0.0;
+for (; (e_74189 < 6.0); (e_74189 = (e_74189 + 1.0))) {
+(void)({ const Value t167667 = K_74179; ({ const Value t167668[] = {({ Value t167670 = get(q2_74180, NM(77), SITE(111720)); add(t167670, Value((dir_74182 * ({ double t167669 = (num(u_74183) - (truthy(e_74189) ? 1.6 : 0.0)); (t167669 - (e_74189 * 0.8)); })))); }), ({ Value t167671 = get(q2_74180, NM(108), SITE(111721)); add(t167671, Value((Jmod(e_74189, 3.0) * 0.4))); }), ({ Obj* t167672 = object(4); copyInto(t167672, ({ const Value t167673 = K_74179; ({ const Value t167674[] = {({ Value t167675 = get(q2_74180, NM(110), SITE(111722)); add(t167675, Value(e_74189)); })}; invoke(t167673, NM(353), SITE(111723), t167674, uint32_t(1)); }); })); t167672->put(NM(114), Value(dir_74182)); t167672->put(NM(111), Value(({ double t167676 = (num(u_74183) * 4.0); (t167676 + e_74189); }))); copyInto(t167672, (truthy(e_74189) ? Value(object()) : made(SHAPE(165), {TX(8371), TX(8371)}))); Value{t167672}; })}; invoke(t167667, NM(125), SITE(111724), t167668, uint32_t(3)); }); });
+} }
+const Value t167679 = listOf(({ const Value t167677[] = {K_74179, ({ Value t167678 = get(q2_74180, NM(77), SITE(111725)); add(t167678, Value((dir_74182 * num(add(u_74183, Value(0.5)))))); }), get(q2_74180, NM(108), SITE(111726))}; call(G.foot4_2280, undefined, t167677, uint32_t(3)); })); Value x_74185 = element(t167679, 0.0); Value y_74186 = element(t167679, 1.0); Value m3_74187 = element(t167679, 2.0); Value P14_74188 = ({ const Value t167680[] = {K_74179, x_74185, y_74186, m3_74187, get(T4_74181, NM(239), SITE(111727)), Value(dir_74182)}; call(G.pen5_2238, undefined, t167680, uint32_t(6)); });
+(void)({ const Value t167681 = P14_74188; ({ const Value t167682[] = {Value((-0.12)), Value(0.66), Value(0.24), Value(0.34), ({ const Value t167683 = K_74179; ({ const Value t167684[] = {listed({Value(255.0), Value(214.0), Value(140.0)})}; invoke(t167683, NM(233), SITE(111728), t167684, uint32_t(1)); }); })}; invoke(t167681, NM(82), SITE(111729), t167682, uint32_t(5)); }); });
+(void)({ const Value t167685 = P14_74188; ({ const Value t167686[] = {listed({listed({listed({Value(0.0), Value(1.0)}), listed({Value(0.0), Value(1.16)}), listed({Value((-0.3)), Value(1.2)})})}), ({ const Value t167687 = T4_74181; ({ const Value t167688[] = {listed({Value(60.0), Value(56.0), Value(52.0)})}; invoke(t167687, NM(161), SITE(111730), t167688, uint32_t(1)); }); }), Value(1.0)}; invoke(t167685, NM(246), SITE(111731), t167686, uint32_t(3)); }); });
+(void)({ const Value t167689[] = {K_74179, ({ const Value t167690 = P14_74188; ({ const Value t167691[] = {Value(0.0)}; invoke(t167690, NM(83), SITE(111732), t167691, uint32_t(1)); }); }), ({ const Value t167692 = P14_74188; ({ const Value t167693[] = {Value(0.83)}; invoke(t167692, NM(241), SITE(111733), t167693, uint32_t(1)); }); }), Value((6.0 * num(m3_74187))), G.WARM16_2533, Value(0.6)}; call(G.glow2_2239, undefined, t167689, uint32_t(6)); });
+return undefined;
+}
+// fair3 86204
+Value w12139(const Call& c) { Globals& G = *now_; (void)c;     Value e_74384 = c[0]; 
+return ({ const Value t168185 = ({ const Value t168184 = ({ const Value t168183[] = {e_74384}; call(G.day15_2615, undefined, t168183, uint32_t(1)); }); !truthy(t168184) ? t168184 : Value(less(get(get(e_74384, NM(120), SITE(112026)), NM(103), SITE(112027)), Value(0.15), 0)); }); !truthy(t168185) ? t168185 : Value(less(get(get(e_74384, NM(120), SITE(112028)), NM(186), SITE(112029)), Value(0.85), 0)); });
+}
+// species 86489
+Value w12163(const Call& c) { (void)c;     Value r_74443 = c[0]; 
+return (less(r_74443, Value(0.4), 0) ? listed({TX(2048), Value(7.0), Value(12.0)}) : (less(r_74443, Value(0.6), 0) ? listed({TX(2050), Value(8.0), Value(12.0)}) : (less(r_74443, Value(0.8), 0) ? listed({TX(2095), Value(2.0), Value(4.0)}) : listed({TX(2059), Value(5.0), Value(9.0)}))));
+}
+// function 87091
+Value w12200(const Call& c) { (void)c;     Value p_74497 = c[0]; 
+return add(({ const Value t168292 = Value((std::floor((num(p_74497) * 190.0)) / 100.0)); ({ const Value t168293[] = {Value(2.0)}; invoke(t168292, NM(174), SITE(112124), t168293, uint32_t(1)); }); }), TX(13));
+}
+// catch 88506
+Value w12360(const Call& c) { Globals& G = *now_; (void)c;     Value E2_75274 = c[0]; 
+if ((!truthy(get(E2_75274, NM(263), SITE(112903))) || less(get(E2_75274, NM(923), SITE(112904)), Value(0.3), 0))) {
+return undefined;
+}
+double T4_75275 = 2.6; Value b_75276 = ({ const Value t169830[] = {({ Value t169833 = get(E2_75274, NM(122), SITE(112905)); add(t169833, Value((num(({ const Value t169831 = E2_75274; ({ const Value t169832[] = {Value(5.0)}; invoke(t169831, NM(126), SITE(112906), t169832, uint32_t(1)); }); })) * 9.0))); }), Value(T4_75275)}; call(G.flight2_2722, undefined, t169830, uint32_t(2)); }); double left_75277 = double(i32(num(get(b_75276, NM(115), SITE(112907)))) & i32(1.0)); Value u_75278 = (truthy(left_75277) ? Value((1.0 - num(get(b_75276, NM(853), SITE(112908))))) : get(b_75276, NM(853), SITE(112909)));
+(void)({ const Value t169834[] = {E2_75274, Value(1.0), Value((-2.6)), made(SHAPE(4), {(truthy(left_75277) ? TX(790) : TX(935)), Value(1.0)})}; call(G.kid2_2726, undefined, t169834, uint32_t(4)); });
+(void)({ const Value t169835[] = {E2_75274, Value(2.0), Value(2.6), made(SHAPE(4), {(truthy(left_75277) ? TX(935) : TX(790)), Value((-1.0))})}; call(G.kid2_2726, undefined, t169835, uint32_t(4)); });
+(void)({ const Value t169836[] = {E2_75274, ({ const Value t169837[] = {Value((-2.3)), Value(2.3), u_75278}; call(G.mix3_221, undefined, t169837, uint32_t(3)); }), add(Value(1.2), get(b_75276, NM(182), SITE(112910))), listed({Value(230.0), Value(90.0), Value(60.0)}), Value(0.13)}; call(G.ball3_2725, undefined, t169836, uint32_t(5)); });
+return undefined;
+}
+// P14 89609
+Value f12437(Value q2_75531, Value B12_75527) { 
+return (truthy(get(B12_75527, NM(115), SITE(113323))) ? listed({Value(((num(element(q2_75531, 0.0)) * 0.34) + 8.0)), Value(((num(element(q2_75531, 1.0)) * 0.33) + 9.0)), Value(((num(element(q2_75531, 2.0)) * 0.34) + 14.0))}) : q2_75531);
+}
+Value w12437(const Call& c) { (void)c; const Value B12_75527 = c.fn->held_()[0]; return Value(f12437(c[0], B12_75527)); }
+// cabin 91209
+Value w12496(const Call& c) { Globals& G = *now_; (void)c;     Value B12_75711 = c[0]; Value w_75712 = c[1]; Value h4_75713 = c[2]; Value sd_75714 = c[3]; 
+(void)({ const Value t170776[] = {B12_75711, listed({Value(206.0), Value(190.0), Value(164.0)}), listed({Value(150.0), Value(112.0), Value(78.0)})}; call(G.base5_2819, undefined, t170776, uint32_t(3)); });
+(void)({ const Value t170777 = B12_75711; ({ const Value t170778[] = {Value((-4.2)), Value(1.3), Value(8.4), Value(3.0), ({ const Value t170779 = B12_75711; ({ const Value t170780[] = {listed({Value(255.0), Value(226.0), Value(170.0)}), Value(1.0), Value(0.75)}; invoke(t170779, NM(101), SITE(113534), t170780, uint32_t(3)); }); }), Value(0.8)}; invoke(t170777, NM(82), SITE(113535), t170778, uint32_t(6)); }); });
+(void)({ const Value t170781 = B12_75711; ({ const Value t170782[] = {Value((-4.2)), Value(1.3), Value(8.4), Value(0.14), listed({Value(120.0), Value(84.0), Value(56.0)})}; invoke(t170781, NM(82), SITE(113536), t170782, uint32_t(5)); }); });
+(void)({ const Value t170783 = B12_75711; ({ const Value t170784[] = {Value(1.1), Value(1.4), Value(2.8), Value(0.8), listed({Value(150.0), Value(116.0), Value(84.0)})}; invoke(t170783, NM(82), SITE(113537), t170784, uint32_t(5)); }); });
+{ double e_75715 = 0.0;
+for (; (e_75715 < 3.0); (e_75715 = (e_75715 + 1.0))) {
+{
+(void)({ const Value t170786 = B12_75711; ({ const Value t170787[] = {Value((1.3 + (e_75715 * 0.85))), Value(2.24), Value(0.7), Value(0.5), listed({Value(40.0), Value(48.0), Value(56.0)}), Value(0.4)}; invoke(t170786, NM(82), SITE(113538), t170787, uint32_t(6)); }); });
+(void)({ const Value t170788 = B12_75711; ({ const Value t170789[] = {Value((1.36 + (e_75715 * 0.85))), Value(2.3), Value(0.58), Value(0.38), ({ const Value t170790 = B12_75711; ({ const Value t170791[] = {listed({Value(110.0), Value(220.0), Value(190.0)}), Value(0.9), Value(0.8)}; invoke(t170790, NM(101), SITE(113539), t170791, uint32_t(3)); }); }), Value(0.0)}; invoke(t170788, NM(82), SITE(113540), t170789, uint32_t(6)); }); });
+}
+} }
+(void)({ const Value t170792 = B12_75711; ({ const Value t170793[] = {Value((-3.8)), Value(2.6), Value(1.9), Value(1.2), listed({Value(238.0), Value(236.0), Value(226.0)}), Value(0.4)}; invoke(t170792, NM(82), SITE(113541), t170793, uint32_t(6)); }); });
+{ double e_75716 = 0.0;
+for (; (e_75716 < 6.0); (e_75716 = (e_75716 + 1.0))) {
+(void)({ const Value t170795 = B12_75711; ({ const Value t170796[] = {Value(((-3.68) + (Jmod(e_75716, 3.0) * 0.6))), Value((2.75 + ((e_75716 > 2.0) ? 0.5 : 0.0))), Value(0.46), Value(0.36), ({ Value t170797 = listed({listed({Value(196.0), Value(98.0), Value(62.0)}), listed({Value(92.0), Value(128.0), Value(148.0)}), listed({Value(214.0), Value(174.0), Value(92.0)})}); element(t170797, Jmod(num(add(Value(e_75716), sd_75714)), 3.0)); }), Value(0.0)}; invoke(t170795, NM(82), SITE(113542), t170796, uint32_t(6)); }); });
+} }
+(void)({ const Value t170798 = B12_75711; ({ const Value t170799[] = {Value(3.3), Value(2.2), Value(0.7), Value(0.5), sd_75714, Value(1.4)}; invoke(t170798, NM(71), SITE(113543), t170799, uint32_t(6)); }); });
+(void)({ const Value t170800 = B12_75711; ({ const Value t170801[] = {listed({listed({Value(0.0), Value(4.3)}), listed({Value(0.0), Value(1.44)})}), listed({Value(120.0), Value(84.0), Value(56.0)}), Value(0.1)}; invoke(t170800, NM(48), SITE(113544), t170801, uint32_t(3)); }); });
+(void)({ const Value t170802 = B12_75711; ({ const Value t170803[] = {TX(8520), Value(0.0), Value(4.5), Value(0.46), listed({Value(110.0), Value(74.0), Value(48.0)})}; invoke(t170802, NM(37), SITE(113545), t170803, uint32_t(5)); }); });
+(void)({ const Value t170804[] = {B12_75711, listed({Value(168.0), Value(136.0), Value(100.0)})}; call(G.ribs_2818, undefined, t170804, uint32_t(2)); });
+return undefined;
+}
+// H6 92384
+double f12566(Value u_76139) { 
+return (5.1 + (0.7 * num(u_76139)));
+}
+Value w12566(const Call& c) { (void)c;  return Value(f12566(c[0])); }
+// function 96243
+Value w12827(const Call& c) { Globals& G = *now_; (void)c;   const Value l_77490 = c.fn->held_()[0]; const Value K_77489 = c.fn->held_()[1];  Value X_77491 = c[0]; 
+return ({ const Value t174718 = l_77490; ({ const Value t174719[] = {({ Value t174721; t174721 = ({ const Value t174723 = ({ const Value t174722[] = {K_77489, X_77491}; call(G.lookAt2_3019, undefined, t174722, uint32_t(2)); }); if (t174723.none()) goto L174720; get(t174723, NM(91), SITE(115704)); }); L174720: t174721; })}; invoke(t174718, NM(277), SITE(115705), t174719, uint32_t(1)); }); });
+}
+// squidboats 97561
+Value w12894(const Call& c) { Globals& G = *now_; (void)c;     Value K_78020 = c[0]; Value i_78021 = c[1]; Value T4_78022 = c[2]; 
+const Value t176192 = K_78020; needObject(t176192); Value L3_78023 = get(t176192, NM(171), SITE(116473)); Value y_78024 = ({ const Value t176193 = K_78020; ({ const Value t176194[] = {Value(0.0), get(i_78021, NM(108), SITE(116474))}; invoke(t176193, NM(297), SITE(116475), t176194, uint32_t(2)); }); }); double n3_78025 = 7.0;
+{ double e_78026 = 0.0;
+for (; (e_78026 < n3_78025); (e_78026 = (e_78026 + 1.0))) {
+{
+Value x_78027 = ({ Value t176200 = get(T4_78022, NM(83), SITE(116476)); add(t176200, Value(({ double t176199 = ({ double t176198 = ((e_78026 - (n3_78025 / 2.0)) * 230.0); (t176198 + (170.0 * num(({ const Value t176196 = T4_78022; ({ const Value t176197[] = {Value(e_78026)}; invoke(t176196, NM(126), SITE(116477), t176197, uint32_t(1)); }); })))); }); (t176199 * num(get(T4_78022, NM(235), SITE(116478)))); }))); });
+if (less(({ const Value t176201[] = {K_78020}; call(G.eve3_2962, undefined, t176201, uint32_t(1)); }), Value(0.9), 0)) {
+{
+(void)({ Value t176205 = get(K_78020, NM(128), SITE(116480)); ({ const Value t176204 = ({ const Value t176202 = T4_78022; ({ const Value t176203[] = {listed({Value(110.0), Value(118.0), Value(126.0)})}; invoke(t176202, NM(240), SITE(116479), t176203, uint32_t(1)); }); }); set(t176205, NM(25), t176204, SITE(116481)); t176204; }); });
+(void)({ const Value t176206 = get(K_78020, NM(128), SITE(116482)); ({ const Value t176207[] = {Value((num(x_78027) - 2.6)), Value((num(y_78024) - 1.8)), Value(5.2), Value(1.8)}; invoke(t176206, NM(44), SITE(116483), t176207, uint32_t(4)); }); });
+}
+}
+if (less(({ const Value t176208[] = {K_78020}; call(G.eve3_2962, undefined, t176208, uint32_t(1)); }), Value(0.15), 1)) {
+{
+(void)({ const Value t176209[] = {K_78020, x_78027, Value((num(y_78024) - 2.0)), Value(13.0), listed({Value(226.0), Value(250.0), Value(255.0)}), Value((0.7 * num(({ const Value t176210[] = {K_78020}; call(G.eve3_2962, undefined, t176210, uint32_t(1)); }))))}; call(G.glow2_2239, undefined, t176209, uint32_t(6)); });
+(void)({ Value t176215 = get(K_78020, NM(128), SITE(116485)); ({ const Value t176214 = ({ const Value t176211 = K_78020; ({ const Value t176212[] = {listed({Value(240.0), Value(252.0), Value(255.0)}), ({ const Value t176213[] = {K_78020}; call(G.eve3_2962, undefined, t176213, uint32_t(1)); })}; invoke(t176211, NM(233), SITE(116484), t176212, uint32_t(2)); }); }); set(t176215, NM(25), t176214, SITE(116486)); t176214; }); });
+(void)({ const Value t176216 = get(K_78020, NM(128), SITE(116487)); ({ const Value t176217[] = {Value((num(x_78027) - 2.4)), Value((num(y_78024) - 2.8)), Value(4.8), Value(1.4)}; invoke(t176216, NM(44), SITE(116488), t176217, uint32_t(4)); }); });
+(void)({ Value t176222 = get(K_78020, NM(128), SITE(116490)); ({ const Value t176221 = ({ const Value t176218 = K_78020; ({ const Value t176219[] = {listed({Value(200.0), Value(236.0), Value(250.0)}), Value((0.25 * num(({ const Value t176220[] = {K_78020}; call(G.eve3_2962, undefined, t176220, uint32_t(1)); }))))}; invoke(t176218, NM(233), SITE(116489), t176219, uint32_t(2)); }); }); set(t176222, NM(25), t176221, SITE(116491)); t176221; }); });
+(void)({ const Value t176223 = get(K_78020, NM(128), SITE(116492)); ({ const Value t176224[] = {Value((num(x_78027) - 1.2)), y_78024, Value(2.4), Value(5.0)}; invoke(t176223, NM(44), SITE(116493), t176224, uint32_t(4)); }); });
+}
+}
+}
+} }
+return undefined;
+}
+// boat3 97881
+Value w12921(const Call& c) { Globals& G = *now_; (void)c;     Value K_78229 = c[0]; Value P14_78230 = c[1]; Value s2_78231 = c[2]; Value q2_78232 = c[3]; 
+Value b_78233 = ({ Value t176884 = listed({listed({Value(36.0), Value(96.0), Value(160.0)}), listed({Value(200.0), Value(60.0), Value(52.0)}), listed({Value(40.0), Value(130.0), Value(120.0)})}); element(t176884, ({ const Value t176883[] = {s2_78231, Value(3.0)}; call(G.mod2_3016, undefined, t176883, uint32_t(2)); })); });
+(void)({ const Value t176885 = P14_78230; ({ const Value t176886[] = {listed({listed({Value((-5.4)), Value(0.0)}), listed({Value((-5.6)), Value(1.4)}), listed({Value(2.6), Value(1.3)}), listed({Value(5.0), Value(1.6), Value(6.6), Value(2.4)}), listed({Value(5.4), Value(0.6), Value(4.4), Value(0.0)})}), ({ const Value t176887[] = {listed({Value(240.0), Value(240.0), Value(236.0)})}; call(q2_78232, undefined, t176887, uint32_t(1)); })}; invoke(t176885, NM(481), SITE(116815), t176886, uint32_t(2)); }); });
+(void)({ const Value t176888 = P14_78230; ({ const Value t176889[] = {listed({listed({listed({Value((-5.5)), Value(1.0)}), listed({Value(3.0), Value(0.95)}), listed({Value(6.0), Value(1.8)})})}), ({ const Value t176890[] = {b_78233}; call(q2_78232, undefined, t176890, uint32_t(1)); }), Value(Jmax(1.1, (0.2 * num(get(P14_78230, NM(235), SITE(116816))))))}; invoke(t176888, NM(246), SITE(116817), t176889, uint32_t(3)); }); });
+(void)({ const Value t176891 = P14_78230; ({ const Value t176892[] = {Value((-2.4)), Value(1.3), Value(2.7), Value(2.0), ({ const Value t176893[] = {listed({Value(244.0), Value(244.0), Value(240.0)})}; call(q2_78232, undefined, t176893, uint32_t(1)); })}; invoke(t176891, NM(82), SITE(116818), t176892, uint32_t(5)); }); });
+(void)({ const Value t176894 = P14_78230; ({ const Value t176895[] = {Value((-2.1)), Value(2.3), Value(2.1), Value(0.7), ({ const Value t176896[] = {listed({Value(70.0), Value(90.0), Value(104.0)})}; call(q2_78232, undefined, t176896, uint32_t(1)); }), Value(false)}; invoke(t176894, NM(82), SITE(116819), t176895, uint32_t(6)); }); });
+(void)({ const Value t176897 = P14_78230; ({ const Value t176898[] = {Value((-2.7)), Value(3.2), Value(3.3), Value(0.2), ({ const Value t176899[] = {b_78233}; call(q2_78232, undefined, t176899, uint32_t(1)); }), Value(false)}; invoke(t176897, NM(82), SITE(116820), t176898, uint32_t(6)); }); });
+(void)({ const Value t176900 = P14_78230; ({ const Value t176901[] = {listed({listed({listed({Value(0.9), Value(1.3)}), listed({Value(0.9), Value(5.2)})}), listed({listed({Value((-4.6)), Value(1.3)}), listed({Value((-4.6)), Value(3.6)})}), listed({listed({Value(0.9), Value(5.0)}), listed({Value((-4.6)), Value(3.6)})})}), ({ const Value t176902[] = {listed({Value(150.0), Value(152.0), Value(150.0)})}; call(q2_78232, undefined, t176902, uint32_t(1)); }), Value(1.0)}; invoke(t176900, NM(246), SITE(116821), t176901, uint32_t(3)); }); });
+{ double e_78234 = 0.0;
+for (; (e_78234 < 4.0); (e_78234 = (e_78234 + 1.0))) {
+(void)({ const Value t176904 = P14_78230; ({ const Value t176905[] = {Value(((-3.6) + (e_78234 * 1.1))), Value((3.4 + (0.33 * e_78234))), Value(0.22), ({ const Value t176906 = K_78229; ({ const Value t176907[] = {({ const Value t176908 = K_78229; ({ const Value t176909[] = {({ const Value t176910 = get(K_78229, NM(171), SITE(116822)); ({ const Value t176911[] = {listed({Value(230.0), Value(230.0), Value(220.0)})}; invoke(t176910, NM(267), SITE(116823), t176911, uint32_t(1)); }); }), listed({Value(246.0), Value(252.0), Value(255.0)}), ({ const Value t176912[] = {K_78229}; call(G.eve3_2962, undefined, t176912, uint32_t(1)); })}; invoke(t176908, NM(234), SITE(116824), t176909, uint32_t(3)); }); })}; invoke(t176906, NM(233), SITE(116825), t176907, uint32_t(1)); }); }), Value(false)}; invoke(t176904, NM(231), SITE(116826), t176905, uint32_t(5)); }); });
+} }
+if (less(({ const Value t176913[] = {K_78229}; call(G.eve3_2962, undefined, t176913, uint32_t(1)); }), Value(0.3), 1)) {
+(void)({ const Value t176914[] = {K_78229, ({ const Value t176915 = P14_78230; ({ const Value t176916[] = {Value((-1.6))}; invoke(t176915, NM(83), SITE(116827), t176916, uint32_t(1)); }); }), ({ const Value t176917 = P14_78230; ({ const Value t176918[] = {Value(3.0)}; invoke(t176917, NM(241), SITE(116828), t176918, uint32_t(1)); }); }), Value((4.0 * num(get(P14_78230, NM(235), SITE(116829))))), G.WARM22_2943, Value((0.3 * num(({ const Value t176919[] = {K_78229}; call(G.eve3_2962, undefined, t176919, uint32_t(1)); }))))}; call(G.glow2_2239, undefined, t176914, uint32_t(6)); });
+}
+return undefined;
+}
+// runs2 97971
+Value w12932(const Call& c) { (void)c;     Value K_78301 = c[0]; Value S37_78302 = c[1]; Value ok2_78303 = c[2]; 
+Value l_78304 = Value(array());
+Value a2_78305 = null;
+{ Value X_78306 = Value((std::floor(((num(get(K_78301, NM(117), SITE(116899))) - 30.0) / num(S37_78302))) * num(S37_78302)));
+for (; ({ Value t177039 = X_78306; less(t177039, add(add(get(K_78301, NM(118), SITE(116900)), Value(30.0)), S37_78302), 2); }); (void)(X_78306 = add(X_78306, S37_78302))) {
+{
+Value q2_78307 = ({ const bool t177043 = ({ Value t177040 = X_78306; less(t177040, add(get(K_78301, NM(118), SITE(116901)), Value(30.0)), 2); }); !t177043 ? Value(t177043) : ({ const Value t177041[] = {({ Value t177042 = X_78306; add(t177042, Value((num(S37_78302) / 2.0))); })}; call(ok2_78303, undefined, t177041, uint32_t(1)); }); });
+if (truthy(({ const Value t177044 = q2_78307; !truthy(t177044) ? t177044 : Value(equal(a2_78305, null)); }))) {
+(void)(a2_78305 = X_78306);
+}
+if ((!truthy(q2_78307) && !equal(a2_78305, null))) {
+{
+(void)({ const Value t177045 = l_78304; ({ const Value t177046[] = {listed({a2_78305, X_78306})}; invoke(t177045, NM(2), SITE(116902), t177046, uint32_t(1)); }); });
+(void)(a2_78305 = null);
+}
+}
+}
+} }
+return l_78304;
 }
 // at7 98134
 Value w12942(const Call& c) { Globals& G = *now_; (void)c;     Value K_78354 = c[0]; Value T4_78355 = c[1]; 
 (void)({ const double t177127 = 0.9; set(get(K_78354, NM(128), SITE(116956)), NM(162), Value(t177127), SITE(116957)); t177127; });
 return ({ const Value t177128[] = {K_78354, get(T4_78355, NM(7), SITE(116958)), get(T4_78355, NM(8), SITE(116959)), get(T4_78355, NM(235), SITE(116960)), get(T4_78355, NM(239), SITE(116961))}; call(G.pen6_2953, undefined, t177128, uint32_t(5)); });
 }
-// diamond 98184
-Value w12951(const Call& c) { Globals& G = *now_; (void)c;     Value K_78398 = c[0]; Value P14_78399 = c[1]; Value a2_78400 = c[2]; Value b_78401 = c[3]; Value r_78402 = c[4]; Value draw4_78403 = c[5]; 
-(void)({ const Value t177209 = P14_78399; ({ const Value t177210[] = {listed({listed({Value((num(a2_78400) - num(r_78402))), b_78401}), listed({a2_78400, add(b_78401, r_78402)}), listed({add(a2_78400, r_78402), b_78401}), listed({a2_78400, Value((num(b_78401) - num(r_78402)))})}), ({ const Value t177212 = ({ const Value t177211[] = {K_78398}; call(G.near6_2235, undefined, t177211, uint32_t(1)); }); ({ const Value t177213[] = {listed({Value(240.0), Value(196.0), Value(40.0)})}; call(t177212, undefined, t177213, uint32_t(1)); }); })}; invoke(t177209, NM(245), SITE(116991), t177210, uint32_t(2)); }); });
-(void)({ Value t177215; t177215 = ({ const Value t177216 = draw4_78403; if (t177216.none()) goto L177214; call(t177216, undefined, nullptr, uint32_t(0)); }); L177214: t177215; });
-return undefined;
-}
-// function 98564
-Value w12992(const Call& c) { Globals& G = *now_; (void)c;   const Value K_78664 = c.fn->held_()[0]; const Value q2_78665 = c.fn->held_()[1]; const Value T4_78666 = c.fn->held_()[2];  Value X_78667 = c[0]; Value j_78668 = c[1]; Value dir_78669 = c[2]; Value u_78670 = c[3]; 
-(void)({ Value t178039 = get(q2_78665, NM(108), SITE(117467)); Value t178040 = add(get(q2_78665, NM(110), SITE(117468)), j_78668); f3634(K_78664, X_78667, t178039, t178040, made(SHAPE(1917), {listed({Value(236.0), Value(234.0), Value(226.0)}), listed({Value(170.0), Value(160.0), Value(140.0)}), Value(1.0), dir_78669, add(({ const Value t178038[] = {u_78670}; call(G.step3_3113, undefined, t178038, uint32_t(1)); }), j_78668), made(SHAPE(104), {TX(934)})})); });
-Value P14_78671 = ({ const Value t178041[] = {K_78664, ({ const Value t178042 = K_78664; ({ const Value t178043[] = {X_78667, get(q2_78665, NM(108), SITE(117469))}; invoke(t178042, NM(296), SITE(117470), t178043, uint32_t(2)); }); }), ({ const Value t178044 = K_78664; ({ const Value t178045[] = {({ const Value t178046 = get(K_78664, NM(119), SITE(117471)); ({ const Value t178047[] = {X_78667}; invoke(t178046, NM(40), SITE(117472), t178047, uint32_t(1)); }); }), get(q2_78665, NM(108), SITE(117473))}; invoke(t178044, NM(297), SITE(117474), t178045, uint32_t(2)); }); }), get(T4_78666, NM(235), SITE(117475)), get(T4_78666, NM(239), SITE(117476)), dir_78669}; call(G.pen6_2953, undefined, t178041, uint32_t(6)); });
-(void)({ const Value t178048 = P14_78671; ({ const Value t178049[] = {listed({listed({Value((-0.34)), Value(1.64)}), listed({Value(0.0), Value(1.96)}), listed({Value(0.36), Value(1.64)})}), ({ const Value t178051 = ({ const Value t178050[] = {K_78664}; call(G.near6_2235, undefined, t178050, uint32_t(1)); }); ({ const Value t178052[] = {listed({Value(214.0), Value(188.0), Value(126.0)})}; call(t178051, undefined, t178052, uint32_t(1)); }); })}; invoke(t178048, NM(245), SITE(117477), t178049, uint32_t(2)); }); });
-(void)({ const Value t178053 = P14_78671; ({ const Value t178054[] = {Value((-0.05)), Value(1.02), Value(0.16), Value(0.26), ({ const Value t178056 = ({ const Value t178055[] = {K_78664}; call(G.near6_2235, undefined, t178055, uint32_t(1)); }); ({ const Value t178057[] = {listed({Value(150.0), Value(90.0), Value(60.0)})}; call(t178056, undefined, t178057, uint32_t(1)); }); }), Value(false)}; invoke(t178053, NM(82), SITE(117478), t178054, uint32_t(6)); }); });
-return undefined;
-}
-// vendrow 98605
-Value w12997(const Call& c) { Globals& G = *now_; (void)c;     Value K_78704 = c[0]; Value q2_78705 = c[1]; Value T4_78706 = c[2]; 
-Value P14_78707 = ({ const Value t178129[] = {K_78704, T4_78706}; call(G.at7_3108, undefined, t178129, uint32_t(2)); }); double n3_78708 = (3.0 + double(i32((num(({ const Value t178130 = T4_78706; ({ const Value t178131[] = {Value(1.0)}; invoke(t178130, NM(126), SITE(117521), t178131, uint32_t(1)); }); })) * 3.0)) | i32(0.0)));
-(void)({ const Value t178132 = T4_78706; ({ const Value t178133[] = {get(T4_78706, NM(7), SITE(117522)), get(T4_78706, NM(8), SITE(117523)), Value((n3_78708 * 0.55))}; invoke(t178132, NM(315), SITE(117524), t178133, uint32_t(3)); }); });
-{ double e_78709 = 0.0;
-for (; (e_78709 < n3_78708); (e_78709 = (e_78709 + 1.0))) {
-(void)({ double t178136 = ((e_78709 - (n3_78708 / 2.0)) * 1.08); f3452(K_78704, P14_78707, Value(t178136), ({ Value t178135 = get(q2_78705, NM(110), SITE(117525)); add(t178135, Value((e_78709 * 2.0))); }), MISSING); });
+// tunercars 99166
+Value w13063(const Call& c) { Globals& G = *now_; (void)c;     Value K_79127 = c[0]; Value q2_79128 = c[1]; Value T4_79129 = c[2]; 
+Value l_79130 = listed({TX(2255), TX(1959), TX(2253)});
+{ double e_79131 = 0.0;
+for (; (e_79131 < 2.0); (e_79131 = (e_79131 + 1.0))) {
+(void)({ const Value t179391[] = {K_79127, Value(({ double t179392 = (num(get(q2_79128, NM(77), SITE(118235))) - 2.6); (t179392 + (e_79131 * 5.4)); })), get(q2_79128, NM(108), SITE(118236)), element(l_79130, ({ const Value t179393[] = {({ Value t179394 = get(q2_79128, NM(110), SITE(118237)); add(t179394, Value(e_79131)); }), Value(2.0)}; call(G.mod2_3016, undefined, t179393, uint32_t(2)); })), Value((truthy(e_79131) ? (-1.0) : 1.0)), ({ Value t179395 = get(q2_79128, NM(110), SITE(118238)); add(t179395, Value((e_79131 * 3.0))); })}; call(G.park3_3072, undefined, t179391, uint32_t(6)); });
 } }
-if (less(({ const Value t178137 = T4_78706; ({ const Value t178138[] = {Value(2.0)}; invoke(t178137, NM(126), SITE(117526), t178138, uint32_t(1)); }); }), Value(0.35), 0)) {
-(void)({ const Value t178139 = K_78704; ({ const Value t178140[] = {get(q2_78705, NM(77), SITE(117527)), Value((num(get(q2_78705, NM(108), SITE(117528))) - 0.3)), ({ Obj* t178141 = object(3); copyInto(t178141, ({ const Value t178142 = K_78704; ({ const Value t178143[] = {get(q2_78705, NM(110), SITE(117529))}; invoke(t178142, NM(353), SITE(117530), t178143, uint32_t(1)); }); })); t178141->put(NM(113), TX(657)); t178141->put(NM(114), Value(1.0)); Value{t178141}; })}; invoke(t178139, NM(125), SITE(117531), t178140, uint32_t(3)); }); });
+(void)({ const Value t179396[] = {K_79127, get(q2_79128, NM(77), SITE(118239)), Value((num(get(q2_79128, NM(108), SITE(118240))) - 0.5)), Value(3.0), get(q2_79128, NM(110), SITE(118241)), Value(5.0), Value(object())}; call(G.crowd_3071, undefined, t179396, uint32_t(7)); });
+if (less(({ const Value t179397[] = {K_79127}; call(G.eve3_2962, undefined, t179397, uint32_t(1)); }), Value(0.1), 1)) {
+{
+Value P14_79132 = ({ const Value t179398[] = {K_79127, T4_79129}; call(G.at7_3108, undefined, t179398, uint32_t(2)); });
+(void)({ const Value t179399 = get(K_79127, NM(128), SITE(118242)); invoke(t179399, NM(31), SITE(118243), nullptr, uint32_t(0)); });
+(void)({ const Value t179400 = get(K_79127, NM(128), SITE(118244)); ({ const Value t179401[] = {({ const Value t179402 = P14_79132; ({ const Value t179403[] = {Value(0.0)}; invoke(t179402, NM(83), SITE(118245), t179403, uint32_t(1)); }); }), ({ const Value t179404 = P14_79132; ({ const Value t179405[] = {Value(0.0)}; invoke(t179404, NM(241), SITE(118246), t179405, uint32_t(1)); }); })}; invoke(t179400, NM(180), SITE(118247), t179401, uint32_t(2)); }); });
+(void)({ const Value t179406 = get(K_79127, NM(128), SITE(118248)); ({ const Value t179407[] = {Value(1.0), Value(0.18)}; invoke(t179406, NM(155), SITE(118249), t179407, uint32_t(2)); }); });
+(void)({ const Value t179408[] = {K_79127, Value(0.0), Value(0.0), Value((5.0 * num(get(P14_79132, NM(235), SITE(118250))))), listed({Value(150.0), Value(170.0), Value(255.0)}), Value((0.5 * num(({ const Value t179409[] = {K_79127}; call(G.eve3_2962, undefined, t179409, uint32_t(1)); }))))}; call(G.glow2_2239, undefined, t179408, uint32_t(6)); });
+(void)({ const Value t179410 = get(K_79127, NM(128), SITE(118251)); invoke(t179410, NM(38), SITE(118252), nullptr, uint32_t(0)); });
+}
 }
 return undefined;
 }
-// postbox 98689
-Value w13008(const Call& c) { Globals& G = *now_; (void)c;     Value K_78769 = c[0]; Value q2_78770 = c[1]; Value T4_78771 = c[2]; 
-Value P14_78772 = ({ const Value t178355[] = {K_78769, T4_78771}; call(G.at7_3108, undefined, t178355, uint32_t(2)); }); Value f3_78773 = ({ const Value t178356[] = {K_78769}; call(G.near6_2235, undefined, t178356, uint32_t(1)); }); Value old3_78774 = ({ const bool t178363 = less(({ const Value t178357 = T4_78771; ({ const Value t178358[] = {Value(1.0)}; invoke(t178357, NM(126), SITE(117653), t178358, uint32_t(1)); }); }), Value(0.4), 0); t178363 ? Value(t178363) : ({ const Value t178359 = listed({TX(1333), TX(157), TX(2292)}); ({ const Value t178360[] = {get(get(({ const Value t178361 = get(K_78769, NM(119), SITE(117654)); ({ const Value t178362[] = {get(q2_78770, NM(77), SITE(117655))}; invoke(t178361, NM(87), SITE(117656), t178362, uint32_t(1)); }); }), NM(90), SITE(117657)), NM(91), SITE(117658))}; invoke(t178359, NM(277), SITE(117659), t178360, uint32_t(1)); }); }); });
-(void)({ const Value t178364 = T4_78771; ({ const Value t178365[] = {get(T4_78771, NM(7), SITE(117660)), get(T4_78771, NM(8), SITE(117661)), Value(0.4)}; invoke(t178364, NM(315), SITE(117662), t178365, uint32_t(3)); }); });
-if (truthy(old3_78774)) {
+// get 100415
+Value w13147(const Call& c) { (void)c; const Value self = c.fn->held_()[0];    Value j_79439 = c[0]; 
+Value q2_79440 = ({ const Value t179964 = get(self, NM(2506), SITE(118534)); ({ const Value t179965[] = {j_79439}; invoke(t179964, NM(176), SITE(118535), t179965, uint32_t(1)); }); });
+if (!truthy(q2_79440)) {
 {
-(void)({ const Value t178366 = P14_78772; ({ const Value t178367[] = {Value((-0.24)), Value(0.0), Value(0.48), Value(0.16), ({ const Value t178368[] = {listed({Value(70.0), Value(40.0), Value(38.0)})}; call(f3_78773, undefined, t178368, uint32_t(1)); })}; invoke(t178366, NM(82), SITE(117663), t178367, uint32_t(5)); }); });
-(void)({ const Value t178369 = P14_78772; ({ const Value t178370[] = {Value((-0.2)), Value(0.16), Value(0.4), Value(1.0), ({ const Value t178371[] = {listed({Value(206.0), Value(48.0), Value(42.0)})}; call(f3_78773, undefined, t178371, uint32_t(1)); })}; invoke(t178369, NM(82), SITE(117664), t178370, uint32_t(5)); }); });
-(void)({ const Value t178372 = P14_78772; ({ const Value t178373[] = {listed({listed({Value((-0.27)), Value(1.14)}), listed({Value((-0.24)), Value(1.4), Value(0.0), Value(1.44)}), listed({Value(0.24), Value(1.4), Value(0.27), Value(1.14)})}), ({ const Value t178374[] = {listed({Value(206.0), Value(48.0), Value(42.0)})}; call(f3_78773, undefined, t178374, uint32_t(1)); })}; invoke(t178372, NM(481), SITE(117665), t178373, uint32_t(2)); }); });
-(void)({ const Value t178375 = P14_78772; ({ const Value t178376[] = {Value((-0.12)), Value(0.96), Value(0.24), Value(0.05), ({ const Value t178377[] = {listed({Value(40.0), Value(20.0), Value(20.0)})}; call(f3_78773, undefined, t178377, uint32_t(1)); }), Value(false)}; invoke(t178375, NM(82), SITE(117666), t178376, uint32_t(6)); }); });
+(void)(q2_79440 = listed({Value(0.0), Value(0.0)}));
+double m3_79441 = (num(j_79439) * 10.0);
+if (less(Value((m3_79441 + 260.0)), get(self, NM(115), SITE(118536)), 1)) {
+(void)({ const Value t179966 = self; ({ const Value t179967[] = {Value((m3_79441 + 300.0))}; invoke(t179966, NM(1416), SITE(118537), t179967, uint32_t(1)); }); });
 }
+if (less(Value((m3_79441 - 240.0)), get(self, NM(235), SITE(118538)), 2)) {
+(void)({ const Value t179968 = self; ({ const Value t179969[] = {Value((m3_79441 - 300.0))}; invoke(t179968, NM(533), SITE(118539), t179969, uint32_t(1)); }); });
+}
+{ double e_79442 = (-240.0);
+for (; (e_79442 <= 240.0); (void)(e_79442 = (e_79442 + 2.0))) {
+{
+double k_79443 = ({ Value t179973 = ({ Value t179972 = get(self, NM(988), SITE(118540)); element(t179972, ({ Value t179971 = add(get(self, NM(112), SITE(118541)), Value(m3_79441)); add(t179971, Value(e_79442)); })); }); (num(t179973) * (1.0 - (std::fabs(e_79442) / 270.0))); });
+(void)({ Value t179975 = q2_79440; ({ const double t179974 = Jmax(num(element(q2_79440, 0.0)), (-k_79443)); put(t179975, Value(0.0), Value(t179974)); t179974; }); });
+(void)({ Value t179977 = q2_79440; ({ const double t179976 = Jmax(num(element(q2_79440, 1.0)), k_79443); put(t179977, Value(1.0), Value(t179976)); t179976; }); });
+}
+} }
+if (less(get(get(self, NM(2506), SITE(118542)), NM(177), SITE(118543)), Value(4000.0), 1)) {
+(void)({ const Value t179978 = get(self, NM(2506), SITE(118544)); invoke(t179978, NM(178), SITE(118545), nullptr, uint32_t(0)); });
+}
+(void)({ const Value t179979 = get(self, NM(2506), SITE(118546)); ({ const Value t179980[] = {j_79439, q2_79440}; invoke(t179979, NM(179), SITE(118547), t179980, uint32_t(2)); }); });
+}
+}
+return q2_79440;
+}
+// line 101399
+Value w13217(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value g_79726 = c[0]; 
+Value l_79727 = ({ const Value t180430 = get(self, NM(235), SITE(118934)); ({ const Value t180431[] = {get(g_79726, NM(77), SITE(118935))}; invoke(t180430, NM(176), SITE(118936), t180431, uint32_t(1)); }); });
+if (truthy(l_79727)) {
+return l_79727;
+}
+Value F6_79728 = ({ Value t180432 = G.LINES_3236; element(t180432, get(g_79726, NM(85), SITE(118937))); }); Value c2_79729 = get(self, NM(128), SITE(118938)); Value z_79730 = ({ const Value t180433 = self; ({ const Value t180434[] = {g_79726, F6_79728}; invoke(t180433, NM(3096), SITE(118939), t180434, uint32_t(2)); }); }); double lat2_79731 = (30.0 - num(z_79730)); double n3_79732 = std::ceil(({ Value t180435 = add(get(F6_79728, NM(345), SITE(118940)), Value(100.0)); (num(t180435) / G.GAP2_3237); })); Value G16_79733 = Value(array()); Value top2_79734 = Value(array()); Value S37_79735 = Value(array());
+{ double e_79741 = (-n3_79732);
+for (; (e_79741 <= n3_79732); (e_79741 = (e_79741 + 1.0))) {
+{
+Value X_79742 = ({ Value t180438 = get(g_79726, NM(77), SITE(118941)); add(t180438, Value(({ double t180437 = e_79741; (t180437 * G.GAP2_3237); }))); });
+(void)({ const Value t180439 = G16_79733; ({ const Value t180440[] = {({ const Value t180441 = self; ({ const Value t180442[] = {X_79742, Value(lat2_79731)}; invoke(t180441, NM(364), SITE(118942), t180442, uint32_t(2)); }); })}; invoke(t180439, NM(2), SITE(118943), t180440, uint32_t(1)); }); });
+if (truthy(({ const Value t180443 = lengthOf(S37_79735, SITE(118944)); !truthy(t180443) ? t180443 : Value(double(i32(e_79741) & i32(1.0))); }))) {
+(void)({ const Value t180444 = S37_79735; ({ const Value t180445[] = {element(S37_79735, (num(lengthOf(S37_79735, SITE(118945))) - 1.0))}; invoke(t180444, NM(2), SITE(118946), t180445, uint32_t(1)); }); });
 } else {
 {
-(void)({ const Value t178378 = P14_78772; ({ const Value t178379[] = {Value((-0.08)), Value(0.0), Value(0.16), Value(0.6), ({ const Value t178380[] = {listed({Value(120.0), Value(122.0), Value(124.0)})}; call(f3_78773, undefined, t178380, uint32_t(1)); })}; invoke(t178378, NM(82), SITE(117667), t178379, uint32_t(5)); }); });
-(void)({ const Value t178381 = P14_78772; ({ const Value t178382[] = {Value((-0.28)), Value(0.6), Value(0.56), Value(0.74), ({ const Value t178383[] = {listed({Value(214.0), Value(48.0), Value(42.0)})}; call(f3_78773, undefined, t178383, uint32_t(1)); })}; invoke(t178381, NM(82), SITE(117668), t178382, uint32_t(5)); }); });
-(void)({ const Value t178384 = P14_78772; ({ const Value t178385[] = {Value((-0.2)), Value(1.12), Value(0.4), Value(0.06), ({ const Value t178386[] = {listed({Value(40.0), Value(20.0), Value(20.0)})}; call(f3_78773, undefined, t178386, uint32_t(1)); }), Value(false)}; invoke(t178384, NM(82), SITE(117669), t178385, uint32_t(6)); }); });
+Value eye4_79743 = add(({ const Value t180446 = get(c2_79729, NM(4), SITE(118947)); ({ const Value t180447[] = {X_79742}; invoke(t180446, NM(40), SITE(118948), t180447, uint32_t(1)); }); }), Value(2.0));
+double t_79744 = (-9.0);
+for (Walk t180448(listed({Value(0.2), Value(0.4), Value(0.6), Value(0.8)})); t180448.next();) { Value u_79745 = t180448.now();
+(void)(t_79744 = ({ double t180451 = t_79744; Jmax(t180451, ((num(({ const Value t180449 = self; ({ const Value t180450[] = {X_79742, Value((lat2_79731 * num(u_79745)))}; invoke(t180449, NM(364), SITE(118949), t180450, uint32_t(2)); }); })) - num(eye4_79743)) / num(u_79745))); }));
+}
+(void)({ const Value t180452 = S37_79735; ({ const Value t180453[] = {add(add(eye4_79743, Value(t_79744)), Value(1.0))}; invoke(t180452, NM(2), SITE(118950), t180453, uint32_t(1)); }); });
 }
 }
-(void)({ const Value t178387 = P14_78772; ({ const Value t178388[] = {listed({listed({listed({Value((-0.08)), Value(0.84)}), listed({Value(0.08), Value(0.84)})}), listed({listed({Value((-0.08)), Value(0.78)}), listed({Value(0.08), Value(0.78)})}), listed({listed({Value(0.0), Value(0.78)}), listed({Value(0.0), Value(0.68)})})}), ({ const Value t178389[] = {listed({Value(244.0), Value(240.0), Value(232.0)})}; call(f3_78773, undefined, t178389, uint32_t(1)); }), Value(1.0)}; invoke(t178387, NM(246), SITE(117670), t178388, uint32_t(3)); }); });
-return undefined;
-}
-// shovellers 99147
-Value w13061(const Call& c) { Globals& G = *now_; (void)c;     Value K_79111 = c[0]; Value q2_79112 = c[1]; Value T4_79113 = c[2]; 
-Value P14_79114 = ({ const Value t179346[] = {K_79111, T4_79113}; call(G.at7_3108, undefined, t179346, uint32_t(2)); }); Value w_79115 = ({ const Value t179347 = K_79111; ({ const Value t179348[] = {({ const Value t179349 = K_79111; ({ const Value t179350[] = {({ const Value t179351 = get(K_79111, NM(171), SITE(118214)); ({ const Value t179352[] = {listed({Value(232.0), Value(238.0), Value(244.0)})}; invoke(t179351, NM(267), SITE(118215), t179352, uint32_t(1)); }); }), get(get(K_79111, NM(171), SITE(118216)), NM(78), SITE(118217)), Value(0.1)}; invoke(t179349, NM(234), SITE(118218), t179350, uint32_t(3)); }); })}; invoke(t179347, NM(233), SITE(118219), t179348, uint32_t(1)); }); }); Value f3_79116 = ({ const Value t179353[] = {K_79111}; call(G.near6_2235, undefined, t179353, uint32_t(1)); });
-(void)({ const Value t179354 = P14_79114; ({ const Value t179355[] = {listed({listed({Value(1.2), Value(0.0)}), listed({Value(1.8), Value(1.1), Value(2.8), Value(1.2)}), listed({Value(3.8), Value(1.1), Value(4.4), Value(0.0)})}), w_79115}; invoke(t179354, NM(481), SITE(118220), t179355, uint32_t(2)); }); });
-{ double j_79117 = 0.0;
-for (; (j_79117 < 2.0); (j_79117 = (j_79117 + 1.0))) {
-{
-(void)({ const Value t179357 = K_79111; ({ const Value t179358[] = {({ Value t179359 = get(q2_79112, NM(77), SITE(118221)); add(t179359, Value((j_79117 * (-1.8)))); }), get(q2_79112, NM(108), SITE(118222)), ({ Obj* t179360 = object(6); copyInto(t179360, ({ const Value t179361 = K_79111; ({ const Value t179362[] = {({ Value t179363 = get(q2_79112, NM(110), SITE(118223)); add(t179363, Value(j_79117)); })}; invoke(t179361, NM(353), SITE(118224), t179362, uint32_t(1)); }); })); t179360->put(NM(113), TX(625)); t179360->put(NM(123), Value(({ double t179364 = (num(get(K_79111, NM(123), SITE(118225))) * 0.5); (t179364 + (j_79117 * 1.6)); }))); t179360->put(NM(114), Value(1.0)); t179360->put(NM(143), Value(3.0)); t179360->put(NM(144), ({ Value t179365 = listed({TX(8636), TX(8698)}); element(t179365, j_79117); })); Value{t179360}; })}; invoke(t179357, NM(125), SITE(118226), t179358, uint32_t(3)); }); });
-(void)({ const Value t179366 = P14_79114; ({ const Value t179367[] = {listed({listed({listed({Value(((j_79117 * (-1.8)) + 0.2)), Value(1.0)}), listed({Value(((j_79117 * (-1.8)) + 1.0)), Value(0.3)})})}), ({ const Value t179368[] = {listed({Value(190.0), Value(160.0), Value(116.0)})}; call(f3_79116, undefined, t179368, uint32_t(1)); }), Value(1.3)}; invoke(t179366, NM(246), SITE(118227), t179367, uint32_t(3)); }); });
-(void)({ const Value t179369 = P14_79114; ({ const Value t179370[] = {Value(((j_79117 * (-1.8)) + 0.86)), Value(0.1), Value(0.4), Value(0.34), ({ const Value t179371[] = {listed({Value(226.0), Value(90.0), Value(44.0)})}; call(f3_79116, undefined, t179371, uint32_t(1)); })}; invoke(t179369, NM(82), SITE(118228), t179370, uint32_t(5)); }); });
 }
 } }
-return undefined;
+Value N8_79736 = lengthOf(G16_79733, SITE(118951)); double d_79737 = ({ Value t180454 = get(F6_79728, NM(3097), SITE(118952)); (num(t180454) * G.GAP2_3237); }); double most_79739 = (truthy(get(F6_79728, NM(131), SITE(118953))) ? 14.0 : 17.0);
+{ double i_79750 = 0.0;
+for (; less(Value(i_79750), N8_79736, 0); (i_79750 = (i_79750 + 1.0))) {
+(void)({ const Value t180456 = top2_79734; ({ const Value t180457[] = {Value(({ Value t180460 = element(G16_79733, i_79750); Jmax(num(t180460), ({ double t180459 = ({ Value t180458 = element(S37_79735, i_79750); (num(t180458) - num(get(F6_79728, NM(635), SITE(118954)))); }); Jmin(t180459, (f13218(Value(i_79750), G16_79733) + most_79739)); })); }))}; invoke(t180456, NM(2), SITE(118955), t180457, uint32_t(1)); }); });
+} }
+{ double i_79751 = 1.0;
+for (; less(Value(i_79751), N8_79736, 0); (i_79751 = (i_79751 + 1.0))) {
+(void)({ double t180464 = i_79751; ({ const double t180463 = ({ Value t180462 = element(top2_79734, i_79751); Jmax(num(t180462), (num(element(top2_79734, (i_79751 - 1.0))) - d_79737)); }); put(top2_79734, Value(t180464), Value(t180463)); t180463; }); });
+} }
+{ double i_79752 = (num(N8_79736) - 2.0);
+for (; (i_79752 >= 0.0); (i_79752 = (i_79752 - 1.0))) {
+(void)({ double t180468 = i_79752; ({ const double t180467 = ({ Value t180466 = element(top2_79734, i_79752); Jmax(num(t180466), (num(element(top2_79734, (i_79752 + 1.0))) - d_79737)); }); put(top2_79734, Value(t180468), Value(t180467)); t180467; }); });
+} }
+Value H6_79740 = ({ const Value t180469 = G16_79733; ({ const Value t180470[] = {Value(function(w13219, "", 2, {top2_79734, Value(most_79739), G16_79733}, 2))}; invoke(t180469, NM(16), SITE(118956), t180470, uint32_t(1)); }); });
+{ double r_79755 = 0.0;
+for (; (r_79755 < 6.0); (r_79755 = (r_79755 + 1.0))) {
+{ double i_79756 = 1.0;
+for (; ({ double t180473 = i_79756; (t180473 < (num(N8_79736) - 1.0)); }); (i_79756 = (i_79756 + 1.0))) {
+(void)({ Value t180480 = H6_79740; double t180481 = i_79756; ({ const double t180479 = (num(({ Value t180478 = ({ Value t180476 = ({ Value t180474 = H6_79740; element(t180474, (i_79756 - 1.0)); }); add(t180476, Value((2.0 * num(({ Value t180475 = H6_79740; element(t180475, i_79756); }))))); }); add(t180478, ({ Value t180477 = H6_79740; element(t180477, (i_79756 + 1.0)); })); })) / 4.0); put(t180480, Value(t180481), Value(t180479)); t180479; }); });
+} }
+} }
+(void)(H6_79740 = ({ const Value t180482 = H6_79740; ({ const Value t180483[] = {Value(function(w13220, "", 2, {G16_79733, F6_79728}, 2))}; invoke(t180482, NM(16), SITE(118957), t180483, uint32_t(1)); }); }));
+(void)(l_79727 = ({ Obj* t180484 = object(9); copyInto(t180484, F6_79728); t180484->put(NM(85), get(g_79726, NM(85), SITE(118958))); t180484->put(NM(77), get(g_79726, NM(77), SITE(118959))); t180484->put(NM(108), z_79730); t180484->put(NM(106), get(g_79726, NM(106), SITE(118960))); t180484->put(NM(394), Value(lat2_79731)); t180484->put(NM(115), Value(n3_79732)); t180484->put(NM(200), H6_79740); t180484->put(NM(425), G16_79733); Value{t180484}; }));
+if (less(get(get(self, NM(235), SITE(118961)), NM(177), SITE(118962)), Value(40.0), 1)) {
+(void)({ const Value t180485 = get(self, NM(235), SITE(118963)); invoke(t180485, NM(178), SITE(118964), nullptr, uint32_t(0)); });
 }
-// stopsign 99183
-Value w13065(const Call& c) { Globals& G = *now_; (void)c;     Value K_79136 = c[0]; Value q2_79137 = c[1]; Value T4_79138 = c[2]; 
-Value P14_79139 = ({ const Value t179413[] = {K_79136, T4_79138}; call(G.at7_3108, undefined, t179413, uint32_t(2)); }); Value f3_79140 = ({ const Value t179414[] = {K_79136}; call(G.near6_2235, undefined, t179414, uint32_t(1)); });
-(void)({ const Value t179415[] = {K_79136, P14_79139, Value(0.0), Value(2.7)}; call(G.mast3_3117, undefined, t179415, uint32_t(4)); });
-(void)({ const Value t179416 = P14_79139; ({ const Value t179417[] = {listed({listed({Value((-0.48)), Value(2.86)}), listed({Value(0.48), Value(2.86)}), listed({Value(0.0), Value(2.04)})}), ({ const Value t179418[] = {listed({Value(206.0), Value(40.0), Value(40.0)})}; call(f3_79140, undefined, t179418, uint32_t(1)); })}; invoke(t179416, NM(245), SITE(118254), t179417, uint32_t(2)); }); });
-(void)({ const Value t179419 = P14_79139; ({ const Value t179420[] = {listed({listed({listed({Value((-0.41)), Value(2.81)}), listed({Value(0.41), Value(2.81)}), listed({Value(0.0), Value(2.12)}), listed({Value((-0.41)), Value(2.81)})})}), ({ const Value t179421[] = {listed({Value(244.0), Value(244.0), Value(240.0)})}; call(f3_79140, undefined, t179421, uint32_t(1)); }), Value(1.0)}; invoke(t179419, NM(246), SITE(118255), t179420, uint32_t(3)); }); });
-(void)({ const Value t179422 = P14_79139; ({ const Value t179423[] = {TX(8699), Value(0.0), Value(2.62), Value(0.19), ({ const Value t179424[] = {listed({Value(244.0), Value(244.0), Value(240.0)})}; call(f3_79140, undefined, t179424, uint32_t(1)); })}; invoke(t179422, NM(37), SITE(118256), t179423, uint32_t(5)); }); });
-if (less(({ const Value t179425 = T4_79138; ({ const Value t179426[] = {Value(1.0)}; invoke(t179425, NM(126), SITE(118257), t179426, uint32_t(1)); }); }), Value(0.5), 0)) {
-(void)({ const Value t179427[] = {K_79136, P14_79139, Value(0.0), Value(1.5), Value(0.36), Value(function(w13066, "", 0, {P14_79139, f3_79140}, 2))}; call(G.diamond_3118, undefined, t179427, uint32_t(6)); });
+(void)({ const Value t180486 = get(self, NM(235), SITE(118965)); ({ const Value t180487[] = {get(g_79726, NM(77), SITE(118966)), l_79727}; invoke(t180486, NM(179), SITE(118967), t180487, uint32_t(2)); }); });
+return l_79727;
 }
-return undefined;
+// r 101565
+Value f13245(Value n3_79909, Value i_79910, Value l_79901) { Globals& G = *now_; if (missing(i_79910)) i_79910 = Value(0.0); 
+return ({ const Value t180721[] = {get(l_79901, NM(106), SITE(119164)), n3_79909, i_79910}; call(G.hash_224, undefined, t180721, uint32_t(3)); });
 }
-// put6 100604
-Value f13176(Value n3_79583, Box* text2_79526, bool left_79581, Value own8_79580, Value out10_79522) { 
-return Value(function(w13177, "", 3, {Value(reinterpret_cast<uint64_t>(text2_79526), 0), Value(left_79581), own8_79580, n3_79583, out10_79522}, 2));
-}
-// hall 103669
-Value w13393(const Call& c) { Globals& G = *now_; (void)c;     Value K_80879 = c[0]; Value a2_80880 = c[1]; Value b_80881 = c[2]; 
-Value g_80882 = get(get(K_80879, NM(1745), SITE(119919)), NM(303), SITE(119920));
-if (truthy(({ const Value t182346 = ({ const Value t182345 = g_80882; !truthy(t182345) ? t182345 : Value(less(a2_80880, element(g_80882, 1.0), 0)); }); !truthy(t182346) ? t182346 : Value(less(b_80881, element(g_80882, 0.0), 1)); }))) {
+Value w13245(const Call& c) { (void)c; const Value l_79901 = c.fn->held_()[0]; return Value(f13245(c[0], c[1], l_79901)); }
+// metro 101582
+Value w13247(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value l_79922 = c[0]; const Value t180736 = c[1]; needObject(t180736); Value h4_79923 = get(t180736, NM(182), SITE(119174)); Value o_79924 = get(t180736, NM(112), SITE(119175)); Value T4_79925 = c[2]; Value E2_79926 = c[3]; Value s2_79927 = c[4]; Value time_79928 = c[5]; 
+for (Walk t180737(listed({Value(0.0), Value(1.0)})); t180737.next();) { Value k_79929 = t180737.now();
 {
-if (less(a2_80880, element(g_80882, 0.0), 0)) {
-(void)({ const Value t182347 = G.FENCE_3316; ({ const Value t182348[] = {K_80879, a2_80880, element(g_80882, 0.0)}; invoke(t182347, NM(1583), SITE(119921), t182348, uint32_t(3)); }); });
+Value t_79930 = ({ Value t180738 = get(l_79922, NM(95), SITE(119176)); f65(t180738, get(l_79922, NM(96), SITE(119177)), k_79929, time_79928); });
+if (!truthy(t_79930)) {
+continue;
 }
-if (less(b_80881, element(g_80882, 1.0), 1)) {
-(void)({ const Value t182349 = G.FENCE_3316; ({ const Value t182350[] = {K_80879, element(g_80882, 1.0), b_80881}; invoke(t182349, NM(1583), SITE(119922), t182350, uint32_t(3)); }); });
+
+(void)({ const Value t180739 = get(t_79930, NM(173), SITE(119178)); set(self, NM(568), t180739, SITE(119179)); t180739; });
+{ double j_79940 = 0.0;
+for (; ({ double t180741 = j_79940; less(Value(t180741), get(G.METRO_337, NM(172), SITE(119180)), 0); }); (j_79940 = (j_79940 + 1.0))) {
+{
+Value X_79941 = ({ Value t180744 = get(t_79930, NM(7), SITE(119181)); add(t180744, Value(({ double t180743 = ((less(get(t_79930, NM(114), SITE(119183)), Value(0.0), 1) ? ({ double t180742 = (num(get(G.METRO_337, NM(172), SITE(119182))) - 1.0); (t180742 - j_79940); }) : j_79940) + 0.5); (t180743 * num(get(G.METRO_337, NM(171), SITE(119184)))); }))); });
+if ((less(X_79941, Value((num(s2_79927) - 60.0)), 0) || less(X_79941, add(s2_79927, Value(1900.0)), 1))) {
+continue;
 }
-return undefined;
+Value f3_79942 = f13248(add(X_79941, Value((num(get(t_79930, NM(114), SITE(119185))) * 9.85))), h4_79923, o_79924, l_79922, T4_79925, k_79929, E2_79926); Value b_79943 = f13248(Value((num(X_79941) - (num(get(t_79930, NM(114), SITE(119186))) * 9.85))), h4_79923, o_79924, l_79922, T4_79925, k_79929, E2_79926);
+if (truthy(({ const Value t180745 = f3_79942; !truthy(t180745) ? t180745 : b_79943; }))) {
+(void)({ const Value t180746 = self; ({ const Value t180747[] = {TX(8715), Value(j_79940), get(G.METRO_337, NM(172), SITE(119187)), f3_79942, b_79943, Value(function(w13249, "", 0, {}, 2)), Value((num(X_79941) - num(s2_79927))), Value(0.0)}; invoke(t180746, NM(2675), SITE(119188), t180747, uint32_t(8)); }); });
 }
 }
-(void)({ const Value t182351 = K_80879; ({ const Value t182352[] = {a2_80880, b_80881, Value(0.0), Value(0.16), Value(0.12), listed({Value(186.0), Value(158.0), Value(60.0)})}; invoke(t182351, NM(341), SITE(119923), t182352, uint32_t(6)); }); });
-(void)({ const Value t182353 = K_80879; ({ const Value t182354[] = {a2_80880, b_80881, Value(0.12), Value(0.34), Value(0.16), Value(0.16), ({ const Value t182355[] = {get(G.C2_3305, NM(3103), SITE(119924)), Value(0.9)}; call(G.dim6_3304, undefined, t182355, uint32_t(2)); })}; invoke(t182353, NM(418), SITE(119925), t182354, uint32_t(7)); }); });
+} }
+}
+}
 return undefined;
 }
 // build 103701
@@ -3357,167 +3371,126 @@ for (Walk t182459(listed({listed({Value((-0.16)), Value(0.1), Value(0.1)}), list
 }
 return undefined;
 }
-// function 106102
-Value w13595(const Call& c) { (void)c;     Value p_81905 = c[0]; Value q2_81906 = c[1]; 
-return Value((num(p_81905) - num(q2_81906)));
+// up 103755
+Value w13401(const Call& c) { (void)c;     Value X_80937 = c[0]; 
+return (less(X_80937, Value(170.0), 0) ? TX(8748) : TX(2402));
 }
-// function 106169
-Value w13607(const Call& c) { (void)c;     Value f3_82007 = c[0]; 
-return Value((-num(get(f3_82007, NM(1664), SITE(121510)))));
+// function 106443
+Value w13685(const Call& c) { (void)c;   const Value o_82392 = c.fn->held_()[0];  Value f3_82399 = c[0]; 
+return Value((num(({ const Value t185536[] = {f3_82399}; call(o_82392, undefined, t185536, uint32_t(1)); })) - 0.7));
 }
-// function 106185
-Value w13615(const Call& c) { (void)c;   const Value r0_82001 = c.fn->held_()[0];  Value f3_82021 = c[0]; 
-return add(f13605(f3_82021), Value(0.06));
+// pieces2 107458
+Value w13810(const Call& c) { Globals& G = *now_; (void)c;     Value p_83006 = c[0]; 
+(void)(p_83006 = ({ const Value t186392[] = {p_83006}; call(G.ccw_3417, undefined, t186392, uint32_t(1)); }));
+return (truthy(({ const Value t186393[] = {p_83006}; call(G.convex_3418, undefined, t186393, uint32_t(1)); })) ? listed({p_83006}) : f3952(p_83006));
 }
-// repaint 106739
-Value w13752(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;    
-(void)({ const Value t185950 = self; ({ const Value t185951[] = {({ const Value t185952 = get(self, NM(1636), SITE(122205)); invoke(t185952, NM(202), SITE(122206), nullptr, uint32_t(0)); })}; invoke(t185950, NM(448), SITE(122207), t185951, uint32_t(1)); }); });
-if (!truthy(lengthOf(get(self, NM(1636), SITE(122208)), SITE(122209)))) {
-(void)({ const Value t185953 = get(get(self, NM(1302), SITE(122210)), NM(312), SITE(122211)); ({ const Value t185954[] = {get(self, NM(122), SITE(122212))}; invoke(t185953, NM(3091), SITE(122213), t185954, uint32_t(1)); }); });
+// mark 108795
+Value w13886(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value n3_83187 = c[0]; Value x_83188 = c[1]; Value dark5_83189 = c[2]; Value kind3_83190 = c[3]; 
+Value M7_83191 = get(self, NM(1302), SITE(122820));
+if (((((less(n3_83187, Value(0.0), 3) && ({ Value t186711 = element(M7_83191, ((num(n3_83187) * 4.0) + 3.0)); equal(t186711, add(kind3_83190, Value(1.0))); })) && (std::fabs((num(element(M7_83191, ((num(n3_83187) * 4.0) + 2.0))) - num(dark5_83189))) < 0.12)) && less(x_83188, Value((num(element(M7_83191, ((num(n3_83187) * 4.0) + 1.0))) - 0.3)), 3)) && ((num(x_83188) - num(element(M7_83191, ((num(n3_83187) * 4.0) + 1.0)))) < 6.0))) {
+{
+(void)({ double t186713 = ((num(n3_83187) * 4.0) + 1.0); ({ const double t186712 = Jmax(num(element(M7_83191, ((num(n3_83187) * 4.0) + 1.0))), num(x_83188)); put(M7_83191, Value(t186713), Value(t186712)); t186712; }); });
+return n3_83187;
+}
+}
+Value from3_83192 = (((less(n3_83187, Value(0.0), 3) && ({ Value t186714 = element(M7_83191, ((num(n3_83187) * 4.0) + 3.0)); equal(t186714, add(kind3_83190, Value(1.0))); })) && ((num(x_83188) - num(element(M7_83191, ((num(n3_83187) * 4.0) + 1.0)))) < 6.0)) ? element(M7_83191, ((num(n3_83187) * 4.0) + 1.0)) : Value((num(x_83188) - 0.12)));
+(void)(n3_83187 = get(self, NM(1), SITE(122821)));
+(void)({ const double t186716 = ({ Value t186715 = add(get(self, NM(1), SITE(122822)), Value(1.0)); Jmod(num(t186715), G.NM3_3471); }); set(self, NM(1), Value(t186716), SITE(122823)); t186716; });
+(void)({ const Value t186717 = from3_83192; put(M7_83191, Value((num(n3_83187) * 4.0)), t186717); t186717; });
+(void)({ const Value t186718 = x_83188; put(M7_83191, Value(((num(n3_83187) * 4.0) + 1.0)), t186718); t186718; });
+(void)({ const Value t186719 = dark5_83189; put(M7_83191, Value(((num(n3_83187) * 4.0) + 2.0)), t186719); t186719; });
+(void)({ double t186721 = ((num(n3_83187) * 4.0) + 3.0); ({ const Value t186720 = add(kind3_83190, Value(1.0)); put(M7_83191, Value(t186721), t186720); t186720; }); });
+return n3_83187;
+}
+// dry 110476
+Value w13944(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value q2_83401 = c[0]; 
+return (truthy(get(self, NM(325), SITE(123336))) ? q2_83401 : ({ const Value t187398[] = {q2_83401, listed({Value(126.0), Value(112.0), Value(78.0)}), Value((num(({ const Value t187399[] = {get(self, NM(4), SITE(123334)), get(self, NM(333), SITE(123335))}; call(G.dryOf_3204, undefined, t187399, uint32_t(2)); })) * 0.3))}; call(G.mixc10_3572, undefined, t187398, uint32_t(3)); }));
+}
+// f3 110564
+Value f13960(Value X_83471, Value f0_83459, double out10_83463, Value H8_83464) { Globals& G = *now_; 
+Value h4_83472 = ({ const Value t187545[] = {X_83471}; call(f0_83459, undefined, t187545, uint32_t(1)); });
+return (((out10_83463 > 0.0) && less(h4_83472, H8_83464, 1)) ? ({ const Value t187546[] = {h4_83472, H8_83464, Value(out10_83463)}; call(G.mix3_221, undefined, t187546, uint32_t(3)); }) : h4_83472);
+}
+// function 110926
+Value w14032(const Call& c) { (void)c;   const Value X2_83842 = c.fn->held_()[0]; const Value r_83843 = c.fn->held_()[1];  Value q2_83844 = c[0]; 
+return Value((less(X2_83842, Value((num(get(q2_83844, NM(77), SITE(124208))) - num(r_83843))), 1) && less(X2_83842, add(get(q2_83844, NM(75), SITE(124209)), r_83843), 0)));
+}
+// function 111020
+Value w14058(const Call& c) { Globals& G = *now_; (void)c; const Value self = c.fn->held_()[5];  const Value S37_83919 = c.fn->held_()[0]; const Value p_83918 = c.fn->held_()[1]; const Value at14_83910 = c.fn->held_()[2]; const Value b_83915 = c.fn->held_()[3]; const Value S03_83912 = c.fn->held_()[4];  Value u_83921 = c[0]; 
+Value z_83922 = ({ const Value t188441[] = {element(S37_83919, 0.0), element(S37_83919, 1.0), u_83921}; call(G.mix3_221, undefined, t188441, uint32_t(3)); }); Value g_83923 = ({ const Value t188442 = self; ({ const Value t188443[] = {p_83918, Value((-1.0)), Value((num(z_83922) - 30.0)), get(p_83918, NM(77), SITE(124351))}; invoke(t188442, NM(1166), SITE(124352), t188443, uint32_t(4)); }); });
+return made(SHAPE(2009), {({ const Value t188444[] = {p_83918, Value((30.0 - num(z_83922))), Value(({ Value t188445 = get(b_83915, NM(171), SITE(124353)); Jmax(num(t188445), num(add(g_83923, Value(0.14)))); }))}; call(at14_83910, undefined, t188444, uint32_t(3)); }), g_83923, z_83922, Value(({ double t188446 = (num(get(p_83918, NM(77), SITE(124354))) - num(S03_83912)); (t188446 + Jmod(num(S03_83912), 4000.0)); }))});
+}
+// function 111739
+Value w14172(const Call& c) { Globals& G = *now_; (void)c; const Value self = c.fn->held_()[6];  const Value i_84491 = c.fn->held_()[0]; const Value out10_84492 = c.fn->held_()[1]; const bool flip4_84610 = truthy(c.fn->held_()[2]); const Value c3_84609 = c.fn->held_()[3]; const Value p_84522 = c.fn->held_()[4]; const Value l0_84611 = c.fn->held_()[5];  Value x_84612 = c[0]; Value y_84613 = c[1]; 
+if (truthy(get(i_84491, NM(151), SITE(125837)))) {
+{
+Value r_84614 = ({ const Value t189940 = self; ({ const Value t189941[] = {Value(({ Value t189943 = get(i_84491, NM(83), SITE(125838)); (num(t189943) - ({ Value t189942 = get(i_84491, NM(84), SITE(125839)); (num(t189942) * num(x_84612)); })); })), out10_84492}; invoke(t189940, NM(173), SITE(125840), t189941, uint32_t(2)); }); }); Value l_84615 = ({ const Value t189944[] = {r_84614, Value(({ Value t189946 = get(i_84491, NM(84), SITE(125841)); (num(t189946) * ({ double t189945 = std::fabs(num(get(i_84491, NM(394), SITE(125842)))); Jmax(t189945, num(add((less(get(i_84491, NM(84), SITE(125845)), Value(0.0), 0) ? get(r_84614, NM(1664), SITE(125843)) : get(r_84614, NM(1665), SITE(125844))), Value(12.0)))); })); }))}; call(G.bow2_3190, undefined, t189944, uint32_t(2)); });
+return listed({({ Value t189947 = get(r_84614, NM(7), SITE(125846)); add(t189947, Value((num(get(r_84614, NM(128), SITE(125847))) * num(l_84615)))); }), add(Value(({ Value t189948 = get(i_84491, NM(188), SITE(125848)); (num(t189948) - num(get(out10_84492, NM(8), SITE(125849)))); })), y_84613), ({ Value t189949 = get(r_84614, NM(108), SITE(125850)); add(t189949, Value((num(get(r_84614, NM(115), SITE(125851))) * num(l_84615)))); })});
+}
+}
+if (flip4_84610) {
+(void)(x_84612 = Value(({ Value t189951 = ({ Value t189950 = get(c3_84609, NM(222), SITE(125852)); add(t189950, get(c3_84609, NM(223), SITE(125853))); }); (num(t189951) - num(x_84612)); })));
+}
+return listed({({ Value t189953 = get(p_84522, NM(7), SITE(125854)); add(t189953, Value(({ Value t189952 = get(p_84522, NM(128), SITE(125855)); (num(t189952) * num(add(l0_84611, x_84612))); }))); }), add(Value(({ Value t189954 = get(i_84491, NM(188), SITE(125856)); (num(t189954) - num(get(out10_84492, NM(8), SITE(125857)))); })), y_84613), ({ Value t189956 = get(p_84522, NM(108), SITE(125858)); add(t189956, Value(({ Value t189955 = get(p_84522, NM(115), SITE(125859)); (num(t189955) * num(add(l0_84611, x_84612))); }))); })});
+}
+// quad2 111850
+Value f14188(Value a2_84773, Value b_84774, Value d_84775, Value e_84776, double k_84777, Value L3_84746, Value pt_84755, Value C5_84752, Value W8_84756) { 
+return ({ const Value t190181 = L3_84746; ({ const Value t190182[] = {({ Arr* t190183 = array(1); spread(t190183, a2_84773); const Value t190183r = call(pt_84755, undefined, t190183->a, uint32_t(t190183->n)); keep(t190183); t190183r; }), ({ Arr* t190184 = array(1); spread(t190184, b_84774); const Value t190184r = call(pt_84755, undefined, t190184->a, uint32_t(t190184->n)); keep(t190184); t190184r; }), ({ Arr* t190185 = array(1); spread(t190185, d_84775); const Value t190185r = call(pt_84755, undefined, t190185->a, uint32_t(t190185->n)); keep(t190185); t190185r; }), ({ Arr* t190186 = array(1); spread(t190186, e_84776); const Value t190186r = call(pt_84755, undefined, t190186->a, uint32_t(t190186->n)); keep(t190186); t190186r; }), ({ const Value t190187 = C5_84752; ({ const Value t190188[] = {Value(function(w14189, "", 1, {Value(k_84777)}, 2))}; invoke(t190187, NM(16), SITE(126151), t190188, uint32_t(1)); }); }), Value(0.0), ({ Arr* t190189 = array(1); spread(t190189, a2_84773); const Value t190189r = call(W8_84756, undefined, t190189->a, uint32_t(t190189->n)); keep(t190189); t190189r; }), ({ Arr* t190190 = array(1); spread(t190190, b_84774); const Value t190190r = call(W8_84756, undefined, t190190->a, uint32_t(t190190->n)); keep(t190190); t190190r; }), ({ Arr* t190191 = array(1); spread(t190191, d_84775); const Value t190191r = call(W8_84756, undefined, t190191->a, uint32_t(t190191->n)); keep(t190191); t190191r; }), ({ Arr* t190192 = array(1); spread(t190192, e_84776); const Value t190192r = call(W8_84756, undefined, t190192->a, uint32_t(t190192->n)); keep(t190192); t190192r; })}; invoke(t190181, NM(1625), SITE(126152), t190182, uint32_t(10)); }); });
+}
+// quad2 111886
+Value f14196(Value L3_84823, Value a2_84824, Value b_84825, Value y02_84826, Value y12_84827, double ua_84828, double ub_84829, Value c2_84798) { 
+double va_84830 = ({ double t190270 = (num(get(c2_84798, NM(225), SITE(126215))) - num(y02_84826)); (t190270 / ({ Value t190269 = get(c2_84798, NM(225), SITE(126216)); (num(t190269) - num(get(c2_84798, NM(224), SITE(126217)))); })); }); double vb_84831 = ({ double t190272 = (num(get(c2_84798, NM(225), SITE(126218))) - num(y12_84827)); (t190272 / ({ Value t190271 = get(c2_84798, NM(225), SITE(126219)); (num(t190271) - num(get(c2_84798, NM(224), SITE(126220)))); })); });
+(void)({ const Value t190273 = L3_84823; ({ const Value t190274[] = {element(a2_84824, 0.0), add(element(a2_84824, 2.0), y02_84826), element(a2_84824, 1.0), Value(ua_84828), Value(va_84830), element(b_84825, 0.0), add(element(b_84825, 2.0), y02_84826), element(b_84825, 1.0), Value(ub_84829), Value(va_84830), element(b_84825, 0.0), add(element(b_84825, 2.0), y12_84827), element(b_84825, 1.0), Value(ub_84829), Value(vb_84831), element(a2_84824, 0.0), add(element(a2_84824, 2.0), y02_84826), element(a2_84824, 1.0), Value(ua_84828), Value(va_84830), element(b_84825, 0.0), add(element(b_84825, 2.0), y12_84827), element(b_84825, 1.0), Value(ub_84829), Value(vb_84831), element(a2_84824, 0.0), add(element(a2_84824, 2.0), y12_84827), element(a2_84824, 1.0), Value(ua_84828), Value(vb_84831)}; invoke(t190273, NM(2), SITE(126221), t190274, uint32_t(30)); }); });
+return undefined;
+}
+// nose 114332
+Value w14345(const Call& c) { Globals& G = *now_; (void)c;     Value P14_85541 = c[0]; 
+(void)({ Value t191935 = ({ const Value t191934[] = {listed({Value(48.0), Value(57.0), Value(3.0)}), listed({Value(80.0), Value(60.0), Value(5.0)}), listed({Value(84.6), Value(71.0), Value(6.0)}), listed({Value(52.0), Value(69.0), Value(4.0)})}; call(G.pp_3624, undefined, t191934, uint32_t(4)); }); f4563(P14_85541, t191935, Value(57.0), Value(71.0), Value(60.0), Value(63.4), 5.2, listed({Value(104.0), Value(116.0), Value(123.0)})); });
+(void)({ const Value t191936 = P14_85541; ({ const Value t191937[] = {({ const Value t191938[] = {Value(71.0), Value(65.0), Value(4.0)}; call(G.ov_3626, undefined, t191938, uint32_t(3)); }), Value(0.5), TX(2532), Value(0.7)}; invoke(t191936, NM(1804), SITE(127560), t191937, uint32_t(4)); }); });
+(void)({ const Value t191939 = P14_85541; ({ const Value t191940[] = {TX(1857), ({ const Value t191941[] = {listed({Value(79.0), Value(60.0), Value(2.0)}), listed({Value(86.6), Value(62.0), Value(3.0)}), listed({Value(85.0), Value(71.0), Value(3.0)}), listed({Value(80.4), Value(70.4), Value(2.0)})}; call(G.pp_3624, undefined, t191941, uint32_t(4)); })}; invoke(t191939, NM(257), SITE(127561), t191940, uint32_t(2)); }); });
+Value d_85542 = ({ const Value t191942[] = {Value(56.0), Value(38.0), Value(69.0), Value(43.0), Value(4.0), Value(0.0), Value(0.8)}; call(G.pan2_3627, undefined, t191942, uint32_t(7)); });
+(void)({ const Value t191943[] = {P14_85541, d_85542, Value(56.0), Value(69.0)}; call(G.hole2_3650, undefined, t191943, uint32_t(4)); });
+(void)({ const Value t191944[] = {P14_85541, Value(57.0), Value(69.0), Value(4.0), Value(37.0), Value(42.0), TX(2532), Value(0.8)}; call(G.slats_3649, undefined, t191944, uint32_t(8)); });
+(void)({ const Value t191945 = P14_85541; ({ const Value t191946[] = {d_85542, Value(1.1), TX(2549), Value(0.8)}; invoke(t191945, NM(183), SITE(127562), t191946, uint32_t(4)); }); });
+(void)({ const Value t191947[] = {P14_85541, ({ const Value t191948[] = {Value(25.0), Value(44.0), Value(35.0), Value(48.0), Value(3.0)}; call(G.pan2_3627, undefined, t191948, uint32_t(5)); }), Value(25.0), Value(35.0)}; call(G.hole2_3650, undefined, t191947, uint32_t(4)); });
+(void)({ const Value t191949 = P14_85541; ({ const Value t191950[] = {({ const Value t191951[] = {Value(70.0), Value(32.0), Value(6.6), Value(4.4)}; call(G.ov_3626, undefined, t191951, uint32_t(4)); }), TX(1424)}; invoke(t191949, NM(96), SITE(127563), t191950, uint32_t(2)); }); });
+(void)f4575(P14_85541, 70.0, 32.0, 3.5);
+return undefined;
+}
+// nose 115279
+Value w14413(const Call& c) { Globals& G = *now_; (void)c;     Value P14_85717 = c[0]; 
+Value v_85718 = listed({Value(132.0), Value(118.0), Value(322.0), Value(108.0), Value(20.0), Value((-2.0)), Value(4.0)});
+(void)f4583(P14_85717, v_85718, TX(12), made(SHAPE(665), {Value(192.0), Value(66.0), Value(1.25), Value(0.0), Value(2.4)}));
+(void)({ const Value t192994[] = {P14_85717, ({ Arr* t192995 = array(1); spread(t192995, v_85718); const Value t192995r = call(G.pan2_3627, undefined, t192995->a, uint32_t(t192995->n)); keep(t192995); t192995r; }), Value(function(w14414, "", 0, {P14_85717}, 2))}; call(G.inside9_3632, undefined, t192994, uint32_t(3)); });
+(void)({ const Value t192996[] = {P14_85717, Value(136.0), Value(112.0)}; call(G.wipe2_3642, undefined, t192996, uint32_t(3)); });
+(void)({ Value t192998 = ({ const Value t192997[] = {listed({Value(74.0), Value(80.0), Value(6.0)}), listed({Value(114.0), Value(84.0), Value(10.0)}), listed({Value(123.0), Value(112.0), Value(14.0)}), listed({Value(84.0), Value(104.0), Value(10.0)})}; call(G.pp_3624, undefined, t192997, uint32_t(4)); }); f4563(P14_85717, t192998, Value(80.0), Value(112.0), Value(94.0), Value(94.0), 9.0, listed({Value(104.0), Value(116.0), Value(123.0)})); });
+(void)({ const Value t192999 = P14_85717; ({ const Value t193000[] = {({ const Value t193001[] = {Value(110.0), Value(98.0), Value(5.6)}; call(G.ov_3626, undefined, t193001, uint32_t(3)); }), Value(0.8), TX(2549), Value(0.7)}; invoke(t192999, NM(1804), SITE(127857), t193000, uint32_t(4)); }); });
+(void)({ const Value t193002 = P14_85717; ({ const Value t193003[] = {TX(1857), ({ const Value t193004[] = {listed({Value(116.0), Value(86.0), Value(4.0)}), listed({Value(125.0), Value(92.0), Value(4.0)}), listed({Value(124.6), Value(112.0), Value(4.0)}), listed({Value(120.0), Value(110.0), Value(3.0)})}; call(G.pp_3624, undefined, t193004, uint32_t(4)); })}; invoke(t193002, NM(257), SITE(127858), t193003, uint32_t(2)); }); });
+(void)({ const Value t193005[] = {P14_85717, ({ const Value t193006[] = {Value(76.0), Value(56.0), Value(92.0), Value(62.0), Value(6.0)}; call(G.pan2_3627, undefined, t193006, uint32_t(5)); }), Value(76.0), Value(92.0)}; call(G.hole2_3650, undefined, t193005, uint32_t(4)); });
+(void)({ const Value t193007[] = {P14_85717, Value(78.0), Value(91.0), Value(2.0), Value(54.0), Value(60.0)}; call(G.slats_3649, undefined, t193007, uint32_t(6)); });
+(void)({ const Value t193008[] = {P14_85717, Value(42.0), Value(70.0), TX(1446), Value(126.0), Value(112.0), Value(1.0)}; call(G.bump2_6670, undefined, t193008, uint32_t(7)); });
+(void)({ const Value t193009[] = {P14_85717, Value(57.0), TX(1830)}; call(G.plate4_6671, undefined, t193009, uint32_t(3)); });
+(void)({ const Value t193010 = P14_85717; ({ const Value t193011[] = {({ const Value t193012[] = {Value(88.0), Value(57.0), Value(7.0), Value(6.0)}; call(G.ov_3626, undefined, t193012, uint32_t(4)); }), TX(1424)}; invoke(t193010, NM(96), SITE(127859), t193011, uint32_t(2)); }); });
+(void)f4575(P14_85717, 88.0, 57.0, 4.6);
+(void)({ const Value t193013 = P14_85717; ({ const Value t193014[] = {({ const Value t193015[] = {Value(94.0), Value(340.0), Value(102.0), Value(344.0), Value(1.4)}; call(G.bx_3625, undefined, t193015, uint32_t(5)); }), TX(1426)}; invoke(t193013, NM(96), SITE(127860), t193014, uint32_t(2)); }); });
+return undefined;
+}
+// lid 115571
+Value w14436(const Call& c) { Globals& G = *now_; (void)c;     Value P14_85763 = c[0]; 
+for (Walk t193288(listed({Value(98.0), Value(128.0), Value(158.0)})); t193288.next();) { Value y_85764 = t193288.now();
+{
+(void)({ const Value t193289 = P14_85763; ({ const Value t193290[] = {({ const Value t193291[] = {Value((-122.0)), y_85764, Value(122.0), add(y_85764, Value(5.0))}; call(G.bx_3625, undefined, t193291, uint32_t(4)); }), listed({Value(20.0), Value(21.0), Value(22.0)})}; invoke(t193289, NM(181), SITE(127938), t193290, uint32_t(2)); }); });
+}
 }
 return undefined;
 }
-// function 106873
-Value w13763(const Call& c) { (void)c;   const double o0_82766 = num(c.fn->held_()[0]);  Value e_82769 = c[0]; 
-return listed({Value(({ double t186129 = ({ double t186128 = (num(get(e_82769, NM(77), SITE(122373))) - o0_82766); Jhypot(t186128, num(get(e_82769, NM(108), SITE(122374)))); }); (t186129 + (equal(get(get(e_82769, NM(217), SITE(122375)), NM(56), SITE(122376)), TX(1078)) ? 400.0 : 0.0)); })), e_82769});
-}
-// gather 106904
-Value w13771(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;    
-Value D9_82815 = construct(global(NM(396), SITE(122394)), nullptr, uint32_t(0)); Value q2_82816 = get(self, NM(554), SITE(122395));
-(void)({ const Value t186147 = f3297(q2_82816); set(self, NM(3153), t186147, SITE(122396)); t186147; });
-(void)({ const Value t186149 = ({ const Value t186148[] = {q2_82816}; call(G.lockFolk_2836, undefined, t186148, uint32_t(1)); }); set(self, NM(2189), t186149, SITE(122397)); t186149; });
-for (Walk t186150(get(self, NM(3153), SITE(122398))); t186150.next();) { Value e_82826 = t186150.now();
-(void)({ Value t186151 = get(e_82826, NM(193), SITE(122399)); f13772(t186151, 12.0, 0.0, 6.2, 33.0, get(e_82826, NM(267), SITE(122400)), undefined, D9_82815); });
-}
-for (Walk t186152(get(self, NM(2189), SITE(122401))); t186152.next();) { Value e_82827 = t186152.now();
-(void)({ Value t186153 = get(e_82827, NM(193), SITE(122402)); f13772(t186153, 2.4, 0.1, 2.5, 58.0, get(e_82827, NM(267), SITE(122403)), undefined, D9_82815); });
-}
-if (equal(get(q2_82816, NM(56), SITE(122404)), TX(1410))) {
-{ Box* i_82828 = box(Value(0.0));
-for (bool t186154 = false;; t186154 = true) { if (t186154) { i_82828 = box(i_82828->v); (i_82828->v = Value((num(i_82828->v) + 1.0)));
- } if (!less(i_82828->v, Value(6.0), 0)) break;
-(void)({ Value t186155 = add(TX(8779), i_82828->v); f13772(t186155, 12.0, 0.0, 3.2, 13.0, Value(function(w13773, "", 1, {Value(reinterpret_cast<uint64_t>(i_82828), 0)}, 2)), Value(true), D9_82815); });
-} }
-}
-
-(void)f13772(TX(8780), 6.4, 0.0, 1.05, 44.0, f13774(6.4, 1.05, ({ const Value t186156 = get(q2_82816, NM(64), SITE(122405)); invoke(t186156, NM(1563), SITE(122406), nullptr, uint32_t(0)); }), undefined), undefined, D9_82815);
-(void)f13772(TX(8781), 3.6, 0.0, 0.52, 60.0, f13774(3.6, 0.52, (truthy(get(q2_82816, NM(84), SITE(122407))) ? TX(8782) : TX(8783)), undefined), undefined, D9_82815);
-(void)({ const Value t186157 = get(q2_82816, NM(1584), SITE(122408)); ({ const Value t186158[] = {Value(function(w13776, "", 2, {D9_82815}, 2))}; invoke(t186157, NM(21), SITE(122409), t186158, uint32_t(1)); }); });
-return D9_82815;
-}
-// green3 107002
-Value w13796(const Call& c) { (void)c;     Value c2_82946 = c[0]; 
-return ({ const Value t186285 = ({ const Value t186283 = c2_82946; !truthy(t186283) ? t186283 : Value(({ Value t186282 = element(c2_82946, 1.0); less(t186282, Value((num(element(c2_82946, 0.0)) * 1.06)), 1); })); }); !truthy(t186285) ? t186285 : Value(({ Value t186284 = element(c2_82946, 1.0); less(t186284, Value((num(element(c2_82946, 2.0)) * 1.12)), 1); })); });
-}
-// without2 107446
-Value w13809(const Call& c) { Globals& G = *now_; (void)c;     Value l_82997 = c[0]; Value q2_82998 = c[1]; 
-Value left_82999 = Value(array()); Value gone2_83000 = Value(array());
-for (Walk t186381(l_82997); t186381.next();) { Value p_83001 = t186381.now();
-{
-{ double i_83002 = 0.0;
-for (; truthy(({ const bool t186384 = ({ double t186383 = i_83002; less(Value(t186383), lengthOf(q2_82998, SITE(122574)), 0); }); !t186384 ? Value(t186384) : p_83001; })); (i_83002 = (i_83002 + 1.0))) {
-{
-Value a2_83003 = element(q2_82998, i_83002); Value b_83004 = element(q2_82998, ({ double t186385 = (i_83002 + 1.0); Jmod(t186385, num(lengthOf(q2_82998, SITE(122575)))); })); Value o_83005 = ({ const Value t186386[] = {p_83001, a2_83003, b_83004, Value((-1.0))}; call(G.half_3419, undefined, t186386, uint32_t(4)); });
-if (truthy(o_83005)) {
-(void)({ const Value t186387 = left_82999; ({ const Value t186388[] = {o_83005}; invoke(t186387, NM(2), SITE(122576), t186388, uint32_t(1)); }); });
-}
-(void)(p_83001 = ({ const Value t186389[] = {p_83001, a2_83003, b_83004, Value(1.0)}; call(G.half_3419, undefined, t186389, uint32_t(4)); }));
-}
-} }
-if (truthy(p_83001)) {
-(void)({ const Value t186390 = gone2_83000; ({ const Value t186391[] = {p_83001}; invoke(t186390, NM(2), SITE(122577), t186391, uint32_t(1)); }); });
-}
-}
-}
-return listed({left_82999, gone2_83000});
-}
-// put 110367
-Value w13934(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value p_83365 = c[0]; Value col_83366 = c[1]; Value k_83367 = c[2]; Value t187242 = c[3]; if (t187242.undef()) t187242 = Value(0.0); Value w0_83368 = t187242; Value t187243 = c[4]; if (t187243.undef()) t187243 = Value(0.0); Value w1_83369 = t187243; 
-if (({ double t187244 = (num(add(get(self, NM(115), SITE(123176)), Value(1.0))) * 24.0); less(Value(t187244), get(get(self, NM(96), SITE(123177)), NM(3127), SITE(123178)), 1); })) {
-{
-Value b_83372 = ({ const Value t187245[] = {Value((num(get(get(self, NM(96), SITE(123179)), NM(3127), SITE(123180))) * 2.0))}; construct(global(NM(1748), SITE(123181)), t187245, uint32_t(1)); });
-(void)({ const Value t187247 = ({ const Value t187246[] = {b_83372}; construct(global(NM(1137), SITE(123182)), t187246, uint32_t(1)); }); ({ const Value t187248[] = {get(self, NM(853), SITE(123183))}; invoke(t187247, NM(179), SITE(123184), t187248, uint32_t(1)); }); });
-(void)({ const Value t187249 = b_83372; set(self, NM(96), t187249, SITE(123185)); t187249; });
-(void)({ const Value t187251 = ({ const Value t187250[] = {b_83372}; construct(global(NM(510), SITE(123186)), t187250, uint32_t(1)); }); set(self, NM(181), t187251, SITE(123187)); t187251; });
-(void)({ const Value t187253 = ({ const Value t187252[] = {b_83372}; construct(global(NM(1137), SITE(123188)), t187252, uint32_t(1)); }); set(self, NM(853), t187253, SITE(123189)); t187253; });
-}
-}
-double i_83370 = (num(get(self, NM(115), SITE(123190))) * 6.0); double j_83371 = ((num(get(self, NM(115), SITE(123191))) * 24.0) + 12.0);
-(void)({ Value t187255 = get(self, NM(181), SITE(123192)); ({ const Value t187254 = element(p_83365, 0.0); put(t187255, Value(i_83370), t187254); t187254; }); });
-(void)({ Value t187257 = get(self, NM(181), SITE(123193)); ({ const Value t187256 = element(p_83365, 1.0); put(t187257, Value((i_83370 + 1.0)), t187256); t187256; }); });
-(void)({ Value t187259 = get(self, NM(181), SITE(123194)); ({ const Value t187258 = element(p_83365, 2.0); put(t187259, Value((i_83370 + 2.0)), t187258); t187258; }); });
-(void)({ Value t187262 = get(self, NM(853), SITE(123195)); ({ const Value t187261 = ({ const Value t187260[] = {element(col_83366, 0.0), Value(0.0), Value(255.0)}; call(G.clamp4_220, undefined, t187260, uint32_t(3)); }); put(t187262, Value(j_83371), t187261); t187261; }); });
-(void)({ Value t187265 = get(self, NM(853), SITE(123196)); ({ const Value t187264 = ({ const Value t187263[] = {element(col_83366, 1.0), Value(0.0), Value(255.0)}; call(G.clamp4_220, undefined, t187263, uint32_t(3)); }); put(t187265, Value((j_83371 + 1.0)), t187264); t187264; }); });
-(void)({ Value t187268 = get(self, NM(853), SITE(123197)); ({ const Value t187267 = ({ const Value t187266[] = {element(col_83366, 2.0), Value(0.0), Value(255.0)}; call(G.clamp4_220, undefined, t187266, uint32_t(3)); }); put(t187268, Value((j_83371 + 2.0)), t187267); t187267; }); });
-(void)({ const Value t187269 = k_83367; put(get(self, NM(853), SITE(123198)), Value((j_83371 + 3.0)), t187269); t187269; });
-(void)({ const Value t187270 = w0_83368; put(get(self, NM(181), SITE(123199)), Value((i_83370 + 4.0)), t187270); t187270; });
-(void)({ const Value t187271 = w1_83369; put(get(self, NM(181), SITE(123200)), Value((i_83370 + 5.0)), t187271); t187271; });
-({ const Value t187272 = self; const Value t187274 = get(t187272, NM(115), SITE(123201)); const double t187275 = (num(t187274) + 1.0); set(t187272, NM(115), Value(t187275), SITE(123202)); t187275; });
-return undefined;
-}
-// left0 110506
-Value w13949(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value X_83421 = c[0]; Value z_83422 = c[1]; 
-Value w_83423 = get(self, NM(4), SITE(123370)); Value l_83424 = get(self, NM(78), SITE(123371));
-if (truthy(get(self, NM(325), SITE(123372)))) {
-{
-Value H6_83425 = ({ const Value t187454 = w_83423; ({ const Value t187455[] = {X_83421}; invoke(t187454, NM(40), SITE(123373), t187455, uint32_t(1)); }); });
-return (less(z_83422, Value(53.0), 3) ? Value(f13950(z_83422, l_83424, X_83421, H6_83425)) : (less(z_83422, Value(45.0), 2) ? Value((num(H6_83425) - (0.06 * Jmin(1.0, (num(z_83422) - 30.0))))) : ({ const Value t187456[] = {H6_83425, Value(f13950(Value(53.0), l_83424, X_83421, H6_83425)), Value(((num(z_83422) - 45.0) / 8.0))}; call(G.mix3_221, undefined, t187456, uint32_t(3)); })));
-}
-}
-return (less(z_83422, Value(53.0), 3) ? ({ const Value t187457 = l_83424; ({ const Value t187458[] = {X_83421, z_83422}; invoke(t187457, NM(53), SITE(123374), t187458, uint32_t(2)); }); }) : (less(z_83422, Value(45.0), 2) ? Value(({ Value t187461 = ({ const Value t187459 = w_83423; ({ const Value t187460[] = {X_83421}; invoke(t187459, NM(40), SITE(123375), t187460, uint32_t(1)); }); }); (num(t187461) - (0.06 * Jmin(1.0, (num(z_83422) - 30.0)))); })) : ({ const Value t187462[] = {({ const Value t187463 = w_83423; ({ const Value t187464[] = {X_83421}; invoke(t187463, NM(40), SITE(123376), t187464, uint32_t(1)); }); }), ({ const Value t187465 = l_83424; ({ const Value t187466[] = {X_83421, Value(53.0)}; invoke(t187465, NM(53), SITE(123377), t187466, uint32_t(2)); }); }), Value(((num(z_83422) - 45.0) / 8.0))}; call(G.mix3_221, undefined, t187462, uint32_t(3)); })));
-}
-// freeOf 110720
-double f13998(Value X2_83683, Value z_83684, Value seen2_83651) { Globals& G = *now_; 
-double k2_83685 = 1.0;
-for (Walk t188197(seen2_83651); t188197.next();) { Value g_83686 = t188197.now();
-(void)(k2_83685 = ({ double t188203 = k2_83685; Jmin(t188203, ({ Value t188201 = ({ const Value t188198[] = {Value((num(get(g_83686, NM(77), SITE(124047))) - num(X2_83683))), Value(150.0), Value(230.0)}; call(G.ease_223, undefined, t188198, uint32_t(3)); }); Value t188202 = ({ const Value t188199[] = {Value((num(X2_83683) - num(get(g_83686, NM(77), SITE(124048))))), Value(14.0), Value(50.0)}; call(G.ease_223, undefined, t188199, uint32_t(3)); }); Jmax(Jmax(num(t188201), num(t188202)), num(({ const Value t188200[] = {z_83684, add(get(g_83686, NM(108), SITE(124049)), Value(36.0)), add(get(g_83686, NM(108), SITE(124050)), Value(70.0))}; call(G.ease_223, undefined, t188200, uint32_t(3)); }))); })); }));
-}
-return k2_83685;
-}
-// function 111208
-Value w14096(const Call& c) { (void)c;   const Value i_84128 = c.fn->held_()[0]; const Value s2_84129 = c.fn->held_()[1]; const Value f3_84131 = c.fn->held_()[2];  Value o_84133 = c[0]; 
-return Value(((!equal(o_84133, i_84128) && less(get(o_84133, NM(77), SITE(124701)), Value(Jmax(num(s2_84129), num(f3_84131))), 0)) && less(get(o_84133, NM(75), SITE(124702)), Value(Jmin(num(s2_84129), num(f3_84131))), 1)));
-}
-// function 111320
-Value w14122(const Call& c) { (void)c;   const Value X_84264 = c.fn->held_()[0]; const Value side7_84251 = c.fn->held_()[1]; const Value zt_84269 = c.fn->held_()[2];  Value q3_84292 = c[0]; 
-return Value((std::fabs(({ double t189130 = ({ double t189129 = (num(X_84264) - num(get(q3_84292, NM(1058), SITE(124868)))); Jhypot(t189129, ({ Value t189128 = (less(side7_84251, Value(0.0), 0) ? zt_84269 : Value((63.7 - num(zt_84269)))); (num(t189128) - num(get(q3_84292, NM(1621), SITE(124869)))); })); }); (t189130 - num(get(q3_84292, NM(90), SITE(124870)))); })) < 16.0));
-}
-// function 112481
-Value w14249(const Call& c) { (void)c;     Value p2_85191 = c[0]; Value q3_85192 = c[1]; 
-return Value(({ Value t191249 = get(p2_85191, NM(115), SITE(127245)); (num(t191249) - num(get(q3_85192, NM(115), SITE(127246)))); }));
-}
-// function 112532
-Value w14258(const Call& c) { Globals& G = *now_; (void)c;   const Value b_85223 = c.fn->held_()[0]; const Value t_85224 = c.fn->held_()[1];  Value q2_85225 = c[0]; Value i_85226 = c[1]; 
-return ({ const Value t191276[] = {q2_85225, element(b_85223, i_85226), t_85224}; call(G.mix10_3605, undefined, t191276, uint32_t(3)); });
-}
-// blur2 112688
-Value w14289(const Call& c) { (void)c;     Box* l_85350 = box(c[0]); Value r_85351 = c[1]; 
-{ double k_85352 = 0.0;
-for (; (k_85352 < 2.0); (k_85352 = (k_85352 + 1.0))) {
-{
-Value s2_85353 = listed({Value(0.0)});
-for (Walk t191526(l_85350->v); t191526.next();) { Value v_85354 = t191526.now();
-(void)({ const Value t191527 = s2_85353; ({ const Value t191528[] = {add(({ const Value t191529 = s2_85353; ({ const Value t191530[] = {Value((-1.0))}; invoke(t191529, NM(53), SITE(127426), t191530, uint32_t(1)); }); }), v_85354)}; invoke(t191527, NM(2), SITE(127427), t191528, uint32_t(1)); }); });
-}
-(void)(l_85350->v = ({ const Value t191531 = l_85350->v; ({ const Value t191532[] = {Value(function(w14290, "", 2, {r_85351, Value(reinterpret_cast<uint64_t>(l_85350), 0), s2_85353}, 2))}; invoke(t191531, NM(16), SITE(127428), t191532, uint32_t(1)); }); }));
-}
-} }
-return l_85350->v;
-}
-// nose 114151
-Value w14333(const Call& c) { Globals& G = *now_; (void)c;     Value P14_85522 = c[0]; 
-Value d_85523 = ({ const Value t191783[] = {Value((-70.0)), Value(50.0), Value(70.0), Value(72.0), Value(2.5)}; call(G.bx_3625, undefined, t191783, uint32_t(5)); });
-(void)({ const Value t191784[] = {P14_85522, d_85523, Value(50.0), Value(72.0)}; call(G.hole2_3650, undefined, t191784, uint32_t(4)); });
-(void)({ const Value t191785[] = {P14_85522, Value(52.0), Value(70.0), Value(5.0), Value(44.0), Value(44.0), TX(2532), Value(0.5)}; call(G.slats_3649, undefined, t191785, uint32_t(8)); });
-(void)({ const Value t191786 = P14_85522; ({ const Value t191787[] = {d_85523, Value(1.0), TX(1423), Value(0.8)}; invoke(t191786, NM(183), SITE(127516), t191787, uint32_t(4)); }); });
-(void)f4562(P14_85522, TX(180), Value(58.0), 61.0, 8.4, TX(1423), undefined);
-(void)({ const Value t191788 = P14_85522; ({ const Value t191789[] = {TX(1857), ({ const Value t191790[] = {Value(60.0), Value(44.4), Value(71.0), Value(48.4), Value(1.0)}; call(G.bx_3625, undefined, t191790, uint32_t(5)); })}; invoke(t191788, NM(257), SITE(127517), t191789, uint32_t(2)); }); });
-(void)({ const Value t191791 = P14_85522; ({ const Value t191792[] = {({ const Value t191793[] = {Value(42.0), Value(34.5), Value(45.0), Value(41.5)}; call(G.bx_3625, undefined, t191793, uint32_t(4)); }), TX(2510)}; invoke(t191791, NM(96), SITE(127518), t191792, uint32_t(2)); }); });
-return undefined;
-}
-// function 117378
-Value w14581(const Call& c) { Globals& G = *now_; (void)c;   const Value P14_86090 = c.fn->held_()[0];   
-return ({ const Value t195162 = P14_86090; ({ const Value t195163[] = {({ const Value t195164[] = {listed({Value(46.0), Value(230.0)}), listed({Value(80.0), Value(230.0)}), listed({Value(80.0), Value(296.0)}), listed({Value(60.0), Value(296.0)})}; call(G.pp_3624, undefined, t195164, uint32_t(4)); }), listed({Value(160.0), Value(154.0), Value(142.0)}), Value(0.3)}; invoke(t195162, NM(96), SITE(128495), t195163, uint32_t(3)); }); });
+// trunk2 117555
+Value w14592(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86133 = c[0]; Value y02_86134 = c[1]; Value y12_86135 = c[2]; Value x02_86136 = c[3]; Value x12_86137 = c[4]; Value col_86138 = c[5]; 
+Value d_86139 = glue({TX(1643), Value((-num(x02_86136))), TX(1), y02_86134, TX(2526), Value(((-num(x02_86136)) * 0.9)), TX(1), ({ const Value t195352[] = {y02_86134, y12_86135, Value(0.35)}; call(G.I_3623, undefined, t195352, uint32_t(3)); }), TX(197), Value(((-num(x12_86137)) * 0.86)), TX(1), ({ const Value t195353[] = {y02_86134, y12_86135, Value(0.5)}; call(G.I_3623, undefined, t195353, uint32_t(3)); }), TX(197), Value((-num(x12_86137))), TX(1), Value((num(y12_86135) - 9.0)), TX(2526), Value(((-num(x12_86137)) * 0.96)), TX(1), Value((num(y12_86135) - 1.0)), TX(197), Value(((-num(x12_86137)) * 0.5)), TX(1), add(y12_86135, Value(2.0)), TX(2557), add(y12_86135, Value(4.0)), TX(2526), Value((num(x12_86137) * 0.5)), TX(1), add(y12_86135, Value(2.0)), TX(197), Value((num(x12_86137) * 0.96)), TX(1), Value((num(y12_86135) - 1.0)), TX(197), x12_86137, TX(1), Value((num(y12_86135) - 9.0)), TX(2526), Value((num(x12_86137) * 0.86)), TX(1), ({ const Value t195354[] = {y02_86134, y12_86135, Value(0.5)}; call(G.I_3623, undefined, t195354, uint32_t(3)); }), TX(197), Value((num(x02_86136) * 0.9)), TX(1), ({ const Value t195355[] = {y02_86134, y12_86135, Value(0.35)}; call(G.I_3623, undefined, t195355, uint32_t(3)); }), TX(197), x02_86136, TX(1), y02_86134, TX(2503)});
+(void)({ const Value t195356 = P14_86133; ({ const Value t195357[] = {d_86139, col_86138}; invoke(t195356, NM(181), SITE(128559), t195357, uint32_t(2)); }); });
+(void)({ const Value t195358 = P14_86133; ({ const Value t195359[] = {d_86139, y02_86134, add(y12_86135, Value(4.0)), listed({listed({Value(0.0), TX(1424), Value(0.42)}), listed({Value(0.5), TX(1424), Value(0.08)}), listed({Value(1.0), TX(1575), Value(0.16)})})}; invoke(t195358, NM(236), SITE(128560), t195359, uint32_t(4)); }); });
+(void)({ const Value t195360 = P14_86133; ({ const Value t195361[] = {d_86139, Value((-num(x12_86137))), x12_86137, listed({listed({Value(0.0), TX(1424), Value(0.34)}), listed({Value(0.25), TX(1424), Value(0.0)}), listed({Value(0.75), TX(1424), Value(0.0)}), listed({Value(1.0), TX(1424), Value(0.34)})})}; invoke(t195360, NM(1803), SITE(128561), t195361, uint32_t(4)); }); });
+return d_86139;
 }
 // front 117631
 Value w14599(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86166 = c[0]; 
@@ -3548,138 +3521,115 @@ Value s2_86168 = ({ const Value t195501[] = {listed({Value((-11.0)), Value(107.0
 (void)({ const Value t195517[] = {P14_86166, Value(150.0), TX(1446), Value(1.0)}; call(G.lid2_3732, undefined, t195517, uint32_t(4)); });
 return undefined;
 }
-// face 118525
-Value w14657(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86320 = c[0]; 
-(void)f4616(P14_86320);
-(void)({ const Value t196575 = P14_86320; ({ const Value t196576[] = {({ const Value t196577[] = {Value((-132.0)), Value(126.0), Value(132.0), Value(148.0)}; call(G.bx_3625, undefined, t196577, uint32_t(4)); }), TX(2562), Value(0.9)}; invoke(t196575, NM(181), SITE(128971), t196576, uint32_t(3)); }); });
+// nose 118252
+Value w14633(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86261 = c[0]; 
+(void)({ Value t196312 = listed({Value(122.0), Value(82.0), Value(206.0), Value(74.0), Value(14.0), Value((-2.0)), Value(2.0)}); f4583(P14_86261, t196312, TX(12), made(SHAPE(665), {Value(164.0), Value(38.0), Value(1.0), Value(0.0), Value(2.6)})); });
+Value n3_86262 = ({ const Value t196313[] = {listed({Value((-84.0)), Value(56.0), Value(6.0)}), listed({Value(84.0), Value(56.0), Value(6.0)}), listed({Value(87.0), Value(92.0), Value(14.0)}), listed({Value(80.0), Value(116.0), Value(10.0)}), listed({Value((-80.0)), Value(116.0), Value(10.0)}), listed({Value((-87.0)), Value(92.0), Value(14.0)})}; call(G.pp_3624, undefined, t196313, uint32_t(6)); });
+(void)({ const Value t196314 = P14_86261; ({ const Value t196315[] = {n3_86262, Value(56.0), Value(118.0), listed({listed({Value(0.0), G.SH_3633, Value(0.1)}), listed({Value(0.8), TX(1575), Value(0.0)}), listed({Value(1.0), TX(1575), Value(0.3)})})}; invoke(t196314, NM(236), SITE(128894), t196315, uint32_t(4)); }); });
+(void)({ const Value t196316 = P14_86261; ({ const Value t196317[] = {n3_86262, Value(0.6), TX(2505), Value(0.6)}; invoke(t196316, NM(183), SITE(128895), t196317, uint32_t(4)); }); });
+(void)({ const Value t196318 = P14_86261; ({ const Value t196319[] = {({ const Value t196320[] = {Value(70.0), Value(80.0), Value(82.0), Value(82.0), Value(5.0)}; call(G.pan2_3627, undefined, t196320, uint32_t(5)); }), listed({Value(26.0), Value(29.0), Value(32.0)})}; invoke(t196318, NM(181), SITE(128896), t196319, uint32_t(2)); }); });
+(void)({ const Value t196321[] = {P14_86261, TX(180), ({ const Value t196322[] = {Value(48.0), Value(72.6), Value(78.0), Value(79.6), Value(3.0)}; call(G.bx_3625, undefined, t196322, uint32_t(5)); })}; call(G.strip2_3742, undefined, t196321, uint32_t(3)); });
+(void)({ const Value t196323[] = {P14_86261, TX(1857), ({ const Value t196324[] = {Value(38.0), Value(72.6), Value(45.0), Value(79.6), Value(2.0)}; call(G.bx_3625, undefined, t196324, uint32_t(5)); })}; call(G.strip2_3742, undefined, t196323, uint32_t(3)); });
+(void)({ const Value t196325 = P14_86261; ({ const Value t196326[] = {({ const Value t196327[] = {Value((-18.0)), Value(98.0), Value(18.0), Value(103.0), Value(2.0)}; call(G.bx_3625, undefined, t196327, uint32_t(5)); }), TX(2562)}; invoke(t196325, NM(181), SITE(128897), t196326, uint32_t(2)); }); });
+(void)({ const Value t196328[] = {P14_86261, Value(36.0), Value(54.0), TX(2532), Value(86.0), Value(80.0)}; call(G.bump2_6670, undefined, t196328, uint32_t(6)); });
 return undefined;
 }
-// bonnet 119064
-Value w14711(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86444 = c[0]; 
-Value d_86445 = ({ const Value t197256[] = {TX(9228)}; call(G.s_3754, undefined, t197256, uint32_t(1)); });
-(void)({ const Value t197257 = P14_86444; ({ const Value t197258[] = {d_86445}; invoke(t197257, NM(181), SITE(129183), t197258, uint32_t(1)); }); });
-(void)({ const Value t197259 = P14_86444; ({ const Value t197260[] = {d_86445, Value((-28.0)), Value((-10.0)), listed({listed({Value(0.0), TX(1416), Value(0.6)}), listed({Value(0.6), TX(1355), Value(0.05)}), listed({Value(1.0), TX(1355), Value(0.5)})})}; invoke(t197259, NM(236), SITE(129184), t197260, uint32_t(4)); }); });
-(void)({ const Value t197261 = P14_86444; ({ const Value t197262[] = {({ const Value t197263[] = {TX(9229)}; call(G.s_3754, undefined, t197263, uint32_t(1)); }), Value(0.35), TX(2505), Value(0.4)}; invoke(t197261, NM(183), SITE(129185), t197262, uint32_t(4)); }); });
-(void)({ const Value t197264 = P14_86444; ({ const Value t197265[] = {({ const Value t197266[] = {TX(9230)}; call(G.s_3754, undefined, t197266, uint32_t(1)); }), Value(0.35), TX(2505), Value(0.4)}; invoke(t197264, NM(183), SITE(129186), t197265, uint32_t(4)); }); });
+// face 118725
+Value w14677(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86356 = c[0]; 
+(void)({ const Value t196795 = P14_86356; ({ const Value t196796[] = {({ const Value t196797[] = {Value((-130.0)), Value(140.0), Value(130.0), Value(152.0)}; call(G.bx_3625, undefined, t196797, uint32_t(4)); }), TX(2562), Value(0.9)}; invoke(t196795, NM(181), SITE(129030), t196796, uint32_t(3)); }); });
 return undefined;
 }
-// bonnet 120055
-Value w14742(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86676 = c[0]; 
-Value d_86677 = ({ const Value t199368[] = {TX(9697)}; call(G.s_3754, undefined, t199368, uint32_t(1)); });
-(void)({ const Value t199369 = P14_86676; ({ const Value t199370[] = {d_86677}; invoke(t199369, NM(181), SITE(129905), t199370, uint32_t(1)); }); });
-(void)({ const Value t199371 = P14_86676; ({ const Value t199372[] = {d_86677, Value((-30.0)), Value((-12.6)), listed({listed({Value(0.0), TX(1416), Value(0.5)}), listed({Value(0.55), TX(1355), Value(0.06)}), listed({Value(1.0), TX(1355), Value(0.55)})})}; invoke(t199371, NM(236), SITE(129906), t199372, uint32_t(4)); }); });
-(void)({ const Value t199373 = P14_86676; ({ const Value t199374[] = {({ const Value t199375[] = {TX(9698)}; call(G.s_3754, undefined, t199375, uint32_t(1)); }), Value(0.4), TX(2505), Value(0.6)}; invoke(t199373, NM(183), SITE(129907), t199374, uint32_t(4)); }); });
+// back 118728
+Value w14678(const Call& c) { Globals& G = *now_; (void)c;     Value P14_86357 = c[0]; 
+(void)({ const Value t196798 = P14_86357; ({ const Value t196799[] = {({ const Value t196800[] = {Value((-104.0)), Value(160.0), Value(104.0), Value(296.0), Value(14.0)}; call(G.bx_3625, undefined, t196800, uint32_t(5)); }), Value(0.8), TX(2505), Value(0.6)}; invoke(t196798, NM(183), SITE(129031), t196799, uint32_t(4)); }); });
+(void)({ const Value t196801[] = {P14_86357, ({ const Value t196802[] = {Value((-44.0)), Value(250.0), Value(44.0), Value(286.0), Value(9.0)}; call(G.bx_3625, undefined, t196802, uint32_t(5)); }), Value(250.0), Value(286.0), Value(2.6)}; call(G.one6_3668, undefined, t196801, uint32_t(5)); });
+(void)({ const Value t196803 = P14_86357; ({ const Value t196804[] = {({ const Value t196805[] = {Value((-110.0)), Value(74.0), Value(110.0), Value(120.0), Value(4.0)}; call(G.bx_3625, undefined, t196805, uint32_t(5)); }), listed({Value(30.0), Value(33.0), Value(36.0)})}; invoke(t196803, NM(181), SITE(129032), t196804, uint32_t(2)); }); });
+(void)({ const Value t196806 = P14_86357; ({ const Value t196807[] = {({ const Value t196808[] = {Value(0.0), Value(126.0), Value(50.0), Value(11.0)}; call(G.ov_3626, undefined, t196808, uint32_t(4)); }), TX(2532)}; invoke(t196806, NM(181), SITE(129033), t196807, uint32_t(2)); }); });
+(void)({ const Value t196809 = P14_86357; ({ const Value t196810[] = {({ const Value t196811[] = {Value(0.0), Value(126.0), Value(50.0), Value(11.0)}; call(G.ov_3626, undefined, t196811, uint32_t(4)); }), Value(115.0), Value(137.0), listed({listed({Value(0.0), TX(1424), Value(0.4)}), listed({Value(1.0), TX(1575), Value(0.1)})})}; invoke(t196809, NM(236), SITE(129034), t196810, uint32_t(4)); }); });
+(void)({ const Value t196812 = P14_86357; ({ const Value t196813[] = {({ const Value t196814[] = {Value((-7.0)), Value(112.0), Value(7.0), Value(131.0)}; call(G.bx_3625, undefined, t196814, uint32_t(4)); }), TX(1424)}; invoke(t196812, NM(181), SITE(129035), t196813, uint32_t(2)); }); });
+(void)({ const Value t196815[] = {P14_86357, Value((-88.0)), Value((-56.0)), Value(176.0), Value(236.0), Value(7.0)}; call(G.vents2_3688, undefined, t196815, uint32_t(6)); });
+(void)({ const Value t196816[] = {P14_86357, Value(56.0), Value(88.0), Value(176.0), Value(236.0), Value(7.0)}; call(G.vents2_3688, undefined, t196816, uint32_t(6)); });
+(void)({ const Value t196817[] = {P14_86357, Value((-124.0)), Value(74.0), Value(124.0), Value(110.0)}; call(G.dust_3747, undefined, t196817, uint32_t(5)); });
+(void)({ const Value t196818[] = {P14_86357, Value(108.0), Value(82.0)}; call(G.moontail_3745, undefined, t196818, uint32_t(3)); });
 return undefined;
 }
-// box6 121115
-Value w14786(const Call& c) { (void)c;     Value x_86984 = c[0]; Value y_86985 = c[1]; Value w_86986 = c[2]; Value h4_86987 = c[3]; Value t201475 = c[4]; if (t201475.undef()) t201475 = Value(0.0); Value q2_86988 = t201475; 
-return (truthy(q2_86988) ? glue({TX(1643), add(x_86984, q2_86988), TX(1), y_86985, TX(2506), Value((num(w_86986) - (2.0 * num(q2_86988)))), TX(8822), q2_86988, TX(1), q2_86988, TX(10053), q2_86988, TX(1), q2_86988, TX(2507), Value((num(h4_86987) - (2.0 * num(q2_86988)))), TX(8822), q2_86988, TX(1), q2_86988, TX(10053), Value((-num(q2_86988))), TX(1), q2_86988, TX(2506), Value(((2.0 * num(q2_86988)) - num(w_86986))), TX(8822), q2_86988, TX(1), q2_86988, TX(10053), Value((-num(q2_86988))), TX(1), Value((-num(q2_86988))), TX(2507), Value(((2.0 * num(q2_86988)) - num(h4_86987))), TX(8822), q2_86988, TX(1), q2_86988, TX(10053), q2_86988, TX(1), Value((-num(q2_86988))), TX(2503)}) : glue({TX(1643), x_86984, TX(1), y_86985, TX(2506), w_86986, TX(2507), h4_86987, TX(2506), Value((-num(w_86986))), TX(2503)}));
+// draw 121879
+Value w14827(const Call& c) { Globals& G = *now_; (void)c;     Value P14_87241 = c[0]; 
+for (Walk t203064(listed({Value((-1.0)), Value(1.0)})); t203064.next();) { Value k_87243 = t203064.now();
+(void)({ const Value t203065[] = {P14_87241, listed({listed({Value((num(k_87243) * 5.0)), Value(2.4)}), listed({Value((num(k_87243) * 16.8)), Value(1.6)})}), Value(6.2), Value(5.0), listed({Value(36.0), Value(39.0), Value(42.0)})}; call(G.spoke2_3791, undefined, t203065, uint32_t(5)); });
 }
-// bonnet 121989
-Value w14830(const Call& c) { Globals& G = *now_; (void)c;     Value P14_87253 = c[0]; 
-Value b_87254 = ({ const Value t203310[] = {TX(10391)}; call(G.shut_3781, undefined, t203310, uint32_t(1)); });
-(void)({ const Value t203311 = P14_87253; ({ const Value t203312[] = {b_87254, Value((-32.0)), Value((-16.0)), listed({listed({Value(0.0), TX(1416)}), listed({Value(0.6), TX(1446)}), listed({Value(1.0), TX(1355)})})}; invoke(t203311, NM(236), SITE(131260), t203312, uint32_t(4)); }); });
-(void)({ const Value t203313 = P14_87253; ({ const Value t203314[] = {({ const Value t203315[] = {TX(10392)}; call(G.run4_3782, undefined, t203315, uint32_t(1)); }), Value(0.5), TX(2505), Value(0.7)}; invoke(t203313, NM(183), SITE(131261), t203314, uint32_t(4)); }); });
-(void)({ const Value t203316 = P14_87253; ({ const Value t203317[] = {({ const Value t203318[] = {TX(10393)}; call(G.run4_3782, undefined, t203318, uint32_t(1)); }), Value(0.4), TX(2505), Value(0.5)}; invoke(t203316, NM(183), SITE(131262), t203317, uint32_t(4)); }); });
-(void)({ const Value t203319 = P14_87253; ({ const Value t203320[] = {({ const Value t203321[] = {TX(10394)}; call(G.run4_3782, undefined, t203321, uint32_t(1)); }), Value(0.4), TX(2505), Value(0.35)}; invoke(t203319, NM(183), SITE(131263), t203320, uint32_t(4)); }); });
-(void)({ const Value t203322 = P14_87253; ({ const Value t203323[] = {({ const Value t203324[] = {TX(10395)}; call(G.run4_3782, undefined, t203324, uint32_t(1)); }), Value(0.4), TX(2505), Value(0.35)}; invoke(t203322, NM(183), SITE(131264), t203323, uint32_t(4)); }); });
+(void)({ const Value t203066[] = {P14_87241, listed({listed({Value(0.0), Value((-5.0))}), listed({Value(0.0), Value((-17.0))})}), Value(8.4), Value(6.4), listed({Value(32.0), Value(35.0), Value(37.0)})}; call(G.spoke2_3791, undefined, t203066, uint32_t(5)); });
+(void)({ const Value t203067[] = {P14_87241, Value(18.4), Value(3.1), listed({Value(38.0), Value(41.0), Value(44.0)})}; call(G.rim2_3790, undefined, t203067, uint32_t(4)); });
+Value h4_87242 = ({ const Value t203068[] = {TX(10332)}; call(G.half2_3779, undefined, t203068, uint32_t(1)); });
+(void)({ const Value t203069 = P14_87241; ({ const Value t203070[] = {h4_87242, Value((-8.0)), Value(6.0), listed({listed({Value(0.0), listed({Value(20.0), Value(22.0), Value(24.0)})}), listed({Value(1.0), listed({Value(50.0), Value(53.0), Value(56.0)})})})}; invoke(t203069, NM(236), SITE(131179), t203070, uint32_t(4)); }); });
+(void)({ const Value t203071 = P14_87241; ({ const Value t203072[] = {h4_87242, Value(0.4), TX(1424), Value(0.8)}; invoke(t203071, NM(183), SITE(131180), t203072, uint32_t(4)); }); });
+(void)({ const Value t203073 = P14_87241; ({ const Value t203074[] = {({ const Value t203075[] = {Value(0.0), Value((-0.6)), Value(3.0)}; call(G.ov2_3783, undefined, t203075, uint32_t(3)); }), Value(0.35), TX(1424), Value(0.6)}; invoke(t203073, NM(183), SITE(131181), t203074, uint32_t(4)); }); });
 return undefined;
 }
-// dash 123130
-Value w14872(const Call& c) { Globals& G = *now_; (void)c;     Value P14_87436 = c[0]; 
-(void)({ const Value t205642 = P14_87436; ({ const Value t205643[] = {({ const Value t205644[] = {TX(10836)}; call(G.run4_3782, undefined, t205644, uint32_t(1)); }), Value(2.0), TX(1424), Value(1.0)}; invoke(t205642, NM(1804), SITE(132025), t205643, uint32_t(4)); }); });
-Value m3_87437 = ({ const Value t205645[] = {TX(10837)}; call(G.shut_3781, undefined, t205645, uint32_t(1)); });
-(void)({ const Value t205646 = P14_87436; ({ const Value t205647[] = {m3_87437, TX(1424)}; invoke(t205646, NM(96), SITE(132026), t205647, uint32_t(2)); }); });
-(void)({ const Value t205648 = P14_87436; ({ const Value t205649[] = {({ const Value t205650[] = {TX(10838)}; call(G.shut_3781, undefined, t205650, uint32_t(1)); }), Value((-21.0)), Value((-8.0)), Value(1.0)}; invoke(t205648, NM(555), SITE(132027), t205649, uint32_t(4)); }); });
-(void)({ const Value t205651 = P14_87436; ({ const Value t205652[] = {({ const Value t205653[] = {TX(10839)}; call(G.shut_3781, undefined, t205653, uint32_t(1)); }), listed({Value(18.0), Value(20.0), Value(22.0)})}; invoke(t205651, NM(96), SITE(132028), t205652, uint32_t(2)); }); });
-Value w_87438 = ({ const Value t205654[] = {TX(10840)}; call(G.shut_3781, undefined, t205654, uint32_t(1)); });
-(void)({ const Value t205655 = P14_87436; ({ const Value t205656[] = {w_87438}; invoke(t205655, NM(96), SITE(132029), t205656, uint32_t(1)); }); });
-(void)({ const Value t205657 = P14_87436; ({ const Value t205658[] = {w_87438, Value((-66.0)), Value((-24.0)), listed({listed({Value(0.0), TX(1766), Value(0.8)}), listed({Value(0.6), TX(1766), Value(0.15)}), listed({Value(1.0), TX(1355), Value(0.7)})})}; invoke(t205657, NM(1805), SITE(132030), t205658, uint32_t(4)); }); });
-(void)({ const Value t205659 = P14_87436; ({ const Value t205660[] = {w_87438, Value(0.45), TX(2505), Value(0.7)}; invoke(t205659, NM(1804), SITE(132031), t205660, uint32_t(4)); }); });
-Value h4_87439 = ({ const Value t205661[] = {TX(10841)}; call(G.half2_3779, undefined, t205661, uint32_t(1)); });
-(void)({ const Value t205662 = P14_87436; ({ const Value t205663[] = {h4_87439, listed({Value(24.0), Value(27.0), Value(29.0)})}; invoke(t205662, NM(181), SITE(132032), t205663, uint32_t(2)); }); });
-(void)({ const Value t205664 = P14_87436; ({ const Value t205665[] = {h4_87439, Value((-39.0)), Value((-12.6)), listed({listed({Value(0.0), TX(1424), Value(0.4)}), listed({Value(0.8), TX(1575), Value(0.04)}), listed({Value(1.0), TX(1575), Value(0.22)})})}; invoke(t205664, NM(236), SITE(132033), t205665, uint32_t(4)); }); });
-(void)({ const Value t205666 = P14_87436; ({ const Value t205667[] = {h4_87439, Value(0.4), TX(1424), Value(0.8)}; invoke(t205666, NM(183), SITE(132034), t205667, uint32_t(4)); }); });
-(void)({ const Value t205668 = P14_87436; ({ const Value t205669[] = {({ const Value t205670[] = {TX(10842)}; call(G.half2_3779, undefined, t205670, uint32_t(1)); }), listed({Value(13.0), Value(15.0), Value(17.0)})}; invoke(t205668, NM(181), SITE(132035), t205669, uint32_t(2)); }); });
-for (Walk t205671(listed({listed({Value(14.6), Value((-21.0)), TX(2549)}), listed({Value((-14.6)), Value((-21.0)), listed({Value(52.0), Value(104.0), Value(66.0)})}), listed({Value(15.6), Value((-25.0)), TX(1426)}), listed({Value((-15.6)), Value((-25.0)), TX(1426)})})); t205671.next();) { const Value t205672 = listOf(t205671.now()); Value x_87442 = element(t205672, 0.0); Value y2_87443 = element(t205672, 1.0); Value q2_87444 = element(t205672, 2.0);
-(void)({ const Value t205673 = P14_87436; ({ const Value t205674[] = {({ const Value t205675[] = {x_87442, y2_87443, Value(0.8)}; call(G.ov2_3783, undefined, t205675, uint32_t(3)); }), q2_87444, Value(0.75)}; invoke(t205673, NM(181), SITE(132036), t205674, uint32_t(3)); }); });
+// dash 126756
+Value w15031(const Call& c) { Globals& G = *now_; (void)c;     Value P14_88340 = c[0]; 
+(void)({ const Value t211868[] = {P14_88340, TX(12098), Value((-42.0)), Value((-20.0)), listed({Value(58.0), Value(62.0), Value(66.0)})}; call(G.lid3_3876, undefined, t211868, uint32_t(5)); });
+(void)({ const Value t211869 = P14_88340; ({ const Value t211870[] = {TX(12099), Value(0.4), TX(1424), Value(0.6)}; invoke(t211869, NM(183), SITE(134444), t211870, uint32_t(4)); }); });
+(void)({ const Value t211871 = P14_88340; ({ const Value t211872[] = {({ const Value t211873[] = {Value((-52.0)), Value((-31.4)), Value(7.4), Value(4.2)}; call(G.el_3865, undefined, t211873, uint32_t(4)); }), listed({Value(152.0), Value(157.0), Value(160.0)})}; invoke(t211871, NM(181), SITE(134445), t211872, uint32_t(2)); }); });
+(void)({ const Value t211874 = P14_88340; ({ const Value t211875[] = {({ const Value t211876[] = {Value((-52.0)), Value((-31.4)), Value(7.4), Value(4.2)}; call(G.el_3865, undefined, t211876, uint32_t(4)); }), Value((-35.6)), Value((-27.2)), listed({listed({Value(0.0), TX(1424), Value(0.5)}), listed({Value(1.0), TX(1575), Value(0.3)})})}; invoke(t211874, NM(236), SITE(134446), t211875, uint32_t(4)); }); });
+(void)({ const Value t211877 = P14_88340; ({ const Value t211878[] = {({ const Value t211879[] = {Value((-50.4)), Value((-31.4)), Value(4.0), Value(3.2)}; call(G.el_3865, undefined, t211879, uint32_t(4)); }), listed({Value(28.0), Value(30.0), Value(33.0)})}; invoke(t211877, NM(181), SITE(134447), t211878, uint32_t(2)); }); });
+(void)({ const Value t211880 = P14_88340; ({ const Value t211881[] = {({ const Value t211882[] = {Value((-38.6)), Value((-30.6)), Value(5.4)}; call(G.el_3865, undefined, t211882, uint32_t(3)); }), TX(1424)}; invoke(t211880, NM(181), SITE(134448), t211881, uint32_t(2)); }); });
+(void)({ const Value t211883 = P14_88340; ({ const Value t211884[] = {({ const Value t211885[] = {Value((-38.6)), Value((-30.6)), Value(5.4)}; call(G.el_3865, undefined, t211885, uint32_t(3)); }), Value(0.5), listed({Value(82.0), Value(87.0), Value(91.0)}), Value(0.8)}; invoke(t211883, NM(183), SITE(134449), t211884, uint32_t(4)); }); });
+for (Walk t211886(listed({Value((-33.0)), Value((-31.4)), Value((-29.8)), Value((-28.2))})); t211886.next();) { Value y_88344 = t211886.now();
+(void)({ const Value t211887 = P14_88340; ({ const Value t211888[] = {glue({TX(12100), y_88344, TX(12101), y_88344}), Value(0.35), listed({Value(66.0), Value(70.0), Value(74.0)}), Value(0.9)}; invoke(t211887, NM(183), SITE(134450), t211888, uint32_t(4)); }); });
 }
-(void)({ const Value t205676 = P14_87436; ({ const Value t205677[] = {({ const Value t205678[] = {Value((-22.0)), Value((-74.0)), Value(44.0), Value(30.0)}; call(G.box6_3784, undefined, t205678, uint32_t(4)); }), listed({Value(18.0), Value(20.0), Value(22.0)})}; invoke(t205676, NM(181), SITE(132037), t205677, uint32_t(2)); }); });
-Value y_87440 = ({ const Value t205679[] = {TX(10843)}; call(G.half2_3779, undefined, t205679, uint32_t(1)); });
-(void)({ const Value t205680 = P14_87436; ({ const Value t205681[] = {y_87440, listed({Value(34.0), Value(38.0), Value(41.0)})}; invoke(t205680, NM(181), SITE(132038), t205681, uint32_t(2)); }); });
-(void)({ const Value t205682 = P14_87436; ({ const Value t205683[] = {y_87440, Value((-56.0)), Value((-39.0)), listed({listed({Value(0.0), TX(1424), Value(0.3)}), listed({Value(1.0), TX(1575), Value(0.16)})})}; invoke(t205682, NM(236), SITE(132039), t205683, uint32_t(4)); }); });
-(void)({ const Value t205684 = P14_87436; ({ const Value t205685[] = {y_87440, Value(0.45), TX(1424), Value(0.8)}; invoke(t205684, NM(183), SITE(132040), t205685, uint32_t(4)); }); });
-(void)({ const Value t205686 = P14_87436; ({ const Value t205687[] = {({ const Value t205688[] = {Value(16.0), Value((-44.4)), Value(4.0)}; call(G.ov2_3783, undefined, t205688, uint32_t(3)); }), listed({Value(176.0), Value(134.0), Value(52.0)})}; invoke(t205686, NM(96), SITE(132041), t205687, uint32_t(2)); }); });
-(void)({ const Value t205689 = P14_87436; ({ const Value t205690[] = {({ const Value t205691[] = {Value(16.0), Value((-44.4)), Value(4.0)}; call(G.ov2_3783, undefined, t205691, uint32_t(3)); }), Value((-49.0)), Value((-40.0)), listed({listed({Value(0.0), TX(1424), Value(0.4)}), listed({Value(1.0), TX(1575), Value(0.2)})})}; invoke(t205689, NM(1805), SITE(132042), t205690, uint32_t(4)); }); });
-(void)({ const Value t205692 = P14_87436; ({ const Value t205693[] = {({ const Value t205694[] = {Value(16.0), Value((-44.4)), Value(2.0)}; call(G.ov2_3783, undefined, t205694, uint32_t(3)); }), listed({Value(40.0), Value(70.0), Value(130.0)})}; invoke(t205692, NM(96), SITE(132043), t205693, uint32_t(2)); }); });
-(void)({ const Value t205695 = P14_87436; ({ const Value t205696[] = {({ const Value t205697[] = {Value(0.0), Value((-47.0)), Value(3.0)}; call(G.ov2_3783, undefined, t205697, uint32_t(3)); }), TX(2531)}; invoke(t205695, NM(181), SITE(132044), t205696, uint32_t(2)); }); });
-(void)({ const Value t205698 = P14_87436; ({ const Value t205699[] = {({ const Value t205700[] = {Value(0.0), Value((-47.0)), Value(2.0)}; call(G.ov2_3783, undefined, t205700, uint32_t(3)); }), TX(1424)}; invoke(t205698, NM(181), SITE(132045), t205699, uint32_t(2)); }); });
-Value t_87441 = ({ const Value t205701[] = {TX(10844)}; call(G.half2_3779, undefined, t205701, uint32_t(1)); });
-(void)({ const Value t205702 = P14_87436; ({ const Value t205703[] = {t_87441}; invoke(t205702, NM(181), SITE(132046), t205703, uint32_t(1)); }); });
-(void)({ const Value t205704 = P14_87436; ({ const Value t205705[] = {t_87441, Value((-72.0)), Value((-58.0)), listed({listed({Value(0.0), TX(1766), Value(0.5)}), listed({Value(1.0), TX(1355), Value(0.6)})})}; invoke(t205704, NM(236), SITE(132047), t205705, uint32_t(4)); }); });
-(void)({ const Value t205706 = P14_87436; ({ const Value t205707[] = {t_87441, Value(0.45), TX(2505), Value(0.7)}; invoke(t205706, NM(183), SITE(132048), t205707, uint32_t(4)); }); });
+Value c2_88341 = TX(12102);
+(void)({ const Value t211889 = P14_88340; ({ const Value t211890[] = {c2_88341, TX(1424)}; invoke(t211889, NM(181), SITE(134451), t211890, uint32_t(2)); }); });
+(void)({ const Value t211891 = P14_88340; ({ const Value t211892[] = {c2_88341, Value(1.6), listed({Value(30.0), Value(33.0), Value(36.0)}), Value(1.0)}; invoke(t211891, NM(183), SITE(134452), t211892, uint32_t(4)); }); });
+(void)({ const Value t211893 = P14_88340; ({ const Value t211894[] = {c2_88341, listed({Value(172.0), Value(175.0), Value(176.0)})}; invoke(t211893, NM(181), SITE(134453), t211894, uint32_t(2)); }); });
+(void)({ const Value t211895 = P14_88340; ({ const Value t211896[] = {c2_88341, Value((-40.6)), Value((-17.0)), listed({listed({Value(0.0), listed({Value(92.0), Value(96.0), Value(99.0)}), Value(0.8)}), listed({Value(0.6), TX(2549), Value(0.0)}), listed({Value(1.0), TX(1575), Value(0.35)})})}; invoke(t211895, NM(236), SITE(134454), t211896, uint32_t(4)); }); });
+(void)({ const Value t211897 = P14_88340; ({ const Value t211898[] = {c2_88341, Value(0.4), TX(1424), Value(0.7)}; invoke(t211897, NM(183), SITE(134455), t211898, uint32_t(4)); }); });
+for (Walk t211899(listed({Value((-10.6)), Value(10.6)})); t211899.next();) { Value x_88345 = t211899.now();
+(void)({ const Value t211900 = P14_88340; ({ const Value t211901[] = {({ const Value t211902[] = {x_88345, Value((-23.4)), Value(0.8)}; call(G.el_3865, undefined, t211902, uint32_t(3)); }), TX(1424)}; invoke(t211900, NM(181), SITE(134456), t211901, uint32_t(2)); }); });
+}
+Value m3_88342 = TX(12103);
+(void)({ const Value t211903 = P14_88340; ({ const Value t211904[] = {m3_88342, listed({Value(66.0), Value(70.0), Value(74.0)})}; invoke(t211903, NM(181), SITE(134457), t211904, uint32_t(2)); }); });
+(void)({ const Value t211905 = P14_88340; ({ const Value t211906[] = {m3_88342, Value((-60.0)), Value((-17.0)), listed({listed({Value(0.0), TX(1424), Value(0.6)}), listed({Value(0.6), TX(1424), Value(0.2)}), listed({Value(1.0), TX(1575), Value(0.1)})})}; invoke(t211905, NM(236), SITE(134458), t211906, uint32_t(4)); }); });
+(void)({ const Value t211907 = P14_88340; ({ const Value t211908[] = {m3_88342, Value(0.45), TX(1424), Value(0.7)}; invoke(t211907, NM(183), SITE(134459), t211908, uint32_t(4)); }); });
+for (Walk t211909(listed({listed({Value(39.0), Value((-21.4))}), listed({Value(48.6), Value((-21.8))}), listed({Value(58.2), Value((-22.4))})})); t211909.next();) { const Value t211910 = listOf(t211909.now()); Value x_88346 = element(t211910, 0.0); Value y_88347 = element(t211910, 1.0);
+{
+(void)({ const Value t211911 = P14_88340; ({ const Value t211912[] = {({ const Value t211913[] = {x_88346, y_88347, Value(4.3)}; call(G.el_3865, undefined, t211913, uint32_t(3)); }), TX(1424)}; invoke(t211911, NM(181), SITE(134460), t211912, uint32_t(2)); }); });
+(void)({ const Value t211914 = P14_88340; ({ const Value t211915[] = {({ const Value t211916[] = {x_88346, y_88347, Value(3.8)}; call(G.el_3865, undefined, t211916, uint32_t(3)); }), listed({Value(164.0), Value(168.0), Value(170.0)})}; invoke(t211914, NM(181), SITE(134461), t211915, uint32_t(2)); }); });
+(void)({ const Value t211917 = P14_88340; ({ const Value t211918[] = {({ const Value t211919[] = {x_88346, y_88347, Value(3.0)}; call(G.el_3865, undefined, t211919, uint32_t(3)); }), listed({Value(14.0), Value(15.0), Value(17.0)})}; invoke(t211917, NM(181), SITE(134462), t211918, uint32_t(2)); }); });
+}
+}
+Value l_88343 = TX(12104);
+(void)({ const Value t211920 = P14_88340; ({ const Value t211921[] = {l_88343, listed({Value(58.0), Value(62.0), Value(66.0)})}; invoke(t211920, NM(181), SITE(134463), t211921, uint32_t(2)); }); });
+(void)({ const Value t211922 = P14_88340; ({ const Value t211923[] = {l_88343, Value((-42.0)), Value((-28.0)), listed({listed({Value(0.0), TX(1424), Value(0.25)}), listed({Value(1.0), TX(1575), Value(0.1)})})}; invoke(t211922, NM(236), SITE(134464), t211923, uint32_t(4)); }); });
+(void)({ const Value t211924 = P14_88340; ({ const Value t211925[] = {l_88343, Value(0.5), TX(1424), Value(0.85)}; invoke(t211924, NM(183), SITE(134465), t211925, uint32_t(4)); }); });
+(void)({ const Value t211926 = P14_88340; ({ const Value t211927[] = {({ const Value t211928[] = {Value(47.0), Value((-40.6)), Value(3.6), Value(1.8), Value(0.4)}; call(G.rr_3864, undefined, t211928, uint32_t(5)); }), listed({Value(34.0), Value(37.0), Value(40.0)})}; invoke(t211926, NM(181), SITE(134466), t211927, uint32_t(2)); }); });
+(void)({ const Value t211929 = P14_88340; ({ const Value t211930[] = {({ const Value t211931[] = {Value(36.4), Value((-49.0)), Value(25.0), Value(5.4), Value(0.5)}; call(G.rr_3864, undefined, t211931, uint32_t(5)); }), TX(1424)}; invoke(t211929, NM(181), SITE(134467), t211930, uint32_t(2)); }); });
+(void)({ const Value t211932[] = {P14_88340, Value(25.8), Value((-37.4)), Value(5.6), Value(9.4), Value(6.0), Value(0.0)}; call(G.vent5_3873, undefined, t211932, uint32_t(7)); });
+(void)({ const Value t211933[] = {P14_88340, Value(67.6), Value((-38.0)), Value(5.8), Value(9.4), Value(6.0), Value(0.0)}; call(G.vent5_3873, undefined, t211933, uint32_t(7)); });
+(void)({ const Value t211934[] = {P14_88340, Value(27.0), Value(17.4), Value(26.0), Value(7.0)}; call(G.mirror8_3877, undefined, t211934, uint32_t(5)); });
 return undefined;
 }
-// bonnet 124158
-Value w14917(const Call& c) { (void)c;     Value P14_87691 = c[0]; 
-(void)({ const Value t207333 = P14_87691; ({ const Value t207334[] = {TX(11187), Value((-20.0)), Value((-11.6)), listed({listed({Value(0.0), TX(1416)}), listed({Value(0.6), TX(1446)}), listed({Value(1.0), TX(1355)})})}; invoke(t207333, NM(236), SITE(132667), t207334, uint32_t(4)); }); });
-(void)({ const Value t207335 = P14_87691; ({ const Value t207336[] = {TX(11188), Value(0.4), TX(2505), Value(0.6)}; invoke(t207335, NM(183), SITE(132668), t207336, uint32_t(4)); }); });
-(void)({ const Value t207337 = P14_87691; ({ const Value t207338[] = {TX(11189), Value(0.4), TX(2505), Value(0.35)}; invoke(t207337, NM(183), SITE(132669), t207338, uint32_t(4)); }); });
-(void)({ const Value t207339 = P14_87691; ({ const Value t207340[] = {TX(11190), Value(0.9), TX(1424), Value(1.0)}; invoke(t207339, NM(183), SITE(132670), t207340, uint32_t(4)); }); });
-(void)({ const Value t207341 = P14_87691; ({ const Value t207342[] = {TX(11191), Value(0.9), TX(1424), Value(1.0)}; invoke(t207341, NM(183), SITE(132671), t207342, uint32_t(4)); }); });
+// oil 126814
+Value w15033(const Call& c) { (void)c;     Value t_88353 = c[0]; 
+return Value(less(({ const Value t211959 = get(t_88353, NM(2480), SITE(134478)); truthy(t211959) ? t211959 : Value(0.0); }), Value(0.7), 0));
+}
+// q2 126994
+Value f15052(double d_88449) { 
+return glue({TX(1643), Value((10.4 - d_88449)), TX(1), Value((65.6 - d_88449)), TX(2526), Value((10.4 - d_88449)), TX(1), Value((64.4 - d_88449)), TX(197), Value((11.0 - d_88449)), TX(1), Value((64.0 - d_88449)), TX(197), Value((12.4 - d_88449)), TX(1), Value((64.0 - d_88449)), TX(12164), Value((64.3 - d_88449)), TX(2526), Value((77.0 + d_88449)), TX(1), Value((64.4 - d_88449)), TX(197), Value((77.6 + d_88449)), TX(1), Value((65.4 - d_88449)), TX(197), Value((77.8 + d_88449)), TX(12165), Value((77.8 + d_88449)), TX(1), Value((76.8 + d_88449)), TX(197), Value((76.6 + d_88449)), TX(1), Value((77.4 + d_88449)), TX(12166), Value((77.6 + d_88449)), TX(12167), Value((78.0 + d_88449)), TX(2526), Value((11.0 - d_88449)), TX(1), Value((78.0 + d_88449)), TX(197), Value((10.4 - d_88449)), TX(1), Value((77.4 + d_88449)), TX(197), Value((10.4 - d_88449)), TX(1), Value((76.4 + d_88449)), TX(2503)});
+}
+// draw 130508
+Value w15190(const Call& c) { Globals& G = *now_; (void)c;     Value P14_89424 = c[0]; Value L3_89425 = c[1]; Value X_89426 = c[2]; 
+const Value t218751 = listOf(({ const Value t218750[] = {P14_89424, L3_89425, X_89426, made(SHAPE(2086), {Value(0.52), Value(0.46), Value(20.0), Value(12.0), Value(6.0)})}; call(G.gap2_3953, undefined, t218750, uint32_t(4)); })); Value x_89427 = element(t218751, 0.0); Value y_89428 = element(t218751, 1.0);
+(void)({ const Value t218752[] = {P14_89424, ({ const Value t218753[] = {Value((num(x_89427) * 0.74)), Value(0.0), Value((num(x_89427) * 0.3)), y_89428}; call(G.between4_3964, undefined, t218753, uint32_t(4)); }), Value(0.0), y_89428, Value(0.1)}; call(G.raise_3956, undefined, t218752, uint32_t(5)); });
+(void)({ const Value t218754[] = {P14_89424, ({ const Value t218755[] = {Value((num(x_89427) * 0.74)), Value(0.0), Value((num(x_89427) * 0.3)), y_89428}; call(G.two5_3962, undefined, t218755, uint32_t(4)); }), Value(0.5), Value(1.4)}; call(G.fold_3955, undefined, t218754, uint32_t(4)); });
+(void)({ const Value t218756[] = {P14_89424, ({ const Value t218757[] = {Value((num(x_89427) * 1.34)), Value(0.0), Value((num(x_89427) * 1.22)), Value((num(y_89428) - 8.0)), Value(3.0)}; call(G.two5_3962, undefined, t218757, uint32_t(5)); }), Value(0.4), Value(1.4)}; call(G.fold_3955, undefined, t218756, uint32_t(4)); });
+(void)({ const Value t218758[] = {P14_89424, Value((num(x_89427) * 1.62)), Value((num(x_89427) * 1.6)), Value(0.0), add(L3_89425, Value(20.0)), Value(2.6), Value(28.0), made(SHAPE(2082), {Value(3.0)})}; call(G.wing2_3951, undefined, t218758, uint32_t(8)); });
+(void)({ const Value t218759 = P14_89424; ({ const Value t218760[] = {glue({TX(1643), ({ const Value t218761[] = {Value((num(x_89427) * 0.3))}; call(G.N5_3949, undefined, t218761, uint32_t(1)); }), TX(1), ({ const Value t218762[] = {add(y_89428, Value(11.0))}; call(G.N5_3949, undefined, t218762, uint32_t(1)); }), TX(2502), ({ const Value t218763[] = {Value((num(x_89427) * 0.92))}; call(G.N5_3949, undefined, t218763, uint32_t(1)); }), TX(1), ({ const Value t218764[] = {add(y_89428, Value(5.0))}; call(G.N5_3949, undefined, t218764, uint32_t(1)); }), TX(2502), ({ const Value t218765[] = {Value((num(x_89427) * 0.86))}; call(G.N5_3949, undefined, t218765, uint32_t(1)); }), TX(1), ({ const Value t218766[] = {add(y_89428, Value(9.0))}; call(G.N5_3949, undefined, t218766, uint32_t(1)); }), TX(2502), ({ const Value t218767[] = {Value((num(x_89427) * 0.34))}; call(G.N5_3949, undefined, t218767, uint32_t(1)); }), TX(1), ({ const Value t218768[] = {add(y_89428, Value(15.0))}; call(G.N5_3949, undefined, t218768, uint32_t(1)); }), TX(2503)}), TX(1424), Value(0.9)}; invoke(t218759, NM(96), SITE(136963), t218760, uint32_t(3)); }); });
 return undefined;
 }
-// bonnet 124785
-Value w14941(const Call& c) { (void)c;     Value P14_87815 = c[0]; 
-Value N8_87816 = TX(11429);
-(void)({ const Value t208427 = P14_87815; ({ const Value t208428[] = {N8_87816, Value((-20.0)), Value((-10.3)), listed({listed({Value(0.0), TX(1416)}), listed({Value(0.6), TX(1446)}), listed({Value(1.0), TX(1355)})})}; invoke(t208427, NM(236), SITE(133104), t208428, uint32_t(4)); }); });
-(void)({ const Value t208429 = P14_87815; ({ const Value t208430[] = {TX(11430), Value(0.4), TX(2505), Value(0.6)}; invoke(t208429, NM(183), SITE(133105), t208430, uint32_t(4)); }); });
-(void)({ const Value t208431 = P14_87815; ({ const Value t208432[] = {TX(11431)}; invoke(t208431, NM(181), SITE(133106), t208432, uint32_t(1)); }); });
-(void)({ const Value t208433 = P14_87815; ({ const Value t208434[] = {TX(11431), Value((-15.0)), Value((-11.0)), listed({listed({Value(0.0), TX(1416), Value(0.4)}), listed({Value(1.0), TX(1355), Value(0.6)})})}; invoke(t208433, NM(236), SITE(133107), t208434, uint32_t(4)); }); });
-(void)({ const Value t208435 = P14_87815; ({ const Value t208436[] = {TX(11432), Value(0.9), TX(1424), Value(1.0)}; invoke(t208435, NM(183), SITE(133108), t208436, uint32_t(4)); }); });
-(void)({ const Value t208437 = P14_87815; ({ const Value t208438[] = {TX(11433), Value(0.9), TX(1424), Value(1.0)}; invoke(t208437, NM(183), SITE(133109), t208438, uint32_t(4)); }); });
-return undefined;
-}
-// function 125056
-Value w14959(const Call& c) { (void)c;     const Value t208893 = listOf(c[0]); Value x_87922 = element(t208893, 0.0); Value y_87923 = element(t208893, 1.0); 
-return listed({x_87922, y_87923});
-}
-// bonnet 128781
-Value w15105(const Call& c) { Globals& G = *now_; (void)c;     Value P14_88906 = c[0]; 
-Value d_88907 = ({ const Value t215377[] = {TX(12787)}; call(G.shut_3781, undefined, t215377, uint32_t(1)); });
-(void)({ const Value t215378 = P14_88906; ({ const Value t215379[] = {d_88907}; invoke(t215378, NM(181), SITE(135787), t215379, uint32_t(1)); }); });
-(void)({ const Value t215380 = P14_88906; ({ const Value t215381[] = {d_88907, Value((-34.0)), Value((-15.0)), listed({listed({Value(0.0), TX(1416), Value(0.5)}), listed({Value(0.55), TX(1355), Value(0.06)}), listed({Value(1.0), TX(1355), Value(0.5)})})}; invoke(t215380, NM(236), SITE(135788), t215381, uint32_t(4)); }); });
-(void)({ const Value t215382 = P14_88906; ({ const Value t215383[] = {({ const Value t215384[] = {TX(12788)}; call(G.run4_3782, undefined, t215384, uint32_t(1)); }), Value(0.4), TX(2505), Value(0.55)}; invoke(t215382, NM(183), SITE(135789), t215383, uint32_t(4)); }); });
-(void)({ const Value t215385 = P14_88906; ({ const Value t215386[] = {({ const Value t215387[] = {TX(12789)}; call(G.run4_3782, undefined, t215387, uint32_t(1)); }), Value(0.4), TX(2505), Value(0.55)}; invoke(t215385, NM(183), SITE(135790), t215386, uint32_t(4)); }); });
-(void)({ const Value t215388 = P14_88906; ({ const Value t215389[] = {({ const Value t215390[] = {TX(12790)}; call(G.run4_3782, undefined, t215390, uint32_t(1)); }), Value(0.4), TX(2505), Value(0.4)}; invoke(t215388, NM(183), SITE(135791), t215389, uint32_t(4)); }); });
-return undefined;
-}
-// screws 129760
-Value w15141(const Call& c) { Globals& G = *now_; (void)c;     Value P14_89110 = c[0]; Value l_89111 = c[1]; Value t217369 = c[2]; if (t217369.undef()) t217369 = listed({Value(120.0), Value(126.0), Value(130.0)}); Value c2_89112 = t217369; 
-for (Walk t217370(l_89111); t217370.next();) { const Value t217371 = listOf(t217370.now()); Value x_89113 = element(t217371, 0.0); Value y_89114 = element(t217371, 1.0);
-(void)({ const Value t217372 = P14_89110; ({ const Value t217373[] = {({ const Value t217374[] = {x_89113, y_89114, Value(0.45)}; call(G.ov2_3783, undefined, t217374, uint32_t(3)); }), c2_89112}; invoke(t217372, NM(181), SITE(136458), t217373, uint32_t(2)); }); });
-}
-return undefined;
-}
-// bonnet 129916
-Value w15154(const Call& c) { Globals& G = *now_; (void)c;     Value P14_89159 = c[0]; 
-Value T4_89160 = ({ const Value t217658[] = {P14_89159}; call(G.top_3936, undefined, t217658, uint32_t(1)); }); Value N8_89161 = ({ const Value t217659[] = {TX(13209)}; call(G.shut_3781, undefined, t217659, uint32_t(1)); });
-(void)({ const Value t217660 = P14_89159; ({ const Value t217661[] = {N8_89161, T4_89160}; invoke(t217660, NM(181), SITE(136580), t217661, uint32_t(2)); }); });
-(void)({ const Value t217662 = P14_89159; ({ const Value t217663[] = {N8_89161, Value((-24.0)), Value((-11.0)), listed({listed({Value(0.0), TX(1424), Value(0.28)}), listed({Value(0.5), TX(1424), Value(0.06)}), listed({Value(1.0), TX(1575), Value(0.3)})})}; invoke(t217662, NM(236), SITE(136581), t217663, uint32_t(4)); }); });
-(void)({ const Value t217664 = P14_89159; ({ const Value t217665[] = {({ const Value t217666[] = {TX(13210)}; call(G.run4_3782, undefined, t217666, uint32_t(1)); }), Value(0.35), TX(1424), Value(0.5)}; invoke(t217664, NM(183), SITE(136582), t217665, uint32_t(4)); }); });
-for (Walk t217667(listed({Value((-86.0)), Value(26.0)})); t217667.next();) { Value x_89162 = t217667.now();
-(void)({ const Value t217668 = P14_89159; ({ const Value t217669[] = {({ const Value t217670[] = {glue({Value((num(x_89162) - 14.0)), TX(13211), Value((num(x_89162) - 8.0)), TX(13212), x_89162, TX(13213), add(x_89162, Value(8.0)), TX(13214), add(x_89162, Value(12.0)), TX(13215)})}; call(G.shut_3781, undefined, t217670, uint32_t(1)); }), Value((-24.0)), Value((-12.0)), listed({listed({Value(0.0), TX(1575), Value(0.0)}), listed({Value(1.0), TX(1575), Value(0.3)})})}; invoke(t217668, NM(236), SITE(136583), t217669, uint32_t(4)); }); });
-}
-for (Walk t217671(listed({Value((-46.0)), Value((-20.0))})); t217671.next();) { Value s2_89163 = t217671.now();
-(void)({ const Value t217672 = P14_89159; ({ const Value t217673[] = {({ const Value t217674[] = {glue({s2_89163, TX(13216), add(s2_89163, Value(1.0)), TX(13217), add(s2_89163, Value(8.0)), TX(13218), add(s2_89163, Value(9.0)), TX(13219)})}; call(G.shut_3781, undefined, t217674, uint32_t(1)); }), TX(1424), Value(0.7)}; invoke(t217672, NM(181), SITE(136584), t217673, uint32_t(3)); }); });
-}
-(void)({ const Value t217675 = P14_89159; ({ const Value t217676[] = {TX(13220), Value(1.0), TX(1424), Value(1.0)}; invoke(t217675, NM(183), SITE(136585), t217676, uint32_t(4)); }); });
-(void)({ const Value t217677 = P14_89159; ({ const Value t217678[] = {TX(13221), Value(0.3), TX(2532), Value(0.5)}; invoke(t217677, NM(183), SITE(136586), t217678, uint32_t(4)); }); });
-return undefined;
-}
-// hex7 130992
-Value w15247(const Call& c) { (void)c;     Value s2_89726 = c[0]; 
-return ({ const Value t219443 = listed({Value(1.0), Value(3.0), Value(5.0)}); ({ const Value t219444[] = {Value(function(w15248, "", 1, {s2_89726}, 2))}; invoke(t219443, NM(16), SITE(137043), t219444, uint32_t(1)); }); });
+// function 131000
+Value w15251(const Call& c) { (void)c;   const Value b_89732 = c.fn->held_()[0]; const Value k_89733 = c.fn->held_()[1];  Value v_89734 = c[0]; Value i_89735 = c[1]; 
+return add(v_89734, Value((num(element(b_89732, i_89735)) * num(k_89733))));
 }
 // one 131669
 Value w15358(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   const Value t220243 = listOf(c[0]); Value what_90104 = element(t220243, 0.0); Value a2_90105 = element(t220243, 1.0); Value b_90106 = element(t220243, 2.0); Value c2_90107 = element(t220243, 3.0); Value d_90108 = element(t220243, 4.0); Value e_90109 = element(t220243, 5.0); Value f3_90110 = element(t220243, 6.0); 
@@ -3803,943 +3753,1100 @@ return Value(0.0);
 } }
 return Value(0.0);
 }
-// function 132011
-Value w15394(const Call& c) { (void)c;   const Value x_90258 = c.fn->held_()[0]; const Value PX_90262 = c.fn->held_()[1]; const double r_90260 = num(c.fn->held_()[2]);  Value X__90264 = c[0]; Value z__90265 = c[1]; 
-return add(x_90258, Value(((num(({ const Value t220717[] = {X__90264, z__90265}; call(PX_90262, undefined, t220717, uint32_t(2)); })) - num(x_90258)) * r_90260)));
+// far7 133991
+Value f15560(Value c2_91351, double k_91352, Value K_91333, Value L3_91334) { 
+return ({ const Value t223333 = K_91333; ({ const Value t223334[] = {c2_91351, get(L3_91334, NM(274), SITE(140409)), Value(k_91352)}; invoke(t223333, NM(234), SITE(140410), t223334, uint32_t(3)); }); });
 }
-// H6 133209
-Value f15490(Value X_90962, Value w_90954) { 
-return ({ const Value t222530 = w_90954; ({ const Value t222531[] = {X_90962}; invoke(t222530, NM(40), SITE(139716), t222531, uint32_t(1)); }); });
+// function 133999
+Value w15563(const Call& c) { (void)c;     Value v_91362 = c[0]; 
+return Value((num(v_91362) / 255.0));
 }
-Value w15490(const Call& c) { (void)c; const Value w_90954 = c.fn->held_()[0]; return Value(f15490(c[0], w_90954)); }
-// function 133291
-Value w15503(const Call& c) { (void)c; const Value self = c.fn->held_()[5];  const Value st4_91026 = c.fn->held_()[0]; const Value o_91021 = c.fn->held_()[1]; const Value t_91012 = c.fn->held_()[2]; const Value s2_91009 = c.fn->held_()[3]; const Value v_91015 = c.fn->held_()[4];  Value p_91027 = c[0]; Value n3_91028 = c[1]; 
-Value q2_91029 = ({ const Value t222639 = element(st4_91026, n3_91028); truthy(t222639) ? t222639 : element(st4_91026, 0.0); }); Value X_91030 = ({ Value t222641 = get(q2_91029, NM(83), SITE(139834)); add(t222641, Value((truthy(get(o_91021, NM(1393), SITE(139837))) ? 0.0 : ({ Value t222640 = get(o_91021, NM(114), SITE(139835)); (num(t222640) * num(get(p_91027, NM(553), SITE(139836)))); })))); }); Value at14_91031 = ({ const Value t222642 = t_91012; ({ const Value t222643[] = {X_91030, Value(object())}; invoke(t222642, NM(53), SITE(139838), t222643, uint32_t(2)); }); });
-(void)({ const Value t222644 = get(self, NM(183), SITE(139839)); ({ const Value t222645[] = {made(SHAPE(2151), {o_91021, p_91027, n3_91028, Value((num(X_91030) - num(s2_91009))), ({ Value t222647 = get(at14_91031, NM(7), SITE(139840)); add(t222647, Value(({ double t222646 = std::cos(num(get(at14_91031, NM(95), SITE(139841)))); (t222646 * num(get(v_91015, NM(394), SITE(139842)))); }))); }), ({ Value t222649 = get(q2_91029, NM(182), SITE(139843)); add(t222649, Value(({ double t222648 = (num(X_91030) - num(get(q2_91029, NM(83), SITE(139844)))); (t222648 * std::tan(num(get(q2_91029, NM(95), SITE(139845))))); }))); }), ({ Value t222651 = get(at14_91031, NM(108), SITE(139846)); add(t222651, Value(({ double t222650 = std::sin(num(get(at14_91031, NM(95), SITE(139847)))); (t222650 * num(get(v_91015, NM(394), SITE(139848)))); }))); }), ({ Value t222652 = get(at14_91031, NM(95), SITE(139849)); add(t222652, Value((less(get(o_91021, NM(114), SITE(139850)), Value(0.0), 1) ? 0.0 : M_PI))); }), Value(({ Value t222653 = get(q2_91029, NM(95), SITE(139851)); (num(t222653) * num(get(o_91021, NM(114), SITE(139852)))); })), Value(0.0)})}; invoke(t222644, NM(2), SITE(139853), t222645, uint32_t(1)); }); });
-return undefined;
+// leafOf 137568
+Value w15875(const Call& c) { Globals& G = *now_; (void)c;     Value i_92890 = c[0]; 
+if (({ Value t228303 = element(G.LEAF6_4208, i_92890); !equal(t228303, ({ 0.0; undefined; })); })) {
+return element(G.LEAF6_4208, i_92890);
 }
-// mod3 133381
-Value w15512(const Call& c) { (void)c;     Value a2_91102 = c[0]; Value b_91103 = c[1]; 
-return Value(Jmod(num(add(Value(Jmod(num(a2_91102), num(b_91103))), b_91103)), num(b_91103)));
+Value d_92891 = element(G.DOORS_4187, i_92890);
+if (!truthy(d_92891)) {
+return ({ const Value t228304 = null; put(G.LEAF6_4208, i_92890, t228304); t228304; });
 }
-// function 134777
-Value w15642(const Call& c) { (void)c;   const Value po_91832 = c.fn->held_()[0]; const double k_91843 = num(c.fn->held_()[1]); const Value c2_91840 = c.fn->held_()[2];  const Value t224905 = listOf(c[0]); Value l_91863 = element(t224905, 1.0); Value w_91864 = element(t224905, 2.0); Value e_91865 = element(t224905, 3.0); Value i_91866 = c[1]; 
-(void)({ const Value t224906 = po_91832; ({ const Value t224907[] = {listed({element(l_91863, 0.0), element(l_91863, 1.0), element(l_91863, 2.0), Value((num(w_91864) * k_91843))}), Value((4.0 + (num(i_91866) * 4.0)))}; invoke(t224906, NM(179), SITE(141823), t224907, uint32_t(2)); }); });
-(void)({ double t224908 = (num(e_91865) * k_91843); f15641(t224908, element(l_91863, 4.0), c2_91840); });
-return undefined;
+Value l_92893 = f15876(get(d_92891, NM(183), SITE(143977))); Value r_92894 = f15876(get(d_92891, NM(126), SITE(143978))); double belt2_92895 = (num(get(d_92891, NM(655), SITE(143979))) / 100.0); Value low9_92896 = ({ const Value t228305 = r_92894; ({ const Value t228306[] = {Value(function(w15879, "", 1, {Value(belt2_92895)}, 2))}; invoke(t228305, NM(52), SITE(143980), t228306, uint32_t(1)); }); });
+return ({ Value t228325 = G.LEAF6_4208; ({ const Value t228324 = made(SHAPE(2185), {l_92893, r_92894, Value(belt2_92895), get(d_92891, NM(635), SITE(143981)), get(d_92891, NM(532), SITE(143982)), get(d_92891, NM(534), SITE(143983)), f15876(get(d_92891, NM(1279), SITE(143984))), f15876(get(d_92891, NM(776), SITE(143985))), Value(({ Value t228307 = element(element(l_92893, 0.0), 1.0); Jmin(num(t228307), num(element(element(r_92894, 0.0), 1.0))); })), Value(({ Value t228312 = element(({ const Value t228308 = l_92893; ({ const Value t228309[] = {Value((-1.0))}; invoke(t228308, NM(53), SITE(143986), t228309, uint32_t(1)); }); }), 1.0); Jmax(num(t228312), num(element(({ const Value t228310 = r_92894; ({ const Value t228311[] = {Value((-1.0))}; invoke(t228310, NM(53), SITE(143987), t228311, uint32_t(1)); }); }), 1.0))); })), ({ const Value t228313 = global(NM(14), SITE(143988)); ({ Arr* t228314 = array(1); spread(t228314, ({ const Value t228315 = l_92893; ({ const Value t228316[] = {Value(function(w15880, "", 1, {}, 2))}; invoke(t228315, NM(16), SITE(143989), t228316, uint32_t(1)); }); })); const Value t228314r = invoke(t228313, NM(287), SITE(143990), t228314->a, uint32_t(t228314->n)); keep(t228314); t228314r; }); }), ({ const Value t228317 = global(NM(14), SITE(143991)); ({ Arr* t228318 = array(1); spread(t228318, ({ const Value t228319 = r_92894; ({ const Value t228320[] = {Value(function(w15881, "", 1, {}, 2))}; invoke(t228319, NM(16), SITE(143992), t228320, uint32_t(1)); }); })); const Value t228318r = invoke(t228317, NM(288), SITE(143993), t228318->a, uint32_t(t228318->n)); keep(t228318); t228318r; }); }), Value(({ Value t228323 = ({ const Value t228321 = low9_92896; ({ const Value t228322[] = {Value(function(w15882, "", 2, {}, 2)), Value(0.0)}; invoke(t228321, NM(498), SITE(143994), t228322, uint32_t(2)); }); }); (num(t228323) / num(lengthOf(low9_92896, SITE(143995)))); }))}); put(t228325, i_92890, t228324); t228324; }); });
 }
-// pose2 137638
-Value w15890(const Call& c) { Globals& G = *now_; (void)c;     Value o_92917 = c[0]; Value hip_92918 = c[1]; Value lean5_92919 = c[2]; Value nod_92920 = c[3]; Value l_92921 = c[4]; Value r_92922 = c[5]; 
-(void)({ const Value t228346 = hip_92918; put(o_92917, Value(0.0), t228346); t228346; });
-(void)({ const double t228347 = (num(lean5_92919) * G.D5_4199); put(o_92917, Value(1.0), Value(t228347)); t228347; });
-(void)({ const double t228348 = (num(nod_92920) * G.D5_4199); put(o_92917, Value(2.0), Value(t228348)); t228348; });
-(void)({ const double t228349 = 0.0; put(o_92917, Value(3.0), Value(t228349)); t228349; });
-(void)({ const double t228350 = G.AN_4221; put(o_92917, Value(4.0), Value(t228350)); t228350; });
-(void)({ const double t228351 = 0.0; put(o_92917, Value(5.0), Value(t228351)); t228351; });
-(void)({ const double t228352 = 0.0; put(o_92917, Value(6.0), Value(t228352)); t228352; });
-(void)({ const double t228353 = G.AN_4221; put(o_92917, Value(7.0), Value(t228353)); t228353; });
-(void)({ const double t228354 = 0.0; put(o_92917, Value(8.0), Value(t228354)); t228354; });
-(void)({ const Value t228355[] = {o_92917, Value(0.0), l_92921}; call(G.hand_4242, undefined, t228355, uint32_t(3)); });
-(void)({ const Value t228356[] = {o_92917, Value(1.0), r_92922}; call(G.hand_4242, undefined, t228356, uint32_t(3)); });
-return undefined;
+// function 138349
+Value w15944(const Call& c) { (void)c;   const double up6_93115 = num(c.fn->held_()[0]);  Value v_93118 = c[0]; 
+return Value(double(i32(Jmin(255.0, (num(v_93118) * up6_93115))) | i32(0.0)));
 }
-// crossed 137693
-Value w15900(const Call& c) { Globals& G = *now_; (void)c;     Value o_92948 = c[0]; Value u_92949 = c[1]; 
-(void)({ const Value t228419[] = {o_92948, Value(G.STAND2_4225), Value((-3.0)), Value(8.0), TX(941), TX(941)}; call(G.pose2_4241, undefined, t228419, uint32_t(6)); });
-(void)({ const Value t228420 = o_92948; const Value t228421 = Value(2.0); const Value t228422 = element(t228420, t228421); const Value t228423 = add(t228422, Value(({ double t228424 = (std::sin((num(u_92949) * 3.0)) * 2.0); (t228424 * G.D5_4199); }))); put(t228420, t228421, t228423); t228423; });
-return undefined;
-}
-// function 139781
-Value w16036(const Call& c) { (void)c;     Value h4_93838 = c[0]; 
-return h4_93838;
-}
-// greeted 141896
-Value w16218(const Call& c) { Globals& G = *now_; (void)c;     Value v_94888 = c[0]; 
-return (truthy(v_94888) ? ({ const Value t234336[] = {G.HI_4327, Value(1.0)}; call(G.write_4329, undefined, t234336, uint32_t(2)); }) : Value(!!truthy(({ const Value t234337[] = {G.HI_4327, Value(0.0)}; call(G.read4_4328, undefined, t234337, uint32_t(2)); }))));
-}
-// may 143275
-Value w16357(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value g_95260 = c[0]; Value t235906 = c[1]; if (t235906.undef()) t235906 = Value(0.0); Value pri_95261 = t235906; 
-Value k_95262 = element(G.KIND12_4372, g_95260);
-return ({ const Value t235912 = ({ const Value t235909 = ({ const Value t235907 = k_95262; !truthy(t235907) ? t235907 : element(get(self, NM(1505), SITE(150749)), g_95260); }); !truthy(t235909) ? t235909 : Value(({ Value t235908 = get(self, NM(1041), SITE(150750)); less(t235908, element(k_95262, 2.0), 3); })); }); !truthy(t235912) ? t235912 : Value((less(pri_95261, Value(1.0), 1) || ({ Value t235911 = get(self, NM(122), SITE(150751)); less(t235911, ({ const Value t235910 = element(get(self, NM(458), SITE(150752)), g_95260); !t235910.none() ? t235910 : Value((-1.0)); }), 3); }))); });
-}
-// loop 143541
-static Sleeper g16400(Call c, Value fn_, Arr* list_) { Globals& G = *now_; (void)c; (void)fn_; (void)list_; Value self = c.self;  Value kind3_95395 = c[0]; 
-Value L3_95396 = ({ const Value t236370 = get(get(self, NM(1505), SITE(151246)), NM(571), SITE(151247)); ({ const Value t236371[] = {Value(function(w16401, "", 1, {kind3_95395, self}, 2))}; invoke(t236370, NM(52), SITE(151248), t236371, uint32_t(1)); }); });
-if (!truthy(lengthOf(L3_95396, SITE(151249)))) {
-co_return null;
-}
-Value m3_95397 = element(L3_95396, double(i32(({ Value t236373 = ({ const Value t236372 = self; invoke(t236372, NM(1269), SITE(151250), nullptr, uint32_t(0)); }); (num(t236373) * num(lengthOf(L3_95396, SITE(151251)))); })) | i32(0.0))); Value b_95398 = made(SHAPE(2283), {kind3_95395, get(m3_95397, NM(49), SITE(151252)), Value(true)});
-if (!truthy(element(G.LAYER_4382, kind3_95395))) {
-(void)({ const Value t236374 = get(m3_95397, NM(49), SITE(151253)); set(self, NM(3654), t236374, SITE(151254)); t236374; });
-}
-(void)({ const Value t236377 = ({ const Value t236375 = self; ({ const Value t236376[] = {get(m3_95397, NM(49), SITE(151255))}; invoke(t236375, NM(3645), SITE(151256), t236376, uint32_t(1)); }); }); ({ const Value t236378[] = {Value(function(w16402, "", 1, {b_95398, m3_95397, self}, 2))}; invoke(t236377, NM(1219), SITE(151257), t236378, uint32_t(1)); }); });
-co_return b_95398;
-}
-Value w16400(const Call& c) { Arr* l = array(c.a, c.n); const Value r = beginAsync(g16400(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// function 143753
-Value w16504(const Call& c) { Globals& G = *now_; (void)c;     Value e_95534 = c[0]; 
-return Value((({ Value t237217 = ({ const Value t237214[] = {e_95534, TX(7988), TX(14025), TX(52), TX(1903), TX(14027), TX(14023), TX(14029), TX(14030)}; call(G.at12_4388, undefined, t237214, uint32_t(9)); }); (num(t237217) * num(({ const Value t237215 = e_95534; ({ const Value t237216[] = {Value((-3.0)), Value(2.0)}; invoke(t237215, NM(377), SITE(151749), t237216, uint32_t(2)); }); }))); }) * 0.9));
-}
-// function 143768
-Value w16518(const Call& c) { (void)c;     Value e_95548 = c[0]; 
-return Value((({ Value t237298 = ({ const Value t237294 = e_95548; ({ const Value t237295[] = {TX(3334), TX(57)}; invoke(t237294, NM(53), SITE(151787), t237295, uint32_t(2)); }); }); (num(t237298) * num(({ const Value t237296 = e_95548; ({ const Value t237297[] = {Value(0.0), Value(5.0)}; invoke(t237296, NM(377), SITE(151788), t237297, uint32_t(2)); }); }))); }) * 0.8));
-}
-// function 143830
-Value w16576(const Call& c) { Globals& G = *now_; (void)c;     Value e_95606 = c[0]; 
-return Value((({ Value t237781 = ({ const Value t237780[] = {e_95606, TX(166), TX(14003), TX(6573), TX(14059), TX(1762), TX(2085), TX(14041), TX(14028)}; call(G.at12_4388, undefined, t237780, uint32_t(9)); }); (num(t237781) * (equal(get(e_95606, NM(376), SITE(151992)), TX(14028)) ? 0.4 : 1.0)); }) * 0.25));
-}
-// function 143853
-Value w16598(const Call& c) { Globals& G = *now_; (void)c;     Value e_95628 = c[0]; 
-return Value(({ double t237917 = ({ double t237914 = ({ double t237913 = ({ double t237910 = ({ Value t237908 = ({ const Value t237904 = e_95628; ({ const Value t237905[] = {Value(195.0), Value(272.0)}; invoke(t237904, NM(395), SITE(152064), t237905, uint32_t(2)); }); }); (num(t237908) * num(({ const Value t237906 = e_95628; ({ const Value t237907[] = {Value(16.0), Value(30.0)}; invoke(t237906, NM(377), SITE(152065), t237907, uint32_t(2)); }); }))); }); (t237910 * num(({ const Value t237909[] = {get(e_95628, NM(104), SITE(152066)), Value(14.0), Value(19.0)}; call(G.up3_4386, undefined, t237909, uint32_t(3)); }))); }); (t237913 * num(({ const Value t237911 = e_95628; ({ const Value t237912[] = {TX(1799), TX(14006)}; invoke(t237911, NM(53), SITE(152067), t237912, uint32_t(2)); }); }))); }); (t237914 * double(less(get(e_95628, NM(182), SITE(152068)), Value(2200.0), 0))); }); (t237917 * (0.4 + (0.6 * num(({ const Value t237915 = e_95628; ({ const Value t237916[] = {Value(37.0)}; invoke(t237915, NM(70), SITE(152069), t237916, uint32_t(1)); }); }))))); }));
-}
-// sc 148198
-double f17255(Value d_97846, Value m3_97808) { Globals& G = *now_; 
-return ({ double t245631 = (num(m3_97808) * G.Z02_4485); (t245631 / num(add(Value(G.Z02_4485), d_97846))); });
-}
-Value w17255(const Call& c) { (void)c; const Value m3_97808 = c.fn->held_()[0]; return Value(f17255(c[0], m3_97808)); }
-// function 148356
-Value w17278(const Call& c) { (void)c;   const Value far7_97972 = c.fn->held_()[0];  Value q2_97985 = c[0]; 
-return Value((truthy(far7_97972) ? less(get(q2_97985, NM(112), SITE(158675)), Value((-7.15)), 0) : less(get(q2_97985, NM(112), SITE(158676)), Value((-7.15)), 3)));
-}
-// go4 149568
-Value f17396(Value a2_98479, Value b_98480, double T4_98481, Value dt_98471) { 
-double d_98482 = (num(b_98480) - num(a2_98479));
-return ((std::fabs(d_98482) < 0.001) ? b_98480 : add(a2_98479, Value((d_98482 * (1.0 - std::exp(((-num(dt_98471)) / T4_98481)))))));
-}
-// lines 151882
-Value w17679(const Call& c) { (void)c;      
-return listed({listed({TX(2453), TX(14863), TX(162)}), listed({TX(2), TX(14864)}), listed({TX(2453), TX(14865), TX(162)})});
-}
-// function 153023
-Value w17931(const Call& c) { (void)c;     Value x_99524 = c[0]; Value y_99525 = c[1]; 
-return Value((num(y_99525) - num(x_99524)));
-}
-// function 153329
-Value w17981(const Call& c) { (void)c;     Value q2_99596 = c[0]; 
-return Value(equal(get(q2_99596, NM(135), SITE(162978)), TX(1285)));
-}
-// ok 153510
-Value w18033(const Call& c) { (void)c;     Value s2_99656 = c[0]; 
-return ({ const Value t249970 = get(s2_99656, NM(1391), SITE(163061)); ({ const Value t249971[] = {Value(function(w18034, "", 1, {s2_99656}, 2))}; invoke(t249970, NM(55), SITE(163062), t249971, uint32_t(1)); }); });
-}
-// function 153520
-Value w18076(const Call& c) { Globals& G = *now_; (void)c;   const Value s2_99681 = c.fn->held_()[0];  Value c2_99682 = c[0]; 
-return ({ const bool t250032 = ({ Value t250030 = get(c2_99682, NM(49), SITE(163116)); equal(t250030, ({ Value t250027; t250027 = ({ const Value t250029 = ({ const Value t250028 = get(s2_99681, NM(769), SITE(163117)); if (t250028.none()) goto L250026; get(t250028, NM(236), SITE(163118)); }); if (t250029.none()) goto L250026; get(t250029, NM(930), SITE(163119)); }); L250026: t250027; })); }); !t250032 ? Value(t250032) : ({ const Value t250031[] = {s2_99681, c2_99682}; call(G.fit_4778, undefined, t250031, uint32_t(2)); }); });
-}
-// function 153718
-Value w18108(const Call& c) { (void)c;   const Value f3_99744 = c.fn->held_()[0];  Value y_99746 = c[0]; 
-return Value(equal(get(y_99746, NM(181), SITE(163257)), f3_99744));
-}
-// function 153723
-Value w18109(const Call& c) { (void)c;   const Value l_99741 = c.fn->held_()[0];  Value x_99747 = c[0]; 
-return Value(!equal(x_99747, l_99741));
-}
-// fits 154433
-Value w18182(const Call& c) { (void)c;     Value i_99977 = c[0]; 
-return Value(!truthy(({ const Value t251231 = listed({Value(15.0), Value(18.0), Value(22.0)}); ({ const Value t251232[] = {i_99977}; invoke(t251231, NM(277), SITE(164022), t251232, uint32_t(1)); }); })));
-}
-// finalPrice 154435
-Value w18188(const Call& c) { Globals& G = *now_; (void)c;     Value i_99984 = c[0]; Value t251239 = c[1]; if (t251239.undef()) t251239 = TX(2880); Value who4_99985 = t251239; 
-return ({ const Value t251240[] = {({ Value t251247 = ({ const Value t251241[] = {Value((num(({ Value t251243; t251243 = ({ const Value t251244 = element(G.CARS4_4610, i_99984); if (t251244.none()) goto L251242; get(t251244, NM(82), SITE(164030)); }); L251242: t251243; })) * 0.16)), Value(40.0), Value(1800.0)}; call(G.clamp29_4595, undefined, t251241, uint32_t(3)); }); add(t251247, Value((equal(who4_99985, TX(2880)) ? 0.0 : ({ double t251246 = (truthy(({ const Value t251245[] = {i_99984}; call(G.bikey_4624, undefined, t251245, uint32_t(1)); })) ? 1.0 : 3.0); (t251246 * num(get(element(G.HANDS_4644, who4_99985), NM(1589), SITE(164031)))); })))); })}; call(G.round52_4600, undefined, t251240, uint32_t(1)); });
-}
-// f3 155120
-Value f18232(Value v_100079, Value s2_100075, Value e_100076) { Globals& G = *now_; 
-return ({ const Value t251415[] = {Value(Jround(({ double t251420 = ({ Value t251419 = ({ const Value t251416[] = {s2_100075, ({ const Value t251417 = v_100079; truthy(t251417) ? t251417 : Value(0.0); })}; call(G.pays_4846, undefined, t251416, uint32_t(2)); }); (num(t251419) * num(({ const Value t251418 = get(e_100076, NM(60), SITE(164181)); truthy(t251418) ? t251418 : Value(1.0); }))); }); (t251420 * (truthy(get(e_100076, NM(1918), SITE(164182))) ? G.CLUTCHPAY_4652 : 1.0)); })))}; call(G.money_4599, undefined, t251415, uint32_t(1)); });
-}
-// function 155660
-Value w18300(const Call& c) { (void)c;     Value x_100236 = c[0]; Value y_100237 = c[1]; 
-return Value(({ Value t252127 = ({ const Value t252125 = get(y_100237, NM(1972), SITE(164934)); truthy(t252125) ? t252125 : Value(0.0); }); (num(t252127) - num(({ const Value t252126 = get(x_100236, NM(1972), SITE(164935)); truthy(t252126) ? t252126 : Value(0.0); }))); }));
-}
-// function 155670
-Value w18309(const Call& c) { Globals& G = *now_; (void)c;     Value x_100248 = c[0]; 
-return ({ const Value t252135[] = {glue({TX(15916), ({ const Value t252136[] = {get(x_100248, NM(110), SITE(164944))}; call(G.the_4620, undefined, t252136, uint32_t(1)); })}), listed({TX(2787), get(x_100248, NM(49), SITE(164945))})}; call(G.go_4857, undefined, t252135, uint32_t(2)); });
-}
-// function 155686
-Value w18330(const Call& c) { Globals& G = *now_; (void)c;     Value k2_100292 = c[0]; 
-return get(element(G.GEAR_4715, k2_100292), NM(64), SITE(165283));
-}
-// function 155728
-Value w18363(const Call& c) { (void)c;     Value x_100338 = c[0]; 
-return ({ const Value t252620 = ({ const Value t252616 = ({ const Value t252615 = get(x_100338, NM(554), SITE(165409)); !truthy(t252615) ? t252615 : Value(!truthy(get(get(x_100338, NM(554), SITE(165410)), NM(910), SITE(165411)))); }); !truthy(t252616) ? t252616 : Value(!truthy(get(get(x_100338, NM(554), SITE(165412)), NM(236), SITE(165413)))); }); !truthy(t252620) ? t252620 : ({ const bool t252619 = !truthy(get(get(x_100338, NM(235), SITE(165414)), NM(854), SITE(165415))); t252619 ? Value(t252619) : ({ const Value t252617 = regex(TX(15738), ""); ({ const Value t252618[] = {get(get(x_100338, NM(235), SITE(165416)), NM(854), SITE(165417))}; invoke(t252617, NM(210), SITE(165418), t252618, uint32_t(1)); }); }); }); });
-}
-// function 155768
-Value w18389(const Call& c) { Globals& G = *now_; (void)c;   const Value s2_100387 = c.fn->held_()[0];  Value c2_100388 = c[0]; 
-return made(SHAPE(2548), {get(element(G.CLASSES_4646, c2_100388), NM(64), SITE(165649)), ({ const Value t252824 = ({ const Value t252822 = f4995(s2_100387, c2_100388); ({ const Value t252823[] = {Value(0.0), Value(10.0)}; invoke(t252822, NM(211), SITE(165650), t252823, uint32_t(2)); }); }); ({ const Value t252825[] = {Value(function(w18390, "", 2, {}, 2))}; invoke(t252824, NM(16), SITE(165651), t252825, uint32_t(1)); }); })});
-}
-// fuel 156043
-Value w18451(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value r_100528 = c[0]; 
-return Value(({ Value t253282 = get(({ const Value t253277[] = {get(({ Value t253278 = get(get(self, NM(3524), SITE(166157)), NM(1391), SITE(166158)); element(t253278, get(get(r_100528, NM(930), SITE(166159)), NM(110), SITE(166160))); }), NM(1169), SITE(166161))}; call(G.tankOf_27, undefined, t253277, uint32_t(1)); }), NM(288), SITE(166162)); Jmin(num(t253282), num(({ const Value t253281 = get(get(r_100528, NM(930), SITE(166163)), NM(441), SITE(166164)); !t253281.none() ? t253281 : Value((num(get(({ const Value t253279[] = {get(({ Value t253280 = get(get(self, NM(3524), SITE(166165)), NM(1391), SITE(166166)); element(t253280, get(get(r_100528, NM(930), SITE(166167)), NM(110), SITE(166168))); }), NM(1169), SITE(166169))}; call(G.tankOf_27, undefined, t253279, uint32_t(1)); }), NM(288), SITE(166170))) * 0.35)); }))); }));
-}
-// function 156702
-Value w18494(const Call& c) { (void)c;     Value c2_100622 = c[0]; 
-return ({ const Value t253497 = c2_100622; ({ const Value t253498[] = {TX(1229), Value(function(w18495, "", 1, {c2_100622}, 2))}; invoke(t253497, NM(2211), SITE(166488), t253498, uint32_t(2)); }); });
-}
-// drawing 156821
-Value w18535(const Call& c) { Globals& G = *now_; (void)c;      
-return G.drawing_4912;
-}
-// function 157196
-Value w18564(const Call& c) { (void)c;     Value c2_100833 = c[0]; 
-Value w_100834 = get(get(c2_100833, NM(1492), SITE(167022)), NM(341), SITE(167023));
-(void)({ const Value t254055 = get(c2_100833, NM(1492), SITE(167024)); ({ Arr* t254056 = array(3); t254056->push(get(c2_100833, NM(7), SITE(167025))); t254056->push(made(SHAPE(2568), {({ const Value t254057 = get(get(c2_100833, NM(77), SITE(167026)), NM(0), SITE(167027)); truthy(t254057) ? t254057 : Value(0.0); }), Value(6500.0), Value((truthy(get(get(c2_100833, NM(77), SITE(167028)), NM(336), SITE(167029))) ? 1.0 : 0.0)), Value(0.0), Value(0.0), Value(0.0)})); spread(t254056, w_100834); const Value t254056r = invoke(t254055, NM(1954), SITE(167030), t254056->a, uint32_t(t254056->n)); keep(t254056); t254056r; }); });
-const Value t254058 = listOf(w_100834); Value a2_100835 = element(t254058, 0.0); Value b_100836 = element(t254058, 1.0); Value W8_100837 = element(t254058, 2.0); Value H6_100838 = element(t254058, 3.0); double u_100839 = (Jmod(num(get(c2_100833, NM(122), SITE(167031))), 9.0) / 7.0);
-if (truthy(get(get(c2_100833, NM(77), SITE(167032)), NM(3921), SITE(167033)))) {
+// body 138929
+Value w15993(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value t_93362 = c[0]; Value dt_93363 = c[1]; Value v_93364 = c[2]; Value w_93365 = c[3]; 
+Value p_93366 = get(self, NM(2409), SITE(145102)); Value c2_93367 = get(self, NM(128), SITE(145103)); Value q2_93368 = (truthy(get(self, NM(1981), SITE(145105))) ? Value(0.0) : ({ const Value t229937[] = {({ const Value t229938 = get(t_93362, NM(236), SITE(145104)); truthy(t229938) ? t229938 : Value(0.0); }), Value((-2.5)), Value(2.5)}; call(G.clamp18_4203, undefined, t229937, uint32_t(3)); })); double W8_93369 = ({ double t229939 = G.TAU62_4198; (t229939 * num(get(c2_93367, NM(2467), SITE(145106)))); }); double n3_93370 = Jmax(1.0, std::ceil((num(dt_93363) / 0.008))); double h4_93371 = (num(dt_93363) / n3_93370); double want_93372 = ({ double t229941 = ({ double t229940 = (num(q2_93368) * num(get(c2_93367, NM(3410), SITE(145107)))); (t229940 * G.D5_4199); }); (t229941 * ((equal(get(self, NM(56), SITE(145108)), TX(1226)) && less(q2_93368, Value(0.0), 1)) ? 0.5 : 1.0)); }); Value b_93373 = ({ const Value t229942 = get(c2_93367, NM(96), SITE(145109)); truthy(t229942) ? t229942 : Value((equal(get(self, NM(56), SITE(145111)), TX(8796)) ? (num(get(self, NM(1118), SITE(145110))) * 0.36) : 0.0)); }); Value hc_93374 = ({ const Value t229943 = get(c2_93367, NM(3473), SITE(145112)); truthy(t229943) ? t229943 : Value(0.62); });
+{ double i_93378 = 0.0;
+for (; (i_93378 < n3_93370); (i_93378 = (i_93378 + 1.0))) {
 {
-(void)({ const Value t254059 = TX(16234); set(get(c2_100833, NM(7), SITE(167034)), NM(25), t254059, SITE(167035)); t254059; });
-(void)({ const Value t254060 = get(c2_100833, NM(7), SITE(167036)); ({ const Value t254061[] = {add(a2_100835, Value(3.0)), add(b_100836, Value(3.0)), Value((num(W8_100837) - 6.0)), Value(17.0)}; invoke(t254060, NM(44), SITE(167037), t254061, uint32_t(4)); }); });
-(void)({ const Value t254062 = get(c2_100833, NM(221), SITE(167038)); ({ const Value t254063[] = {add(a2_100835, Value((num(W8_100837) / 2.0))), add(b_100836, Value(15.0)), Value(function(w18565, "", 1, {c2_100833}, 2))}; invoke(t254062, NM(53), SITE(167039), t254063, uint32_t(3)); }); });
-}
-}
-if ((u_100839 < 1.0)) {
+(void)({ const Value t229945 = p_93366; const Value t229947 = get(t229945, NM(3442), SITE(145113)); const Value t229948 = add(t229947, Value((({ double t229949 = (((want_93372 - num(get(p_93366, NM(169), SITE(145114)))) * W8_93369) * W8_93369); (t229949 - (((2.0 * 0.3) * W8_93369) * num(get(p_93366, NM(3442), SITE(145115))))); }) * h4_93371))); set(t229945, NM(3442), t229948, SITE(145116)); t229948; });
+(void)({ const Value t229950 = p_93366; const Value t229952 = get(t229950, NM(169), SITE(145117)); const Value t229953 = add(t229952, Value((num(get(p_93366, NM(3442), SITE(145118))) * h4_93371))); set(t229950, NM(169), t229953, SITE(145119)); t229953; });
+(void)({ const Value t229954 = p_93366; const Value t229956 = get(t229954, NM(3441), SITE(145120)); const Value t229957 = add(t229956, Value((({ double t229958 = ((((-num(get(p_93366, NM(3416), SITE(145121)))) * W8_93369) * W8_93369) * 1.2); (t229958 - (((2.0 * 0.3) * W8_93369) * num(get(p_93366, NM(3441), SITE(145122))))); }) * h4_93371))); set(t229954, NM(3441), t229957, SITE(145123)); t229957; });
+(void)({ const Value t229961 = ({ const Value t229959[] = {({ Value t229960 = get(p_93366, NM(3416), SITE(145124)); add(t229960, Value((num(get(p_93366, NM(3441), SITE(145125))) * h4_93371))); }), Value((-0.07)), Value(0.07)}; call(G.clamp18_4203, undefined, t229959, uint32_t(3)); }); set(p_93366, NM(3416), t229961, SITE(145126)); t229961; });
+if (truthy(({ const Value t229962 = b_93373; !truthy(t229962) ? t229962 : Value(!truthy(get(self, NM(1981), SITE(145127)))); }))) {
 {
-(void)({ const Value t254064 = TX(16235); set(get(c2_100833, NM(7), SITE(167040)), NM(25), t254064, SITE(167041)); t254064; });
-(void)({ const Value t254065 = get(c2_100833, NM(7), SITE(167042)); ({ const Value t254066[] = {({ Value t254067 = add(a2_100835, Value(6.0)); add(t254067, Value(((num(W8_100837) - 12.0) * u_100839))); }), add(b_100836, Value(22.0)), Value(1.4), Value((num(H6_100838) - 36.0))}; invoke(t254065, NM(44), SITE(167043), t254066, uint32_t(4)); }); });
-}
-}
-return undefined;
-}
-// function 157230
-Value w18572(const Call& c) { (void)c;   const Value c2_100850 = c.fn->held_()[0];  Value p_100851 = c[0]; 
-(void)({ const Value t254096 = p_100851; ({ const Value t254097[] = {Value(0.0), Value(0.0), Value(0.1), Value(0.15), TX(2629), Value(1.0), Value(0.01)}; invoke(t254096, NM(126), SITE(167082), t254097, uint32_t(7)); }); });
-(void)({ const Value t254098 = p_100851; ({ const Value t254099[] = {Value(0.05), Value(0.1), Value(0.014), ((Jmod(num(get(c2_100850, NM(122), SITE(167083))), 1.6) < 0.8) ? TX(3911) : TX(16241)), Value(0.0)}; invoke(t254098, NM(112), SITE(167084), t254099, uint32_t(5)); }); });
-(void)({ const Value t254100 = p_100851; ({ const Value t254101[] = {listed({listed({Value(0.05), Value(0.0)}), listed({Value(0.05), Value((-0.12))})}), TX(3779), Value(0.012)}; invoke(t254100, NM(183), SITE(167085), t254101, uint32_t(3)); }); });
-(void)({ const Value t254102 = p_100851; ({ const Value t254103[] = {Value(0.025), Value((-0.24)), Value(0.05), Value(0.13), TX(14160), Value(1.0), Value(0.01)}; invoke(t254102, NM(126), SITE(167086), t254103, uint32_t(7)); }); });
-return undefined;
-}
-// run8 157595
-Value w18661(const Call& c) { (void)c;     Value G16_100975 = c[0]; 
-return Value(({ double t254300 = (truthy(({ const Value t254295 = get(G16_100975, NM(2168), SITE(167275)); !truthy(t254295) ? t254295 : get(G16_100975, NM(555), SITE(167276)); })) ? (({ double t254294 = ({ Value t254293 = get(G16_100975, NM(128), SITE(167272)); (num(t254293) - num(get(G16_100975, NM(1915), SITE(167273)))); }); (t254294 + (num(get(G16_100975, NM(770), SITE(167274))) / 2.0)); }) + 0.1) : 0.0); double t254301 = ({ Value t254297 = ({ Value t254296 = get(get(G16_100975, NM(359), SITE(167277)), NM(7), SITE(167278)); add(t254296, Value((num(get(get(G16_100975, NM(359), SITE(167279)), NM(126), SITE(167280))) * 0.6))); }); (num(t254297) - num(get(G16_100975, NM(128), SITE(167281)))); }); Jmax(Jmax(Jmax(1.95, t254300), t254301), ({ double t254299 = ({ Value t254298 = get(G16_100975, NM(128), SITE(167282)); (num(t254298) - num(get(get(G16_100975, NM(533), SITE(167283)), NM(7), SITE(167284)))); }); (t254299 + (num(get(get(G16_100975, NM(533), SITE(167285)), NM(126), SITE(167286))) * 0.6)); })); }));
-}
-// function 158229
-Value w18724(const Call& c) { Globals& G = *now_; (void)c;   const Value c2_101163 = c.fn->held_()[0];  Value p2_101165 = c[0]; 
-return ({ const Value t254869[] = {p2_101165, get(c2_101163, NM(122), SITE(167633)), made(SHAPE(864), {get(get(c2_101163, NM(77), SITE(167634)), NM(2186), SITE(167635)), get(get(c2_101163, NM(77), SITE(167636)), NM(2186), SITE(167637))})}; call(G.cat2_4972, undefined, t254869, uint32_t(3)); });
-}
-// function 158506
-Value w18771(const Call& c) { (void)c;     Value p2_101306 = c[0]; 
-(void)({ const Value t255178 = p2_101306; ({ const Value t255179[] = {Value((-0.03)), Value((-0.02)), Value(0.06), Value(0.04), TX(4228)}; invoke(t255178, NM(126), SITE(167882), t255179, uint32_t(5)); }); });
-(void)({ const Value t255180 = p2_101306; ({ const Value t255181[] = {Value(0.0), Value(0.0), Value(0.06), Value(1.0), Value(5.3), TX(16254), Value(0.014)}; invoke(t255180, NM(175), SITE(167883), t255181, uint32_t(7)); }); });
-(void)({ const Value t255182 = p2_101306; ({ const Value t255183[] = {Value(0.04), Value((-0.012)), Value(0.08), Value(0.024), TX(16254)}; invoke(t255182, NM(126), SITE(167884), t255183, uint32_t(5)); }); });
-return undefined;
-}
-// function 159192
-Value w18898(const Call& c) { (void)c;     Value c2_101505 = c[0]; 
-return Value(!truthy(get(c2_101505, NM(1951), SITE(168339))));
-}
-// under9 159320
-Value w18911(const Call& c) { (void)c;     Value p_101543 = c[0]; 
-return ({ const Value t255870 = listed({listed({Value(0.5), TX(4068), TX(16451)}), listed({Value(0.72), TX(16452), TX(16453)}), listed({Value(0.94), TX(4173), TX(16454)})}); ({ const Value t255871[] = {Value(function(w18912, "", 2, {p_101543}, 2))}; invoke(t255870, NM(21), SITE(168424), t255871, uint32_t(1)); }); });
-}
-// function 160131
-Value w19017(const Call& c) { Globals& G = *now_; (void)c;   const Value f3_101814 = c.fn->held_()[0];  Value c2_101816 = c[0]; 
-return (truthy(get(get(c2_101816, NM(633), SITE(169013)), NM(924), SITE(169014))) ? ({ const Value t256706 = get(G.STORIES2_5075, NM(1747), SITE(169012)); const Value t256707 = element(t256706, Value(1.0)); ({ const Value t256708[] = {c2_101816}; call(t256707, t256706, t256708, uint32_t(1)); }); }) : ({ const Value t256709[] = {c2_101816}; call(f3_101814, undefined, t256709, uint32_t(1)); }));
-}
-// function 160362
-Value w19050(const Call& c) { Globals& G = *now_; (void)c;   const bool truck3_101857 = truthy(c.fn->held_()[0]); const Value shop2_101845 = c.fn->held_()[1];  Value p3_101885 = c[0]; 
-(void)({ const Value t256933 = p3_101885; ({ const Value t256934[] = {Value(0.55), Value(0.62), Value(0.5)}; invoke(t256933, NM(315), SITE(169129), t256934, uint32_t(3)); }); });
-(void)({ const Value t256935 = p3_101885; ({ const Value t256936[] = {Value(0.0), Value(0.0), Value(1.1), Value(0.82), TX(16578), G.INK13_5082, Value(0.03)}; invoke(t256935, NM(126), SITE(169130), t256936, uint32_t(7)); }); });
-(void)({ const Value t256937 = p3_101885; ({ const Value t256938[] = {Value(0.0), Value(0.7), Value(1.1), Value(0.02), TX(4102), Value(0.0)}; invoke(t256937, NM(126), SITE(169131), t256938, uint32_t(6)); }); });
-(void)({ const Value t256939 = p3_101885; ({ const Value t256940[] = {Value(0.98), Value(0.6), Value(0.06), Value(0.05), TX(1636), Value(0.0)}; invoke(t256939, NM(126), SITE(169132), t256940, uint32_t(6)); }); });
-(void)({ const Value t256941 = p3_101885; ({ const Value t256942[] = {TX(8455), Value(0.5), Value(0.4), Value(0.13), TX(1630), TX(11), Value(600.0)}; invoke(t256941, NM(122), SITE(169133), t256942, uint32_t(7)); }); });
-(void)({ const Value t256943 = p3_101885; ({ const Value t256944[] = {TX(16579), Value(0.5), Value(0.3), Value(0.055), TX(3823)}; invoke(t256943, NM(122), SITE(169134), t256944, uint32_t(5)); }); });
-(void)({ const Value t256945 = p3_101885; ({ const Value t256946[] = {Value(0.12), Value(0.82), Value(0.3), Value(0.035), TX(16580), G.INK13_5082, Value(0.004)}; invoke(t256945, NM(126), SITE(169135), t256946, uint32_t(7)); }); });
-(void)({ const Value t256947 = p3_101885; ({ const Value t256948[] = {Value(0.3), Value(0.855), Value(function(w19051, "", 1, {}, 2))}; invoke(t256947, NM(431), SITE(169136), t256948, uint32_t(3)); }); });
-if (truck3_101857) {
+Value a2_93379 = get(p_93366, NM(1087), SITE(145128)); double r22_93380 = (({ double t229963 = (num(b_93373) * num(b_93373)); (t229963 + (num(hc_93374) * num(hc_93374))); }) + 0.2); double up6_93381 = ({ double t229966 = (num(q2_93368) * ({ double t229964 = (num(hc_93374) * std::cos(num(a2_93379))); (t229964 + (num(b_93373) * std::sin(num(a2_93379)))); })); (t229966 - ({ double t229965 = (num(b_93373) * std::cos(num(a2_93379))); (t229965 - (num(hc_93374) * std::sin(num(a2_93379)))); })); });
+(void)({ const Value t229967 = p_93366; const Value t229969 = get(t229967, NM(3440), SITE(145129)); const Value t229970 = add(t229969, Value((({ double t229972 = ({ double t229971 = ((G.G13_4200 * up6_93381) / r22_93380); (t229971 - (less(a2_93379, Value(0.1), 1) ? ((num(a2_93379) - 0.1) * 55.0) : 0.0)); }); (t229972 - (num(get(p_93366, NM(3440), SITE(145130))) * 5.0)); }) * h4_93371))); set(t229967, NM(3440), t229970, SITE(145131)); t229970; });
+(void)({ const Value t229973 = add(a2_93379, Value((num(get(p_93366, NM(3440), SITE(145132))) * h4_93371))); set(p_93366, NM(1087), t229973, SITE(145133)); t229973; });
+if (less(get(p_93366, NM(1087), SITE(145134)), Value(0.0), 0)) {
 {
-(void)({ const Value t256949 = p3_101885; ({ const Value t256950[] = {TX(16581), TX(16582)}; invoke(t256949, NM(217), SITE(169137), t256950, uint32_t(2)); }); });
-(void)({ const Value t256951 = p3_101885; ({ const Value t256952[] = {listed({listed({Value(0.66), Value(0.88)}), listed({Value(0.98), Value(0.88)})}), TX(4068), Value(0.02)}; invoke(t256951, NM(183), SITE(169138), t256952, uint32_t(3)); }); });
-(void)({ const Value t256953 = p3_101885; ({ const Value t256954[] = {TX(16583), TX(4455), Value(0.0)}; invoke(t256953, NM(217), SITE(169139), t256954, uint32_t(3)); }); });
+if (less(get(p_93366, NM(3440), SITE(145135)), Value((-0.3)), 0)) {
+(void)({ const Value t229974 = p_93366; const Value t229976 = get(t229974, NM(3441), SITE(145136)); const double t229977 = (num(t229976) - 0.1); set(t229974, NM(3441), Value(t229977), SITE(145137)); t229977; });
+}
+(void)({ const double t229978 = 0.0; set(p_93366, NM(1087), Value(t229978), SITE(145138)); t229978; });
+(void)({ const double t229979 = 0.0; set(p_93366, NM(3440), Value(t229979), SITE(145139)); t229979; });
+}
+}
 }
 } else {
-(void)({ const Value t256955 = p3_101885; ({ const Value t256956[] = {Value(0.82), Value(0.82), Value(function(w19052, "", 1, {}, 2))}; invoke(t256955, NM(431), SITE(169140), t256956, uint32_t(3)); }); });
+(void)({ const double t229981 = ({ const double t229980 = 0.0; set(p_93366, NM(3440), Value(t229980), SITE(145140)); t229980; }); set(p_93366, NM(1087), Value(t229981), SITE(145141)); t229981; });
 }
-(void)({ const Value t256957 = p3_101885; ({ const Value t256958[] = {({ const Value t256960 = ({ Value t256959 = made(SHAPE(2607), {TX(16584), TX(16585), TX(16586)}); element(t256959, get(get(shop2_101845, NM(554), SITE(169141)), NM(1928), SITE(169142))); }); truthy(t256960) ? t256960 : TX(16587); }), Value(0.27), Value(0.828), Value(0.026), TX(16588)}; invoke(t256957, NM(122), SITE(169143), t256958, uint32_t(5)); }); });
+}
+} }
+bool run9_93375 = (less(get(t_93362, NM(2321), SITE(145142)), Value(0.0), 1) && less(get(t_93362, NM(1839), SITE(145143)), Value(0.0), 1)); bool crank7_93376 = (!run9_93375 && less(get(t_93362, NM(2392), SITE(145144)), Value(0.0), 1));
+(void)({ const double t229988 = (equal(get(self, NM(56), SITE(145147)), TX(1226)) ? 0.0 : (({ double t229987 = ({ double t229985 = ({ Value t229984 = ({ const Value t229982[] = {Value((((num(w_93365) - num(v_93364)) / 9.0) - 0.15))}; call(G.clamp18_4203, undefined, t229982, uint32_t(1)); }); (num(t229984) * num(({ const Value t229983[] = {Value((1.0 - (num(v_93364) / 25.0)))}; call(G.clamp18_4203, undefined, t229983, uint32_t(1)); }))); }); (t229985 * (less(get(t_93362, NM(35), SITE(145145)), Value(0.0), 1) ? 1.0 : 0.0)); }); (t229987 * std::sin((({ Value t229986 = get(self, NM(123), SITE(145146)); (num(t229986) * G.TAU62_4198); }) * 11.5))); }) * 0.022)); set(p_93366, NM(819), Value(t229988), SITE(145148)); t229988; });
+Value idle5_93377 = (run9_93375 ? ({ const Value t229989[] = {Value((1.35 - ({ Value t229992 = ({ const Value t229990 = get(t_93362, NM(0), SITE(145149)); truthy(t229990) ? t229990 : Value(0.0); }); (num(t229992) / (num(({ const Value t229991 = get(get(self, NM(3420), SITE(145150)), NM(1863), SITE(145151)); truthy(t229991) ? t229991 : Value(900.0); })) * 2.6)); })))}; call(G.clamp18_4203, undefined, t229989, uint32_t(1)); }) : Value((crank7_93376 ? 0.8 : 0.0)));
+(void)({ const double t229998 = ({ double t229997 = ((num(idle5_93377) * num(get(c2_93367, NM(2216), SITE(145152)))) * 0.01); (t229997 * std::sin(({ double t229996 = ({ Value t229993 = get(self, NM(123), SITE(145153)); (num(t229993) * G.TAU62_4198); }); (t229996 * Jmin(13.0, ({ double t229995 = (crank7_93376 ? 4.0 : (num(({ const Value t229994 = get(t_93362, NM(0), SITE(145154)); truthy(t229994) ? t229994 : Value(0.0); })) / 60.0)); (t229995 * num(get(c2_93367, NM(3411), SITE(145155)))); }))); }))); }); set(p_93366, NM(2216), Value(t229998), SITE(145156)); t229998; });
+(void)({ const Value t229999 = p_93366; const Value t230001 = get(t229999, NM(3417), SITE(145157)); const Value t230002 = add(t230001, Value(({ double t230005 = ({ Value t230004 = (truthy(get(self, NM(2070), SITE(145161))) ? ({ const Value t230003[] = {get(self, NM(110), SITE(145158)), get(get(self, NM(2070), SITE(145159)), NM(53), SITE(145160))}; call(G.flatDrop_4269, undefined, t230003, uint32_t(2)); }) : Value(0.0)); (num(t230004) - num(get(p_93366, NM(3417), SITE(145162)))); }); (t230005 * Jmin(1.0, (num(dt_93363) * 14.0))); }))); set(t229999, NM(3417), t230002, SITE(145163)); t230002; });
 return undefined;
 }
-// function 160800
-Value w19140(const Call& c) { Globals& G = *now_; (void)c;   const Value G16_102126 = c.fn->held_()[0]; const Value t_102127 = c.fn->held_()[1]; const Value run9_102128 = c.fn->held_()[2];  Value p_102129 = c[0]; 
-return ({ const Value t257526[] = {p_102129, Value((num(get(G16_102126, NM(534), SITE(169488))) - 0.3)), made(SHAPE(865), {t_102127, run9_102128})}; call(G.dropped_5110, undefined, t257526, uint32_t(3)); });
+// function 139702
+Value w16025(const Call& c) { (void)c;   const Value q2_93740 = c.fn->held_()[0];  Value p_93770 = c[0]; 
+return Value(({ Value t231222 = element(p_93770, 1.0); less(t231222, add(get(q2_93740, NM(655), SITE(146315)), Value(0.01)), 1); }));
 }
-// stream5 161764
-Value w19174(const Call& c) { (void)c;     Value x_102240 = c[0]; Value X_102241 = c[1]; Value Y_102242 = c[2]; Value k_102243 = c[3]; Value t_102244 = c[4]; Value high4_102245 = c[5]; 
-(void)({ const Value t257706 = TX(82); set(x_102240, NM(157), t257706, SITE(169602)); t257706; });
-{ double i_102246 = 0.0;
-for (; (i_102246 < 26.0); (i_102246 = (i_102246 + 1.0))) {
+// rest 140924
+Value w16113(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value dt_94446 = c[0]; 
+(void)({ const Value t232856 = self; invoke(t232856, NM(764), SITE(147716), nullptr, uint32_t(0)); });
+(void)({ const double t232857 = 0.0; set(self, NM(135), Value(t232857), SITE(147717)); t232857; });
+(void)({ const bool t232858 = false; set(self, NM(2015), Value(t232858), SITE(147718)); t232858; });
+(void)({ const Value t232860 = add(({ const Value t232859 = get(self, NM(1863), SITE(147719)); truthy(t232859) ? t232859 : Value(0.0); }), dt_94446); set(self, NM(1863), t232860, SITE(147720)); t232860; });
+return Value((({ Value t232861 = get(self, NM(1863), SITE(147721)); less(t232861, Value(G.KEEP5_4293), 0); }) && !truthy(get(self, NM(2131), SITE(147722)))));
+}
+// at14 142114
+Value w16246(const Call& c) { (void)c; const Value self = c.fn->held_()[0];     
+return ({ const Value t234537 = get(self, NM(82), SITE(149452)); ({ const Value t234538[] = {TX(13841)}; invoke(t234537, NM(2370), SITE(149453), t234538, uint32_t(1)); }); });
+}
+// function 142462
+Value w16296(const Call& c) { (void)c;   const Value d_95083 = c.fn->held_()[0];  Value p_95085 = c[0]; 
+return Value(less(p_95085, d_95083, 3));
+}
+// function 142893
+Value w16322(const Call& c) { (void)c;     Value q2_95146 = c[0]; 
+return Value(equal(get(q2_95146, NM(3609), SITE(150215)), Value(0.0)));
+}
+// function 143777
+Value w16509(const Call& c) { (void)c;     Value e_95547 = c[0]; 
+return Value(({ Value t237266 = ({ Value t237262 = ({ const Value t237258 = e_95547; ({ const Value t237259[] = {TX(3334), TX(57)}; invoke(t237258, NM(53), SITE(151781), t237259, uint32_t(2)); }); }); add(t237262, Value((0.4 * num(({ const Value t237260 = e_95547; ({ const Value t237261[] = {TX(182)}; invoke(t237260, NM(53), SITE(151782), t237261, uint32_t(1)); }); }))))); }); (num(t237266) * num(({ Value t237265 = ({ Value t237264 = ({ Value t237263 = get(e_95547, NM(3663), SITE(151783)); add(t237263, get(e_95547, NM(3664), SITE(151784))); }); add(t237264, Value((0.35 * num(get(e_95547, NM(326), SITE(151785)))))); }); add(t237265, Value((0.15 * num(get(e_95547, NM(263), SITE(151786)))))); }))); }));
+}
+// function 144020
+Value w16687(const Call& c) { (void)c;     Value e_95733 = c[0]; 
+return Value(({ Value t238414 = ({ Value t238411 = ({ Value t238410 = get(e_95733, NM(326), SITE(152327)); add(t238410, Value((0.7 * num(get(e_95733, NM(3664), SITE(152328)))))); }); add(t238411, Value((0.5 * num(get(e_95733, NM(3663), SITE(152329)))))); }); (num(t238414) * (truthy(({ const Value t238412 = e_95733; ({ const Value t238413[] = {TX(52)}; invoke(t238412, NM(53), SITE(152330), t238413, uint32_t(1)); }); })) ? 0.6 : 1.3)); }));
+}
+// function 144029
+Value w16694(const Call& c) { (void)c;     Value e_95740 = c[0]; 
+return Value(({ double t238464 = ({ double t238463 = ({ Value t238460 = ({ const Value t238456 = e_95740; ({ const Value t238457[] = {TX(88), TX(1903), TX(1746)}; invoke(t238456, NM(53), SITE(152354), t238457, uint32_t(3)); }); }); (num(t238460) * (truthy(({ const Value t238458 = e_95740; ({ const Value t238459[] = {TX(1743)}; invoke(t238458, NM(53), SITE(152355), t238459, uint32_t(1)); }); })) ? 0.0 : 1.0)); }); (t238463 * num(({ const Value t238461 = e_95740; ({ const Value t238462[] = {Value(1.0), Value(6.0)}; invoke(t238461, NM(377), SITE(152356), t238462, uint32_t(2)); }); }))); }); (t238464 * (truthy(get(e_95740, NM(3092), SITE(152357))) ? 0.9 : 1.1)); }));
+}
+// function 144054
+Value w16718(const Call& c) { (void)c;     Value e_95764 = c[0]; 
+return Value((({ Value t238602 = ({ const Value t238598 = e_95764; ({ const Value t238599[] = {TX(3334), TX(182), TX(52)}; invoke(t238598, NM(53), SITE(152437), t238599, uint32_t(3)); }); }); (num(t238602) * num(({ const Value t238600 = e_95764; ({ const Value t238601[] = {Value((-1.0)), Value(3.0)}; invoke(t238600, NM(377), SITE(152438), t238601, uint32_t(2)); }); }))); }) * 0.9));
+}
+// function 144100
+Value w16766(const Call& c) { Globals& G = *now_; (void)c;     Value e_95812 = c[0]; 
+return Value(({ double t238958 = ({ Value t238955 = ({ Value t238953 = get(e_95812, NM(326), SITE(152630)); add(t238953, Value((0.6 * num(get(e_95812, NM(3664), SITE(152631)))))); }); (num(t238955) * num(({ const Value t238954[] = {get(e_95812, NM(104), SITE(152632)), Value(11.0), Value(17.0)}; call(G.up4_4408, undefined, t238954, uint32_t(3)); }))); }); (t238958 * num(({ const Value t238956 = e_95812; ({ const Value t238957[] = {TX(88), TX(1903), TX(1799), TX(182), TX(52), TX(7992)}; invoke(t238956, NM(53), SITE(152633), t238957, uint32_t(6)); }); }))); }));
+}
+// function 144103
+Value w16778(const Call& c) { Globals& G = *now_; (void)c;     Value e_95824 = c[0]; 
+return Value(({ double t239038 = ({ double t239035 = ({ Value t239032 = ({ const Value t239029 = e_95824; ({ const Value t239030[] = {Value(140.0), Value(280.0)}; invoke(t239029, NM(395), SITE(152675), t239030, uint32_t(2)); }); }); (num(t239032) * num(({ const Value t239031[] = {get(e_95824, NM(104), SITE(152676)), Value(24.0), Value(30.0)}; call(G.up4_4408, undefined, t239031, uint32_t(3)); }))); }); (t239035 * num(({ const Value t239033 = e_95824; ({ const Value t239034[] = {Value(6.0), Value(20.0)}; invoke(t239033, NM(377), SITE(152677), t239034, uint32_t(2)); }); }))); }); (t239038 * num(({ const Value t239036 = e_95824; ({ const Value t239037[] = {TX(2047), TX(14017), TX(52)}; invoke(t239036, NM(53), SITE(152678), t239037, uint32_t(3)); }); }))); }));
+}
+// function 144396
+Value w16820(const Call& c) { (void)c;   const Value spl_95954 = c.fn->held_()[0];  Value q2_95964 = c[0]; 
+return Value((({ Value t239686 = get(q2_95964, NM(3691), SITE(153281)); less(t239686, Value((num(spl_95954) - 9.0)), 1); }) && less(get(q2_95964, NM(3691), SITE(153282)), Value(40.0), 1)));
+}
+// scare 144466
+Value w16829(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value a2_95996 = c[0]; Value b_95997 = c[1]; Value t239754 = c[2]; if (t239754.undef()) t239754 = Value(1.0); Value k_95998 = t239754; 
+(void)({ const Value t239756 = ({ Value t239755 = get(self, NM(122), SITE(153337)); add(t239755, Value((num(a2_95996) * num(k_95998)))); }); set(self, NM(2818), t239756, SITE(153338)); t239756; });
+for (Walk t239757(get(self, NM(790), SITE(153339))); t239757.next();) { Value r_95999 = t239757.now();
 {
-const Value t257708 = listOf(f59(t_102244, Value(5.0), Value(i_102246), Value(7.0))); Value u_102247 = element(t257708, 0.0); Value r_102248 = element(t257708, 1.0); double v_102249 = (1.1 + (1.5 * num(({ const Value t257709[] = {Value(1.0)}; call(r_102248, undefined, t257709, uint32_t(1)); })))); double h4_102250 = (0.1 + (0.5 * num(({ const Value t257710[] = {Value(2.0)}; call(r_102248, undefined, t257710, uint32_t(1)); })))); double a2_102251 = ((v_102249 * num(u_102247)) * 0.75); double b_102252 = ({ double t257711 = ((h4_102250 * num(u_102247)) * 0.6); (t257711 - (((1.1 * num(u_102247)) * num(u_102247)) * 0.5)); });
-if ((b_102252 < (-num(high4_102245)))) {
+double s2_96000 = (num(({ const Value t239758 = get(element(get(r_95999, NM(2205), SITE(153340)), 7.0), NM(3687), SITE(153341)); truthy(t239758) ? t239758 : Value(0.0); })) * num(k_95998));
+if (!truthy(s2_96000)) {
 continue;
 }
-(void)({ const Value t257712 = glue({TX(1480), Value(double(i32((225.0 - (95.0 * num(u_102247)))) | i32(0.0))), TX(1), Value(double(i32((150.0 - (110.0 * num(u_102247)))) | i32(0.0))), TX(1), Value((1.0 - num(u_102247))), TX(21)}); set(x_102240, NM(158), t257712, SITE(169603)); t257712; });
-(void)({ const double t257713 = Jmax(1.0, (0.009 * num(k_102243))); set(x_102240, NM(162), Value(t257713), SITE(169604)); t257713; });
-(void)({ const Value t257714 = x_102240; invoke(t257714, NM(159), SITE(169605), nullptr, uint32_t(0)); });
-(void)({ const Value t257715 = x_102240; ({ const Value t257716[] = {add(X_102241, Value((a2_102251 * num(k_102243)))), Value((num(Y_102242) - (b_102252 * num(k_102243))))}; invoke(t257715, NM(166), SITE(169606), t257716, uint32_t(2)); }); });
-(void)({ const Value t257717 = x_102240; ({ const Value t257718[] = {add(X_102241, Value(((a2_102251 + (0.09 * v_102249)) * num(k_102243)))), Value((num(Y_102242) - ((b_102252 + ((h4_102250 - (1.8 * num(u_102247))) * 0.05)) * num(k_102243))))}; invoke(t257717, NM(165), SITE(169607), t257718, uint32_t(2)); }); });
-(void)({ const Value t257719 = x_102240; invoke(t257719, NM(163), SITE(169608), nullptr, uint32_t(0)); });
+double d_96001 = ({ double t239760 = ({ Value t239759 = get(r_95999, NM(7), SITE(153342)); (num(t239759) - num(get(self, NM(1754), SITE(153343)))); }); Jhypot(t239760, num(get(r_95999, NM(108), SITE(153344)))); }); Value near13_96002 = ({ const Value t239761[] = {Value((1.25 - (d_96001 / 520.0)))}; call(G.lim4_4407, undefined, t239761, uint32_t(1)); });
+if (less(near13_96002, Value(0.0), 2)) {
+continue;
 }
-} }
-return undefined;
+if (truthy(({ const Value t239763 = get(r_95999, NM(1357), SITE(153345)); !truthy(t239763) ? t239763 : Value(({ Value t239762 = get(get(r_95999, NM(1357), SITE(153346)), NM(504), SITE(153347)); less(t239762, get(self, NM(122), SITE(153348)), 1); })); }))) {
+(void)({ const Value t239764 = get(self, NM(112), SITE(153349)); ({ const Value t239765[] = {get(r_95999, NM(1357), SITE(153350)), Value((0.25 + (0.5 * num(({ const Value t239766 = self; invoke(t239766, NM(1269), SITE(153351), nullptr, uint32_t(0)); })))))}; invoke(t239764, NM(944), SITE(153352), t239765, uint32_t(2)); }); });
 }
-// at 162275
-Value w19229(const Call& c) { (void)c;   const Value h4_102370 = c.fn->held_()[0]; const Value w_102369 = c.fn->held_()[1];  Value q2_102372 = c[0]; 
-return made(SHAPE(2589), {({ const Value t257945 = h4_102370; ({ const Value t257946[] = {q2_102372}; invoke(t257945, NM(53), SITE(169775), t257946, uint32_t(1)); }); }), listed({({ const Value t257947 = w_102369; ({ const Value t257948[] = {q2_102372}; invoke(t257947, NM(53), SITE(169776), t257948, uint32_t(1)); }); })})});
+(void)({ const double t239767 = 0.0; set(r_95999, NM(115), Value(t239767), SITE(153353)); t239767; });
+(void)({ const double t239773 = ({ Value t239772 = get(r_95999, NM(494), SITE(153354)); Jmax(num(t239772), num(add(({ Value t239771 = get(self, NM(122), SITE(153355)); add(t239771, Value(({ double t239770 = (num(near13_96002) * s2_96000); (t239770 * num(add(a2_95996, Value(({ double t239769 = (num(b_95997) - num(a2_95996)); (t239769 * num(({ const Value t239768 = self; invoke(t239768, NM(1269), SITE(153356), nullptr, uint32_t(0)); }))); }))))); }))); }), Value(3.0)))); }); set(r_95999, NM(494), Value(t239773), SITE(153357)); t239773; });
 }
-// function 162278
-Value w19230(const Call& c) { Globals& G = *now_; (void)c;     Value c2_102373 = c[0]; 
-Value w_102374 = ({ const Value t257949[] = {TX(2884), get(get(c2_102373, NM(633), SITE(169777)), NM(447), SITE(169778))}; construct(G.Way2_4924, t257949, uint32_t(2)); });
-(void)({ const Value t257958 = ({ const Value t257956 = ({ const Value t257954 = ({ const Value t257952 = ({ const Value t257950 = w_102374; ({ const Value t257951[] = {Value(1.0)}; invoke(t257950, NM(644), SITE(169779), t257951, uint32_t(1)); }); }); ({ const Value t257953[] = {TX(60), Value(7.0), made(SHAPE(883), {made(SHAPE(2629), {Value(0.1), Value(0.75)})})}; invoke(t257952, NM(922), SITE(169780), t257953, uint32_t(3)); }); }); ({ const Value t257955[] = {TX(926), Value(0.8)}; invoke(t257954, NM(922), SITE(169781), t257955, uint32_t(2)); }); }); ({ const Value t257957[] = {TX(686), Value(2.0)}; invoke(t257956, NM(922), SITE(169782), t257957, uint32_t(2)); }); }); invoke(t257958, NM(75), SITE(169783), nullptr, uint32_t(0)); });
-return made(SHAPE(2578), {get(w_102374, NM(122), SITE(169784)), listed({listed({Value(8.0), TX(2884), TX(16680)})}), listed({listed({Value(0.98), TX(1007), Value(0.0), Value(0.2)}), listed({Value(4.91), TX(1007), Value(0.0), Value(0.2)})}), Value(function(w19231, "at", 1, {w_102374, c2_102373}, 2))});
-}
-// function 162329
-Value w19248(const Call& c) { Globals& G = *now_; (void)c;     Value c2_102423 = c[0]; 
-const Value t258056 = c2_102423; needObject(t258056); Value P14_102424 = get(t258056, NM(633), SITE(169880)); double x_102425 = (num(element(get(P14_102424, NM(258), SITE(169881)), 0.0)) - 0.25); Value w_102426 = ({ const Value t258057[] = {TX(2884), get(P14_102424, NM(447), SITE(169882)), made(SHAPE(891), {made(SHAPE(474), {Value(1.0)})})}; construct(G.Way2_4924, t258057, uint32_t(3)); });
-(void)({ const Value t258060 = ({ const Value t258058 = w_102426; ({ const Value t258059[] = {Value(x_102425), Value(1.15), made(SHAPE(104), {TX(626)})}; invoke(t258058, NM(918), SITE(169883), t258059, uint32_t(3)); }); }); ({ const Value t258061[] = {Value(1.0)}; invoke(t258060, NM(644), SITE(169884), t258061, uint32_t(1)); }); });
-Value t0_102427 = get(w_102426, NM(122), SITE(169885));
-(void)({ const Value t258068 = ({ const Value t258066 = ({ const Value t258064 = ({ const Value t258062 = w_102426; ({ const Value t258063[] = {TX(790), Value(1.8), made(SHAPE(2634), {Value(1.0)})}; invoke(t258062, NM(922), SITE(169886), t258063, uint32_t(3)); }); }); ({ const Value t258065[] = {TX(762), Value(2.6), made(SHAPE(104), {TX(626)})}; invoke(t258064, NM(922), SITE(169887), t258065, uint32_t(3)); }); }); ({ const Value t258067[] = {get(P14_102424, NM(447), SITE(169888)), Value(1.15), made(SHAPE(104), {TX(626)})}; invoke(t258066, NM(918), SITE(169889), t258067, uint32_t(3)); }); }); invoke(t258068, NM(75), SITE(169890), nullptr, uint32_t(0)); });
-return made(SHAPE(2578), {get(w_102426, NM(122), SITE(169891)), listed({listed({add(t0_102427, Value(2.2)), TX(2884), TX(16686)})}), ({ const Value t258069 = listed({Value(0.462), Value(1.386)}); ({ const Value t258070[] = {Value(function(w19249, "", 1, {t0_102427}, 2))}; invoke(t258069, NM(16), SITE(169892), t258070, uint32_t(1)); }); }), Value(function(w19250, "at", 1, {w_102426, t0_102427, Value(x_102425)}, 2))});
-}
-// function 162553
-Value w19324(const Call& c) { (void)c;      
-return Value(1.0);
-}
-// ctx 162987
-Value w19363(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;    
-Value s2_102716 = get(self, NM(121), SITE(170572));
-return (truthy(({ Value t258882; t258882 = ({ const Value t258883 = s2_102716; if (t258883.none()) goto L258881; const Value t258884 = get(t258883, NM(790), SITE(170575)); if (t258884.none()) goto L258881; call(t258884, t258883, nullptr, uint32_t(0)); }); L258881: t258882; })) ? get(get(s2_102716, NM(182), SITE(170573)), NM(1991), SITE(170574)) : null);
-}
-// function 163022
-Value w19371(const Call& c) { (void)c;   const Value c2_102722 = c.fn->held_()[0]; const Value b_102739 = c.fn->held_()[1];  Value ok2_102740 = c[0]; Value no_102741 = c[1]; 
-Value p_102742 = ({ const Value t258958 = c2_102722; ({ const Value t258959[] = {b_102739, ok2_102740, no_102741}; invoke(t258958, NM(3644), SITE(170646), t258959, uint32_t(3)); }); });
-(void)({ Value t258961; t258961 = ({ const Value t258962 = p_102742; if (t258962.none()) goto L258960; const Value t258963 = get(t258962, NM(1219), SITE(170647)); if (t258963.none()) goto L258960; ({ const Value t258964[] = {ok2_102740, no_102741}; call(t258963, t258962, t258964, uint32_t(2)); }); }); L258960: t258961; });
-return undefined;
-}
-// function 163375
-Value w19413(const Call& c) { Globals& G = *now_; (void)c; const Value self = c.fn->held_()[0];    const Value t259466 = listOf(c[0]); Value t_102872 = element(t259466, 0.0); Value w_102873 = element(t259466, 1.0); Value when_102874 = element(t259466, 2.0); 
-return listed({t_102872, w_102873, (truthy(element(G.BY_5162, when_102874)) ? when_102874 : ({ Value t259469 = ({ const Value t259468 = get(self, NM(2625), SITE(171150)); Value t259467 = get(t259468, NM(2038), SITE(171148)); if (!truthy(t259467)) { t259467 = Value(object()); set(t259468, NM(2038), t259467, SITE(171149)); } t259467; }); f5860(t259469, w_102873, when_102874, get(get(self, NM(167), SITE(171151)), NM(115), SITE(171152)), undefined); }))});
-}
-// frame 163515
-Value w19436(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   const Value t259720 = listOf(c[0]); Value m3_102921 = element(t259720, 0.0); Value y_102922 = element(t259720, 1.0); Value z_102923 = element(t259720, 2.0); 
-Value V3_102924 = get(self, NM(2205), SITE(171408)); Value X_102925 = ({ const Value t259721 = V3_102924; ({ const Value t259722[] = {m3_102921}; invoke(t259721, NM(83), SITE(171409), t259722, uint32_t(1)); }); }); double Y_102926 = ({ Value t259723 = get(V3_102924, NM(8), SITE(171410)); (num(t259723) - (num(y_102922) * num(get(V3_102924, NM(135), SITE(171411))))); });
-(void)(z_102923 = Value(({ Value t259725 = z_102923; Jmin(num(t259725), (({ Value t259724 = get(V3_102924, NM(4), SITE(171412)); (num(t259724) / num(get(V3_102924, NM(135), SITE(171413)))); }) / 3.4)); })));
-return made(SHAPE(2655), {z_102923, ({ const Value t259726[] = {X_102925, Value(({ double t259727 = (num(get(V3_102924, NM(4), SITE(171414))) / 2.0); (t259727 / num(z_102923)); })), Value(({ Value t259729 = get(V3_102924, NM(4), SITE(171415)); (num(t259729) - ({ double t259728 = (num(get(V3_102924, NM(4), SITE(171416))) / 2.0); (t259728 / num(z_102923)); })); }))}; call(G.clamp42_5206, undefined, t259726, uint32_t(3)); }), ({ const Value t259730[] = {Value(Y_102926), Value(({ double t259731 = (num(get(V3_102924, NM(182), SITE(171417))) / 2.0); (t259731 / num(z_102923)); })), Value(({ Value t259733 = get(V3_102924, NM(182), SITE(171418)); (num(t259733) - ({ double t259732 = (num(get(V3_102924, NM(182), SITE(171419))) / 2.0); (t259732 / num(z_102923)); })); }))}; call(G.clamp42_5206, undefined, t259730, uint32_t(3)); })});
-}
-// function 163719
-Value w19472(const Call& c) { (void)c;   const Value R3_103007 = c.fn->held_()[0]; const Value G16_103005 = c.fn->held_()[1]; const double up6_103013 = num(c.fn->held_()[2]); const Value a2_103009 = c.fn->held_()[3];  Value p2_103054 = c[0]; 
-return ({ const Value t260307 = R3_103007; ({ const Value t260308[] = {p2_103054, G16_103005, Value(up6_103013), a2_103009}; invoke(t260307, NM(1701), SITE(171969), t260308, uint32_t(4)); }); });
-}
-// function 163737
-Value w19482(const Call& c) { Globals& G = *now_; (void)c; const Value self = c.fn->held_()[2];  const Value G16_103005 = c.fn->held_()[0]; const Value car3_103012 = c.fn->held_()[1];  Value p2_103066 = c[0]; 
-Value q2_103067 = get(G16_103005, NM(533), SITE(171984));
-if (equal(get(self, NM(419), SITE(171985)), TX(2201))) {
-{
-if ((!truthy(get(car3_103012, NM(1102), SITE(171986))) && !truthy(get(car3_103012, NM(237), SITE(171987))))) {
-(void)({ const Value t260327 = p2_103066; ({ const Value t260328[] = {listed({listed({({ const Value t260329[] = {get(q2_103067, NM(7), SITE(171988)), get(get(G16_103005, NM(359), SITE(171989)), NM(7), SITE(171990)), Value(0.42)}; call(G.mix29_5207, undefined, t260329, uint32_t(3)); }), Value(0.1)}), listed({({ const Value t260330[] = {get(q2_103067, NM(7), SITE(171991)), get(get(G16_103005, NM(359), SITE(171992)), NM(7), SITE(171993)), Value(0.37)}; call(G.mix29_5207, undefined, t260330, uint32_t(3)); }), Value(0.012)})}), TX(210), Value(0.02)}; invoke(t260327, NM(255), SITE(171994), t260328, uint32_t(3)); }); });
 }
 return undefined;
 }
+// turn 145958
+Value w16984(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value t242054 = c[0]; if (t242054.undef()) t242054 = Value(0.25); Value s2_96655 = t242054; 
+if (truthy(({ const Value t242056 = get(self, NM(924), SITE(155545)); !truthy(t242056) ? t242056 : Value(({ Value t242055 = get(self, NM(1991), SITE(155546)); equal(t242055, get(get(self, NM(182), SITE(155547)), NM(1991), SITE(155548))); })); }))) {
+{ try {
+(void)({ const Value t242058 = get(get(self, NM(924), SITE(155549)), NM(627), SITE(155550)); ({ const Value t242059[] = {({ const Value t242060 = self; invoke(t242060, NM(627), SITE(155551), nullptr, uint32_t(0)); }), get(get(self, NM(1991), SITE(155552)), NM(3625), SITE(155553)), s2_96655}; invoke(t242058, NM(3627), SITE(155554), t242059, uint32_t(3)); }); });
+(void)({ const Value t242061 = get(get(self, NM(341), SITE(155555)), NM(3645), SITE(155556)); ({ const Value t242062[] = {element(({ Value t242063 = G.PLACE3_4439; element(t242063, get(self, NM(726), SITE(155557))); }), 1.0), get(get(self, NM(1991), SITE(155558)), NM(3625), SITE(155559)), Value((num(s2_96655) / 3.0))}; invoke(t242061, NM(3627), SITE(155560), t242062, uint32_t(3)); }); });
 }
-for (Walk t260331(listed({Value((-1.0)), Value(1.0)})); t260331.next();) { Value d2_103068 = t260331.now();
-(void)({ const Value t260332 = p2_103066; ({ const Value t260333[] = {listed({listed({get(q2_103067, NM(7), SITE(171995)), Value((num(get(q2_103067, NM(8), SITE(171996))) * 0.95))}), listed({Value((num(({ Value t260334 = get(q2_103067, NM(7), SITE(171997)); add(t260334, Value((num(d2_103068) * 0.16))); })) - 0.02)), Value(0.02)})}), TX(6975), Value(0.024)}; invoke(t260332, NM(255), SITE(171998), t260333, uint32_t(3)); }); });
-}
-(void)({ const Value t260335 = p2_103066; ({ const Value t260336[] = {listed({listed({Value((num(get(q2_103067, NM(7), SITE(171999))) - 0.22)), Value(0.015)}), listed({add(get(q2_103067, NM(7), SITE(172000)), Value(0.18)), Value(0.015)})}), TX(6975), Value(0.026)}; invoke(t260335, NM(255), SITE(172001), t260336, uint32_t(3)); }); });
-return undefined;
-}
-// pipe5 164124
-Value w19560(const Call& c) { Globals& G = *now_; (void)c;     Value G16_103280 = c[0]; 
-return ({ const Value t260913 = ({ Value t260910; t260910 = ({ const Value t260912 = get(({ Value t260911 = G.ART_1313; element(t260911, get(G16_103280, NM(110), SITE(172586))); }), NM(1049), SITE(172587)); if (t260912.none()) goto L260909; element(t260912, 0.0); }); L260909: t260910; }); truthy(t260913) ? t260913 : made(SHAPE(79), {add(get(G16_103280, NM(534), SITE(172588)), Value(0.1)), Value(0.3)}); });
-}
-// function 164194
-Value w19567(const Call& c) { Globals& G = *now_; (void)c;   const Value w_103309 = c.fn->held_()[0]; const Value h4_103310 = c.fn->held_()[1]; const Value s2_103311 = c.fn->held_()[2];  Value p2_103312 = c[0]; 
-(void)({ const Value t260957 = p2_103312; ({ const Value t260958[] = {Value((num(w_103309) / 2.0)), Value((num(w_103309) * 0.55)), Value(0.4)}; invoke(t260957, NM(315), SITE(172633), t260958, uint32_t(3)); }); });
-(void)({ const Value t260959 = p2_103312; ({ const Value t260960[] = {Value(0.0), Value(0.0), w_103309, h4_103310, TX(16788), G.INK14_5226, Value(0.01)}; invoke(t260959, NM(126), SITE(172634), t260960, uint32_t(7)); }); });
-(void)({ const Value t260961 = p2_103312; ({ const Value t260962[] = {Value(((num(w_103309) / 2.0) - 0.03)), Value(0.0), Value(0.06), h4_103310, TX(16789), Value(0.0)}; invoke(t260961, NM(126), SITE(172635), t260962, uint32_t(6)); }); });
-(void)({ const Value t260963 = p2_103312; ({ const Value t260964[] = {Value(0.0), Value((num(h4_103310) - 0.05)), w_103309, Value(0.05), TX(16790), Value(0.0)}; invoke(t260963, NM(126), SITE(172636), t260964, uint32_t(6)); }); });
-(void)({ const Value t260965 = p2_103312; ({ const Value t260966[] = {s2_103311, Value((num(w_103309) / 2.0)), Value((num(h4_103310) * 0.32)), Value(0.075), TX(16791), TX(11), Value(600.0)}; invoke(t260965, NM(122), SITE(172637), t260966, uint32_t(7)); }); });
-return undefined;
-}
-// late 164614
-Value w19632(const Call& c) { (void)c;     Value d_103475 = c[0]; Value more7_103476 = c[1]; Value old3_103477 = c[2]; 
-return (({ Value t261239 = get(d_103475, NM(102), SITE(172834)); equal(t261239, ({ 0.0; undefined; })); }) ? old3_103477 : Value(Jmod(num(add(get(d_103475, NM(102), SITE(172833)), more7_103476)), 24.0)));
-}
-// pools3 164882
-Value w19684(const Call& c) { (void)c;     Value p_103598 = c[0]; Value l_103599 = c[1]; 
-for (Walk t261603(l_103599); t261603.next();) { const Value t261604 = listOf(t261603.now()); Value a2_103600 = element(t261604, 0.0); Value y_103601 = element(t261604, 1.0); Value r_103602 = element(t261604, 2.0);
-(void)({ const Value t261605 = p_103598; ({ const Value t261606[] = {Value(0.5), Value(function(w19685, "", 0, {p_103598, r_103602, a2_103600, y_103601}, 2))}; invoke(t261605, NM(984), SITE(173126), t261606, uint32_t(2)); }); });
-}
-return undefined;
-}
-// function 165028
-Value w19700(const Call& c) { Globals& G = *now_; (void)c;   const Value T4_103685 = c.fn->held_()[0]; const Value t_103684 = c.fn->held_()[1]; const Value front6_103683 = c.fn->held_()[2]; const Value p_103681 = c.fn->held_()[3]; const Value c2_103682 = c.fn->held_()[4];  const Value t261789 = listOf(c[0]); Value x_103686 = element(t261789, 0.0); Value y_103687 = element(t261789, 1.0); Value when_103688 = element(t261789, 2.0); Value d_103689 = element(t261789, 3.0); Value hop2_103690 = element(t261789, 4.0); Value col_103691 = element(t261789, 5.0); Value n3_103692 = c[1]; 
-Value o_103693 = made(SHAPE(2697), {Value(((num(n3_103692) * 7.0) + 3.0)), T4_103685, null});
-(void)({ const Value t261790 = element(element(G.COLS5_5314, col_103691), 0.0); set(o_103693, NM(161), t261790, SITE(173203)); t261790; });
-(void)({ const Value t261791 = element(element(G.COLS5_5314, col_103691), 3.0); set(o_103693, NM(541), t261791, SITE(173204)); t261791; });
-(void)({ const double t261792 = ((equal(n3_103692, Value(1.0)) || equal(n3_103692, Value(3.0))) ? (-1.0) : 1.0); set(o_103693, NM(114), Value(t261792), SITE(173205)); t261792; });
-double u_103694 = (num(t_103684) - num(when_103688));
-if (((u_103694 < 0.0) || less(t_103684, Value(0.0), 2))) {
-{
-if (!equal(front6_103683, Value(less(y_103687, Value(0.0), 0)))) {
-return undefined;
-}
-(void)({ const Value t261793[] = {p_103681, x_103686, y_103687, ({ Obj* t261794 = object(3); copyInto(t261794, o_103693); t261794->put(NM(634), Value((less(y_103687, Value(0.0), 1) ? 1.0 : 0.0))); copyInto(t261794, (less(y_103687, Value(0.0), 0) ? made(SHAPE(1727), {Value((((0.5 + (0.5 * std::sin((num(T4_103685) * 0.7)))) > 0.6) ? 1.0 : 0.0))}) : Value(0.0))); Value{t261794}; })}; call(G.hen_5291, undefined, t261793, uint32_t(4)); });
-return undefined;
-}
-}
-(void)({ const Value t261795 = d_103689; set(o_103693, NM(114), t261795, SITE(173206)); t261795; });
-double air_103695 = (less(y_103687, Value(0.0), 1) ? (0.55 + (num(hop2_103690) * 0.5)) : 0.0); double land_103696 = ((-0.55) - (0.24 * Jmod(num(n3_103692), 3.0))); double v_103697 = (2.3 + (0.35 * num(n3_103692)));
-if ((u_103694 < air_103695)) {
-{
-double q2_103701 = (u_103694 / air_103695); Value Y_103702 = ({ Value t261797 = ({ const Value t261796[] = {y_103687, Value(land_103696), Value((q2_103701 * q2_103701))}; call(G.mix34_5281, undefined, t261796, uint32_t(3)); }); add(t261797, Value(((((4.0 * num(hop2_103690)) * q2_103701) * (1.0 - q2_103701)) * 0.55))); });
-if (!equal(front6_103683, Value((q2_103701 > 0.3)))) {
-return undefined;
-}
-(void)({ const Value t261798[] = {p_103681, add(x_103686, Value(((num(d_103689) * u_103694) * 1.9))), Y_103702, ({ Obj* t261799 = object(4); copyInto(t261799, o_103693); t261799->put(NM(581), Value(0.95)); t261799->put(NM(820), Value(((u_103694 * num(G.TAU81_5278)) * 6.5))); t261799->put(NM(131), Value((-0.6))); Value{t261799}; })}; call(G.hen_5291, undefined, t261798, uint32_t(4)); });
-if (less(n3_103692, Value(3.0), 0)) {
-{ double i_103703 = 0.0;
-for (; (i_103703 < 3.0); (i_103703 = (i_103703 + 1.0))) {
-{
-double a2_103704 = (u_103694 - (0.05 * i_103703));
-if ((a2_103704 > 0.0)) {
-(void)({ const Value t261801 = p_103681; ({ const Value t261802[] = {({ Value t261803 = add(x_103686, Value(((num(d_103689) * a2_103704) * 1.2))); add(t261803, Value((0.1 * i_103703))); }), Value(({ Value t261804 = add(y_103687, Value(0.2)); (num(t261804) - ((a2_103704 * 0.25) * (1.0 + (i_103703 * 0.3)))); })), Value(function(w19701, "", 1, {col_103691}, 2)), Value((std::sin(((a2_103704 * 5.0) + i_103703)) * 0.9))}; invoke(t261801, NM(431), SITE(173207), t261802, uint32_t(4)); }); });
-}
-}
+ catch (Thrown& t242057) { (void)t242057; 
 } }
 }
 return undefined;
 }
+// wander 147820
+Value w17193(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value t_97527 = c[0]; Value dt_97528 = c[1]; Value t244789 = c[2]; if (t244789.undef()) t244789 = Value(object()); const Value t244790 = t244789; needObject(t244790); Value t244791 = get(t244790, NM(1703), SITE(157821)); if (t244791.undef()) t244791 = Value(200.0); Value finish2_97529 = t244791; Value t244792 = get(t244790, NM(790), SITE(157822)); if (t244792.undef()) t244792 = Value(true); Value live3_97530 = t244792; Value t244793 = get(t244790, NM(2317), SITE(157823)); if (t244793.undef()) t244793 = null; Value send2_97531 = t244793; 
+Value c2_97532 = get(self, NM(1035), SITE(157824));
+if (!truthy(({ Value t244795; t244795 = ({ const Value t244796 = c2_97532; if (t244796.none()) goto L244794; get(t244796, NM(1757), SITE(157825)); }); L244794: t244795; }))) {
+return Value(array());
 }
-double run9_103698 = (u_103694 - air_103695); Value X_103699 = add(x_103686, Value((num(d_103689) * ((air_103695 * 1.9) + (run9_103698 * v_103697))))); double back5_103700 = (5.2 + (num(n3_103692) * 1.7));
-if (!truthy(front6_103683)) {
-return undefined;
-}
-if (((less(t_103684, Value(((G.START4_5307 + back5_103700) - 3.0)), 1) && less(d_103689, Value(0.0), 1)) && !equal(n3_103692, Value(1.0)))) {
+(void)({ const Value t244797 = c2_97532; ({ const Value t244798[] = {dt_97528, made(SHAPE(2380), {({ const Value t244799 = get(t_97527, NM(1755), SITE(157826)); truthy(t244799) ? t244799 : Value(0.0); }), ({ const Value t244800 = get(t_97527, NM(1754), SITE(157827)); truthy(t244800) ? t244800 : Value(0.0); }), ({ const Value t244801 = get(t_97527, NM(1402), SITE(157828)); truthy(t244801) ? t244801 : Value(0.0); }), get(get(self, NM(3519), SITE(157829)), NM(102), SITE(157830)), finish2_97529, live3_97530})}; invoke(t244797, NM(397), SITE(157831), t244798, uint32_t(2)); }); });
+Value S37_97533 = ({ const Value t244803 = self; Value t244802 = get(t244803, NM(2038), SITE(157832)); if (!truthy(t244802)) { t244802 = Value(object()); set(t244803, NM(2038), t244802, SITE(157833)); } t244802; }); double v_97534 = (truthy(get(c2_97532, NM(923), SITE(157834))) ? 1.0 : 0.0);
+if (truthy(({ const Value t244804 = send2_97531; !truthy(t244804) ? t244804 : Value(!equal(element(S37_97533, 125.0), Value(v_97534))); }))) {
 {
-double w_103706 = (((num(t_103684) - G.START4_5307) - back5_103700) + 3.0); double to_103707 = ({ double t261805 = (num(get(c2_103682, NM(187), SITE(173208))) - 0.75); (t261805 - (num(n3_103692) * 0.34)); }); Value from3_103708 = ({ Value t261806 = add(get(c2_103682, NM(187), SITE(173209)), Value(0.8)); add(t261806, Value((num(n3_103692) * 0.3))); }); double s2_103709 = Jmin((num(from3_103708) - to_103707), (w_103706 * 0.55));
-(void)({ const Value t261807[] = {p_103681, Value((num(from3_103708) - s2_103709)), Value(land_103696), ({ Obj* t261808 = object(3); copyInto(t261808, o_103693); t261808->put(NM(114), Value((-1.0))); copyInto(t261808, ((s2_103709 < (num(from3_103708) - to_103707)) ? made(SHAPE(2375), {Value((s2_103709 / 0.1))}) : made(SHAPE(1727), {Value(((std::sin(({ double t261809 = (num(T4_103685) * 0.8); (t261809 + (num(n3_103692) * 2.0)); })) > 0.1) ? 1.0 : 0.0))}))); Value{t261808}; })}; call(G.hen_5291, undefined, t261807, uint32_t(4)); });
+(void)({ const double t244805 = v_97534; put(S37_97533, Value(125.0), Value(t244805)); t244805; });
+(void)({ const Value t244806[] = {Value(125.0), Value(v_97534)}; call(send2_97531, undefined, t244806, uint32_t(2)); });
+}
+}
+return ({ const Value t244807 = get(c2_97532, NM(1218), SITE(157835)); ({ const Value t244808[] = {Value(0.0)}; invoke(t244807, NM(318), SITE(157836), t244808, uint32_t(1)); }); });
+}
+// put6 148068
+Value f17239(Value col_97726, Value f__97727, Value heads2_97717) { 
+Value l_97728 = ({ const Value t245419 = heads2_97717; ({ const Value t245420[] = {col_97726}; invoke(t245419, NM(176), SITE(158377), t245420, uint32_t(1)); }); });
+if (!truthy(l_97728)) {
+(void)({ const Value t245421 = heads2_97717; ({ const Value t245422[] = {col_97726, (l_97728 = Value(array()))}; invoke(t245421, NM(179), SITE(158378), t245422, uint32_t(2)); }); });
+}
+(void)({ const Value t245423 = l_97728; ({ const Value t245424[] = {f__97727}; invoke(t245423, NM(2), SITE(158379), t245424, uint32_t(1)); }); });
 return undefined;
 }
+// function 148111
+Value w17242(const Call& c) { Globals& G = *now_; (void)c;   const Value L3_97700 = c.fn->held_()[0]; const double li_97747 = num(c.fn->held_()[1]); const double hz_97746 = num(c.fn->held_()[2]);  Value q2_97754 = c[0]; 
+return ({ const Value t245427[] = {({ const Value t245428[] = {({ const Value t245429 = L3_97700; ({ const Value t245430[] = {q2_97754}; invoke(t245429, NM(267), SITE(158381), t245430, uint32_t(1)); }); }), q2_97754, Value((0.3 * li_97747))}; call(G.mixc2_1626, undefined, t245428, uint32_t(3)); }), get(L3_97700, NM(274), SITE(158382)), Value(hz_97746)}; call(G.mixc2_1626, undefined, t245427, uint32_t(3)); });
 }
-if (({ double t261810 = std::fabs((num(X_103699) - 0.7)); (t261810 < ((num(get(c2_103682, NM(167), SITE(173210))) / 2.0) + 1.0)); })) {
-(void)({ const Value t261811[] = {p_103681, X_103699, Value(land_103696), ({ Obj* t261812 = object(4); copyInto(t261812, o_103693); t261812->put(NM(111), Value((num(X_103699) / 0.055))); t261812->put(NM(581), Value(Jmax(0.0, (0.5 - (run9_103698 * 0.6))))); t261812->put(NM(820), Value(((run9_103698 * num(G.TAU81_5278)) * 6.0))); Value{t261812}; })}; call(G.hen_5291, undefined, t261811, uint32_t(4)); });
+// sc 148217
+double f17256(Value d_97855, Value m3_97817) { Globals& G = *now_; 
+return ({ double t245657 = (num(m3_97817) * G.Z02_4485); (t245657 / num(add(Value(G.Z02_4485), d_97855))); });
 }
-return undefined;
+Value w17256(const Call& c) { (void)c; const Value m3_97817 = c.fn->held_()[0]; return Value(f17256(c[0], m3_97817)); }
+// function 148361
+Value w17275(const Call& c) { (void)c;   const double k_97967 = num(c.fn->held_()[0]);  Value v_97978 = c[0]; 
+return Value((num(v_97978) * (0.62 + (0.38 * k_97967))));
 }
-// function 165616
-Value w19777(const Call& c) { (void)c;   const Value f3_104027 = c.fn->held_()[0];  Value __104028 = c[0]; Value i_104029 = c[1]; 
-return ({ const Value t262665[] = {Value((num(i_104029) / 69.0))}; call(f3_104027, undefined, t262665, uint32_t(1)); });
-}
-// function 166259
-Value w19838(const Call& c) { Globals& G = *now_; (void)c; const Value self = c.fn->held_()[3];  const double z_104338 = num(c.fn->held_()[0]); const Value on13_104337 = c.fn->held_()[1]; const Value T4_104333 = c.fn->held_()[2];  Value p2_104340 = c[0]; 
-(void)({ const Value t263635 = p2_104340; ({ const Value t263636[] = {Value(0.012), Value((-1.43)), Value(0.976), Value(1.4), TX(17092), Value(1.0), Value(0.0), Value(0.006)}; invoke(t263635, NM(126), SITE(174682), t263636, uint32_t(8)); }); });
-(void)({ const Value t263637 = p2_104340; ({ const Value t263638[] = {Value(0.0), Value((-1.42)), Value(1.0), Value(1.4), ({ const Value t263639 = p2_104340; ({ const Value t263640[] = {Value(0.0), Value(0.0), Value(1.0), Value((-1.4)), listed({Value(0.0), TX(17093)}), listed({Value(1.0), TX(17094)})}; invoke(t263639, NM(236), SITE(174683), t263640, uint32_t(6)); }); }), Value(1.0), Value(0.0), Value(0.006)}; invoke(t263637, NM(126), SITE(174684), t263638, uint32_t(8)); }); });
-(void)({ const Value t263641 = p2_104340; ({ const Value t263642[] = {Value(0.0), Value((-0.27)), Value(1.0), Value(0.27), TX(17095), Value(1.0), Value(0.0), Value(0.006)}; invoke(t263641, NM(126), SITE(174685), t263642, uint32_t(8)); }); });
-(void)({ const Value t263643 = p2_104340; ({ const Value t263644[] = {TX(17096), Value(0.5), Value((-0.19)), Value(0.15), TX(17097)}; invoke(t263643, NM(122), SITE(174686), t263644, uint32_t(5)); }); });
-(void)({ const Value t263645 = p2_104340; ({ const Value t263646[] = {Value(0.0), Value((-0.018)), Value(1.0), Value(0.018), TX(16685), Value(0.0)}; invoke(t263645, NM(126), SITE(174687), t263646, uint32_t(6)); }); });
-(void)({ const Value t263647 = p2_104340; ({ const Value t263648[] = {Value(0.5), Value(0.012), Value(0.016), TX(6999), G.INK17_5335, Value(0.006)}; invoke(t263647, NM(112), SITE(174688), t263648, uint32_t(6)); }); });
-double W8_104341 = (0.92 / 4.0); double H6_104342 = (1.06 / 5.0);
-{ double i_104350 = 0.0;
-for (; ({ double t263650 = i_104350; (t263650 < G.weeksOf_5357); }); (i_104350 = (i_104350 + 1.0))) {
+// feel 149071
+Value w17342(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value v_98331 = c[0]; Value dt_98332 = c[1]; Value pedal2_98333 = c[2]; Value brakes2_98334 = c[3]; 
+double f3_98335 = Jmin(1.0, (num(dt_98332) * 7.0));
+if ((({ Value t246711 = get(self, NM(1200), SITE(159552)); equal(t246711, ({ 0.0; undefined; })); }) || less(dt_98332, Value(0.5), 1))) {
 {
-double a2_104351 = (0.04 + (Jmod(i_104350, 4.0) * W8_104341)); double b_104352 = ((-0.32) - (double(i32((i_104350 / 4.0)) | i32(0.0)) * H6_104342));
-(void)({ const Value t263651 = p2_104340; ({ const Value t263652[] = {Value(a2_104351), Value((b_104352 - H6_104342)), Value(W8_104341), Value(H6_104342), Value(0.0), TX(17098), Value(0.0), Value(0.007)}; invoke(t263651, NM(126), SITE(174689), t263652, uint32_t(8)); }); });
-if ((z_104338 > 70.0)) {
-(void)({ const Value t263653 = p2_104340; ({ const Value t263654[] = {Value(toStr(Value((i_104350 + 1.0)))), Value((a2_104351 + (W8_104341 / 2.0))), Value(((b_104352 - (H6_104342 * 0.5)) - 0.036)), Value(0.1), TX(17099)}; invoke(t263653, NM(122), SITE(174690), t263654, uint32_t(5)); }); });
+(void)({ const Value t246712 = v_98331; set(self, NM(1200), t246712, SITE(159553)); t246712; });
+(void)({ const Value t246713 = pedal2_98333; set(self, NM(3792), t246713, SITE(159554)); t246713; });
+(void)({ const double t246714 = 0.0; set(self, NM(470), Value(t246714), SITE(159555)); t246714; });
+return undefined;
+}
+}
+(void)({ const Value t246715 = self; const Value t246717 = get(t246715, NM(95), SITE(159556)); const Value t246718 = add(t246717, Value((({ Value t246720 = ({ const Value t246719[] = {Value(((num(v_98331) - num(get(self, NM(1200), SITE(159557)))) / num(dt_98332))), Value((-9.0)), Value(9.0)}; call(G.clamp24_4508, undefined, t246719, uint32_t(3)); }); (num(t246720) - num(get(self, NM(95), SITE(159558)))); }) * f3_98335))); set(t246715, NM(95), t246718, SITE(159559)); t246718; });
+(void)({ const Value t246721 = self; const Value t246723 = get(t246721, NM(3792), SITE(159560)); const Value t246724 = add(t246723, Value(((num(pedal2_98333) - num(get(self, NM(3792), SITE(159561)))) * f3_98335))); set(t246721, NM(3792), t246724, SITE(159562)); t246724; });
+(void)({ const Value t246725 = v_98331; set(self, NM(1200), t246725, SITE(159563)); t246725; });
+(void)({ const Value t246726 = (less(brakes2_98334, Value(0.005), 1) ? Value(0.0) : add(get(self, NM(470), SITE(159564)), dt_98332)); set(self, NM(470), t246726, SITE(159565)); t246726; });
+if (less(get(self, NM(470), SITE(159566)), Value(0.3), 0)) {
+return undefined;
+}
+Value M7_98336 = get(self, NM(1302), SITE(159567)); double w_98337 = Jmin(1.0, (num(dt_98332) * 0.5)); double p_98338 = ({ Value t246727 = get(self, NM(3792), SITE(159568)); (num(t246727) - num(get(M7_98336, NM(221), SITE(159569)))); }); double a2_98339 = ({ Value t246728 = get(self, NM(95), SITE(159570)); (num(t246728) - num(get(M7_98336, NM(95), SITE(159571)))); });
+(void)({ const Value t246729 = M7_98336; const Value t246731 = get(t246729, NM(221), SITE(159572)); const Value t246732 = add(t246731, Value((p_98338 * w_98337))); set(t246729, NM(221), t246732, SITE(159573)); t246732; });
+(void)({ const Value t246733 = M7_98336; const Value t246735 = get(t246733, NM(95), SITE(159574)); const Value t246736 = add(t246735, Value((a2_98339 * w_98337))); set(t246733, NM(95), t246736, SITE(159575)); t246736; });
+(void)({ const Value t246737 = M7_98336; const Value t246739 = get(t246737, NM(3794), SITE(159576)); const Value t246740 = add(t246739, Value((((p_98338 * p_98338) - num(get(M7_98336, NM(3794), SITE(159577)))) * w_98337))); set(t246737, NM(3794), t246740, SITE(159578)); t246740; });
+(void)({ const Value t246741 = M7_98336; const Value t246743 = get(t246741, NM(2333), SITE(159579)); const Value t246744 = add(t246743, Value((((p_98338 * a2_98339) - num(get(M7_98336, NM(2333), SITE(159580)))) * w_98337))); set(t246741, NM(2333), t246744, SITE(159581)); t246744; });
+Value k_98340 = ({ const Value t246745[] = {Value(({ Value t246749 = ({ Value t246747 = get(M7_98336, NM(2333), SITE(159582)); add(t246747, Value(({ double t246746 = G.LITTLE_4512; (t246746 * num(get(self, NM(2863), SITE(159583)))); }))); }); (num(t246749) / num(({ Value t246748 = get(M7_98336, NM(3794), SITE(159584)); add(t246748, Value(G.LITTLE_4512)); }))); })), Value(3.0), Value(40.0)}; call(G.clamp24_4508, undefined, t246745, uint32_t(3)); });
+(void)({ const Value t246750 = self; const Value t246752 = get(t246750, NM(2863), SITE(159585)); const Value t246753 = add(t246752, Value(({ double t246754 = (num(k_98340) - num(get(self, NM(2863), SITE(159586)))); (t246754 * Jmin(1.0, (num(dt_98332) * 4.0))); }))); set(t246750, NM(2863), t246753, SITE(159587)); t246753; });
+(void)({ const Value t246758 = ({ const Value t246755[] = {Value(({ Value t246757 = get(M7_98336, NM(95), SITE(159588)); (num(t246757) - ({ Value t246756 = get(self, NM(2863), SITE(159589)); (num(t246756) * num(get(M7_98336, NM(221), SITE(159590)))); })); })), Value((-6.0)), Value(0.6)}; call(G.clamp24_4508, undefined, t246755, uint32_t(3)); }); set(self, NM(3793), t246758, SITE(159591)); t246758; });
+return undefined;
+}
+// rest3 149500
+Value w17383(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;    
+Value r_98459 = get(self, NM(1474), SITE(160171));
+(void)({ const Value t247230 = null; set(self, NM(1474), t247230, SITE(160172)); t247230; });
+(void)({ Value t247232; t247232 = ({ const Value t247233 = r_98459; if (t247233.none()) goto L247231; invoke(t247233, NM(75), SITE(160173), nullptr, uint32_t(0)); }); L247231: t247232; });
+return undefined;
+}
+// event 149604
+Value w17400(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value e_98493 = c[0]; Value a2_98494 = c[1]; Value b_98495 = c[2]; 
+(void)({ const Value t247340 = get(self, NM(1988), SITE(160300)); ({ const Value t247341[] = {e_98493, a2_98494, b_98495}; invoke(t247340, NM(2034), SITE(160301), t247341, uint32_t(3)); }); });
+(void)({ const Value t247342 = get(self, NM(1339), SITE(160302)); ({ const Value t247343[] = {e_98493, a2_98494, b_98495}; invoke(t247342, NM(2034), SITE(160303), t247343, uint32_t(3)); }); });
+return undefined;
+}
+// function 150151
+Value w17459(const Call& c) { (void)c;   const Value L3_98803 = c.fn->held_()[0]; Box* k_98815 = reinterpret_cast<Box*>(c.fn->held_()[1].b);  Value q2_98816 = c[0]; Value i2_98817 = c[1]; 
+if (({ Value t248450 = element(q2_98816, 2.0); less(t248450, element(element(L3_98803, k_98815->v), 2.0), 1); })) {
+(void)(k_98815->v = i2_98817);
+}
+return undefined;
+}
+// sec4 151455
+Value w17539(const Call& c) { (void)c;     Value v_99041 = c[0]; 
+return ({ const Value t249190 = v_99041; ({ const Value t249191[] = {Value(2.0)}; invoke(t249190, NM(174), SITE(162290), t249191, uint32_t(1)); }); });
+}
+// none 151848
+Value w17661(const Call& c) { (void)c;      
+return TX(14831);
+}
+// lines 151856
+Value w17664(const Call& c) { Globals& G = *now_; (void)c;      
+return listed({listed({TX(3166), TX(14833), TX(2974)}), listed({TX(2), glue({({ const Value t249252[] = {G.FOOT2_4571}; call(G.cap2_4573, undefined, t249252, uint32_t(1)); }), TX(2801)})}), listed({TX(3166), TX(14834), TX(2974)}), listed({TX(2), TX(14835)}), listed({TX(3166), TX(14836), TX(2974)}), listed({TX(2), TX(14837)}), listed({TX(3166), TX(14838), TX(2974)}), listed({TX(3166), TX(14839), TX(2974)})});
+}
+// act 151952
+Value w17698(const Call& c) { (void)c;     Value x_99182 = c[0]; 
+(void)({ const double t249276 = 1.0; set(get(x_99182, NM(181), SITE(162427)), NM(2004), Value(t249276), SITE(162428)); t249276; });
+return undefined;
+}
+// lines 151967
+Value w17703(const Call& c) { Globals& G = *now_; (void)c;     Value x_99186 = c[0]; 
+return ({ Arr* t249278 = array(10); t249278->push(listed({TX(2), TX(14959)})); spread(t249278, (truthy(({ const Value t249279[] = {x_99186}; call(G.know_4577, undefined, t249279, uint32_t(1)); })) ? Value(array()) : listed({listed({TX(2451), TX(14960), TX(14961)}), listed({TX(2), TX(14962)}), listed({TX(2885), TX(14963), TX(2382)})}))); t249278->push(listed({TX(1392), TX(14964)})); t249278->push(listed({TX(2451), TX(14965), TX(14386)})); t249278->push(listed({TX(2885), TX(14966), TX(2382)})); t249278->push(listed({TX(14548), TX(14967), TX(14968)})); t249278->push(listed({TX(2451), TX(14969), TX(14970)})); t249278->push(listed({TX(2), TX(14971)})); spread(t249278, (truthy(get(get(x_99186, NM(181), SITE(162431)), NM(2001), SITE(162432))) ? listed({listed({TX(14548), TX(14972), TX(14567)}), listed({TX(2), TX(14973)})}) : Value(array()))); t249278->push(listed({TX(2451), TX(14974), TX(14975)})); Value{t249278}; });
+}
+// tease 152081
+Value w17727(const Call& c) { (void)c;      
+return TX(15074);
+}
+// then 152159
+Value w17746(const Call& c) { Globals& G = *now_; (void)c;     Value x_99235 = c[0]; Value k_99236 = c[1]; 
+return (equal(k_99236, TX(15163)) ? listed({listed({TX(15130), TX(15167), TX(14658)})}) : (equal(k_99236, TX(2868)) ? listed({listed({TX(15130), TX(15168), TX(14685)})}) : listed({listed({TX(2), (truthy(({ const Value t249326[] = {x_99235}; call(G.moved_4576, undefined, t249326, uint32_t(1)); })) ? TX(15169) : TX(15170))})})));
+}
+// function 152349
+Value w17810(const Call& c) { Globals& G = *now_; (void)c;     Value x_99297 = c[0]; 
+return ({ const Value t249374 = ({ const Value t249372[] = {x_99297}; call(G.open8_4588, undefined, t249372, uint32_t(1)); }); truthy(t249374) ? t249374 : ({ const Value t249373[] = {x_99297}; call(G.night9_4589, undefined, t249373, uint32_t(1)); }); });
+}
+// hit 152596
+Value w17837(const Call& c) { (void)c;     Value s2_99335 = c[0]; Value p_99336 = c[1]; 
+return Value(less(Value(f4967(s2_99335)), p_99336, 0));
+}
+// function 153348
+Value w17976(const Call& c) { (void)c;     Value q2_99599 = c[0]; 
+return Value(!equal(get(q2_99599, NM(135), SITE(162992)), TX(1285)));
+}
+// sellerOf 153351
+Value w17984(const Call& c) { Globals& G = *now_; (void)c;     Value line8_99607 = c[0]; 
+return ({ const Value t249909 = ({ Value t249902; t249902 = ({ const Value t249908 = ({ const Value t249906 = ({ const Value t249905 = ({ const Value t249903 = global(NM(50), SITE(163004)); ({ const Value t249904[] = {G.SELLER_4766}; invoke(t249903, NM(1296), SITE(163005), t249904, uint32_t(1)); }); }); invoke(t249905, NM(637), SITE(163006), nullptr, uint32_t(0)); }); ({ const Value t249907[] = {Value(function(w17985, "", 1, {line8_99607}, 2))}; invoke(t249906, NM(355), SITE(163007), t249907, uint32_t(1)); }); }); if (t249908.none()) goto L249901; element(t249908, 1.0); }); L249901: t249902; }); !t249909.none() ? t249909 : Value(2.0); });
+}
+// show3 153582
+Value w18083(const Call& c) { Globals& G = *now_; (void)c;     Value s2_99693 = c[0]; Value place9_99694 = c[1]; Value i_99695 = c[2]; Value what_99696 = c[3]; Value parts4_99697 = c[4]; Value hours2_99698 = c[5]; Value t250059 = c[6]; if (t250059.undef()) t250059 = null; Value botched_99699 = t250059; 
+(void)({ const Value t250061 = made(SHAPE(2472), {place9_99694, i_99695, what_99696, parts4_99697, Value(Jround(num(({ const Value t250060[] = {Value((3.0 + (num(hours2_99698) * 0.55))), Value(4.0), Value(12.0)}; call(G.clamp29_4595, undefined, t250060, uint32_t(3)); })))), botched_99699}); set(s2_99693, NM(1034), t250061, SITE(163145)); t250061; });
+return undefined;
+}
+// mixture 153999
+Value w18136(const Call& c) { Globals& G = *now_; (void)c;     Value s2_99859 = c[0]; Value id_99860 = c[1]; Value k_99861 = c[2]; Value who4_99862 = c[3]; 
+(void)({ const Value t250650[] = {s2_99859}; call(G.free2_4787, undefined, t250650, uint32_t(1)); });
+Value c2_99863 = ({ const Value t250651[] = {s2_99859, id_99860}; call(G.own7_4714, undefined, t250651, uint32_t(2)); }); Value q2_99864 = ({ const Value t250652[] = {s2_99859, c2_99863, who4_99862}; call(G.mixJob_4794, undefined, t250652, uint32_t(3)); });
+(void)({ const Value t250653[] = {Value(!truthy(({ Value t250655; t250655 = ({ const Value t250656 = c2_99863; if (t250656.none()) goto L250654; get(t250656, NM(1928), SITE(163561)); }); L250654: t250655; }))), TX(15510)}; call(G.need2_4786, undefined, t250653, uint32_t(2)); });
+(void)({ const Value t250657[] = {({ const Value t250668 = ({ const Value t250662 = ({ const Value t250659 = c2_99863; !truthy(t250659) ? t250659 : ({ const Value t250658[] = {s2_99859, c2_99863}; call(G.ready6_4711, undefined, t250658, uint32_t(2)); }); }); !truthy(t250662) ? t250662 : ({ const Value t250660 = listed({TX(14572), TX(13988)}); ({ const Value t250661[] = {k_99861}; invoke(t250660, NM(277), SITE(163562), t250661, uint32_t(1)); }); }); }); !truthy(t250668) ? t250668 : Value(!truthy(({ const Value t250667 = ({ const bool t250666 = equal(({ Value t250664; t250664 = ({ const Value t250665 = get(c2_99863, NM(588), SITE(163563)); if (t250665.none()) goto L250663; get(t250665, NM(135), SITE(163564)); }); L250663: t250664; }), k_99861); !t250666 ? Value(t250666) : get(get(c2_99863, NM(588), SITE(163565)), NM(1215), SITE(163566)); }); !truthy(t250667) ? t250667 : get(get(c2_99863, NM(588), SITE(163567)), NM(2341), SITE(163568)); }))); }), TX(15511)}; call(G.need2_4786, undefined, t250657, uint32_t(2)); });
+(void)({ const Value t250669[] = {s2_99859, get(q2_99864, NM(525), SITE(163569))}; call(G.cash_4789, undefined, t250669, uint32_t(2)); });
+if (equal(who4_99862, TX(2880))) {
+{
+(void)({ const Value t250670[] = {s2_99859}; call(G.evening_4788, undefined, t250670, uint32_t(1)); });
+(void)({ const Value t250673 = ({ const Value t250671[] = {({ Value t250672 = get(s2_99859, NM(1971), SITE(163570)); add(t250672, Value(((100.0 - num(get(s2_99859, NM(1971), SITE(163571)))) * 0.02))); }), Value(0.0), Value(95.0)}; call(G.clamp29_4595, undefined, t250671, uint32_t(3)); }); set(s2_99859, NM(1971), t250673, SITE(163572)); t250673; });
+}
+}
+if (truthy(get(q2_99864, NM(525), SITE(163573)))) {
+(void)f4979(s2_99859, Value((-num(get(q2_99864, NM(525), SITE(163574))))), TX(2931));
+}
+(void)({ const Value t250675 = made(SHAPE(2477), {k_99861, Value(!truthy(({ const Value t250674[] = {s2_99859, get(q2_99864, NM(916), SITE(163575))}; call(G.hit_4606, undefined, t250674, uint32_t(2)); }))), Value((equal(who4_99862, TX(2886)) || !!truthy(get(c2_99863, NM(1922), SITE(163576)))))}); set(c2_99863, NM(588), t250675, SITE(163577)); t250675; });
+return undefined;
+}
+// k 154514
+bool f18208(Value i_100031) { Globals& G = *now_; 
+return ((!truthy(({ const Value t251332 = listed({TX(3025), TX(1159)}); ({ const Value t251333[] = {({ Value t251335; t251335 = ({ const Value t251336 = element(G.CARS4_4610, i_100031); if (t251336.none()) goto L251334; get(t251336, NM(56), SITE(164116)); }); L251334: t251335; })}; invoke(t251332, NM(277), SITE(164117), t251333, uint32_t(1)); }); })) && !equal(({ Value t251338; t251338 = ({ const Value t251339 = element(G.CARS4_4610, i_100031); if (t251339.none()) goto L251337; get(t251339, NM(94), SITE(164118)); }); L251337: t251338; }), TX(2379))) && !equal(({ Value t251341; t251341 = ({ const Value t251342 = element(G.CARS4_4610, i_100031); if (t251342.none()) goto L251340; get(t251342, NM(94), SITE(164119)); }); L251340: t251341; }), TX(3031)));
+}
+// function 155699
+Value w18325(const Call& c) { Globals& G = *now_; (void)c;     Value c3_100282 = c[0]; 
+return ({ const Value t252265[] = {c3_100282}; call(G.winterCar_4838, undefined, t252265, uint32_t(1)); });
+}
+// function 155712
+Value w18334(const Call& c) { (void)c;     Value x_100304 = c[0]; 
+return ({ const Value t252554 = ({ const Value t252553 = get(x_100304, NM(1895), SITE(165314)); truthy(t252553) ? t252553 : get(x_100304, NM(1876), SITE(165315)); }); truthy(t252554) ? t252554 : get(x_100304, NM(2072), SITE(165316)); });
+}
+// function 155712
+Value w18336(const Call& c) { (void)c;     Value x_100306 = c[0]; 
+return get(x_100306, NM(181), SITE(165318));
+}
+// lathe 157435
+Value w18631(const Call& c) { Globals& G = *now_; (void)c;      
+return G.lathe_4965;
+}
+// lies2 157476
+Value w18651(const Call& c) { (void)c;     Value t_100960 = c[0]; Value who4_100961 = c[1]; Value x_100962 = c[2]; Value d_100963 = c[3]; Value t254299 = c[4]; if (t254299.undef()) t254299 = Value(object()); Value o_100964 = t254299; 
+return ({ Obj* t254300 = object(7); t254300->put(NM(909), who4_100961); t254300->put(NM(7), x_100962); t254300->put(NM(114), d_100963); t254300->put(NM(113), TX(16244)); t254300->put(NM(122), t_100960); t254300->put(NM(1290), Value(1.0)); copyInto(t254300, o_100964); Value{t254300}; });
+}
+// function 158169
+Value w18699(const Call& c) { (void)c;     Value c2_101114 = c[0]; 
+return ({ const Value t254752 = c2_101114; ({ const Value t254753[] = {TX(3942), Value(function(w18700, "", 1, {c2_101114}, 2))}; invoke(t254752, NM(2211), SITE(167521), t254753, uint32_t(2)); }); });
+}
+// function 158538
+Value w18776(const Call& c) { Globals& G = *now_; (void)c;   const double u_101322 = num(c.fn->held_()[0]);  Value p2_101324 = c[0]; 
+(void)({ const Value t255230 = p2_101324; ({ const Value t255231[] = {listed({listed({Value((-0.1)), Value((-0.04))}), listed({Value(0.2), Value((-0.06))}), listed({Value(0.24), Value((0.3 * u_101322))}), listed({Value(0.02), Value((0.42 * u_101322))})}), TX(16354), Value(0.0)}; invoke(t255230, NM(221), SITE(167928), t255231, uint32_t(3)); }); });
+(void)({ const Value t255232 = p2_101324; ({ const Value t255233[] = {Value(0.1), Value((0.12 * u_101322)), Value(function(w18777, "", 1, {Value(u_101322)}, 2))}; invoke(t255232, NM(431), SITE(167929), t255233, uint32_t(3)); }); });
+(void)({ const Value t255234 = p2_101324; ({ const Value t255235[] = {glue({TX(16373), Value((0.3 * u_101322)), TX(16374), Value((0.44 * u_101322)), TX(3691), Value((0.42 * u_101322)), TX(16375), Value((0.2 * u_101322)), TX(16376)}), G.SHEET2_4959}; invoke(t255234, NM(217), SITE(167930), t255235, uint32_t(2)); }); });
+return undefined;
+}
+// LIVE 158668
+Value w18838(const Call& c) { Globals& G = *now_; (void)c;      
+return G.LIVE8_5024;
+}
+// hex12 158689
+Value w18855(const Call& c) { (void)c;     Value h4_101395 = c[0]; 
+return ({ const Value t255446 = listed({Value(1.0), Value(3.0), Value(5.0)}); ({ const Value t255447[] = {Value(function(w18856, "", 1, {h4_101395}, 2))}; invoke(t255446, NM(16), SITE(168078), t255447, uint32_t(1)); }); });
+}
+// cold2 159295
+Value w18906(const Call& c) { Globals& G = *now_; (void)c;     Value p_101534 = c[0]; Value t_101535 = c[1]; Value t255817 = c[2]; if (t255817.undef()) t255817 = Value(object()); Value s2_101536 = t255817; 
+(void)({ const Value t255818 = p_101534; ({ const Value t255819[] = {Value(0.28), Value(0.34), Value(0.5)}; invoke(t255818, NM(315), SITE(168411), t255819, uint32_t(3)); }); });
+(void)({ const Value t255820 = p_101534; ({ const Value t255821[] = {Value(0.0), Value(0.03), Value(0.55), Value(1.21), ({ const Value t255822 = p_101534; ({ const Value t255823[] = {Value(0.0), Value(0.0), Value(0.55), Value(0.0), listed({Value(0.0), TX(16437)}), listed({Value(0.35), TX(16438)}), listed({Value(1.0), TX(16439)})}; invoke(t255822, NM(236), SITE(168412), t255823, uint32_t(7)); }); }), Value(1.0), Value(0.035)}; invoke(t255820, NM(126), SITE(168413), t255821, uint32_t(7)); }); });
+(void)({ const Value t255824 = p_101534; ({ const Value t255825[] = {listed({listed({Value(0.01), Value(0.86)}), listed({Value(0.54), Value(0.86)})}), G.INK12_5033, Value(0.01)}; invoke(t255824, NM(183), SITE(168414), t255825, uint32_t(3)); }); });
+for (Walk t255826(listed({Value(0.62), Value(0.92)})); t255826.next();) { Value y_101537 = t255826.now();
+(void)({ const Value t255827 = p_101534; ({ const Value t255828[] = {Value(0.05), y_101537, Value(0.025), Value(0.16), TX(4230), Value(1.0), Value(0.01)}; invoke(t255827, NM(126), SITE(168415), t255828, uint32_t(7)); }); });
+}
+if (truthy(get(s2_101536, NM(371), SITE(168416)))) {
+{
+(void)({ const Value t255829 = p_101534; ({ const Value t255830[] = {Value(0.03), Value(0.06), Value(0.49), Value(0.78), TX(16440), Value(1.0), Value(0.01)}; invoke(t255829, NM(126), SITE(168417), t255830, uint32_t(7)); }); });
+(void)({ const Value t255831 = p_101534; ({ const Value t255832[] = {Value(0.27), Value(0.45), Value(0.8), listed({Value(255.0), Value(246.0), Value(214.0)}), Value(0.5)}; invoke(t255831, NM(314), SITE(168418), t255832, uint32_t(5)); }); });
+for (Walk t255833(listed({Value(0.3), Value(0.55)})); t255833.next();) { Value y_101538 = t255833.now();
+(void)({ const Value t255834 = p_101534; ({ const Value t255835[] = {listed({listed({Value(0.04), y_101538}), listed({Value(0.51), y_101538})}), TX(4044), Value(0.008)}; invoke(t255834, NM(183), SITE(168419), t255835, uint32_t(3)); }); });
+}
+(void)({ const Value t255836 = p_101534; ({ const Value t255837[] = {Value(0.1), Value(0.3), Value(0.06), Value(0.16), TX(3823)}; invoke(t255836, NM(126), SITE(168420), t255837, uint32_t(5)); }); });
+(void)({ const Value t255838 = p_101534; ({ const Value t255839[] = {Value(0.2), Value(0.3), Value(0.05), Value(0.12), TX(16441)}; invoke(t255838, NM(126), SITE(168421), t255839, uint32_t(5)); }); });
+(void)({ const Value t255840 = p_101534; ({ const Value t255841[] = {Value(0.36), Value(0.55), Value(function(w18907, "", 1, {}, 2)), Value(0.0), Value(0.55)}; invoke(t255840, NM(431), SITE(168422), t255841, uint32_t(5)); }); });
+(void)({ const Value t255842 = p_101534; ({ const Value t255843[] = {Value(0.12), Value(0.55), Value(0.13), Value(0.07), TX(4177)}; invoke(t255842, NM(126), SITE(168423), t255843, uint32_t(5)); }); });
+(void)({ const Value t255844 = p_101534; ({ const Value t255845[] = {Value((-0.045)), Value(0.05), Value(0.05), Value(0.8), TX(16442), Value(1.0), Value(0.01)}; invoke(t255844, NM(126), SITE(168424), t255845, uint32_t(7)); }); });
+return undefined;
+}
+}
+(void)({ const Value t255846 = p_101534; ({ const Value t255847[] = {Value(0.12), Value(0.56), Value(0.3), Value(0.22), TX(4330), TX(3768), Value(0.0), Value(0.004)}; invoke(t255846, NM(126), SITE(168425), t255847, uint32_t(8)); }); });
+(void)({ const Value t255848 = listed({TX(16443), TX(8456), TX(16444), TX(16445)}); ({ const Value t255849[] = {Value(function(w18908, "", 2, {p_101534}, 2))}; invoke(t255848, NM(21), SITE(168426), t255849, uint32_t(1)); }); });
+(void)({ const Value t255850 = p_101534; ({ const Value t255851[] = {listed({listed({Value(0.14), Value(0.745)}), listed({Value(0.21), Value(0.745)})}), TX(4245), Value(0.005)}; invoke(t255850, NM(183), SITE(168427), t255851, uint32_t(3)); }); });
+(void)({ const Value t255852 = p_101534; ({ const Value t255853[] = {Value(0.27), Value(0.775), Value(0.014), TX(3896)}; invoke(t255852, NM(112), SITE(168428), t255853, uint32_t(4)); }); });
+(void)({ const Value t255854 = listed({listed({TX(1735), Value(0.36), Value(1.12), TX(1622)}), listed({TX(3896), Value(0.3), Value(1.06), TX(5144)}), listed({TX(4236), Value(0.42), Value(1.02), TX(1396)})}); ({ const Value t255855[] = {Value(function(w18909, "", 1, {p_101534}, 2))}; invoke(t255854, NM(21), SITE(168429), t255855, uint32_t(1)); }); });
+(void)({ const Value t255856 = p_101534; ({ const Value t255857[] = {Value(0.1), Value(0.22), Value(0.16), Value(0.11), TX(16446), TX(4177), Value(0.0), Value(0.012)}; invoke(t255856, NM(126), SITE(168430), t255857, uint32_t(8)); }); });
+(void)({ const Value t255858 = p_101534; ({ const Value t255859[] = {Value(15.0), Value(0.15), Value(0.235), Value(0.024), made(SHAPE(880), {Value(1.0)})}; invoke(t255858, NM(930), SITE(168431), t255859, uint32_t(5)); }); });
+(void)({ const Value t255860 = p_101534; ({ const Value t255861[] = {Value(0.18), Value(0.335), Value(0.012), TX(16447)}; invoke(t255860, NM(112), SITE(168432), t255861, uint32_t(4)); }); });
+return undefined;
+}
+// mowed 159427
+Value w18925(const Call& c) { (void)c;     Value p_101584 = c[0]; Value t_101585 = c[1]; Value run9_101586 = c[2]; 
+(void)({ const Value t256049 = p_101584; ({ const Value t256050[] = {Value(0.0), Value(0.36), Value(0.5)}; invoke(t256049, NM(315), SITE(168526), t256050, uint32_t(3)); }); });
+double j_101587 = (truthy(run9_101586) ? (std::sin((num(t_101585) * 60.0)) * 0.004) : 0.0);
+(void)({ const Value t256051 = p_101584; ({ const Value t256052[] = {Value(0.0), Value(j_101587), Value(function(w18926, "", 1, {}, 2))}; invoke(t256051, NM(431), SITE(168527), t256052, uint32_t(3)); }); });
+return undefined;
+}
+// function 160468
+Value w19066(const Call& c) { (void)c;     Value c2_101923 = c[0]; 
+const Value t257061 = c2_101923; needObject(t257061); Value P14_101924 = get(t257061, NM(633), SITE(169215)); Value V3_101925 = get(t257061, NM(2205), SITE(169216)); Value t_101926 = get(t257061, NM(122), SITE(169217)); double u_101927 = Jmod((num(t_101926) * 0.5), 7.0);
+if (!equal(get(get(get(c2_101923, NM(360), SITE(169218)), NM(554), SITE(169219)), NM(1928), SITE(169220)), TX(1285))) {
+return undefined;
+}
+Value a2_101928 = add(add(get(P14_101924, NM(128), SITE(169221)), Value(1.2)), Value(((u_101927 < 2.0) ? 0.0 : ((u_101927 < 3.0) ? ((u_101927 - 2.0) * 0.5) : ((u_101927 < 5.5) ? 0.5 : (0.5 - (((u_101927 - 5.5) / 1.5) * 0.5)))))));
+(void)({ const Value t257062 = get(c2_101923, NM(221), SITE(169222)); ({ const Value t257063[] = {({ const Value t257064 = c2_101923; ({ const Value t257065[] = {a2_101928}; invoke(t257064, NM(83), SITE(169223), t257065, uint32_t(1)); }); }), Value(({ Value t257066 = get(V3_101925, NM(88), SITE(169224)); (num(t257066) - (0.84 * num(get(V3_101925, NM(135), SITE(169225))))); })), Value(function(w19067, "", 1, {Value(u_101927)}, 2))}; invoke(t257062, NM(53), SITE(169226), t257063, uint32_t(3)); }); });
+return undefined;
+}
+// function 160544
+Value w19078(const Call& c) { Globals& G = *now_; (void)c;     Value p2_101966 = c[0]; 
+return ({ const Value t257182[] = {p2_101966, Value(0.8)}; call(G.shadesOn_5090, undefined, t257182, uint32_t(2)); });
+}
+// turn 162810
+Value w19349(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value p_102695 = c[0]; Value db5_102696 = c[1]; Value t_102697 = c[2]; Value len2_102698 = c[3]; 
+if (!truthy(get(p_102695, NM(3651), SITE(170490)))) {
+return undefined;
+}
+Value d_102699 = ({ const Value t258799 = self; invoke(t258799, NM(1269), SITE(170491), nullptr, uint32_t(0)); });
+(void)({ const Value t258800 = p_102695; ({ const Value t258801[] = {Value((num(db5_102696) - (5.0 * num(d_102699)))), t_102697}; invoke(t258800, NM(3650), SITE(170492), t258801, uint32_t(2)); }); });
+{ Value q2_102700 = add(Value(0.5), ({ const Value t258805 = self; invoke(t258805, NM(1269), SITE(170494), nullptr, uint32_t(0)); }));
+for (; less(q2_102700, len2_102698, 0); (void)(q2_102700 = ({ Value t258803 = q2_102700; add(t258803, Value((0.8 + (1.2 * num(({ const Value t258802 = self; invoke(t258802, NM(1269), SITE(170493), nullptr, uint32_t(0)); })))))); }))) {
+{
+Value w_102701 = (less(({ const Value t258807 = self; invoke(t258807, NM(1269), SITE(170496), nullptr, uint32_t(0)); }), Value(0.35), 0) ? d_102699 : ({ const Value t258806 = self; invoke(t258806, NM(1269), SITE(170495), nullptr, uint32_t(0)); }));
+(void)({ const Value t258808 = p_102695; ({ const Value t258809[] = {Value((num(db5_102696) - (5.0 * num(d_102699)))), add(t_102697, q2_102700)}; invoke(t258808, NM(3651), SITE(170497), t258809, uint32_t(2)); }); });
+(void)({ const Value t258810 = p_102695; ({ const Value t258811[] = {Value((num(db5_102696) - (5.0 * num(w_102701)))), add(add(t_102697, q2_102700), Value(0.3))}; invoke(t258810, NM(3651), SITE(170498), t258811, uint32_t(2)); }); });
+(void)(d_102699 = w_102701);
+}
+} }
+return undefined;
+}
+// function 163045
+Value w19376(const Call& c) { (void)c;   const Value I2_102735 = c.fn->held_()[0];  Value a2_102755 = c[0]; Value b_102756 = c[1]; 
+return Value(({ Value t258999 = get(element(I2_102735, a2_102755), NM(3628), SITE(170677)); (num(t258999) - num(get(element(I2_102735, b_102756), NM(3628), SITE(170678)))); }));
+}
+// tap 163561
+Value w19446(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Box* X_102945 = box(c[0]); Value Y_102946 = c[1]; 
+if (truthy(({ Value t259831; t259831 = ({ const Value t259832 = get(self, NM(167), SITE(171516)); if (t259832.none()) goto L259830; get(t259832, NM(2172), SITE(171517)); }); L259830: t259831; }))) {
+(void)(X_102945->v = Value(({ Value t259833 = get(get(self, NM(2205), SITE(171518)), NM(4), SITE(171519)); (num(t259833) - num(X_102945->v)); })));
+}
+if (truthy(({ const Value t259834 = self; invoke(t259834, NM(1637), SITE(171520), nullptr, uint32_t(0)); }))) {
+return TX(16727);
+}
+if (truthy(({ Value t259836; t259836 = ({ const Value t259837 = get(self, NM(2111), SITE(171521)); if (t259837.none()) goto L259835; get(t259837, NM(1976), SITE(171522)); }); L259835: t259836; }))) {
+{
+(void)({ const Value t259838 = null; set(self, NM(2111), t259838, SITE(171523)); t259838; });
+return TX(16727);
+}
+}
+if (truthy(get(self, NM(504), SITE(171524)))) {
+{
+(void)({ const Value t259839 = self; invoke(t259839, NM(533), SITE(171525), nullptr, uint32_t(0)); });
+return TX(662);
+}
+}
+double m3_102947 = Jmax(16.0, (0.3 * num(get(get(self, NM(2205), SITE(171526)), NM(135), SITE(171527))))); Value near13_102948 = element(({ const Value t259845 = ({ const Value t259843 = ({ const Value t259841 = ({ const Value t259840 = self; invoke(t259840, NM(1361), SITE(171528), nullptr, uint32_t(0)); }); ({ const Value t259842[] = {Value(function(w19447, "", 1, {Value(reinterpret_cast<uint64_t>(X_102945), 0), Y_102946}, 2))}; invoke(t259841, NM(16), SITE(171529), t259842, uint32_t(1)); }); }); ({ const Value t259844[] = {Value(function(w19448, "", 1, {Value(m3_102947)}, 2))}; invoke(t259843, NM(52), SITE(171530), t259844, uint32_t(1)); }); }); ({ const Value t259846[] = {Value(function(w19449, "", 2, {}, 2))}; invoke(t259845, NM(67), SITE(171531), t259846, uint32_t(1)); }); }), 0.0);
+if (!truthy(near13_102948)) {
+return null;
+}
+return ({ const Value t259847 = self; ({ const Value t259848[] = {element(near13_102948, 1.0)}; invoke(t259847, NM(876), SITE(171532), t259848, uint32_t(1)); }); });
+}
+// tick 163960
+Value w19519(const Call& c) { (void)c;   const Value snd_103191 = c.fn->held_()[0];  Value l_103196 = c[0]; 
+return ({ const Value t260623 = snd_103191; ({ const Value t260624[] = {l_103196}; invoke(t260623, NM(2411), SITE(172294), t260624, uint32_t(1)); }); });
+}
+// frame 164085
+Value w19554(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value dt_103272 = c[0]; 
+Value s2_103273 = get(self, NM(360), SITE(172555)); Value n3_103274 = ({ const Value t260893 = ({ Value t260890; t260890 = ({ const Value t260891 = get(self, NM(3526), SITE(172556)); const Value t260892 = get(t260891, NM(2368), SITE(172557)); if (t260892.none()) goto L260889; call(t260892, t260891, nullptr, uint32_t(0)); }); L260889: t260890; }); !t260893.none() ? t260893 : Value(2.0); });
+if (truthy(({ const Value t260899 = ({ const bool t260894 = !truthy(get(get(self, NM(82), SITE(172558)), NM(1855), SITE(172559))); t260894 ? Value(t260894) : get(global(NM(5), SITE(172560)), NM(952), SITE(172561)); }); truthy(t260899) ? t260899 : ({ Value t260896; t260896 = ({ const Value t260897 = get(self, NM(3526), SITE(172562)); const Value t260898 = get(t260897, NM(2855), SITE(172563)); if (t260898.none()) goto L260895; call(t260898, t260897, nullptr, uint32_t(0)); }); L260895: t260896; }); }))) {
+return undefined;
+}
+(void)({ const Value t260900 = get(self, NM(902), SITE(172564)); ({ const Value t260901[] = {get(s2_103273, NM(419), SITE(172565))}; invoke(t260900, NM(371), SITE(172566), t260901, uint32_t(1)); }); });
+if (!equal(n3_103274, get(s2_103273, NM(2368), SITE(172567)))) {
+{
+(void)({ const Value t260902 = n3_103274; set(s2_103273, NM(2368), t260902, SITE(172568)); t260902; });
+(void)({ const bool t260903 = true; set(self, NM(1273), Value(t260903), SITE(172569)); t260903; });
+}
+}
+if (!truthy(n3_103274)) {
+{
+Value at14_103276 = ({ const Value t260904 = listed({get(get(self, NM(128), SITE(172570)), NM(3515), SITE(172571)), get(get(self, NM(128), SITE(172572)), NM(3561), SITE(172573))}); invoke(t260904, NM(17), SITE(172574), nullptr, uint32_t(0)); });
+if ((!truthy(get(self, NM(1273), SITE(172575))) && equal(at14_103276, get(self, NM(177), SITE(172576))))) {
+return undefined;
+}
+(void)({ const Value t260905 = at14_103276; set(self, NM(177), t260905, SITE(172577)); t260905; });
+(void)({ const Value t260906 = s2_103273; ({ const Value t260907[] = {Value(0.000001)}; invoke(t260906, NM(397), SITE(172578), t260907, uint32_t(1)); }); });
+(void)({ const Value t260908 = s2_103273; invoke(t260908, NM(3325), SITE(172579), nullptr, uint32_t(0)); });
+(void)({ const Value t260909 = s2_103273; invoke(t260909, NM(307), SITE(172580), nullptr, uint32_t(0)); });
+(void)({ const bool t260910 = false; set(self, NM(1273), Value(t260910), SITE(172581)); t260910; });
+return undefined;
+}
+}
+Value wait_103275 = ({ const Value t260912 = add(({ const Value t260911 = get(self, NM(856), SITE(172582)); truthy(t260911) ? t260911 : Value(0.0); }), dt_103272); set(self, NM(856), t260912, SITE(172583)); t260912; });
+if ((!truthy(get(self, NM(1273), SITE(172584))) && less(wait_103275, Value((truthy(({ const Value t260915 = ({ const Value t260914 = ({ const Value t260913 = get(s2_103273, NM(336), SITE(172585)); truthy(t260913) ? t260913 : get(s2_103273, NM(2111), SITE(172586)); }); truthy(t260914) ? t260914 : get(s2_103273, NM(2038), SITE(172587)); }); truthy(t260915) ? t260915 : Value(!truthy(get(get(s2_103273, NM(1343), SITE(172588)), NM(523), SITE(172589)))); })) ? 0.012 : 0.03)), 0))) {
+return undefined;
+}
+(void)({ const double t260916 = 0.0; set(self, NM(856), Value(t260916), SITE(172590)); t260916; });
+(void)({ const bool t260917 = false; set(self, NM(1273), Value(t260917), SITE(172591)); t260917; });
+(void)({ const Value t260918 = s2_103273; ({ const Value t260919[] = {wait_103275}; invoke(t260918, NM(397), SITE(172592), t260919, uint32_t(1)); }); });
+(void)({ const Value t260920 = s2_103273; invoke(t260920, NM(307), SITE(172593), nullptr, uint32_t(0)); });
+if (({ bool t260923 = !!truthy(get(s2_103273, NM(336), SITE(172594))); !equal(Value(t260923), ({ const Value t260921 = get(get(self, NM(82), SITE(172595)), NM(18), SITE(172596)); ({ const Value t260922[] = {TX(16773)}; invoke(t260921, NM(2346), SITE(172597), t260922, uint32_t(1)); }); })); })) {
+(void)({ const Value t260924 = self; invoke(t260924, NM(1953), SITE(172598), nullptr, uint32_t(0)); });
+}
+return undefined;
+}
+// wet6 164894
+Value w19684(const Call& c) { Globals& G = *now_; (void)c;     Value p_103597 = c[0]; Value b_103598 = c[1]; Value top2_103599 = c[2]; Value c0_103600 = c[3]; Value c1_103601 = c[4]; Value R3_103602 = c[5]; Value t261616 = c[6]; if (t261616.undef()) t261616 = Value(9.0); Value n3_103603 = t261616; 
+(void)({ const Value t261617 = p_103597; ({ const Value t261618[] = {element(b_103598, 0.0), Value(G.DEEP5_5287), Value(({ Value t261619 = element(b_103598, 1.0); (num(t261619) - num(element(b_103598, 0.0))); })), Value((num(top2_103599) - G.DEEP5_5287)), ({ const Value t261620 = p_103597; ({ const Value t261621[] = {Value(0.0), top2_103599, Value(0.0), Value(G.DEEP5_5287), listed({Value(0.0), c0_103600}), listed({Value(1.0), c1_103601})}; invoke(t261620, NM(236), SITE(173147), t261621, uint32_t(6)); }); }), Value(0.0)}; invoke(t261617, NM(126), SITE(173148), t261618, uint32_t(6)); }); });
+{ double i_103604 = 0.0;
+for (; ({ double t261624 = i_103604; (t261624 < (({ Value t261623 = element(b_103598, 1.0); (num(t261623) - num(element(b_103598, 0.0))); }) * num(n3_103603))); }); (i_103604 = (i_103604 + 1.0))) {
+{
+double y_103605 = (num(top2_103599) - ({ Value t261625 = call(R3_103602, undefined, nullptr, uint32_t(0)); (num(t261625) * (num(top2_103599) - G.DEEP5_5287)); })); double s2_103606 = (0.5 + ((num(top2_103599) - y_103605) * 0.5));
+(void)({ const Value t261626 = p_103597; ({ const Value t261627[] = {({ const Value t261628[] = {element(b_103598, 0.0), element(b_103598, 1.0), call(R3_103602, undefined, nullptr, uint32_t(0))}; call(G.mix34_5281, undefined, t261628, uint32_t(3)); }), Value(y_103605), Value(((0.03 + (0.05 * num(call(R3_103602, undefined, nullptr, uint32_t(0))))) * s2_103606)), Value((0.012 * s2_103606)), (less(call(R3_103602, undefined, nullptr, uint32_t(0)), Value(0.5), 0) ? TX(16850) : TX(16851)), Value(0.0)}; invoke(t261626, NM(216), SITE(173149), t261627, uint32_t(6)); }); });
+}
+} }
+return undefined;
+}
+// function 165047
+Value w19701(const Call& c) { Globals& G = *now_; (void)c;   const Value T4_103694 = c.fn->held_()[0]; const Value t_103693 = c.fn->held_()[1]; const Value front6_103692 = c.fn->held_()[2]; const Value p_103690 = c.fn->held_()[3]; const Value c2_103691 = c.fn->held_()[4];  const Value t261815 = listOf(c[0]); Value x_103695 = element(t261815, 0.0); Value y_103696 = element(t261815, 1.0); Value when_103697 = element(t261815, 2.0); Value d_103698 = element(t261815, 3.0); Value hop2_103699 = element(t261815, 4.0); Value col_103700 = element(t261815, 5.0); Value n3_103701 = c[1]; 
+Value o_103702 = made(SHAPE(2698), {Value(((num(n3_103701) * 7.0) + 3.0)), T4_103694, null});
+(void)({ const Value t261816 = element(element(G.COLS5_5314, col_103700), 0.0); set(o_103702, NM(161), t261816, SITE(173227)); t261816; });
+(void)({ const Value t261817 = element(element(G.COLS5_5314, col_103700), 3.0); set(o_103702, NM(541), t261817, SITE(173228)); t261817; });
+(void)({ const double t261818 = ((equal(n3_103701, Value(1.0)) || equal(n3_103701, Value(3.0))) ? (-1.0) : 1.0); set(o_103702, NM(114), Value(t261818), SITE(173229)); t261818; });
+double u_103703 = (num(t_103693) - num(when_103697));
+if (((u_103703 < 0.0) || less(t_103693, Value(0.0), 2))) {
+{
+if (!equal(front6_103692, Value(less(y_103696, Value(0.0), 0)))) {
+return undefined;
+}
+(void)({ const Value t261819[] = {p_103690, x_103695, y_103696, ({ Obj* t261820 = object(3); copyInto(t261820, o_103702); t261820->put(NM(634), Value((less(y_103696, Value(0.0), 1) ? 1.0 : 0.0))); copyInto(t261820, (less(y_103696, Value(0.0), 0) ? made(SHAPE(1727), {Value((((0.5 + (0.5 * std::sin((num(T4_103694) * 0.7)))) > 0.6) ? 1.0 : 0.0))}) : Value(0.0))); Value{t261820}; })}; call(G.hen_5291, undefined, t261819, uint32_t(4)); });
+return undefined;
+}
+}
+(void)({ const Value t261821 = d_103698; set(o_103702, NM(114), t261821, SITE(173230)); t261821; });
+double air_103704 = (less(y_103696, Value(0.0), 1) ? (0.55 + (num(hop2_103699) * 0.5)) : 0.0); double land_103705 = ((-0.55) - (0.24 * Jmod(num(n3_103701), 3.0))); double v_103706 = (2.3 + (0.35 * num(n3_103701)));
+if ((u_103703 < air_103704)) {
+{
+double q2_103710 = (u_103703 / air_103704); Value Y_103711 = ({ Value t261823 = ({ const Value t261822[] = {y_103696, Value(land_103705), Value((q2_103710 * q2_103710))}; call(G.mix34_5281, undefined, t261822, uint32_t(3)); }); add(t261823, Value(((((4.0 * num(hop2_103699)) * q2_103710) * (1.0 - q2_103710)) * 0.55))); });
+if (!equal(front6_103692, Value((q2_103710 > 0.3)))) {
+return undefined;
+}
+(void)({ const Value t261824[] = {p_103690, add(x_103695, Value(((num(d_103698) * u_103703) * 1.9))), Y_103711, ({ Obj* t261825 = object(4); copyInto(t261825, o_103702); t261825->put(NM(581), Value(0.95)); t261825->put(NM(820), Value(((u_103703 * num(G.TAU81_5278)) * 6.5))); t261825->put(NM(131), Value((-0.6))); Value{t261825}; })}; call(G.hen_5291, undefined, t261824, uint32_t(4)); });
+if (less(n3_103701, Value(3.0), 0)) {
+{ double i_103712 = 0.0;
+for (; (i_103712 < 3.0); (i_103712 = (i_103712 + 1.0))) {
+{
+double a2_103713 = (u_103703 - (0.05 * i_103712));
+if ((a2_103713 > 0.0)) {
+(void)({ const Value t261827 = p_103690; ({ const Value t261828[] = {({ Value t261829 = add(x_103695, Value(((num(d_103698) * a2_103713) * 1.2))); add(t261829, Value((0.1 * i_103712))); }), Value(({ Value t261830 = add(y_103696, Value(0.2)); (num(t261830) - ((a2_103713 * 0.25) * (1.0 + (i_103712 * 0.3)))); })), Value(function(w19702, "", 1, {col_103700}, 2)), Value((std::sin(((a2_103713 * 5.0) + i_103712)) * 0.9))}; invoke(t261827, NM(431), SITE(173231), t261828, uint32_t(4)); }); });
 }
 }
 } }
-{ Box* i_104353 = box(Value(0.0));
-for (bool t263655 = false;; t263655 = true) { if (t263655) { i_104353 = box(i_104353->v); (i_104353->v = Value((num(i_104353->v) + 1.0)));
- } if (!({ Value t263656 = i_104353->v; less(t263656, Value(G.weeksOf_5357), 0); })) break;
+}
+return undefined;
+}
+}
+double run9_103707 = (u_103703 - air_103704); Value X_103708 = add(x_103695, Value((num(d_103698) * ((air_103704 * 1.9) + (run9_103707 * v_103706))))); double back5_103709 = (5.2 + (num(n3_103701) * 1.7));
+if (!truthy(front6_103692)) {
+return undefined;
+}
+if (((less(t_103693, Value(((G.START4_5307 + back5_103709) - 3.0)), 1) && less(d_103698, Value(0.0), 1)) && !equal(n3_103701, Value(1.0)))) {
 {
-Value u_104354 = ({ const Value t263657[] = {on13_104337, Value(({ double t263659 = G.RING2_5348; (t263659 + ({ Value t263658 = i_104353->v; (num(t263658) * G.STEP11_5349); })); })), Value(({ double t263662 = ({ double t263661 = G.RING2_5348; (t263661 + ({ Value t263660 = i_104353->v; (num(t263660) * G.STEP11_5349); })); }); (t263662 + (G.STEP11_5349 * 0.92)); }))}; call(G.st2_5339, undefined, t263657, uint32_t(3)); });
-if (less(u_104354, Value(0.0), 2)) {
-break;
-}
-double a2_104355 = (0.04 + ((Jmod(num(i_104353->v), 4.0) + 0.5) * W8_104341)); double b_104356 = ((-0.32) - ((double(i32((num(i_104353->v) / 4.0)) | i32(0.0)) + 0.5) * H6_104342)); Value q2_104357 = ({ const Value t263663[] = {Value(function(w19839, "", 1, {Value(reinterpret_cast<uint64_t>(i_104353), 0), Value(a2_104355), Value(b_104356)}, 2))}; call(G.curve4_5353, undefined, t263663, uint32_t(1)); });
-Value tip3_104358 = ({ const Value t263664[] = {p2_104340, q2_104357, u_104354, TX(17100), Value(0.017)}; call(G.inked_5352, undefined, t263664, uint32_t(5)); });
-if (less(u_104354, Value(1.0), 0)) {
-(void)({ const Value t263665 = tip3_104358; set(self, NM(793), t263665, SITE(174691)); t263665; });
-}
-}
-} }
-double busy3_104343 = ({ Value t263672 = ({ const Value t263666[] = {on13_104337, Value((G.RING2_5348 - 0.5)), Value((G.RING2_5348 - 0.05))}; call(G.st2_5339, undefined, t263666, uint32_t(3)); }); (num(t263672) * (1.0 - num(({ const Value t263667[] = {on13_104337, Value((({ double t263669 = G.RING2_5348; (t263669 + ({ double t263668 = G.weeksOf_5357; (t263668 * G.STEP11_5349); })); }) + 0.1)), Value((({ double t263671 = G.RING2_5348; (t263671 + ({ double t263670 = G.weeksOf_5357; (t263670 * G.STEP11_5349); })); }) + 0.7))}; call(G.st2_5339, undefined, t263667, uint32_t(3)); })))); }); Value hang2_104344 = listed({Value((1.035 + (0.006 * std::sin((num(T4_104333) * 0.8))))), Value((-0.78))}); Value tip2_104345 = (truthy(({ const Value t263674 = ({ const bool t263673 = (busy3_104343 > 0.0); !t263673 ? Value(t263673) : get(self, NM(793), SITE(174693)); }); !truthy(t263674) ? t263674 : Value(less(on13_104337, Value(G.RING2_5348), 1)); })) ? get(self, NM(793), SITE(174692)) : listed({Value(0.15), Value((-0.42))})); Value A3_104346 = listed({({ const Value t263675[] = {element(hang2_104344, 0.0), element(tip2_104345, 0.0), Value(busy3_104343)}; call(G.mix35_5337, undefined, t263675, uint32_t(3)); }), ({ const Value t263676[] = {element(hang2_104344, 1.0), element(tip2_104345, 1.0), Value(busy3_104343)}; call(G.mix35_5337, undefined, t263676, uint32_t(3)); })}); double l_104347 = 0.3; Value rot_104348 = ({ const Value t263677[] = {Value((((-M_PI) / 2.0) + (0.03 * std::sin((num(T4_104333) * 0.8))))), Value((((-M_PI) / 2.0) - 0.62)), Value(busy3_104343)}; call(G.mix35_5337, undefined, t263677, uint32_t(3)); }); Value B12_104349 = listed({Value((num(element(A3_104346, 0.0)) - (std::cos(num(rot_104348)) * l_104347))), Value((num(element(A3_104346, 1.0)) - (std::sin(num(rot_104348)) * l_104347)))});
-(void)({ const Value t263678 = TX(17101); set(get(p2_104340, NM(7), SITE(174694)), NM(158), t263678, SITE(174695)); t263678; });
-(void)({ const double t263679 = 0.008; set(get(p2_104340, NM(7), SITE(174696)), NM(162), Value(t263679), SITE(174697)); t263679; });
-(void)({ const Value t263680 = get(p2_104340, NM(7), SITE(174698)); invoke(t263680, NM(159), SITE(174699), nullptr, uint32_t(0)); });
-(void)({ const Value t263681 = get(p2_104340, NM(7), SITE(174700)); ({ const Value t263682[] = {Value(0.99), Value(0.0)}; invoke(t263681, NM(166), SITE(174701), t263682, uint32_t(2)); }); });
-(void)({ const Value t263683 = get(p2_104340, NM(7), SITE(174702)); ({ Arr* t263684 = array(3); t263684->push(Value(((num(add(Value(0.99), element(B12_104349, 0.0))) / 2.0) + (0.1 * busy3_104343)))); t263684->push(Value(((num(element(B12_104349, 1.0)) / 2.0) - (0.22 * busy3_104343)))); spread(t263684, B12_104349); const Value t263684r = invoke(t263683, NM(212), SITE(174703), t263684->a, uint32_t(t263684->n)); keep(t263684); t263684r; }); });
-(void)({ const Value t263685 = get(p2_104340, NM(7), SITE(174704)); invoke(t263685, NM(163), SITE(174705), nullptr, uint32_t(0)); });
-(void)({ const Value t263686 = p2_104340; ({ Arr* t263687 = array(3); spread(t263687, B12_104349); t263687->push(Value(function(w19840, "", 1, {Value(l_104347)}, 2))); t263687->push(rot_104348); const Value t263687r = invoke(t263686, NM(431), SITE(174706), t263687->a, uint32_t(t263687->n)); keep(t263687); t263687r; }); });
+double w_103715 = (((num(t_103693) - G.START4_5307) - back5_103709) + 3.0); double to_103716 = ({ double t261831 = (num(get(c2_103691, NM(187), SITE(173232))) - 0.75); (t261831 - (num(n3_103701) * 0.34)); }); Value from3_103717 = ({ Value t261832 = add(get(c2_103691, NM(187), SITE(173233)), Value(0.8)); add(t261832, Value((num(n3_103701) * 0.3))); }); double s2_103718 = Jmin((num(from3_103717) - to_103716), (w_103715 * 0.55));
+(void)({ const Value t261833[] = {p_103690, Value((num(from3_103717) - s2_103718)), Value(land_103705), ({ Obj* t261834 = object(3); copyInto(t261834, o_103702); t261834->put(NM(114), Value((-1.0))); copyInto(t261834, ((s2_103718 < (num(from3_103717) - to_103716)) ? made(SHAPE(2376), {Value((s2_103718 / 0.1))}) : made(SHAPE(1727), {Value(((std::sin(({ double t261835 = (num(T4_103694) * 0.8); (t261835 + (num(n3_103701) * 2.0)); })) > 0.1) ? 1.0 : 0.0))}))); Value{t261834}; })}; call(G.hen_5291, undefined, t261833, uint32_t(4)); });
 return undefined;
 }
-// function 166368
-Value w19852(const Call& c) { Globals& G = *now_; (void)c;     Value p_104419 = c[0]; 
-(void)({ const Value t263832 = p_104419; ({ const Value t263833[] = {Value(0.008), Value(0.018), Value(0.0165), Value(0.0), G.TAU82_5334, G.INK17_5335, Value(0.0052)}; invoke(t263832, NM(175), SITE(174814), t263833, uint32_t(7)); }); });
-(void)({ const Value t263834 = p_104419; ({ const Value t263835[] = {Value(0.008), Value(0.018), Value(0.0165), Value(0.0), G.TAU82_5334, TX(2625), Value(0.003)}; invoke(t263834, NM(175), SITE(174815), t263835, uint32_t(7)); }); });
-(void)({ const Value t263836 = p_104419; ({ const Value t263837[] = {listed({listed({Value((-0.012)), Value(0.012)}), listed({Value((-0.004)), Value(0.015)})}), TX(6999), Value(0.005)}; invoke(t263836, NM(183), SITE(174816), t263837, uint32_t(3)); }); });
+}
+if (({ double t261836 = std::fabs((num(X_103708) - 0.7)); (t261836 < ((num(get(c2_103691, NM(167), SITE(173234))) / 2.0) + 1.0)); })) {
+(void)({ const Value t261837[] = {p_103690, X_103708, Value(land_103705), ({ Obj* t261838 = object(4); copyInto(t261838, o_103702); t261838->put(NM(111), Value((num(X_103708) / 0.055))); t261838->put(NM(581), Value(Jmax(0.0, (0.5 - (run9_103707 * 0.6))))); t261838->put(NM(820), Value(((run9_103707 * num(G.TAU81_5278)) * 6.0))); Value{t261838}; })}; call(G.hen_5291, undefined, t261837, uint32_t(4)); });
+}
 return undefined;
 }
-// block6 167423
-Value w20012(const Call& c) { Globals& G = *now_; (void)c;     Value p_105048 = c[0]; Value a2_105049 = c[1]; Value w_105050 = c[2]; Value h4_105051 = c[3]; Value c2_105052 = c[4]; Value t265261 = c[5]; if (t265261.undef()) t265261 = TX(491); Value line8_105053 = t265261; Value t265262 = c[6]; if (t265262.undef()) t265262 = Value(0.2); Value bh_105054 = t265262; Value t265263 = c[7]; if (t265263.undef()) t265263 = Value(0.42); Value bw_105055 = t265263; 
-(void)({ const Value t265264 = p_105048; ({ const Value t265265[] = {a2_105049, Value(0.0), w_105050, h4_105051, c2_105052, Value(0.0)}; invoke(t265264, NM(126), SITE(175749), t265265, uint32_t(6)); }); });
-{ double r_105056 = 0.0;
-for (; less(Value((r_105056 * num(bh_105054))), h4_105051, 0); (r_105056 = (r_105056 + 1.0))) {
-{
-(void)({ const Value t265267 = p_105048; ({ const Value t265268[] = {listed({listed({a2_105049, Value((r_105056 * num(bh_105054)))}), listed({add(a2_105049, w_105050), Value((r_105056 * num(bh_105054)))})}), line8_105053, Value(0.008)}; invoke(t265267, NM(183), SITE(175750), t265268, uint32_t(3)); }); });
-{ double q2_105057 = 0.0;
-for (; less(Value((q2_105057 * num(bw_105055))), w_105050, 0); (q2_105057 = (q2_105057 + 1.0))) {
-{
-Value x_105058 = ({ Value t265270 = add(a2_105049, Value((q2_105057 * num(bw_105055)))); add(t265270, Value((truthy(double(i32(r_105056) & i32(1.0))) ? (num(bw_105055) / 2.0) : 0.0))); });
-if (less(x_105058, add(a2_105049, w_105050), 0)) {
-(void)({ const Value t265271 = p_105048; ({ const Value t265272[] = {listed({listed({x_105058, Value((r_105056 * num(bh_105054)))}), listed({x_105058, Value(Jmin(num(h4_105051), num(add(Value((r_105056 * num(bh_105054))), bh_105054))))})}), line8_105053, Value(0.008)}; invoke(t265271, NM(183), SITE(175751), t265272, uint32_t(3)); }); });
-}
-if (less(({ const Value t265273[] = {Value(r_105056), Value(q2_105057), Value(7.0)}; call(G.hash_224, undefined, t265273, uint32_t(3)); }), Value(0.3), 0)) {
-(void)({ const Value t265274 = p_105048; ({ const Value t265275[] = {x_105058, Value((r_105056 * num(bh_105054))), Value(Jmin(num(bw_105055), (num(add(a2_105049, w_105050)) - num(x_105058)))), Value(Jmin(num(bh_105054), (num(h4_105051) - (r_105056 * num(bh_105054))))), (less(({ const Value t265276[] = {Value(r_105056), Value(q2_105057), Value(8.0)}; call(G.hash_224, undefined, t265276, uint32_t(3)); }), Value(0.5), 0) ? TX(17261) : TX(4016)), Value(0.0)}; invoke(t265274, NM(126), SITE(175752), t265275, uint32_t(6)); }); });
-}
-}
-} }
-}
-} }
-return undefined;
-}
-// live 168075
-Value w20107(const Call& c) { Globals& G = *now_; (void)c;     Value p_105354 = c[0]; Value t_105355 = c[1]; 
-(void)({ const Value t266082[] = {p_105354, made(SHAPE(1043), {Value(15.0), Value(1.0)}), Value(8.2), Value(1.0)}; call(G.auto_5422, undefined, t266082, uint32_t(4)); });
-(void)({ const Value t266083[] = {p_105354, Value(2.0), TX(4423), made(SHAPE(2738), {t_105355, Value((less(t_105355, Value(2.0), 0) ? 1.0 : (-1.0))), (less(t_105355, Value(2.0), 0) ? TX(657) : (less(t_105355, Value(4.4), 0) ? TX(682) : TX(816)))})}; call(G.man2_5418, undefined, t266083, uint32_t(4)); });
-return undefined;
-}
-// car3 168156
-Value f20121(Value q2_105379, Value p_105380, double a2_105382) { Globals& G = *now_; 
-return ({ const Value t266173 = get(q2_105379, NM(1733), SITE(176128)); truthy(t266173) ? t266173 : ({ const Value t266172[] = {p_105380, get(q2_105379, NM(846), SITE(176129)), Value(a2_105382)}; call(G.auto_5422, undefined, t266172, uint32_t(3)); }); });
-}
-// sitdown 170474
-Value w20486(const Call& c) { (void)c;     Value q2_106440 = c[0]; 
-return made(SHAPE(1036), {Value(2.7), Value(0.5), listed({Value(104.0), Value(110.0), Value(146.0)}), listed({listed({Value(1.0), Value(0.4), Value(1.2), Value(0.8), listed({Value(255.0), Value(222.0), Value(160.0)}), Value(0.7)})}), listed({listed({Value(1.2), TX(17662), Value((-18.0)), Value(0.8), Value(0.9)})}), Value(function(w20487, "back", 3, {}, 2)), Value(function(w20488, "live", 3, {}, 2)), Value(function(w20490, "over", 1, {}, 2))});
-}
-// function 171027
-Value w20603(const Call& c) { Globals& G = *now_; (void)c;     Value p_106807 = c[0]; Value w_106808 = c[1]; Value h4_106809 = c[2]; 
-(void)({ const Value t269981[] = {p_106807, w_106808, h4_106809, TX(18030)}; call(G.boards10_5518, undefined, t269981, uint32_t(4)); });
-return undefined;
-}
-// constructor 171392
-Value w20665(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value el2_106998 = c[0]; Value app_106999 = c[1]; 
-(void)({ const Value t270477 = el2_106998; set(self, NM(324), t270477, SITE(178248)); t270477; });
-(void)({ const Value t270478 = app_106999; set(self, NM(3524), t270478, SITE(178249)); t270478; });
-Value h4_107000 = get(app_106999, NM(230), SITE(178250)); Value b_107001 = ({ const Value t270481 = ({ const Value t270479 = global(NM(5), SITE(178251)); ({ const Value t270480[] = {TX(16841)}; invoke(t270479, NM(39), SITE(178252), t270480, uint32_t(1)); }); }); set(self, NM(82), t270481, SITE(178253)); t270481; });
-(void)({ const Value t270482 = h4_107000; set(self, NM(182), t270482, SITE(178254)); t270482; });
-(void)({ const Value t270483 = TX(18060); set(b_107001, NM(2348), t270483, SITE(178255)); t270483; });
-(void)({ const Value t270484 = TX(18061); set(b_107001, NM(2352), t270484, SITE(178256)); t270484; });
-(void)({ const Value t270486 = ({ const Value t270485[] = {app_106999, TX(18062), Value(0.62)}; construct(G.StoryArt_5528, t270485, uint32_t(3)); }); set(self, NM(1393), t270486, SITE(178257)); t270486; });
-(void)({ const double t270487 = (-1.0); set(get(get(self, NM(1393), SITE(178258)), NM(82), SITE(178259)), NM(4021), Value(t270487), SITE(178260)); t270487; });
-(void)({ const Value t270488 = b_107001; ({ const Value t270489[] = {get(get(self, NM(1393), SITE(178261)), NM(82), SITE(178262))}; invoke(t270488, NM(2347), SITE(178263), t270489, uint32_t(1)); }); });
-(void)({ const Value t270491 = ({ const Value t270490[] = {app_106999, TX(18063), Value(0.4)}; construct(G.StoryArt_5528, t270490, uint32_t(3)); }); set(self, NM(3825), t270491, SITE(178264)); t270491; });
-(void)({ const bool t270492 = true; set(get(self, NM(3825), SITE(178265)), NM(1728), Value(t270492), SITE(178266)); t270492; });
-(void)({ const Value t270495 = ({ const Value t270493 = b_107001; ({ const Value t270494[] = {TX(13431)}; invoke(t270493, NM(2370), SITE(178267), t270494, uint32_t(1)); }); }); set(self, NM(1938), t270495, SITE(178268)); t270495; });
-(void)({ const Value t270498 = ({ const Value t270496 = b_107001; ({ const Value t270497[] = {TX(18064)}; invoke(t270496, NM(2370), SITE(178269), t270497, uint32_t(1)); }); }); set(self, NM(2087), t270498, SITE(178270)); t270498; });
-(void)({ const Value t270501 = ({ const Value t270499 = b_107001; ({ const Value t270500[] = {TX(18065)}; invoke(t270499, NM(2370), SITE(178271), t270500, uint32_t(1)); }); }); set(self, NM(188), t270501, SITE(178272)); t270501; });
-(void)({ const Value t270504 = ({ const Value t270502 = b_107001; ({ const Value t270503[] = {TX(18066)}; invoke(t270502, NM(2370), SITE(178273), t270503, uint32_t(1)); }); }); set(self, NM(7), t270504, SITE(178274)); t270504; });
-(void)({ const Value t270505 = b_107001; ({ const Value t270506[] = {TX(4408), Value(function(w20666, "", 1, {self}, 2))}; invoke(t270505, NM(2355), SITE(178275), t270506, uint32_t(2)); }); });
+// constructor 166628
+Value w19901(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value app_104582 = c[0]; Value name_104583 = c[1]; Value heard_104584 = c[2]; 
+(void)({ const Value t264116 = app_104582; set(self, NM(3526), t264116, SITE(174953)); t264116; });
+(void)({ const Value t264117 = heard_104584; set(self, NM(1895), t264117, SITE(174954)); t264117; });
+Value b_104585 = ({ const Value t264120 = ({ const Value t264118 = global(NM(5), SITE(174955)); ({ const Value t264119[] = {TX(13837)}; invoke(t264118, NM(39), SITE(174956), t264119, uint32_t(1)); }); }); set(self, NM(82), t264120, SITE(174957)); t264120; });
+(void)({ const Value t264121 = TX(13837); set(b_104585, NM(89), t264121, SITE(174958)); t264121; });
+(void)({ const Value t264122 = name_104583; set(b_104585, NM(2348), t264122, SITE(174959)); t264122; });
+(void)({ const Value t264123 = TX(17159); set(b_104585, NM(2352), t264123, SITE(174960)); t264123; });
+(void)({ const Value t264124 = get(b_104585, NM(3545), SITE(174961)); set(self, NM(128), t264124, SITE(174962)); t264124; });
+(void)({ const Value t264127 = ({ const Value t264125 = get(self, NM(128), SITE(174963)); ({ const Value t264126[] = {TX(19)}; invoke(t264125, NM(41), SITE(174964), t264126, uint32_t(1)); }); }); set(self, NM(7), t264127, SITE(174965)); t264127; });
+(void)({ const double t264128 = 0.0; set(self, NM(122), Value(t264128), SITE(174966)); t264128; });
+(void)({ Value t264130; t264130 = ({ const Value t264132 = ({ const Value t264131 = get(global(NM(1111), SITE(174967)), NM(5), SITE(174968)); if (t264131.none()) goto L264129; get(t264131, NM(3992), SITE(174969)); }); if (t264132.none()) goto L264129; const Value t264133 = get(t264132, NM(2355), SITE(174970)); if (t264133.none()) goto L264129; ({ const Value t264134[] = {TX(16764), Value(function(w19902, "", 0, {self}, 2))}; call(t264133, t264132, t264134, uint32_t(2)); }); }); L264129: t264130; });
 return self;
 }
-// count 171540
-Value w20686(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value k_107043 = c[0]; 
-Value l_107044 = ({ const Value t270726 = get(self, NM(3524), SITE(178534)); ({ const Value t270727[] = {get(self, NM(49), SITE(178535)), k_107043}; invoke(t270726, NM(1328), SITE(178536), t270727, uint32_t(2)); }); });
-(void)({ const bool t270728 = true; set(self, NM(2341), Value(t270728), SITE(178537)); t270728; });
-(void)({ const bool t270729 = true; set(get(self, NM(7), SITE(178538)), NM(952), Value(t270729), SITE(178539)); t270729; });
-(void)({ const Value t270730 = get(self, NM(246), SITE(178540)); ({ Arr* t270731 = array(1); spread(t270731, l_107044); const Value t270731r = invoke(t270730, NM(2), SITE(178541), t270731->a, uint32_t(t270731->n)); keep(t270731); t270731r; }); });
-(void)({ const Value t270732 = l_107044; set(self, NM(1614), t270732, SITE(178542)); t270732; });
-(void)({ const Value t270733 = get(self, NM(179), SITE(178543)); set(self, NM(53), t270733, SITE(178544)); t270733; });
-for (Walk t270734(({ const Value t270735 = self; ({ const Value t270736[] = {made(SHAPE(2864), {Value(array())}), get(self, NM(179), SITE(178545)), l_107044, get(self, NM(179), SITE(178546))}; invoke(t270735, NM(909), SITE(178547), t270736, uint32_t(4)); }); })); t270734.next();) { Value q2_107045 = t270734.now();
-(void)({ const Value t270737 = get(get(self, NM(1393), SITE(178548)), NM(1035), SITE(178549)); ({ const Value t270738[] = {q2_107045}; invoke(t270737, NM(232), SITE(178550), t270738, uint32_t(1)); }); });
+// function 167170
+Value w19975(const Call& c) { (void)c;   const Value z_104830 = c.fn->held_()[0]; const Value top2_104835 = c.fn->held_()[1];  Value o2_104841 = c[0]; 
+return Value(less(({ Value t264906 = ({ Value t264905 = element(z_104830, o2_104841); add(t264905, element(z_104830, add(o2_104841, Value(1.0)))); }); add(t264906, element(z_104830, add(o2_104841, Value(2.0)))); }), top2_104835, 3));
 }
-(void)({ const Value t270739 = get(self, NM(3524), SITE(178551)); ({ const Value t270740[] = {get(self, NM(49), SITE(178552)), k_107043}; invoke(t270739, NM(860), SITE(178553), t270740, uint32_t(2)); }); });
+// function 167635
+Value w20035(const Call& c) { (void)c;     Value p2_105179 = c[0]; 
+(void)({ const Value t265640 = p2_105179; ({ const Value t265641[] = {TX(17331), TX(6974)}; invoke(t265640, NM(217), SITE(175916), t265641, uint32_t(2)); }); });
+(void)({ const Value t265642 = p2_105179; ({ const Value t265643[] = {TX(17332), TX(5160)}; invoke(t265642, NM(217), SITE(175917), t265643, uint32_t(2)); }); });
+(void)({ const Value t265644 = p2_105179; ({ const Value t265645[] = {Value(0.0), Value(0.21), Value(0.165), TX(1697)}; invoke(t265644, NM(112), SITE(175918), t265645, uint32_t(4)); }); });
+{ double i_105180 = 0.0;
+for (; (i_105180 < 5.0); (i_105180 = (i_105180 + 1.0))) {
+(void)({ const Value t265647 = p2_105179; ({ const Value t265648[] = {Value((std::cos((i_105180 * 1.26)) * 0.09)), Value((0.21 + (std::sin((i_105180 * 1.26)) * 0.09))), Value(0.026), TX(1489), Value(0.0)}; invoke(t265647, NM(112), SITE(175919), t265648, uint32_t(5)); }); });
+} }
 return undefined;
 }
-// function 172174
-Value w20829(const Call& c) { (void)c;   const Value main_107286 = c.fn->held_()[0]; const Value home2_107289 = c.fn->held_()[1];  Value c2_107310 = c[0]; 
-return Value((!equal(c2_107310, main_107286) && !equal(c2_107310, home2_107289)));
+// function 167719
+Value w20044(const Call& c) { Globals& G = *now_; (void)c;   const bool dead2_105201 = truthy(c.fn->held_()[0]); const double hit2_105203 = num(c.fn->held_()[1]); const Value on13_105202 = c.fn->held_()[2];  Value p3_105206 = c[0]; 
+(void)({ const Value t265720 = p3_105206; ({ const Value t265721[] = {Value(0.0), Value(0.0), Value(0.56), Value(0.11), TX(17344), G.INK20_5408, Value(0.01)}; invoke(t265720, NM(126), SITE(175940), t265721, uint32_t(7)); }); });
+(void)({ const Value t265722 = p3_105206; ({ const Value t265723[] = {Value(0.34), Value(0.035), Value(0.17), Value(0.02), TX(17305), Value(0.0)}; invoke(t265722, NM(126), SITE(175941), t265723, uint32_t(6)); }); });
+(void)({ const Value t265724 = p3_105206; ({ const Value t265725[] = {Value(0.05), Value(0.05), Value(0.012), (dead2_105201 ? TX(17345) : TX(17337)), Value(0.0)}; invoke(t265724, NM(112), SITE(175942), t265725, uint32_t(5)); }); });
+(void)({ const Value t265726 = p3_105206; ({ const Value t265727[] = {Value(0.0), Value((hit2_105203 * (-0.008))), Value(function(w20045, "", 1, {Value(dead2_105201), on13_105202}, 2))}; invoke(t265726, NM(431), SITE(175943), t265727, uint32_t(3)); }); });
+return undefined;
 }
-// function 172193
-Value w20836(const Call& c) { (void)c;   const Value b_107329 = c.fn->held_()[0];  const Value t271967 = listOf(c[0]); Value v_107330 = element(t271967, 0.0); Value n3_107331 = element(t271967, 1.0); 
-return glue({TX(18259), v_107330, TX(4840), (equal(v_107330, b_107329) ? TX(2415) : TX(2)), TX(13905), Value(equal(v_107330, b_107329)), TX(4798), n3_107331, TX(4841)});
+// function 167855
+Value w20070(const Call& c) { Globals& G = *now_; (void)c;     Value p3_105253 = c[0]; 
+return ({ const Value t265856[] = {p3_105253, made(SHAPE(570), {TX(1738)})}; call(G.mug_1529, undefined, t265856, uint32_t(2)); });
 }
-// creeps 173452
-Value w21007(const Call& c) { Globals& G = *now_; (void)c;      
-return Value((((equal(get(G.S36_5579, NM(1019), SITE(181078)), TX(2787)) && !G.shut2_5594) && less(get(G.S36_5579, NM(1865), SITE(181079)), Value(0.05), 0)) && ({ double t273208 = std::fabs(num(({ const Value t273205 = get(get(G.host3_5560, NM(939), SITE(181080)), NM(1829), SITE(181081)); truthy(t273205) ? t273205 : Value(0.0); }))); (t273208 < ((({ Value t273207 = ({ const Value t273206 = global(NM(1028), SITE(181082)); invoke(t273206, NM(939), SITE(181083), nullptr, uint32_t(0)); }); (num(t273207) - num(G.toldAt_5678)); }) < 9000.0) ? 25.0 : 8.0)); })));
+// back 167972
+Value w20091(const Call& c) { Globals& G = *now_; (void)c;     Value p_105314 = c[0]; 
+(void)({ const Value t265950[] = {p_105314, Value(1.5), Value(0.42)}; call(G.board8_5440, undefined, t265950, uint32_t(3)); });
+(void)({ const double t265951 = 0.4; set(get(p_105314, NM(7), SITE(176034)), NM(45), Value(t265951), SITE(176035)); t265951; });
+(void)({ const Value t265952 = p_105314; ({ const Value t265953[] = {Value(0.27), Value(0.27), Value(0.042), Value(0.3), Value(5.9), TX(6277), Value(0.006)}; invoke(t265952, NM(175), SITE(176036), t265953, uint32_t(7)); }); });
+(void)({ const double t265954 = 1.0; set(get(p_105314, NM(7), SITE(176037)), NM(45), Value(t265954), SITE(176038)); t265954; });
+(void)({ const Value t265955 = p_105314; ({ const Value t265956[] = {Value(1.27), Value(0.1), Value(function(w20092, "", 1, {}, 2))}; invoke(t265955, NM(431), SITE(176039), t265956, uint32_t(3)); }); });
+(void)({ const Value t265957 = p_105314; ({ const Value t265958[] = {listed({listed({Value(0.12), Value(0.06)}), listed({Value(0.2), Value(0.1)}), listed({Value(0.3), Value(0.055)}), listed({Value(0.4), Value(0.07)})}), TX(4163), Value(0.004)}; invoke(t265957, NM(183), SITE(176040), t265958, uint32_t(3)); }); });
+(void)({ const Value t265959 = p_105314; ({ const Value t265960[] = {Value(0.4), Value(0.07), Value(function(w20093, "", 1, {}, 2)), Value(0.25)}; invoke(t265959, NM(431), SITE(176041), t265960, uint32_t(4)); }); });
+return undefined;
 }
-// noBack 173718
-Value w21052(const Call& c) { Globals& G = *now_; (void)c;     Value t_107664 = c[0]; 
-return Value(((((!!truthy(get(G.S36_5579, NM(1747), SITE(181253))) && equal(get(G.S36_5579, NM(1019), SITE(181254)), TX(38))) && equal(get(t_107664, NM(35), SITE(181255)), Value(0.0))) && !truthy(G.back4_5722)) && !truthy(({ const bool t273411 = equal(get(t_107664, NM(1755), SITE(181256)), Value(0.0)); !t273411 ? Value(t273411) : get(({ const Value t273410[] = {get(t_107664, NM(2396), SITE(181257))}; call(G.beams2_3449, undefined, t273410, uint32_t(1)); }), NM(479), SITE(181258)); }))));
+// function 168110
+Value w20111(const Call& c) { (void)c;   const Value x_105368 = c.fn->held_()[0]; const double r_105369 = num(c.fn->held_()[1]); const Value t_105367 = c.fn->held_()[2];  Value p2_105371 = c[0]; 
+(void)({ const Value t266124 = p2_105371; ({ const Value t266125[] = {Value(0.0), Value(0.0), Value(function(w20112, "", 1, {}, 2)), Value(({ double t266126 = ((-num(x_105368)) / r_105369); (t266126 * (less(t_105367, Value(3.0), 0) ? 1.0 : 1.0)); }))}; invoke(t266124, NM(431), SITE(176125), t266125, uint32_t(4)); }); });
+return undefined;
 }
-// phase 173757
-Value w21063(const Call& c) { Globals& G = *now_; (void)c;      
-return ({ const Value t273441 = get(get(G.host3_5560, NM(939), SITE(181293)), NM(1755), SITE(181294)); truthy(t273441) ? t273441 : Value(0.0); });
+// function 168115
+Value w20113(const Call& c) { (void)c;     Value p4_105374 = c[0]; 
+return ({ const Value t266141 = p4_105374; ({ const Value t266142[] = {listed({listed({Value((-0.03)), Value(0.05)}), listed({Value(0.03), Value(0.05)}), listed({Value(0.045), Value(0.18)}), listed({Value((-0.045)), Value(0.18)})}), TX(6974), Value(0.0)}; invoke(t266141, NM(221), SITE(176132), t266142, uint32_t(3)); }); });
 }
-// sideWant 174041
-Value w21106(const Call& c) { Globals& G = *now_; (void)c;      
-return get(get(G.S36_5579, NM(1034), SITE(181479)), NM(84), SITE(181480));
+// function 168652
+Value w20206(const Call& c) { Globals& G = *now_; (void)c;     Value p4_105607 = c[0]; 
+(void)({ const Value t266897 = p4_105607; ({ const Value t266898[] = {Value(0.0), Value(0.0), Value(0.055), Value(0.026), TX(17507), G.INK20_5408, Value(0.0025)}; invoke(t266897, NM(216), SITE(176393), t266898, uint32_t(7)); }); });
+for (Walk t266899(listed({Value((-0.4)), Value(0.0), Value(0.4)})); t266899.next();) { Value y_105608 = t266899.now();
+(void)({ const Value t266900 = p4_105607; ({ const Value t266901[] = {Value(0.0), Value((num(y_105608) * 0.02)), Value(0.05), Value(0.4), Value(2.7), TX(17508), Value(0.002)}; invoke(t266900, NM(175), SITE(176394), t266901, uint32_t(7)); }); });
 }
-// tiltNow 174073
-static Sleeper g21111(Call c, Value fn_, Arr* list_) { Globals& G = *now_; (void)c; (void)fn_; (void)list_;    
-Value was_107707 = get(G.tilt_5772, NM(520), SITE(181492)); Value now4_107708 = (co_await Wait{({ const Value t273628 = G.tilt_5772; ({ const Value t273629[] = {Value(!!truthy(get(get(G.S36_5579, NM(2361), SITE(181493)), NM(3010), SITE(181494))))}; invoke(t273628, NM(179), SITE(181495), t273629, uint32_t(1)); }); })});
-if (truthy(({ const Value t273631 = ({ const bool t273630 = !equal(now4_107708, was_107707); !t273630 ? Value(t273630) : element(G.TILTED_5771, now4_107708); }); !truthy(t273631) ? t273631 : G.sheet9_5774; }))) {
+(void)({ const Value t266902 = p4_105607; ({ const Value t266903[] = {listed({listed({Value(0.052), Value(0.008)}), listed({Value(0.066), Value(0.022)})}), TX(17509), Value(0.006)}; invoke(t266902, NM(183), SITE(176395), t266903, uint32_t(3)); }); });
+return undefined;
+}
+// bake 168740
+Value w20220(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;    
+Value E2_105634 = get(self, NM(426), SITE(176453)); Value W8_105635 = get(E2_105634, NM(4), SITE(176454)); const Value t266972 = listOf(({ const Value t266970 = self; ({ const Value t266971[] = {Value(G.HIGH12_5411), Value(0.0)}; invoke(t266970, NM(2576), SITE(176455), t266971, uint32_t(2)); }); })); Value b_105636 = element(t266972, 0.0); Value l_105637 = element(t266972, 1.0); Value x_105638 = ({ const Value t266973 = b_105636; ({ const Value t266974[] = {TX(19)}; invoke(t266973, NM(41), SITE(176456), t266974, uint32_t(1)); }); }); double M7_105639 = ({ const double t266975 = (num(get(get(self, NM(128), SITE(176457)), NM(27), SITE(176458))) / num(W8_105635)); set(self, NM(1302), Value(t266975), SITE(176459)); t266975; });
+(void)({ const double t266978 = Jround(({ Value t266977 = get(get(self, NM(128), SITE(176460)), NM(40), SITE(176461)); (num(t266977) - (num(({ const Value t266976 = get(E2_105634, NM(450), SITE(176462)); !t266976.none() ? t266976 : Value(0.34); })) * M7_105639)); })); set(self, NM(224), Value(t266978), SITE(176463)); t266978; });
+Value p_105640 = ({ const Value t266979[] = {x_105638, Value(M7_105639)}; construct(G.Pen8_5406, t266979, uint32_t(2)); }); double h4_105641 = ({ double t266981 = (num(get(get(self, NM(128), SITE(176464)), NM(40), SITE(176465))) / M7_105639); (t266981 - num(({ const Value t266980 = get(E2_105634, NM(450), SITE(176466)); !t266980.none() ? t266980 : Value(0.34); }))); });
+if (truthy(get(E2_105634, NM(179), SITE(176467)))) {
 {
-(void)({ const Value t273632 = G.shown2_5779; ({ const Value t273633[] = {TX(18503)}; invoke(t273632, NM(232), SITE(181496), t273633, uint32_t(1)); }); });
-(void)({ const Value t273634[] = {(equal(now4_107708, TX(2783)) ? TX(18504) : TX(18505)), TX(4967), Value(4000.0)}; call(G.say3_6970, undefined, t273634, uint32_t(3)); });
+const Value t266982 = listOf(get(E2_105634, NM(179), SITE(176468))); Value place9_105642 = element(t266982, 0.0); Value cx_105643 = element(t266982, 1.0); Value hour_105644 = element(t266982, 2.0); Value i_105645 = get(get(get(self, NM(217), SITE(176469)), NM(846), SITE(176470)), NM(110), SITE(176471)); Value P14_105646 = f5434(i_105645, Value(0.0), null, made(SHAPE(878), {place9_105642}));
+if (truthy(get(E2_105634, NM(1186), SITE(176472)))) {
+(void)eraseAt(get(P14_105646, NM(53), SITE(176473)), get(E2_105634, NM(1186), SITE(176474)));
+}
+(void)({ Value t266985 = made(SHAPE(2765), {Value(M7_105639), Value(function(w20221, "X", 1, {P14_105646, cx_105643, Value(M7_105639)}, 2)), get(self, NM(224), SITE(176475)), get(b_105636, NM(27), SITE(176476)), get(b_105636, NM(40), SITE(176477)), Value(({ Value t266983 = get(self, NM(224), SITE(176478)); (num(t266983) - (G.BACK6_5412 * M7_105639)); }))}); f5437(x_105638, t266985, P14_105646, made(SHAPE(2766), {hour_105644, Value((truthy(get(get(self, NM(217), SITE(176479)), NM(243), SITE(176480))) ? 2.0 : 0.0)), ({ const Value t266984 = get(get(self, NM(217), SITE(176481)), NM(1346), SITE(176482)); truthy(t266984) ? t266984 : TX(4064); }), Value(1.0)})); });
 }
 }
-if (equal(G.sheet9_5774, TX(18506))) {
-(void)f6059(G.sheet9_5774, Value(true));
+if (truthy(get(E2_105634, NM(981), SITE(176483)))) {
+{
+Value i_105648 = get(get(get(self, NM(217), SITE(176484)), NM(846), SITE(176485)), NM(110), SITE(176486)); Value q2_105649 = made(SHAPE(2767), {i_105648, get(get(self, NM(217), SITE(176487)), NM(447), SITE(176488)), get(get(self, NM(217), SITE(176489)), NM(1900), SITE(176490))}); Value P14_105650 = f5478(i_105648, Value(0.0), null, q2_105649);
+(void)({ const double t266987 = ({ Value t266986 = get(P14_105650, NM(128), SITE(176491)); (num(t266986) - num(get(E2_105634, NM(981), SITE(176492)))); }); set(P14_105650, NM(12), Value(t266987), SITE(176493)); t266987; });
+(void)({ const Value t266988 = add(get(P14_105650, NM(12), SITE(176494)), W8_105635); set(P14_105650, NM(300), t266988, SITE(176495)); t266988; });
+(void)({ Value t266994 = made(SHAPE(2765), {Value(M7_105639), Value(function(w20222, "X", 1, {P14_105650, Value(M7_105639)}, 2)), get(self, NM(224), SITE(176496)), get(b_105636, NM(27), SITE(176497)), get(b_105636, NM(40), SITE(176498)), Value(({ Value t266989 = get(self, NM(224), SITE(176499)); (num(t266989) - (G.BACK6_5412 * M7_105639)); }))}); Value t266995 = ({ Obj* t266990 = object(4); t266990->put(NM(102), Value(15.0)); t266990->put(NM(488), Value(0.0)); t266990->put(NM(1346), ({ const Value t266991 = get(get(self, NM(217), SITE(176500)), NM(1346), SITE(176501)); truthy(t266991) ? t266991 : TX(4064); })); copyInto(t266990, ({ const Value t266992[] = {q2_105649, ({ const Value t266993 = get(get(self, NM(217), SITE(176502)), NM(106), SITE(176503)); truthy(t266993) ? t266993 : Value(0.0); })}; call(G.weeks2_5067, undefined, t266992, uint32_t(2)); })); Value{t266990}; }); f5482(x_105638, t266994, P14_105650, t266995, made(SHAPE(2265), {q2_105649})); });
 }
-co_return undefined;
 }
-Value w21111(const Call& c) { Arr* l = array(c.a, c.n); const Value r = beginAsync(g21111(Call{c.self, l->a, l->n, c.fn, c.fresh}, Value(c.fn), l)); keep(l); return r; }
-// footer 174253
-Value w21209(const Call& c) { Globals& G = *now_; (void)c;     Value k_107839 = c[0]; 
-return (truthy(({ const bool t274186 = equal(k_107839, TX(4414)); t274186 ? Value(t274186) : ({ const Value t274185 = get(G.S36_5579, NM(1783), SITE(182013)); !truthy(t274185) ? t274185 : element(G.INRACE_5781, k_107839); }); })) ? glue({TX(18864)}) : glue({TX(18865), k_107839, TX(13923), (truthy(({ const Value t274180 = G.isStd_5816; const Value t274181 = element(t274180, k_107839); call(t274181, t274180, nullptr, uint32_t(0)); })) ? TX(13924) : TX(2)), TX(13930), (equal(k_107839, TX(4828)) ? add(TX(18866), get(({ Value t274182 = G.LEVELS3_4006; element(t274182, get(G.S36_5579, NM(422), SITE(182009))); }), NM(64), SITE(182010))) : TX(18867)), TX(4841), (truthy(({ const Value t274183 = call(G.flatWay_5783, undefined, nullptr, uint32_t(0)); !truthy(t274183) ? t274183 : Value(!truthy(get(G.S36_5579, NM(1783), SITE(182011)))); })) ? glue({TX(18868), (truthy(G.sure2_5817) ? TX(18869) : TX(18870)), TX(4841)}) : TX(2)), TX(18871), (truthy(({ const Value t274184 = get(G.S36_5579, NM(1783), SITE(182012)); truthy(t274184) ? t274184 : call(G.flatWay_5783, undefined, nullptr, uint32_t(0)); })) ? TX(2) : glue({TX(18872), (truthy(G.sure2_5817) ? TX(18873) : TX(18870)), TX(4841)})), TX(2694)}));
+if (truthy(get(E2_105634, NM(533), SITE(176504)))) {
+(void)({ const Value t266996 = p_105640; ({ const Value t266997[] = {Value(0.0), get(self, NM(224), SITE(176505)), Value(function(w20223, "", 1, {E2_105634, W8_105635, Value(h4_105641)}, 2))}; invoke(t266996, NM(53), SITE(176506), t266997, uint32_t(3)); }); });
 }
-// here2 174815
-Value w21290(const Call& c) { Globals& G = *now_; (void)c;      
-Value l_107909 = call(G.things19_5837, undefined, nullptr, uint32_t(0));
-return (truthy(({ const Value t274613 = G.focusOn_5838; !truthy(t274613) ? t274613 : ({ const Value t274611 = l_107909; ({ const Value t274612[] = {G.focusOn_5838}; invoke(t274611, NM(277), SITE(182377), t274612, uint32_t(1)); }); }); })) ? G.focusOn_5838 : null);
+(void)({ const Value t266998 = self; ({ const Value t266999[] = {l_105637, Value(array())}; invoke(t266998, NM(257), SITE(176507), t266999, uint32_t(2)); }); });
+return undefined;
 }
-// function 175765
-Value w21379(const Call& c) { Globals& G = *now_; (void)c;   const Value e_107991 = c.fn->held_()[0];   
-return ({ const Value t274909[] = {get(e_107991, NM(629), SITE(182693))}; call(G.take2_5892, undefined, t274909, uint32_t(1)); });
+// stars 169109
+Value w20243(const Call& c) { Globals& G = *now_; (void)c;     Value p_105753 = c[0]; Value w_105754 = c[1]; Value h4_105755 = c[2]; Value y_105756 = c[3]; Value t267145 = c[4]; if (t267145.undef()) t267145 = Value(40.0); Value n3_105757 = t267145; 
+{ double i_105758 = 0.0;
+for (; less(Value(i_105758), n3_105757, 0); (i_105758 = (i_105758 + 1.0))) {
+(void)({ const Value t267147 = p_105753; ({ const Value t267148[] = {Value((num(({ const Value t267149[] = {Value(7.0), Value(i_105758)}; call(G.hash_224, undefined, t267149, uint32_t(2)); })) * num(w_105754))), ({ const Value t267150[] = {y_105756, h4_105755, ({ const Value t267151[] = {Value(8.0), Value(i_105758)}; call(G.hash_224, undefined, t267151, uint32_t(2)); })}; call(G.mix39_5465, undefined, t267150, uint32_t(3)); }), Value(0.018), Value(0.018), glue({TX(17551), Value((0.3 + (0.5 * num(({ const Value t267152[] = {Value(9.0), Value(i_105758)}; call(G.hash_224, undefined, t267152, uint32_t(2)); }))))), TX(21)}), Value(0.0)}; invoke(t267147, NM(126), SITE(176594), t267148, uint32_t(6)); }); });
+} }
+return undefined;
+}
+// chalk 169372
+Value w20293(const Call& c) { Globals& G = *now_; (void)c;     Value p_105947 = c[0]; Value a2_105948 = c[1]; Value t_105949 = c[2]; Value t267588 = c[3]; if (t267588.undef()) t267588 = TX(17616); Value s2_105950 = t267588; 
+double x02_105951 = (num(a2_105948) - (num(({ Value t267589 = get(element(G.ART_1313, 59.0), NM(534), SITE(176812)); add(t267589, get(element(G.ART_1313, 59.0), NM(532), SITE(176813))); })) / 2.0));
+(void)({ const Value t267590 = p_105947; ({ const Value t267591[] = {Value((x02_105951 + 0.45)), Value(0.97), Value(function(w20294, "", 1, {s2_105950}, 2)), Value((-0.02))}; invoke(t267590, NM(431), SITE(176814), t267591, uint32_t(4)); }); });
+return undefined;
+}
+// kiosk 169600
+Value w20334(const Call& c) { (void)c;     Value q2_106047 = c[0]; 
+return made(SHAPE(2773), {listed({Value(0.75), Value(0.5), Value(0.34)}), Value(5.4), Value(0.5), listed({Value(224.0), Value(210.0), Value(190.0)}), listed({listed({Value(2.9), Value(1.7), Value(1.7), Value(1.2), listed({Value(255.0), Value(226.0), Value(168.0)}), Value(0.35)})}), listed({listed({Value(0.5), TX(4593), Value((-20.0)), Value(0.2), Value(0.9)}), listed({Value(1.6), TX(4403), Value((-9.0)), Value(0.6)}), listed({Value(3.2), TX(4726), Value((-17.0)), Value(0.1), Value(0.9)})}), Value(function(w20335, "back", 3, {}, 2)), Value(function(w20337, "live", 3, {}, 2))});
+}
+// towerin 169702
+Value w20352(const Call& c) { Globals& G = *now_; (void)c;      
+return G.TOWERIN_5502;
+}
+// chalk 169753
+Value w20363(const Call& c) { Globals& G = *now_; (void)c;      
+return ({ const Value t268116[] = {Value(1.0)}; call(G.HALL4_5498, undefined, t268116, uint32_t(1)); });
+}
+// over 169883
+Value w20381(const Call& c) { (void)c;     Value p_106150 = c[0]; 
+return ({ const Value t268312 = p_106150; ({ const Value t268313[] = {Value(5.5), Value(2.1), Value(0.9), listed({Value(255.0), Value(80.0), Value(60.0)}), Value(0.22)}; invoke(t268312, NM(314), SITE(177126), t268313, uint32_t(5)); }); });
+}
+// function 170246
+Value w20445(const Call& c) { Globals& G = *now_; (void)c;   const Value i_106305 = c.fn->held_()[0]; const Value C5_106301 = c.fn->held_()[1];  Value p2_106306 = c[0]; 
+(void)({ const Value t268822 = p2_106306; ({ const Value t268823[] = {Value((-0.24)), Value(0.42), Value(0.48), Value(((Jmod(num(i_106305), 3.0) == 1.0) ? 0.42 : 0.55)), element(C5_106301, i_106305), G.INK21_5463, Value((truthy(Jmod(num(i_106305), 2.0)) ? 0.06 : 0.01))}; invoke(t268822, NM(126), SITE(177341), t268823, uint32_t(7)); }); });
+if ((Jmod(num(i_106305), 3.0) == 0.0)) {
+for (Walk t268824(listed({Value((-0.09)), Value(0.06)})); t268824.next();) { Value x_106307 = t268824.now();
+(void)({ const Value t268825 = p2_106306; ({ const Value t268826[] = {x_106307, Value(0.5), Value(0.04), Value(0.4), TX(17834), Value(0.0)}; invoke(t268825, NM(126), SITE(177342), t268826, uint32_t(6)); }); });
+}
+}
+return undefined;
+}
+// back 170493
+Value w20488(const Call& c) { Globals& G = *now_; (void)c;     Value p_106450 = c[0]; Value w_106451 = c[1]; Value h4_106452 = c[2]; 
+(void)({ const Value t269089[] = {p_106450, w_106451, h4_106452, made(SHAPE(2833), {Value(0.34), listed({TX(17880), TX(17881)}), listed({TX(17882), TX(17883)}), TX(17884), TX(17885), Value(0.0), Value(16.0)})}; call(G.FAR13_5514, undefined, t269089, uint32_t(4)); });
+(void)({ const Value t269090[] = {p_106450, w_106451, TX(17811), Value((num(h4_106452) * 0.3))}; call(G.tarmac2_5429, undefined, t269090, uint32_t(4)); });
+(void)({ const Value t269091 = p_106450; ({ const Value t269092[] = {Value((-0.1)), Value((-0.12)), add(w_106451, Value(0.2)), Value(0.05), TX(17886), Value(0.0)}; invoke(t269091, NM(126), SITE(177475), t269092, uint32_t(6)); }); });
+return undefined;
+}
+// function 170618
+Value w20512(const Call& c) { Globals& G = *now_; (void)c;     Value p2_106530 = c[0]; 
+(void)({ const Value t269320 = p2_106530; ({ const Value t269321[] = {Value(0.0), Value(0.0), Value(0.27), Value(0.045), TX(17177), G.INK21_5463, Value(0.004)}; invoke(t269320, NM(216), SITE(177578), t269321, uint32_t(7)); }); });
+(void)({ const Value t269322 = p2_106530; ({ const Value t269323[] = {TX(17926), TX(17177), G.INK21_5463, Value(0.004)}; invoke(t269322, NM(217), SITE(177579), t269323, uint32_t(4)); }); });
+(void)({ const Value t269324 = p2_106530; ({ const Value t269325[] = {Value((-0.148)), Value(0.012), Value(0.297), Value(0.036), TX(3722), Value(0.0)}; invoke(t269324, NM(126), SITE(177580), t269325, uint32_t(6)); }); });
+return undefined;
+}
+// function 170624
+Value w20515(const Call& c) { Globals& G = *now_; (void)c;     Value p_106533 = c[0]; Value w_106534 = c[1]; Value h4_106535 = c[2]; 
+(void)({ const Value t269329 = p_106533; ({ const Value t269330[] = {Value((-0.1)), Value((-0.1)), add(w_106534, Value(0.2)), add(h4_106535, Value(0.2)), TX(17927), Value(0.0)}; invoke(t269329, NM(126), SITE(177582), t269330, uint32_t(6)); }); });
+{ double i_106536 = 0.0;
+for (; (i_106536 < 6.0); (i_106536 = (i_106536 + 1.0))) {
+(void)({ const Value t269332 = p_106533; ({ const Value t269333[] = {listed({listed({Value((-0.1)), Value((i_106536 * 0.09))}), listed({add(w_106534, Value(0.1)), Value(((i_106536 * 0.09) + 0.004))})}), TX(17928), Value(0.002)}; invoke(t269332, NM(183), SITE(177583), t269333, uint32_t(3)); }); });
+} }
+(void)({ const Value t269334 = p_106533; ({ const Value t269335[] = {Value(0.31), Value((num(h4_106535) / 2.0)), Value(function(w20516, "", 1, {}, 2)), Value(0.03)}; invoke(t269334, NM(431), SITE(177584), t269335, uint32_t(4)); }); });
+(void)({ const Value t269336 = p_106533; ({ const Value t269337[] = {Value(0.31), Value(((num(h4_106535) / 2.0) + 0.15)), Value(0.008), TX(17648), G.INK21_5463, Value(0.001)}; invoke(t269336, NM(112), SITE(177585), t269337, uint32_t(6)); }); });
+return undefined;
+}
+// tinnear 170985
+Value w20589(const Call& c) { Globals& G = *now_; (void)c;     Value q2_106773 = c[0]; 
+return ({ const Value t269911[] = {Value(0.7), Value(0.0), Value(function(w20590, "", 3, {}, 2)), made(SHAPE(2824), {listed({Value(120.0), Value(124.0), Value(146.0)}), listed({listed({Value(0.34), Value(0.24), Value(0.34), Value(0.3), listed({Value(255.0), Value(236.0), Value(190.0)}), Value(0.75)})}), listed({listed({Value(0.4), TX(673), Value((-12.0)), Value(0.5)}), listed({Value(0.0), TX(6954), Value((-14.0)), Value(0.5), Value(0.4)})}), Value(function(w20591, "live", 3, {}, 2))})}; call(G.FLAT2_5506, undefined, t269911, uint32_t(4)); });
+}
+// function 171602
+Value w20698(const Call& c) { Globals& G = *now_; (void)c;     Value __107064 = c[0]; Value n3_107065 = c[1]; 
+return glue({({ const Value t270811[] = {Value(({ Value t270813 = ({ const Value t270812[] = {n3_107065}; call(G.num4_5536, undefined, t270812, uint32_t(1)); }); (num(t270813) * num(element(get(get(G.U_21, NM(554), SITE(178624)), NM(412), SITE(178625)), 0.0))); }))}; call(G.near12_5535, undefined, t270811, uint32_t(1)); }), TX(18101)});
+}
+// leave 171739
+Value w20724(const Call& c) { (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;    
+(void)({ const Value t270973 = get(self, NM(4026), SITE(178772)); invoke(t270973, NM(933), SITE(178773), nullptr, uint32_t(0)); });
+return undefined;
+}
+// constructor 172345
+Value w20898(const Call& c) { Globals& G = *now_; (void)c; Value self = c.self; const Value fresh = c.fresh; (void)fresh; (void)self;   Value t272432 = c[0]; if (t272432.undef()) t272432 = ({ const Value t272433[] = {({ 0.0; undefined; }), ({ 0.0; undefined; }), TX(18392)}; construct(G.ShopVoice_5188, t272433, uint32_t(3)); }); Value v_107470 = t272432; 
+(void)({ const Value t272434 = v_107470; set(self, NM(167), t272434, SITE(180325)); t272434; });
+(void)({ const Value t272435 = Value(function(w20899, "", 0, {}, 2)); set(self, NM(100), t272435, SITE(180326)); t272435; });
+(void)({ const double t272436 = 0.0; set(self, NM(363), Value(t272436), SITE(180327)); t272436; });
+(void)({ const Value t272437 = TX(2); set(self, NM(2038), t272437, SITE(180328)); t272437; });
+return self;
+}
+// function 172514
+Value w20928(const Call& c) { (void)c;      
+return Value(1.0);
+}
+// driver 174126
+Value w21130(const Call& c) { Globals& G = *now_; (void)c;      
+return glue({TX(18564), ({ const Value t273738 = ({ const Value t273736 = ({ const Value t273735 = G.drivers_4338; invoke(t273735, NM(74), SITE(181599), nullptr, uint32_t(0)); }); ({ const Value t273737[] = {Value(function(w21131, "", 1, {}, 2))}; invoke(t273736, NM(16), SITE(181600), t273737, uint32_t(1)); }); }); ({ const Value t273739[] = {TX(2)}; invoke(t273738, NM(17), SITE(181601), t273739, uint32_t(1)); }); }), TX(18565), (truthy(({ const Value t273742 = regex(TX(18568), ""); ({ const Value t273743[] = {get(get(G.drivers_4338, NM(939), SITE(181606)), NM(64), SITE(181607))}; invoke(t273742, NM(210), SITE(181608), t273743, uint32_t(1)); }); })) ? glue({TX(18566), ({ const Value t273740[] = {get(get(G.drivers_4338, NM(939), SITE(181602)), NM(64), SITE(181603))}; call(G.esc2_5789, undefined, t273740, uint32_t(1)); }), TX(18094)}) : glue({TX(18567), ({ const Value t273741[] = {get(get(G.drivers_4338, NM(939), SITE(181604)), NM(64), SITE(181605))}; call(G.esc2_5789, undefined, t273741, uint32_t(1)); }), TX(18094)})), TX(18569), (less(lengthOf(({ const Value t273744 = G.drivers_4338; invoke(t273744, NM(74), SITE(181609), nullptr, uint32_t(0)); }), SITE(181610)), Value(1.0), 1) ? glue({TX(18570), (truthy(G.sureD_5818) ? TX(18571) : TX(18572)), TX(4841)}) : TX(2)), TX(18573)});
+}
+// rules 174266
+Value w21196(const Call& c) { Globals& G = *now_; (void)c;      
+Value l_107839 = get(({ Value t274149 = G.LEVELS3_4006; element(t274149, get(G.S36_5579, NM(422), SITE(181963))); }), NM(179), SITE(181964));
+return ({ const Value t274152 = ({ const Value t274150 = global(NM(50), SITE(181965)); ({ const Value t274151[] = {l_107839}; invoke(t274150, NM(442), SITE(181966), t274151, uint32_t(1)); }); }); ({ const Value t274153[] = {Value(function(w21197, "", 1, {l_107839}, 2))}; invoke(t274152, NM(304), SITE(181967), t274153, uint32_t(1)); }); });
+}
+// key 174637
+Value w21246(const Call& c) { Globals& G = *now_; (void)c;      
+return ({ const Value t274479 = ({ const Value t274478 = get(G.pad2_5848, NM(101), SITE(182271)); !truthy(t274478) ? t274478 : ({ const Value t274476 = G.pad2_5848; ({ const Value t274477[] = {get(get(G.pad2_5848, NM(16), SITE(182272)), NM(441), SITE(182273))}; invoke(t274476, NM(64), SITE(182274), t274477, uint32_t(1)); }); }); }); truthy(t274479) ? t274479 : TX(4994); });
 }
 void endOf53() {}
-extern const Place PLACES53[] = {{(const void*)w22, "roadshape.js:74 function"},
-{(const void*)f34, "townfolk.js:31 one"},
-{(const void*)w136, "germanykit.js:14 disc"},
-{(const void*)f230, "alpsview.js:10 flag"},
+extern const Place PLACES53[] = {{(const void*)f53, "townfolk.js:65 poly2"},
+{(const void*)w112, "mould.js:23 quadraticCurveTo"},
+{(const void*)w124, "mould.js:32 function"},
+{(const void*)w137, "germanykit.js:15 oval"},
+{(const void*)f182, "waterface.js:33 off3"},
+{(const void*)w196, "germanyview.js:107 function"},
+{(const void*)f294, "germanyland.js:142 r"}, {(const void*)w294, "germanyland.js:142 r"},
+{(const void*)w343, "road.js:138 function"},
+{(const void*)w369, "road.js:26 function"},
 {(const void*)w382, "road.js:38 function"},
+{(const void*)f415, "road.js:181 put6"},
 {(const void*)f456, "roadfine.js:18 wheel"},
 {(const void*)f492, "roadcars.js:143 over4"},
-{(const void*)w493, "roadcars.js:146 function"},
-{(const void*)f542, "figure.js:162 arm3"},
-{(const void*)f545, "figure.js:171 at14"},
-{(const void*)w551, "figure.js:175 function"},
-{(const void*)w709, "wildkin.js:18 fill"},
-{(const void*)w789, "stationroom.js:97 function"},
-{(const void*)w831, "roadstop.js:57 function"},
-{(const void*)f890, "restplace.js:81 board"},
-{(const void*)g946, "stationlocal.js:80 function"}, {(const void*)w946, "stationlocal.js:80 function"},
-{(const void*)g986, "stationlocal.js:109 function"}, {(const void*)w986, "stationlocal.js:109 function"},
-{(const void*)g1019, "stationlocal.js:123 function"}, {(const void*)w1019, "stationlocal.js:123 function"},
-{(const void*)g1026, "stationlocal.js:125 function"}, {(const void*)w1026, "stationlocal.js:125 function"},
-{(const void*)w1030, "stationlocal.js:125 function"},
-{(const void*)w1151, "stationwild.js:33 function"},
-{(const void*)w1153, "stationwild.js:33 function"},
-{(const void*)g1197, "stationwild.js:55 function"}, {(const void*)w1197, "stationwild.js:55 function"},
-{(const void*)w1241, "stationwild.js:65 function"},
-{(const void*)g1246, "stationrest.js:35 toilet"}, {(const void*)w1246, "stationrest.js:35 toilet"},
-{(const void*)w1260, "stationrest.js:51 function"},
-{(const void*)w1367, "stationmoonrest.js:41 function"},
-{(const void*)f1476, "stationway.js:42 beside2"},
-{(const void*)f1613, "carart.js:1296 parts3"},
-{(const void*)w1637, "carart.js:1356 function"},
+{(const void*)w589, "figure.js:210 hose"},
+{(const void*)w597, "figure.js:211 cash"},
+{(const void*)w603, "figure.js:211 bigball"},
+{(const void*)w624, "figure.js:213 accordion"},
+{(const void*)w673, "fauna.js:188 function"},
+{(const void*)f682, "fauna.js:196 on13"},
+{(const void*)w684, "fauna.js:199 function"},
+{(const void*)f824, "roadstop.js:52 P14"}, {(const void*)w824, "roadstop.js:52 P14"},
+{(const void*)f880, "restplace.js:61 dim12"},
+{(const void*)w1012, "stationlocal.js:121 function"},
+{(const void*)w1106, "stationwild.js:17 function"},
+{(const void*)w1141, "stationwild.js:30 function"},
+{(const void*)w1158, "stationwild.js:39 function"},
+{(const void*)w1173, "stationwild.js:45 function"},
+{(const void*)g1316, "stationrest.js:73 function"}, {(const void*)w1316, "stationrest.js:73 function"},
+{(const void*)w1424, "stationmoon.js:25 function"},
+{(const void*)f1462, "stationway.js:13 foot"},
+{(const void*)f1510, "africabeasts.js:105 paintMarks"},
+{(const void*)f1526, "carforms.js:383 patch2"},
+{(const void*)f1567, "carpipes.js:44 put6"},
+{(const void*)w1632, "carart.js:1305 function"},
+{(const void*)f1686, "carart.js:1446 rag"},
+{(const void*)w1713, "cloudpaint.js:202 tint3"},
+{(const void*)f1714, "leaf.js:6 retire"},
 {(const void*)f1716, "skylight.js:9 above"},
-{(const void*)f1879, "roadpaint.js:62 midOf"},
-{(const void*)f2081, "roadview.js:480 rested"}, {(const void*)w2081, "roadview.js:480 rested"},
-{(const void*)f2232, "roadview.js:171 frost"}, {(const void*)w2232, "roadview.js:171 frost"},
+{(const void*)w1857, "roadpaint.js:36 function"},
+{(const void*)f1872, "roadpaint.js:57 ink"},
+{(const void*)f1880, "roadpaint.js:63 dashes"},
+{(const void*)f1961, "lightview.js:9 mist"},
+{(const void*)f1986, "roadview.js:238 at14"},
+{(const void*)f1996, "roadview.js:328 drifts"},
+{(const void*)w2034, "roadview.js:394 function"},
+{(const void*)f2061, "roadview.js:435 on13"},
+{(const void*)f2091, "roadview.js:491 shade8"}, {(const void*)w2091, "roadview.js:491 shade8"},
+{(const void*)w2130, "roadview.js:591 function"},
+{(const void*)w2179, "roadview.js:678 function"},
+{(const void*)f2201, "roadview.js:724 paved3"},
+{(const void*)f2228, "roadview.js:171 now4"}, {(const void*)w2228, "roadview.js:171 now4"},
 {(const void*)f2286, "roadview.js:282 standing4"},
-{(const void*)w2328, "roadview.js:762 function"},
-{(const void*)f2388, "alpsland.js:78 P14"},
-{(const void*)f2458, "nevadaland.js:45 whitering"},
-{(const void*)f2532, "nevadaland.js:173 suburbFronts"},
-{(const void*)f2553, "nevadasights.js:168 X"},
-{(const void*)f2591, "rider.js:3 rider5"},
-{(const void*)f2743, "asiaview.js:140 r"},
+{(const void*)w2297, "roadview.js:312 function"},
+{(const void*)f2409, "nevadaview.js:102 low_"},
+{(const void*)f2455, "nevadaland.js:40 strata"},
+{(const void*)f2478, "nevadaland.js:69 pinewood"},
+{(const void*)w2543, "nevadacanyon.js:39 function"},
+{(const void*)f2609, "africalittles.js:13 file"},
+{(const void*)w2728, "asiaview.js:119 function"},
 {(const void*)f2765, "asiaview.js:190 stilt"},
-{(const void*)f2910, "floridaview.js:217 tree3"},
+{(const void*)w2895, "floridaview.js:85 function"},
 {(const void*)f2936, "floridaview.js:341 conch"}, {(const void*)w2936, "floridaview.js:341 conch"},
-{(const void*)f2976, "floridaplaces.js:122 rooster"},
-{(const void*)w2992, "floridacity.js:38 function"},
-{(const void*)w3033, "moontown.js:142 tree"},
+{(const void*)f2987, "floridacity.js:13 r"},
+{(const void*)f3012, "moonlock.js:61 downs"},
+{(const void*)w3028, "moontown.js:138 function"},
+{(const void*)w3113, "mooncity.js:112 function"},
 {(const void*)f3149, "mooncity.js:146 inside7"},
-{(const void*)w3182, "mooncity.js:188 function"},
-{(const void*)f3209, "mooncity.js:228 streetGlass"},
-{(const void*)f3261, "moonsky.js:85 flash2"},
-{(const void*)f3292, "moonlockview.js:107 r"},
-{(const void*)w3302, "moonlockview.js:127 function"},
-{(const void*)w3349, "dreamview.js:90 function"},
-{(const void*)f3360, "dreamview.js:169 fronts13"}, {(const void*)w3360, "dreamview.js:169 fronts13"},
+{(const void*)f3152, "mooncity.js:147 P14"},
+{(const void*)f3162, "mooncity.js:175 r"},
+{(const void*)w3294, "moonlockview.js:108 tone"},
+{(const void*)f3321, "dreamview.js:16 suit"},
+{(const void*)f3361, "dreamview.js:170 mat5"}, {(const void*)w3361, "dreamview.js:170 mat5"},
 {(const void*)w3373, "dreamview.js:183 function"},
-{(const void*)f3384, "japankit.js:141 lo"},
-{(const void*)w3502, "japantokyo.js:176 function"},
-{(const void*)f3508, "japantokyo.js:193 r"},
-{(const void*)f3765, "borewall.js:57 Y"},
+{(const void*)f3407, "japankit.js:174 X2"},
+{(const void*)w3455, "japantokyo.js:119 function"},
+{(const void*)f3486, "japantokyo.js:164 r"},
+{(const void*)w3534, "japantokyo.js:231 function"},
+{(const void*)w3858, "sites.js:342 function"},
 {(const void*)f3910, "stop.js:55 house6"},
 {(const void*)w3978, "form3.js:150 round13"},
-{(const void*)f4112, "houses.js:54 e"},
-{(const void*)f4116, "lineup.js:15 plate5"},
-{(const void*)f4172, "meet.js:41 o"},
-{(const void*)f4180, "meet.js:61 p"},
-{(const void*)f4292, "wetland.js:24 W8"},
-{(const void*)w4303, "wetland.js:16 function"},
-{(const void*)f4306, "wetland.js:20 r"},
-{(const void*)f4378, "solid.js:20 f3"},
-{(const void*)f4401, "solid.js:42 top2"},
-{(const void*)f4460, "solid.js:76 sheetOf2"},
-{(const void*)w4509, "solid.js:117 function"},
-{(const void*)f4666, "rear.js:27 lit6"},
-{(const void*)f4746, "order.js:10 up6"},
+{(const void*)f3993, "form3.js:111 cuts2"},
+{(const void*)f4094, "houses.js:41 col"},
+{(const void*)f4143, "storypeople.js:36 sc"},
+{(const void*)f4179, "meet.js:61 disc"},
+{(const void*)w4489, "solid.js:93 function"},
+{(const void*)w4584, "traffic.js:156 function"},
+{(const void*)f4818, "builder.js:63 over21"},
 {(const void*)f4835, "builder.js:107 page4"}, {(const void*)w4835, "builder.js:107 page4"},
-{(const void*)w4905, "builder.js:59 function"},
-{(const void*)w4974, "career.js:76 function"},
-{(const void*)f5066, "career.js:532 finish"},
-{(const void*)w5169, "career.js:898 function"},
-{(const void*)f5329, "shopunder.js:24 boots"},
-{(const void*)w5350, "shopunder.js:47 function"},
-{(const void*)w5488, "shophome.js:49 function"},
-{(const void*)w5684, "shopshed.js:263 function"},
-{(const void*)f5799, "shopacts.js:63 engineOut"}, {(const void*)w5799, "shopacts.js:63 engineOut"},
-{(const void*)f5813, "shopacts.js:87 pipe4"}, {(const void*)w5813, "shopacts.js:87 pipe4"},
-{(const void*)w5843, "shopacts.js:147 function"},
-{(const void*)w5873, "shopvoice.js:30 function"},
-{(const void*)w5883, "shopdeal.js:26 function"},
-{(const void*)w5892, "shopdeal.js:66 at"},
-{(const void*)w5910, "shopdeal.js:100 function"},
+{(const void*)f4852, "builder.js:14 shelf"},
+{(const void*)w4899, "builder.js:54 function"},
+{(const void*)w5014, "career.js:363 prace"},
+{(const void*)w5129, "career.js:800 function"},
+{(const void*)w5159, "career.js:886 work"},
+{(const void*)w5171, "career.js:900 function"},
+{(const void*)w5310, "shopmarta.js:19 function"},
+{(const void*)w5316, "shopmarta.js:23 function"},
+{(const void*)f5322, "shopunder.js:11 lying3"},
+{(const void*)w5384, "shopollie.js:69 function"},
+{(const void*)w5423, "shopollie.js:144 function"},
+{(const void*)w5629, "shopshed.js:201 fx"},
+{(const void*)w5700, "shopshed.js:272 function"},
+{(const void*)f5824, "shopacts.js:101 fit2"}, {(const void*)w5824, "shopacts.js:101 fit2"},
+{(const void*)w5851, "shopacts.js:162 function"},
+{(const void*)f5894, "shopdeal.js:72 haggle"},
+{(const void*)w5916, "shopdeal.js:112 function"},
 {(const void*)f5977, "tin.js:18 planOf"},
-{(const void*)w6119, "units.js:18 v"},
-{(const void*)w6157, "draw.js:87 at"},
-{(const void*)w6201, "draw.js:185 draw"},
-{(const void*)w6372, "dials2.js:308 max"},
-{(const void*)w6472, "dials.js:77 disc"},
-{(const void*)w6507, "dials.js:128 bright"},
-{(const void*)w6566, "dials.js:229 live"},
-{(const void*)w6591, "dials.js:304 front"},
-{(const void*)w6614, "dials.js:351 live"},
-{(const void*)w6634, "dials.js:383 function"},
-{(const void*)w6674, "dials.js:427 X"},
+{(const void*)f6045, "main.js:210 set7"}, {(const void*)w6045, "main.js:210 set7"},
+{(const void*)w6131, "flat.js:2 watch"},
+{(const void*)w6356, "dials2.js:264 live"},
+{(const void*)w6367, "dials2.js:293 max"},
+{(const void*)w6427, "dials2.js:426 function"},
+{(const void*)w6584, "dials.js:288 X"},
+{(const void*)w6720, "dials.js:515 each"},
 {(const void*)w6722, "dials.js:518 draw"},
-{(const void*)w6810, "clocks.js:206 function"},
-{(const void*)w6942, "ready.js:17 step"},
-{(const void*)w6964, "roadshape.js:21 nearOf"},
-{(const void*)w7060, "many.js:26 once"},
-{(const void*)w7061, "many.js:26 function"},
-{(const void*)w7063, "many.js:27 function"},
-{(const void*)w7093, "form.js:40 arc"},
-{(const void*)w7142, "germanyview.js:5 sun"},
-{(const void*)w7190, "germanyview.js:101 function"},
-{(const void*)w7195, "germanyview.js:130 dykewalk"},
-{(const void*)w7287, "alpsview.js:8 loop"},
-{(const void*)f7331, "alpsview.js:78 soil"},
+{(const void*)w6775, "clocks.js:38 icon"},
+{(const void*)w6820, "clocks.js:208 function"},
+{(const void*)w6936, "ready.js:9 parts2"},
+{(const void*)w6969, "roadshape.js:45 wantOf"},
+{(const void*)w7049, "puff.js:14 ball"},
+{(const void*)w7188, "germanyview.js:99 function"},
+{(const void*)w7202, "germanchurches.js:11 onion"},
+{(const void*)f7318, "alpsview.js:63 way3"},
+{(const void*)w7326, "alpsview.js:73 function"},
+{(const void*)f7330, "alpsview.js:78 top2"},
 {(const void*)w7353, "alpsview.js:127 marterl"},
-{(const void*)w7378, "alpsview.js:151 market"},
-{(const void*)w7387, "alpsview.js:160 snowblower"},
-{(const void*)w7403, "germanysights.js:11 afloat"},
-{(const void*)w7447, "germanysights.js:106 paddle"},
-{(const void*)w7529, "germanyland.js:66 has"},
-{(const void*)w7532, "germanyland.js:68 has"},
-{(const void*)w7582, "germanyregions.js:43 species"},
-{(const void*)w7612, "germanylittles.js:43 fruitstall"},
-{(const void*)w7785, "roadfast.js:46 hunt"},
-{(const void*)w7917, "roadhand.js:16 out"},
-{(const void*)w7930, "roadhand.js:43 place"},
-{(const void*)w7934, "roadhand.js:62 tell"},
-{(const void*)w7985, "traffic.js:29 function"},
-{(const void*)w8075, "figure.js:51 under"},
-{(const void*)w8178, "fauna.js:111 foot_"},
-{(const void*)w8269, "roadside.js:95 function"},
-{(const void*)w8316, "stationroom.js:24 function"},
-{(const void*)w8449, "stationlocal.js:39 group"},
-{(const void*)w8472, "stationmoonrest.js:7 function"},
-{(const void*)w8521, "stationplays.js:98 stop"},
+{(const void*)w7377, "alpsview.js:150 maypole"},
+{(const void*)w7401, "germanysights.js:9 hull2"},
+{(const void*)w7571, "germanyregions.js:7 summer"},
+{(const void*)w7610, "germanylittles.js:41 pickers"},
+{(const void*)w7621, "germanylittles.js:61 ropes"},
+{(const void*)w7677, "europe.js:62 species"},
+{(const void*)w7695, "edgelight.js:7 from"},
+{(const void*)w7759, "roadhorn.js:69 function"},
+{(const void*)w7799, "roadfast.js:66 plan"},
+{(const void*)w7847, "roadclose.js:80 do"},
+{(const void*)w7967, "roadround.js:30 comes"},
+{(const void*)w8033, "figure.js:5 ease2"},
+{(const void*)w8107, "figure.js:83 shoulder"},
+{(const void*)w8126, "figure.js:102 toss"},
+{(const void*)w8311, "stationroom.js:23 locked"},
+{(const void*)w8348, "roadstop.js:80 front"},
+{(const void*)w8352, "roadstop.js:94 doorOf"},
+{(const void*)w8384, "roadstop.js:136 function"},
+{(const void*)w8460, "stationrest.js:30 function"},
 {(const void*)w8577, "stationway.js:47 deepIn"},
-{(const void*)w8912, "paint.js:82 function"},
-{(const void*)w8971, "carart.js:1320 function"},
-{(const void*)w8972, "carart.js:1322 mix5"},
-{(const void*)w8991, "carart.js:1335 function"},
-{(const void*)w8997, "carart.js:1337 lumOf"},
-{(const void*)w9028, "shopthings.js:1 FIRES"},
-{(const void*)w9045, "shopthings.js:1 compressor"},
-{(const void*)w9173, "roadage.js:143 function"},
-{(const void*)w9185, "roadage.js:157 function"},
-{(const void*)w9229, "cloudpaint.js:155 frac"},
-{(const void*)w9233, "cloudpaint.js:163 cc"},
-{(const void*)w9331, "wild.js:13 when"},
-{(const void*)w9492, "shopthings.js:26 function"},
-{(const void*)w9574, "shopthings.js:133 function"},
-{(const void*)w9578, "shopthings.js:135 function"},
-{(const void*)w9587, "shopwrecks.js:4 rest"},
-{(const void*)w9612, "shopwrecks.js:77 function"},
-{(const void*)w9619, "shopwrecks.js:83 state"},
-{(const void*)w9809, "alpssights.js:21 casa"},
-{(const void*)w9817, "alpssights.js:33 function"},
-{(const void*)f9847, "alpssights.js:80 lift6"},
-{(const void*)w9865, "alpssights.js:105 r"},
-{(const void*)w9892, "alpsvillage.js:30 X"},
-{(const void*)w9976, "alpsregions.js:5 chest"},
-{(const void*)w9991, "alpsregions.js:41 function"},
-{(const void*)w10011, "alpslittles.js:21 scooters"},
-{(const void*)w10047, "alpslittles.js:79 skischool"},
+{(const void*)w8614, "stationlife.js:87 function"},
+{(const void*)w8701, "stationlife.js:185 function"},
+{(const void*)w8703, "stationlife.js:189 room_"},
+{(const void*)w8717, "stationlife.js:204 function"},
+{(const void*)w8857, "roadherd.js:22 function"},
+{(const void*)w9080, "shopthings.js:1 tins"},
+{(const void*)w9159, "roadage.js:123 function"},
+{(const void*)w9265, "clouds.js:109 side2"},
+{(const void*)w9359, "wild.js:68 trampoline"},
+{(const void*)w9444, "weatherview.js:83 function"},
+{(const void*)w9520, "shopthings.js:68 fires"},
+{(const void*)f9561, "shopthings.js:120 hand7"},
+{(const void*)w9565, "shopthings.js:126 function"},
+{(const void*)w9625, "shopwrecks.js:88 function"},
+{(const void*)w9637, "shopwrecks.js:110 function"},
+{(const void*)w9702, "light.js:51 function"},
+{(const void*)w9776, "roadview.js:120 turning"},
+{(const void*)w9800, "alpssights.js:6 across"},
+{(const void*)w9862, "alpssights.js:104 observatory"},
+{(const void*)w9864, "alpssights.js:105 paddle"},
+{(const void*)w9888, "alpsvillage.js:24 function"},
+{(const void*)w9901, "alpsvillage.js:57 function"},
+{(const void*)w9949, "alpsland.js:32 has"},
+{(const void*)w10036, "alpslittles.js:60 crystals"},
+{(const void*)w10133, "nevadaview.js:139 cars"},
 {(const void*)w10138, "nevadaview.js:153 motel"},
-{(const void*)w10190, "nevadaview.js:262 skull"},
-{(const void*)w10287, "nevadaland.js:78 share"},
-{(const void*)w10298, "nevadaland.js:125 function"},
-{(const void*)w10349, "nevadacanyon.js:14 rim"},
-{(const void*)w10359, "nevadathird.js:4 warm9"},
-{(const void*)w10377, "nevadasights.js:8 function"},
-{(const void*)w10453, "nevadasights.js:96 function"},
-{(const void*)w10495, "nevadasights.js:146 function"},
-{(const void*)w10527, "nevadalittles.js:14 tint"},
-{(const void*)w10583, "nevadalittles.js:90 goldcar"},
-{(const void*)w10632, "nevadalittles.js:142 orecarts"},
-{(const void*)w10729, "nevadacity.js:144 over32"},
-{(const void*)w10798, "africaplants.js:32 mango"},
-{(const void*)w10824, "africahouses.js:40 panes3"},
-{(const void*)w10828, "africahouses.js:59 sacks"},
-{(const void*)w10935, "africaview.js:5 inside6"},
-{(const void*)w10986, "africaview.js:54 bathing"},
-{(const void*)w11011, "africaview.js:73 quivers"},
-{(const void*)w11044, "stalls.js:18 function"},
-{(const void*)w11062, "africamarket.js:5 seller"},
-{(const void*)w11109, "africamarket.js:40 function"},
-{(const void*)w11196, "asiaview.js:199 mirrorOf"},
-{(const void*)w11202, "asiaview.js:212 pagoda"},
-{(const void*)w11269, "asiaview.js:340 glow"},
-{(const void*)w11464, "africaplaces.js:144 function"},
-{(const void*)f11495, "africaplaces.js:180 teeth"},
-{(const void*)w11567, "africa.js:32 harvest"},
-{(const void*)w11603, "africa.js:169 snowline"},
-{(const void*)w11887, "floridaview.js:273 panthersign"},
-{(const void*)f11903, "floridaview.js:293 S_2"},
-{(const void*)w11977, "floridaplaces.js:165 function"},
-{(const void*)w12096, "floridaplaces.js:290 blackbear"},
-{(const void*)f12124, "floridacity.js:42 r"},
-{(const void*)f12285, "moonstamp.js:70 r"},
-{(const void*)w12304, "moontown.js:15 door2"},
-{(const void*)w12343, "moontown.js:65 boat"},
-{(const void*)w12376, "moontown.js:106 ramp"},
-{(const void*)w12399, "mooncity.js:11 tubesAt"},
-{(const void*)w12508, "moonlockview.js:118 FAKE"},
-{(const void*)w12534, "moonsights.js:16 function"},
-{(const void*)w12552, "mooncars.js:4 add5"},
-{(const void*)w12562, "moonstation.js:41 function"},
-{(const void*)w12713, "japankit.js:51 function"},
+{(const void*)w10310, "nevadaland.js:148 function"},
+{(const void*)f10369, "lap.js:14 rise"},
+{(const void*)w10529, "nevadalittles.js:18 creek"},
+{(const void*)f10572, "nevadalittles.js:75 h4"},
+{(const void*)w10641, "nevadalittles.js:155 ranger"},
+{(const void*)w10747, "nevada.js:47 species"},
+{(const void*)w10771, "africaplants.js:19 gum"},
+{(const void*)f10783, "africaplants.js:28 h4"},
+{(const void*)w10790, "africaplants.js:32 thorn"},
+{(const void*)w10847, "africalittles.js:33 each"},
+{(const void*)w10984, "africaview.js:53 ferry"},
+{(const void*)w11016, "africaview.js:80 seals"},
+{(const void*)w11043, "stalls.js:18 function"},
+{(const void*)w11057, "stalls.js:23 function"},
+{(const void*)w11059, "stalls.js:24 function"},
+{(const void*)w11112, "africamarket.js:43 lanterns"},
+{(const void*)w11193, "asiaview.js:188 function"},
+{(const void*)w11254, "asiaview.js:317 kmstone"},
+{(const void*)w11350, "asiaplaces.js:179 fumaroles"},
+{(const void*)w11364, "asiaplaces.js:195 brickshrines"},
+{(const void*)w11383, "asiaplaces.js:212 function"},
+{(const void*)w11512, "africaplaces.js:200 faded"},
+{(const void*)w11519, "africaplaces.js:209 function"},
+{(const void*)w11563, "africa.js:32 byCape"},
+{(const void*)w11648, "asiabazaar.js:40 room3"},
+{(const void*)w11743, "floridaview.js:24 baldcypress"},
+{(const void*)w11845, "floridaview.js:229 function"},
+{(const void*)f11872, "floridaview.js:257 man4"},
+{(const void*)f12074, "floridaplaces.js:262 x"},
+{(const void*)w12091, "floridaplaces.js:282 function"},
+{(const void*)w12139, "florida.js:5 fair3"},
+{(const void*)w12163, "florida.js:53 species"},
+{(const void*)w12200, "florida.js:155 function"},
+{(const void*)w12360, "moontown.js:86 catch"},
+{(const void*)f12437, "mooncity.js:127 P14"}, {(const void*)w12437, "mooncity.js:127 P14"},
+{(const void*)w12496, "moonlockview.js:30 cabin"},
+{(const void*)f12566, "moonstation.js:62 H6"}, {(const void*)w12566, "moonstation.js:62 H6"},
+{(const void*)w12827, "japantowns.js:37 function"},
+{(const void*)w12894, "japanplaces.js:64 squidboats"},
+{(const void*)w12921, "japanplaces.js:93 boat3"},
+{(const void*)w12932, "japanroad.js:11 runs2"},
 {(const void*)w12942, "japanlittles.js:19 at7"},
-{(const void*)w12951, "japanlittles.js:31 diamond"},
-{(const void*)w12992, "japanlittles.js:80 function"},
-{(const void*)w12997, "japanlittles.js:85 vendrow"},
-{(const void*)w13008, "japanlittles.js:93 postbox"},
-{(const void*)w13061, "japanlittles.js:148 shovellers"},
-{(const void*)w13065, "japanlittles.js:152 stopsign"},
-{(const void*)f13176, "stamps.js:30 put6"},
-{(const void*)w13393, "sites.js:152 hall"},
+{(const void*)w13063, "japanlittles.js:150 tunercars"},
+{(const void*)w13147, "track.js:28 get"},
+{(const void*)w13217, "rails.js:13 line"},
+{(const void*)f13245, "rails.js:62 r"}, {(const void*)w13245, "rails.js:62 r"},
+{(const void*)w13247, "rails.js:68 metro"},
 {(const void*)w13398, "sites.js:162 build"},
-{(const void*)w13595, "moon.js:96 function"},
-{(const void*)w13607, "moon.js:112 function"},
-{(const void*)w13615, "moon.js:114 function"},
-{(const void*)w13752, "moon.js:204 repaint"},
-{(const void*)w13763, "moon.js:221 function"},
-{(const void*)w13771, "moon.js:233 gather"},
-{(const void*)w13796, "form3.js:11 green3"},
-{(const void*)w13809, "form3.js:92 without2"},
-{(const void*)w13934, "scene.js:23 put"},
-{(const void*)w13949, "scene.js:41 left0"},
-{(const void*)f13998, "scene.js:105 freeOf"},
-{(const void*)w14096, "scene.js:179 function"},
-{(const void*)w14122, "scene.js:198 function"},
-{(const void*)w14249, "sky.js:69 function"},
-{(const void*)w14258, "pen.js:14 function"},
-{(const void*)w14289, "skin.js:6 blur2"},
-{(const void*)w14333, "traffic.js:75 nose"},
-{(const void*)w14581, "traffic.js:510 function"},
+{(const void*)w13401, "sites.js:171 up"},
+{(const void*)w13685, "moon.js:157 function"},
+{(const void*)w13810, "form3.js:93 pieces2"},
+{(const void*)w13886, "loose.js:46 mark"},
+{(const void*)w13944, "scene.js:33 dry"},
+{(const void*)f13960, "scene.js:55 f3"},
+{(const void*)w14032, "scene.js:124 function"},
+{(const void*)w14058, "scene.js:142 function"},
+{(const void*)w14172, "scene.js:262 function"},
+{(const void*)f14188, "scene.js:295 quad2"},
+{(const void*)f14196, "scene.js:303 quad2"},
+{(const void*)w14345, "traffic.js:97 nose"},
+{(const void*)w14413, "traffic.js:237 nose"},
+{(const void*)w14436, "traffic.js:272 lid"},
+{(const void*)w14592, "traffic.js:537 trunk2"},
 {(const void*)w14599, "traffic.js:549 front"},
-{(const void*)w14657, "traffic.js:648 face"},
-{(const void*)w14711, "eight.js:79 bonnet"},
-{(const void*)w14742, "eight.js:423 bonnet"},
-{(const void*)w14786, "young.js:14 box6"},
-{(const void*)w14830, "young.js:311 bonnet"},
-{(const void*)w14872, "young.js:678 dash"},
-{(const void*)w14917, "street.js:246 bonnet"},
-{(const void*)w14941, "street.js:463 bonnet"},
-{(const void*)w14959, "icons.js:5 function"},
-{(const void*)w15105, "cars2.js:122 bonnet"},
-{(const void*)w15141, "groupc.js:3 screws"},
-{(const void*)w15154, "groupc.js:55 bonnet"},
-{(const void*)w15247, "ends.js:4 hex7"},
+{(const void*)w14633, "traffic.js:613 nose"},
+{(const void*)w14677, "traffic.js:666 face"},
+{(const void*)w14678, "traffic.js:667 back"},
+{(const void*)w14827, "young.js:268 draw"},
+{(const void*)w15031, "icons.js:705 dash"},
+{(const void*)w15033, "tells.js:5 oil"},
+{(const void*)f15052, "cars3.js:70 q2"},
+{(const void*)w15190, "hoods.js:38 draw"},
+{(const void*)w15251, "out.js:6 function"},
 {(const void*)w15358, "mirror.js:29 one"},
-{(const void*)w15394, "herd.js:36 function"},
-{(const void*)f15490, "others.js:37 H6"}, {(const void*)w15490, "others.js:37 H6"},
-{(const void*)w15503, "others.js:52 function"},
-{(const void*)w15512, "fall.js:5 mod3"},
-{(const void*)w15642, "view.js:146 function"},
-{(const void*)w15890, "scene.js:123 pose2"},
-{(const void*)w15900, "scene.js:135 crossed"},
-{(const void*)w16036, "scene.js:612 function"},
-{(const void*)w16218, "profile.js:9 greeted"},
-{(const void*)w16357, "crowd.js:228 may"},
-{(const void*)g16400, "crowd.js:288 loop"}, {(const void*)w16400, "crowd.js:288 loop"},
-{(const void*)w16504, "surroundlife.js:103 function"},
-{(const void*)w16518, "surroundlife.js:118 function"},
-{(const void*)w16576, "surroundlife.js:179 function"},
-{(const void*)w16598, "surroundlife.js:200 function"},
-{(const void*)f17255, "venue.js:121 sc"}, {(const void*)w17255, "venue.js:121 sc"},
-{(const void*)w17278, "venue.js:151 function"},
-{(const void*)f17396, "tour.js:84 go4"},
-{(const void*)w17679, "story.js:276 lines"},
-{(const void*)w17931, "career.js:287 function"},
-{(const void*)w17981, "career.js:407 function"},
-{(const void*)w18033, "career.js:493 ok"},
-{(const void*)w18076, "career.js:503 function"},
-{(const void*)w18108, "career.js:556 function"},
-{(const void*)w18109, "career.js:556 function"},
-{(const void*)w18182, "career.js:638 fits"},
-{(const void*)w18188, "career.js:639 finalPrice"},
-{(const void*)f18232, "career.js:824 f3"},
-{(const void*)w18300, "career.js:999 function"},
-{(const void*)w18309, "career.js:1003 function"},
-{(const void*)w18330, "career.js:1009 function"},
-{(const void*)w18363, "career.js:1029 function"},
-{(const void*)w18389, "career.js:1047 function"},
-{(const void*)w18451, "careerrun.js:78 fuel"},
-{(const void*)w18494, "shoprudy.js:61 function"},
-{(const void*)w18535, "shopmarta.js:1 drawing"},
-{(const void*)w18564, "shopmarta.js:33 function"},
-{(const void*)w18572, "shopmarta.js:37 function"},
-{(const void*)w18661, "shopollie.js:14 run8"},
-{(const void*)w18724, "shopollie.js:109 function"},
-{(const void*)w18771, "shopollie.js:180 function"},
-{(const void*)w18898, "shophome.js:8 function"},
-{(const void*)w18911, "shophome.js:30 under9"},
-{(const void*)w19017, "shophome.js:144 function"},
-{(const void*)w19050, "shopshed.js:52 function"},
-{(const void*)w19140, "shopshed.js:161 function"},
-{(const void*)w19174, "shopacts.js:127 stream5"},
-{(const void*)w19229, "shoplife.js:26 at"},
-{(const void*)w19230, "shoplife.js:27 function"},
-{(const void*)w19248, "shoplife.js:32 function"},
-{(const void*)w19324, "shoplife.js:57 function"},
-{(const void*)w19363, "shopsound.js:21 ctx"},
-{(const void*)w19371, "shopsound.js:30 function"},
-{(const void*)w19413, "shop.js:30 function"},
-{(const void*)w19436, "shop.js:55 frame"},
-{(const void*)w19472, "shop.js:92 function"},
-{(const void*)w19482, "shop.js:93 function"},
-{(const void*)w19560, "shopdeal.js:17 pipe5"},
-{(const void*)w19567, "shopdeal.js:39 function"},
-{(const void*)w19632, "shopbig.js:62 late"},
-{(const void*)w19684, "firstplaces.js:17 pools3"},
-{(const void*)w19700, "firstplaces.js:55 function"},
-{(const void*)w19777, "firstevening.js:29 function"},
-{(const void*)w19838, "firstevening.js:148 function"},
-{(const void*)w19852, "firstevening.js:169 function"},
-{(const void*)w20012, "weekcard.js:35 block6"},
-{(const void*)w20107, "weekcard.js:128 live"},
-{(const void*)f20121, "weekcard.js:138 car3"},
-{(const void*)w20486, "storyart.js:180 sitdown"},
-{(const void*)w20603, "storyart.js:219 function"},
-{(const void*)w20665, "storyview.js:26 constructor"},
-{(const void*)w20686, "storyview.js:64 count"},
-{(const void*)w20829, "careerview.js:203 function"},
-{(const void*)w20836, "careerview.js:213 function"},
-{(const void*)w21007, "main.js:260 creeps"},
-{(const void*)w21052, "main.js:289 noBack"},
-{(const void*)w21063, "main.js:296 phase"},
-{(const void*)w21106, "main.js:336 sideWant"},
-{(const void*)g21111, "main.js:345 tiltNow"}, {(const void*)w21111, "main.js:345 tiltNow"},
-{(const void*)w21209, "main.js:413 footer"},
-{(const void*)w21290, "main.js:493 here2"},
-{(const void*)w21379, "makerwork.js:5 function"},
+{(const void*)f15560, "view.js:12 far7"},
+{(const void*)w15563, "view.js:16 function"},
+{(const void*)w15875, "scene.js:87 leafOf"},
+{(const void*)w15944, "scene.js:260 function"},
+{(const void*)w15993, "scene.js:430 body"},
+{(const void*)w16025, "scene.js:597 function"},
+{(const void*)w16113, "ride.js:12 rest"},
+{(const void*)w16246, "garage.js:31 at14"},
+{(const void*)w16296, "ground.js:37 function"},
+{(const void*)w16322, "crowd.js:99 function"},
+{(const void*)w16509, "surroundlife.js:108 function"},
+{(const void*)w16687, "surround.js:84 function"},
+{(const void*)w16694, "surround.js:92 function"},
+{(const void*)w16718, "surround.js:117 function"},
+{(const void*)w16766, "surround.js:163 function"},
+{(const void*)w16778, "surround.js:166 function"},
+{(const void*)w16820, "surround.js:229 function"},
+{(const void*)w16829, "surround.js:245 scare"},
+{(const void*)w16984, "radio.js:31 turn"},
+{(const void*)w17193, "venue.js:27 wander"},
+{(const void*)f17239, "venue.js:103 put6"},
+{(const void*)w17242, "venue.js:107 function"},
+{(const void*)f17256, "venue.js:121 sc"}, {(const void*)w17256, "venue.js:121 sc"},
+{(const void*)w17275, "venue.js:147 function"},
+{(const void*)w17342, "roadaid.js:60 feel"},
+{(const void*)w17383, "tour.js:63 rest3"},
+{(const void*)w17400, "tour.js:88 event"},
+{(const void*)w17459, "tour.js:230 function"},
+{(const void*)w17539, "story.js:22 sec4"},
+{(const void*)w17661, "story.js:249 none"},
+{(const void*)w17664, "story.js:253 lines"},
+{(const void*)w17698, "story.js:306 act"},
+{(const void*)w17703, "story.js:313 lines"},
+{(const void*)w17727, "story.js:353 tease"},
+{(const void*)w17746, "story.js:384 then"},
+{(const void*)w17810, "story.js:507 function"},
+{(const void*)w17837, "career.js:21 hit"},
+{(const void*)w17976, "career.js:407 function"},
+{(const void*)w17984, "career.js:410 sellerOf"},
+{(const void*)w18083, "career.js:530 show3"},
+{(const void*)w18136, "career.js:582 mixture"},
+{(const void*)f18208, "career.js:667 k"},
+{(const void*)w18325, "career.js:1007 function"},
+{(const void*)w18334, "career.js:1011 function"},
+{(const void*)w18336, "career.js:1011 function"},
+{(const void*)w18631, "shopollie.js:1 lathe"},
+{(const void*)w18651, "shopunder.js:14 lies2"},
+{(const void*)w18699, "shopollie.js:100 function"},
+{(const void*)w18776, "shopollie.js:181 function"},
+{(const void*)w18838, "shopdrive.js:1 LIVE"},
+{(const void*)w18855, "shopdrive.js:7 hex12"},
+{(const void*)w18906, "shophome.js:27 cold2"},
+{(const void*)w18925, "shophome.js:39 mowed"},
+{(const void*)w19066, "shopshed.js:58 function"},
+{(const void*)w19078, "shopshed.js:72 function"},
+{(const void*)w19349, "shopvoice.js:64 turn"},
+{(const void*)w19376, "shopsound.js:31 function"},
+{(const void*)w19446, "shop.js:58 tap"},
+{(const void*)w19519, "shopview.js:18 tick"},
+{(const void*)w19554, "shopview.js:53 frame"},
+{(const void*)w19684, "firstplaces.js:16 wet6"},
+{(const void*)w19701, "firstplaces.js:55 function"},
+{(const void*)w19901, "tin.js:39 constructor"},
+{(const void*)w19975, "lastweek.js:54 function"},
+{(const void*)w20035, "weekcard.js:68 function"},
+{(const void*)w20044, "weekcard.js:84 function"},
+{(const void*)w20070, "weekcard.js:102 function"},
+{(const void*)w20091, "weekcard.js:119 back"},
+{(const void*)w20111, "weekcard.js:131 function"},
+{(const void*)w20113, "weekcard.js:131 function"},
+{(const void*)w20206, "weekcard.js:191 function"},
+{(const void*)w20220, "weekcard.js:206 bake"},
+{(const void*)w20243, "storyart.js:24 stars"},
+{(const void*)w20293, "storyart.js:70 chalk"},
+{(const void*)w20334, "storyart.js:96 kiosk"},
+{(const void*)w20352, "storyart.js:105 towerin"},
+{(const void*)w20363, "storyart.js:111 chalk"},
+{(const void*)w20381, "storyart.js:120 over"},
+{(const void*)w20445, "storyart.js:146 function"},
+{(const void*)w20488, "storyart.js:180 back"},
+{(const void*)w20512, "storyart.js:188 function"},
+{(const void*)w20515, "storyart.js:189 function"},
+{(const void*)w20589, "storyart.js:214 tinnear"},
+{(const void*)w20698, "careerview.js:12 function"},
+{(const void*)w20724, "careerview.js:76 leave"},
+{(const void*)w20898, "storyvoice.js:15 constructor"},
+{(const void*)w20928, "main.js:42 function"},
+{(const void*)w21130, "main.js:360 driver"},
+{(const void*)w21196, "main.js:411 rules"},
+{(const void*)w21246, "main.js:464 key"},
 {(const void*)endOf53, nullptr}};
 extern const size_t PLACED53 = sizeof PLACES53 / sizeof(Place);

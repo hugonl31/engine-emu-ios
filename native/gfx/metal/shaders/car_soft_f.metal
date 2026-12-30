@@ -50,7 +50,8 @@ struct Given
     float bright;
     packed_float3 poleCol;
     float veil;
-    float3 paint;
+    packed_float3 paint;
+    float face;
     float3 paint2;
     float3 toSun;
     float3 dayWhite;
@@ -69,8 +70,7 @@ struct car_soft_f_in
     float3 N [[user(locn1)]];
     float Q [[user(locn2)]];
     float S [[user(locn3)]];
-    float E [[user(locn4)]];
-    float3 P [[user(locn5)]];
+    float3 P [[user(locn4)]];
 };
 
 static inline __attribute__((always_inline))
@@ -194,18 +194,27 @@ fragment car_soft_f_out car_soft_f(car_soft_f_in in [[stage_in]], constant Given
     bool flat_ = in.T.z > 5.5;
     if (flat_)
     {
-        float e = smoothstep(0.769999980926513671875, 0.819999992847442626953125, in.E);
         float g = fract(52.98291778564453125 * fract(dot(gl_FragCoord.xy, float2(0.067110560834407806396484375, 0.005837149918079376220703125))));
-        bool _682;
+        bool _676;
         if (in.T.z < 6.5)
         {
-            _682 = (dot(in.N, in.P) > 0.0) || (g >= e);
+            bool _685 = dot(in.N, in.P) > 0.0;
+            bool _694;
+            if (!_685)
+            {
+                _694 = g >= _56.face;
+            }
+            else
+            {
+                _694 = _685;
+            }
+            _676 = _694;
         }
         else
         {
-            _682 = g < e;
+            _676 = g < _56.face;
         }
-        if (_682)
+        if (_676)
         {
             discard_fragment();
         }
@@ -316,7 +325,7 @@ fragment car_soft_f_out car_soft_f(car_soft_f_in in [[stage_in]], constant Given
             float3 _933;
             if (k == 1)
             {
-                _933 = _56.paint;
+                _933 = float3(_56.paint);
             }
             else
             {
@@ -330,8 +339,8 @@ fragment car_soft_f_out car_soft_f(car_soft_f_in in [[stage_in]], constant Given
                 if (_56.gloss.x > 0.0)
                 {
                     matt = q_1.w * (1.0 - smoothstep(0.100000001490116119384765625, 0.2599999904632568359375, fast::max(q_1.x, fast::max(q_1.y, q_1.z)) / fast::max(q_1.w, 0.00999999977648258209228515625)));
-                    float2 e_1 = (s.sample(sSmplr, (_56.lid.xy + (in.T.xy * _56.lid.zw))).xy - float2(0.501959979534149169921875)) * 1.60000002384185791015625;
-                    n = fast::normalize((n - (_56.turn[0].xyz * e_1.x)) + (_56.turn[2].xyz * e_1.y));
+                    float2 e = (s.sample(sSmplr, (_56.lid.xy + (in.T.xy * _56.lid.zw))).xy - float2(0.501959979534149169921875)) * 1.60000002384185791015625;
+                    n = fast::normalize((n - (_56.turn[0].xyz * e.x)) + (_56.turn[2].xyz * e.y));
                 }
             }
         }
@@ -413,11 +422,11 @@ fragment car_soft_f_out car_soft_f(car_soft_f_in in [[stage_in]], constant Given
     float3 param_4 = raw;
     float3 param_5 = o;
     float3 param_6 = in.P;
-    float3 _1471 = lampOn(param_4, param_5, param_6, gShade, _56);
-    o = _1471;
+    float3 _1472 = lampOn(param_4, param_5, param_6, gShade, _56);
+    o = _1472;
     if (_56.poles[0].w > 0.0)
     {
-        float e_2 = 0.0;
+        float e_1 = 0.0;
         float b_1 = 0.0;
         float3 r_2 = reflect(fast::normalize(in.P), n);
         for (int i = 0; i < 4; i++)
@@ -426,10 +435,10 @@ fragment car_soft_f_out car_soft_f(car_soft_f_in in [[stage_in]], constant Given
             float q_3 = dot(l_1, l_1);
             float m = fast::max(0.0, dot(n, l_1)) / sqrt(q_3);
             float w_1 = (_56.poles[i].w * 62.0) / (q_3 + 6.0);
-            e_2 += (w_1 * (0.2199999988079071044921875 + (0.7799999713897705078125 * m)));
+            e_1 += (w_1 * (0.2199999988079071044921875 + (0.7799999713897705078125 * m)));
             b_1 += (w_1 * powr(fast::max(0.0, dot(r_2, l_1) / sqrt(q_3)), 30.0));
         }
-        o += (((((raw * 0.62000000476837158203125) * e_2) + float3(0.1599999964237213134765625 * b_1)) * float3(_56.poleCol)) * (float3(1.0) - (o * 0.800000011920928955078125)));
+        o += (((((raw * 0.62000000476837158203125) * e_1) + float3(0.1599999964237213134765625 * b_1)) * float3(_56.poleCol)) * (float3(1.0) - (o * 0.800000011920928955078125)));
     }
     o = mix(o, own * 1.03999996185302734375, float3(burn));
     float3 param_7 = o;

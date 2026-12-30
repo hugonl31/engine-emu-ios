@@ -619,7 +619,7 @@ private:
         } else tcHeld = tcCut = 0;
         if (launchHold || locked) fromIdle = false;
         const bool legs = mod.stall && !mod.autoClutch && gear != 0 && !locked && !shifting;       // clutch still slipping: slip is held back there
-        want *= 1 - (legs ? 0.15 + 0.75 * smooth01((rpm() / spec.redline - (spec.blown == Blown::Turbo ? 0.68 : 0.55)) / 0.25) : fromIdle ? 0.25 : mod.hill ? 0.8 + 0.18 * smooth01((vel - 3) / 9) : 0.8 * smooth01((rpm() / spec.idle - 1.6) / 1.6)) * tcCut;
+        want *= 1 - (legs ? 0.15 + 0.75 * smooth01((rpm() / spec.redline - (spec.blown == Blown::Turbo ? 0.68 : 0.55)) / 0.25) : fromIdle ? 0.25 : mod.hill ? 0.8 + 0.18 * smooth01((vel - 3) / 9) : 0.8 * std::max(smooth01((rpm() / spec.idle - 1.6) / 1.6), smooth01((pedal - 0.94) / 0.05))) * tcCut;
         if (mod.vlim > 0) want *= 1 - smooth01((vel - mod.vlim + 0.6) / 0.9);
     }
     void automaticShifts() {
@@ -737,7 +737,7 @@ private:
         const double vary = spec.kind == Kind::Rotary ? 0 : 0.14 * least * (1 - spec.even);              // more would stall the Rotary
         eff = 1 - 0.45 * dil + (std::max(vary, spec.burnVar * steady * 1.4) + 0.16 * dil * (1 - spec.even)) * luck;
         if (spark && fuelCut <= 0 && mod.starve <= 0) mod.fuelJ += (spec.missing > 0 ? std::max(0.0, throttleFlow) * 2 * PI / std::max(20.0, omega) / static_cast<double>(cyls.size()) / 1.33 : c.mf) * mod.air * 2.71e6 * (1 + 0.15 * smooth01((pPlenum / PATM - 0.75) / 0.2)) * (spec.kind == Kind::TwoStroke ? 1.33 : spec.kind == Kind::Rotary ? 1.15 : 1) * c.trim * (1 + mod.nos);
-        bool fire = (spark ? rng.uni() >= mod.cough : catchT > 0 && ignition && rng.uni() < mod.cough) && !(mod.starve > 0 && rng.uni() < mod.starve) && !(rng.uni() < (spec.missing > 0 ? spec.missing * smooth01((residual - 0.46) / 0.22) : (dil - 0.62) * 0.9)) && !(!fromIdle && (locked || !mod.stall || mod.autoClutch) && rng.uni() < tcCut * 0.5 * (mod.hill ? 1 : smooth01((rpm() / spec.idle - 1.6) / 1.6)));
+        bool fire = (spark ? rng.uni() >= mod.cough : catchT > 0 && ignition && rng.uni() < mod.cough) && !(mod.starve > 0 && rng.uni() < mod.starve) && !(rng.uni() < (spec.missing > 0 ? spec.missing * smooth01((residual - 0.46) / 0.22) : (dil - 0.62) * 0.9)) && !(!fromIdle && (locked || !mod.stall || mod.autoClutch) && rng.uni() < tcCut * 0.5 * (mod.hill ? 1 : std::max(smooth01((rpm() / spec.idle - 1.6) / 1.6), smooth01((pedal - 0.94) / 0.05))));
 
         if (fire && fuelCut > 0) {
             // For a second after lifting, a crackle tune fires a few cylinders very late, straight into the exhaust.

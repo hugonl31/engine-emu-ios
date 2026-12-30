@@ -57,7 +57,8 @@ struct car_hard_v_out
     float3 N [[user(locn1)]];
     float Q [[user(locn2)]];
     float S [[user(locn3)]];
-    float3 P [[user(locn4)]];
+    float E [[user(locn4)]];
+    float3 P [[user(locn5)]];
     float4 gl_Position [[position]];
 };
 
@@ -221,14 +222,15 @@ vertex car_hard_v_out car_hard_v(car_hard_v_in in [[stage_in]], constant Given& 
     float3 param = (_43.turn * float4(in.pos.x, _43.roof, in.pos.z, 1.0)).xyz + float3(_43.at);
     float param_1 = 0.17000000178813934326171875;
     out.S = shaded(param, param_1, _43, mapA, mapASmplr, mapB, mapBSmplr);
+    out.E = abs(dot(fast::normalize(_43.turn[2].xz), fast::normalize(float2(_43.at[0], _43.at[2]) + float2(9.9999997473787516355514526367188e-05))));
     float3 n0 = float3x3(_43.turn[0].xyz, _43.turn[1].xyz, _43.turn[2].xyz) * in.nor;
     float3 param_2 = in.pos;
     float3 param_3 = in.nor;
     float param_4 = in.uv.z;
     float param_5;
-    float3 _712 = bend(param_2, param_3, param_4, param_5, _43);
+    float3 _726 = bend(param_2, param_3, param_4, param_5, _43);
     float R = param_5;
-    q = (_43.turn * float4(_712, 1.0)).xyz + float3(_43.at);
+    q = (_43.turn * float4(_726, 1.0)).xyz + float3(_43.at);
     out.Q = R;
     q += ((n0 * _43.grow) * fast::clamp(length(q) * 0.001599999959580600261688232421875, 0.0040000001899898052215576171875, 0.0500000007450580596923828125));
     out.P = q;

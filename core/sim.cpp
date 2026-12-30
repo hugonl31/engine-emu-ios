@@ -138,7 +138,7 @@ struct Sim {
     std::string text;
 
     // what the player does
-    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, lifted = 9, spun = 0, lid = 1, held = 1, fed = 0, /* the automatic's */ temper = 0, floating = 0, wetGrip = 1; double nosKit = 0;
+    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, lifted = 9, aim = 0, rest = 0, felt = 0, spun = 0, lid = 1, held = 1, fed = 0, /* the automatic's */ temper = 0, floating = 0, wetGrip = 1; double nosKit = 0;
     // how hard the rules are: 0 nothing breaks, 1 like the real thing. hurtE engine and turbo, hurtB gearbox, shaft and clutch, hurtT tyres
     double hurtE = 1, hurtB = 1, hurtT = 1, ownVol = 1, bangVol = 1; int warmth = 2; bool endless = false, proTree = false, listen = false;      // warmth: 0 always warm, 1 short warm-up, 2 real
 
@@ -578,25 +578,40 @@ struct Sim {
         if (road.on && (rolling.ground > 1 || rolling.vergeTo > 0)) wetGrip *= sky.ground_(rolling.ground, rolling.vergeKind, rolling.vergeTo);
         if (wetGrip != 1) wetGrip = sky.ease(wetGrip);
     }
+    // what all of the gas does in this gear, m/s2: a lorry 2, a family car in second 5, a racing car in first 30
+    double bites() const { const Engine& E = *e; return std::max(0.5, drive.peakNm * E.mod.eff * E.ratio(std::max(1, E.gear)) / E.spec.mass); }
+    // the gas that holds this speed in this gear against air, tyres, slope and the engine's own friction
+    double holds() const {
+        const Engine& E = *e; const auto& M = E.mod; const auto& S = E.spec; const double n = E.rpm() / S.redline;
+        const double rub = (0.55 + 0.45 * n + 0.75 * n * n) * 1e5 * S.friction * S.litres * 1e-3 * (S.kind == Kind::Rotary ? 2 : 1) / (S.kind == Kind::TwoStroke ? 2 * PI : 4 * PI) * E.ratio(std::max(1, E.gear)) / S.mass;
+        const double wind = E.vel + M.head, top = E.spec.vmax / 3.6, k = M.dragK > 0 ? M.dragK : E.peakTorque * 0.85 * E.gTop / (top * top);
+        return clampd((M.slope + M.roll * M.rollK * M.norm + k * M.rho * M.wide * wind * std::fabs(wind) / S.mass + rub) / (bites() + rub), 0, 1);
+    }
     // cruise control: moves the gas like a patient foot; brake, clutch, neutral or a dead engine switch it off
     double cruising(double dt) {
         Engine& E = *e; E.mod.hold = 0; E.mod.cruise = cruise > 0; if (cruise <= 0) return 0;
         if (brk > 0.02 || clt > 0.1 || strip || demo || !runs || (E.gear <= 0 && !E.shifting)) { cruise = 0; E.mod.cruise = false; return 0; }
-        if (gas > 0.05) lifted = 0; else if (E.accel > -0.15) lifted = std::min(9.0, lifted + dt);      // the player's own foot is on the gas, or was until just now and the car is still slowing down by itself
-        if (E.shifting) return clampd(cruiseI, 0, 1);
-        const double err = cruise / 3.6 - E.vel, near = clampd(err, -2, 2);
+        if (gas > 0.05) lifted = 0; else if (E.accel > -0.15 && aim <= cruise / 3.6 + 0.05) lifted = std::min(9.0, lifted + dt);      // the player's own foot is on the gas, or was until just now and the car is still gliding down to the speed that was set
+        // Taking over from a foot: first it holds the speed there is, so that the gearbox can go up in peace, and after a second it lets the car glide down to the speed that was set. To slow down at once meant no gas in a low gear, and the engine braked
+        const double goal = cruise / 3.6; if (gas > 0.05) { aim = E.vel; rest = felt = 0; fed = std::max(fed, gas); } else if ((rest += dt) < 0.5) { aim = E.vel; felt = 0; } else if (rest > 1.2) aim -= (0.5 + 0.2 * (aim - goal)) * dt;
+        aim = std::max(goal, std::min(aim, E.vel + 0.2));
+        if (E.shifting) return fed = std::max(clampd(cruiseI, 0, 1), fed - 3 * dt);
+        const double err = aim - E.vel, near = clampd(err, -2, 2);
         // Wheels that spin while it holds the speed (rule 434): it takes gas away until they grip again, traction control or not. The car gets slower rather than the engine louder
         // A lid on the gas: down fast while they spin, then back at once to a little under what they last held, and from there slowly up. Without the way back the gas stood at nothing and the car starved on a snowy pass (rule 536)
         const double loose = E.locked && E.slip > 0 ? E.slip - 0.14 : 0;
         if (loose > 0) { if (spun <= 0) held = std::max(0.04, 0.8 * fed); spun = 0.4; lid = clampd(std::min(lid, fed) - (0.8 + 4 * loose) * dt, 0, 1); cruiseI = std::min(cruiseI, held); return fed = lid; }
         spun = std::max(0.0, spun - dt); if (lid < 1) lid = lid < held ? std::min(held, lid + 1.5 * dt) : std::min(1.0, lid + 0.05 * dt);
         if (E.locked && E.slip < -0.10) { cruiseI = clampd(cruiseI + 0.5 * dt, 0, 1); return fed = std::max(std::min(cruiseI, lid), clampd(-1.2 * (E.slip + 0.10), 0, 0.5)); }      // dragged along by the engine on snow: a little gas, and they turn with the road again
-        const double u = cruiseI + 0.30 * err - 0.10 * E.accel;
-        if ((u < std::min(1.0, lid) || near < 0) && (u > 0 || near > 0)) cruiseI = clampd(cruiseI + 0.06 * near * dt, 0, 1);
+        // It feels the push of the car only slowly: the shafts wind up and let go four or five times a second, and a foot that answered that, a moment late, kept them swinging, from no gas to nearly all of it, and the gearbox never found a calm moment to shift up
+        // And the stronger the car in this gear, the less the foot moves
+        felt += (E.accel - felt) * std::min(1.0, 2.5 * dt);
+        const double few = std::min(1.0, 4 / bites()), u = cruiseI + few * (0.30 * err - 0.10 * felt);
+        if ((u < std::min(1.0, lid) || near < 0) && (u > 0 || near > 0)) cruiseI = clampd(cruiseI + few * (0.13 - 0.07 * few) * near * dt, 0, 1);
         E.mod.hold = clampd(lifted / 2.5, 0, 1) * smooth01((-err - 0.7) / 1.5);                                                              // running away downhill: a lower gear holds it back
-        return fed = clampd(u, 0, lid);
+        return fed = std::min(lid, std::max(clampd(u, 0, 1), fed - 3 * dt));      // the gas goes down in a few tenths, not at a blow
     }
-    void setCruise(double kmh) { if (kmh > 0 && cruise <= 0) { cruiseI = fed = e->pedal; lid = held = 1; spun = 0; } cruise = kmh > 0 ? clampd(kmh, 20, 400) : 0; }
+    void setCruise(double kmh) { if (kmh > 0 && cruise <= 0) { cruiseI = holds(); /* the gas that holds this speed here, not what the foot has just given */ fed = e->pedal; aim = e->vel; rest = felt = 0; lid = held = 1; spun = 0; } else if (std::fabs(kmh - cruise) > 0.01) aim = kmh / 3.6; /* another speed: at once */ cruise = kmh > 0 ? clampd(kmh, 20, 400) : 0; }
     double pour(double litres) { const double in = clampd(litres, 0, std::max(0.0, tankL - fuelKg / density)); fuelKg += in * density; if (in > 0) { emptyT = 0; e->mod.starve = 0; } return in; }
 
     // ---- once per millisecond --------------------------------------------------------------------------

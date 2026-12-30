@@ -5,6 +5,7 @@
 #include "pads.hpp"
 #include "log.hpp"
 #include "../../host/shell.hpp"
+#include "../../host/tilted.hpp"
 #include <cmath>
 #include <mutex>
 
@@ -58,6 +59,5 @@ void rumble(double s, double w) { const float S = static_cast<float>(std::min(1.
   if (!guardian) guardian = [NSTimer scheduledTimerWithTimeInterval:.2 repeats:YES block:^(NSTimer*) { if (CACurrentMediaTime() - last > .4) { [heavy set:0]; [light set:0]; } }]; }); }      // should the game fall silent, the motors do not go on for ever
 void tilting(bool on, std::function<void(double, double)> tell) { dispatch_async(dispatch_get_main_queue(), ^{
   if (!motion) motion = [CMMotionManager new]; if (!on) { [motion stopDeviceMotionUpdates]; return; } if (!motion.deviceMotionAvailable || motion.deviceMotionActive) return; motion.deviceMotionUpdateInterval = 1.0 / 60; NSOperationQueue* q = [NSOperationQueue new]; q.maxConcurrentOperationCount = 1; q.name = @"tilt";
-  [motion startDeviceMotionUpdatesToQueue:q withHandler:^(CMDeviceMotion* m, NSError*) { if (!m) return; const double x = -m.gravity.x, y = -m.gravity.y, z = -m.gravity.z; double b, g;      // beta and gamma as the browser counts them (Z-X'-Y''), from where down is
-    if (z >= 0) { b = std::asin(std::min(1.0, std::max(-1.0, y))); g = std::atan2(x, z); } else { b = -std::asin(std::min(1.0, std::max(-1.0, y))); b += b >= 0 ? -M_PI : M_PI; g = std::atan2(-x, -z); } tell(b * 180 / M_PI, g * 180 / M_PI); }]; }); }
+  [motion startDeviceMotionUpdatesToQueue:q withHandler:^(CMDeviceMotion* m, NSError*) { if (!m) return; const host::Held h = host::heldAs(m.gravity.x, m.gravity.y, m.gravity.z); tell(h.beta, h.gamma); }]; }); }
 }

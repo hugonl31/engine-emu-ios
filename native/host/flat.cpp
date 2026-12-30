@@ -9,8 +9,8 @@ static Value pic(Pic* p) { return p ? Value(static_cast<double>(reinterpret_cast
 static Pen& penIn(Value v) { extern Pen* chipPen(Value); Pen* p = chipPen(v); if (!p) fail("TypeError", "not a pen of the chip"); return *p; }
 Value flatObject() { return FO; }
 
-// ---- form.js ----
-static struct { double x = 0, y = 0, wide = 0, glow = 0; gfx::Hue c[4]; gfx::Ref<gfx::Shade> g; bool up = false; int off = 0; double n = 0; } S;
+// ---- form.js ----  one light for each thread, as each has its own form.js: the helper paints the cars of the road while the game paints ours
+static thread_local struct { double x = 0, y = 0, wide = 0, glow = 0; gfx::Hue c[4]; gfx::Ref<gfx::Shade> g; bool up = false; int off = 0; double n = 0; } S;
 static double absolute(double v) { return v < 0 ? -v : v; }
 static void shine(Pen& x, bool rect, double X, double Y, double W_, double H_) {
   if (S.off || x.globalCompositeOperation.v != gfx::Lay::SourceOver || !x.fillStyle.plain()) return; const gfx::Hue f = x.fillStyle.h; double a0 = x.ux0, b0 = x.uy0, w = x.ux1 - a0, h = x.uy1 - b0;

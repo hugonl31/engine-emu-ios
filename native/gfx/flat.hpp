@@ -84,7 +84,8 @@ struct State2 {      // what save() keeps
 enum class Rule : uint8_t { NonZero, EvenOdd };
 class Pen : public State2 {
 public:
-  Flat* F; Sheet* canvas; bool gl = true; int id; Line path, tmp{ 32 }; Work work; std::function<void(Pen&, bool, double, double, double, double)> light; double ux0 = 1e9, uy0 = 1e9, ux1 = -1e9, uy1 = -1e9; int64_t last = -1; double det = 1, ia = 1, ib = 0, ic = 0, id_ = 1, ie = 0, if_ = 0;
+  Flat* F; Sheet* canvas; bool gl = true; int id; Line path, tmp{ 32 }; Work work; std::vector<Pen*> needs;      // the sheets it lays in that are not painted yet: they come first (Flat::flush)
+  std::function<void(Pen&, bool, double, double, double, double)> light; double ux0 = 1e9, uy0 = 1e9, ux1 = -1e9, uy1 = -1e9; int64_t last = -1; double det = 1, ia = 1, ib = 0, ic = 0, id_ = 1, ie = 0, if_ = 0;
   Pen(Flat* F, Sheet* el); void start(double W, double H); void save(); void restore();
   void translate(double x, double y) { e += a * x + c * y; f += b * x + d * y; inv = false; } void scale(double x, double y) { a *= x; b *= x; c *= y; d *= y; kx *= x; ky *= y; inv = false; } void rotate(double q); void transform(double a, double b, double c, double d, double e, double f);
   void setTransform(double a_, double b_, double c_, double d_, double e_, double f_) { a = a_; b = b_; c = c_; d = d_; e = e_; f = f_; inv = false; } void setTransform(const Matrix& m) { setTransform(m.a, m.b, m.c, m.d, m.e, m.f); } void setTransform() { setTransform(1, 0, 0, 1, 0, 0); } void resetTransform() { setTransform(); } Matrix getTransform() const { return { a, b, c, d, e, f }; }
@@ -141,7 +142,7 @@ private:
   void line(Pen& c, Line& P, const Paint& s); void dashes(Pen& c, Line& M, const float* p, int a, int b, bool closed, double hw, double k, double fine, const double box[4]); template <class N> void track(Pen& c, Line& M, const N* p, int a, int b, bool closed, double hw, double fine, bool dot); void pie(Line& M, double x, double y, double r, double a0, double da, double fine);
   void image(Pen& c, Pic* t, double u0, double v0, double u1, double v1, double x, double y, double w, double h, uint32_t tint, double alpha, bool snap); template <class T> void image(Pen& c, T& el, double W, double H, double sx, double sy, double sw, double sh, double x, double y, double w, double h); void bend_(Pen& c, Pic* t, double X, double Y, double x0, double y0, double w, const double* rows, int n, double b, const double* mask); Pic* smaller(const Image& el, Pic* p);
   Measure measure(FontN& f, std::string_view s); void text(Pen& c, std::string_view s, double x, double y, double most, bool pen); const Glyph* write(const Look& key, const Face& f, double q, std::string_view s, double lw, Join join, double blur, const Hue& col, const Hue& shade);
-  void send(); void onto(Pen& c); void run(Pen& c, bool up, Pass pass); void frameTo(double x, double y, double z, double w); void pool(Pic* p) { if (p) pools.push_back({ p, pic }); } void drop(Pic* p); void forget(Pen* c);
+  void send(); void onto(Pen& c); void run(Pen& c, bool up, Pass pass); void frameTo(double x, double y, double z, double w); void pool(Pic* p) { if (p) pools.push_back({ p, pic }); } void drop(Pic* p); void forget(Pen* c); void first(Pen& c, const Sheet& el);
 };
 template <class T> inline T& bare(T& q) { return q; } template <class T> inline T& bare(const Ref<T>& q) { return *q; } template <class T> inline T& bare(Ref<T>& q) { return *q; }
 template <class T> void Pen::drawImage(T& el, double x, double y) { auto& q = bare(el); if (q.width > 0 && q.height > 0) F->image(*this, q, q.width, q.height, 0, 0, q.width, q.height, x, y, q.width, q.height); }

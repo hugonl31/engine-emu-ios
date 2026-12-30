@@ -73,8 +73,7 @@ fragment blur_f_out blur_f(blur_f_in in [[stage_in]], constant Given& _77 [[buff
     if ((k * L) > 1.0)
     {
         float l = fast::max(0.0, log2((k * L) / 8.0) - 0.300000011920928955078125);
-        float n = 0.5;
-        s *= 0.5;
+        float n = 1.0;
         for (float i = 0.0; i < 8.0; i += 1.0)
         {
             float2 p = in.U - ((d * k) * ((((i + 0.5) + (j * 0.699999988079071044921875)) / 8.0) - 0.5));
@@ -85,49 +84,78 @@ fragment blur_f_out blur_f(blur_f_in in [[stage_in]], constant Given& _77 [[buff
         }
         s /= float3(n);
     }
-    bool _293 = K > (k * 1.35000002384185791015625);
-    bool _301;
-    if (_293)
+    bool _291 = K > (k * 1.35000002384185791015625);
+    bool _299;
+    if (_291)
     {
-        _301 = (K * L) > 2.0;
+        _299 = (K * L) > 2.0;
     }
     else
     {
-        _301 = _293;
+        _299 = _291;
     }
-    if (_301)
+    if (_299)
     {
-        float l_1 = fast::max(0.0, log2((K * L) / 6.0) - 0.5);
-        float m = 0.0;
-        float3 o = float3(0.0);
+        float E = 0.0;
         for (float i_1 = 0.0; i_1 < 6.0; i_1 += 1.0)
         {
-            float t = (((i_1 + 0.5) + (j * 0.800000011920928955078125)) / 6.0) - 0.5;
-            float2 p_1 = in.U - ((d * K) * t);
-            float4 q_1 = a.sample(aSmplr, p_1, level(l_1));
-            float2 param_2 = p_1 - _77.goal;
-            float param_3 = q_1.w;
-            float e = smear(param_2, param_3, _77);
-            float w_1 = ((((step(0.300000011920928955078125, q_1.w) * step(k * 1.25, e)) * smoothstep(0.0, 0.25, (e - ((2.0 * abs(t)) * K)) + (0.25 * e))) * step(0.0, p_1.x)) * step(p_1.x, 1.0)) * step(0.0, p_1.y);
-            o += (q_1.xyz * w_1);
-            m += w_1;
+            float2 p_1 = in.U - ((d * K) * ((((i_1 + 0.5) + (j * 0.5)) / 6.0) - 0.5));
+            float al = a.sample(aSmplr, p_1, level(0.0)).w;
+            if (al > 0.300000011920928955078125)
+            {
+                float2 param_2 = p_1 - _77.goal;
+                float param_3 = al;
+                E = fast::max(E, smear(param_2, param_3, _77));
+            }
         }
-        if (m > 0.0)
+        E = fast::min(E * 1.10000002384185791015625, K);
+        bool _356 = E > (k * 1.25);
+        bool _363;
+        if (_356)
         {
-            s = mix(s, o / float3(m), float3(m / 6.0));
+            _363 = (E * L) > 1.0;
+        }
+        else
+        {
+            _363 = _356;
+        }
+        if (_363)
+        {
+            float l_1 = fast::max(0.0, log2((E * L) / 8.0));
+            float m = 0.0;
+            float all_ = 0.0;
+            float3 o = float3(0.0);
+            for (float i_2 = 0.0; i_2 < 8.0; i_2 += 1.0)
+            {
+                float t = (((i_2 + 0.5) + j) / 8.0) - 0.5;
+                float2 p_2 = in.U - ((d * E) * t);
+                float al_1 = a.sample(aSmplr, p_2, level(0.0)).w;
+                float2 param_4 = p_2 - _77.goal;
+                float param_5 = al_1;
+                float e = smear(param_4, param_5, _77);
+                float w_1 = ((smoothstep(0.0, 0.300000011920928955078125 * E, (e - ((2.0 * abs(t)) * E)) + (0.300000011920928955078125 * e)) * step(0.0, p_2.x)) * step(p_2.x, 1.0)) * step(0.0, p_2.y);
+                all_ += smoothstep(0.0, 0.300000011920928955078125 * E, (E - ((2.0 * abs(t)) * E)) + (0.300000011920928955078125 * E));
+                w_1 *= (step(0.300000011920928955078125, al_1) * step(k * 1.25, e));
+                o += (a.sample(aSmplr, p_2, level(l_1)).xyz * w_1);
+                m += w_1;
+            }
+            if (m > 0.0)
+            {
+                s = mix(s, o / float3(m), float3(fast::min(1.0, m / all_)));
+            }
         }
     }
-    float3 _421;
+    float3 _499;
     if (all(s == c.xyz))
     {
-        _421 = s;
+        _499 = s;
     }
     else
     {
-        float3 param_4 = s;
-        _421 = grain(param_4, gl_FragCoord);
+        float3 param_6 = s;
+        _499 = grain(param_6, gl_FragCoord);
     }
-    out.O = float4(_421, 1.0);
+    out.O = float4(_499, 1.0);
     return out;
 }
 

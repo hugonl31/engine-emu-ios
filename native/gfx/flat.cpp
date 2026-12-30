@@ -122,7 +122,9 @@ Flat::Flat(Device& d, TextEngine* e, Program* p) : dev(d), type(e), prog(p), r0(
 }
 Flat::~Flat() { pen.reset(); for (auto& b : bufs) { dev.free(b.v); dev.free(b.i); dev.free(b.j); } for (auto& q : pools) drop(q.first); for (auto& q : tex) drop(q.second); for (Pic* q : mids) drop(q); drop(atlas); drop(cv3); for (Texture* t : { none, ramp, out_ }) dev.free(t); dev.free(big); dev.free(small); if (whole != prog) dev.free(whole); dev.free(prog); }
 void Flat::drop(Pic* p) { if (p) { dev.free(p->t); delete p; } }
-void Flat::forget(Pen* c) { std::erase(sheets, c); }
+void Flat::forget(Pen* c) { std::erase(sheets, c); for (Pen* q : sheets) std::erase(q->needs, c); }
+// c lays in a sheet that is painted in this same picture: it is marked, for the sheet has to be painted before c
+void Flat::first(Pen& c, const Sheet& el) { Pen* q = el.pen.get(); if (q && q != &c && &c != pen.get() && q->last == pic && std::find(c.needs.begin(), c.needs.end(), q) == c.needs.end()) c.needs.push_back(q); }
 // the lists of the next picture. The chip may still read those of the last two pictures, so only a set that was last used three pictures ago is written again (gfx.hpp, begin()). Three are enough as long as every picture takes one;
 // a picture that takes two (a sheet painted before the large one) once wrote over a set that was still being read: the dials' face then stood there with a strip of meadow in it. So: none free, one more
 void Flat::turn() {
@@ -158,7 +160,7 @@ void Flat::points(Pen& c, const Line& P, const Ink& s, double alpha, int tex) {
 }
 // what comes next goes with what was before, as long as nothing on the chip has to be set anew. kind: see run()
 Go& Flat::go(Pen& c, int kind, Lay lay, double x0, double y0, double x1, double y1) {
-  Work& W = c.work; if (&c != pen.get() && c.last != pic) { c.last = pic; sheets.push_back(&c); W.l.clear(); W.tail = -1; W.clip = nullptr; } const bool at = bool(c.cl); if (W.tail >= 0 && kind == 0) { Go& q = W.l[size_t(W.tail)]; if (q.kind == 0 && q.lay == lay && q.at == at && q.i + q.n == ni && q.x0 == x0 && q.y0 == y0 && q.x1 == x1 && q.y1 == y1) return q; }
+  Work& W = c.work; if (&c != pen.get() && c.last != pic) { c.last = pic; sheets.push_back(&c); c.needs.clear(); W.l.clear(); W.tail = -1; W.clip = nullptr; } const bool at = bool(c.cl); if (W.tail >= 0 && kind == 0) { Go& q = W.l[size_t(W.tail)]; if (q.kind == 0 && q.lay == lay && q.at == at && q.i + q.n == ni && q.x0 == x0 && q.y0 == y0 && q.x1 == x1 && q.y1 == y1) return q; }
   W.l.push_back({ kind, lay, ni, 0, x0, y0, x1, y1, at, 0, {}, nullptr }); W.tail = int(W.l.size()) - 1; return W.l.back();
 }
 int Flat::unit(Go& q, Pic* t) { for (int i = 0; i < q.nt; i++) if (q.tex[i] == t) return i; if (q.nt >= UNITS) return -1; q.tex[q.nt] = t; return q.nt++; }
@@ -172,12 +174,12 @@ void Flat::shape(Pen& c, Line& P, const Ink& s, bool odd) {
   if (c.shadowBlur > 0 && !c.shadowColor.none) shade(c, P, odd);
   if (P.n < 3) return; const double A = c.globalAlpha; if (!(A > 0) || (s.h && s.a == 0)) return; const double x0 = mx(c.cx0, std::floor(P.x0)), y0 = mx(c.cy0, std::floor(P.y0)), x1 = mn(c.cx1, std::ceil(P.x1)), y1 = mn(c.cy1, std::ceil(P.y1)); if (!(x1 > x0 && y1 > y0)) return;
   Shade* g = s.p && s.p->g ? s.p->g.get() : nullptr; Tiles* T = s.p && s.p->t ? s.p->t.get() : nullptr; if (g && ((g->k == 1 && g->a[0] == g->a[2] && g->a[1] == g->a[3]) || g->at.empty())) return; if (!(c.cl == c.work.clip)) clips(c); const int kind = P.cut(odd); if (!kind && !P.tn) return; Pic* t = T ? T->el ? texOf(*T->el, true) : texOf(*T->sheet, true) : nullptr; int tex = -1;
-  if (kind) { room(P.n + 8, P.n * 3 + 24); count(c, P, odd, x0, y0, x1, y1); full(x0, y0, x1, y1); Go& q = go(c, 3, c.globalCompositeOperation.v, x0, y0, x1, y1); if (t) tex = unit(q, t); const int b = nv; points(c, quad, s, A, tex); tris(quad, b); q.n = ni - q.i; return; }
+  if (kind) { room(P.n + 8, P.n * 3 + 24); count(c, P, odd, x0, y0, x1, y1); full(x0, y0, x1, y1); Go& q = go(c, 3, c.globalCompositeOperation.v, x0, y0, x1, y1); if (t) tex = unit(q, t); if (T && T->sheet) first(c, *T->sheet); const int b = nv; points(c, quad, s, A, tex); tris(quad, b); q.n = ni - q.i; return; }
   /* what lets nothing through goes before all the others, the nearest first: every point is then painted once by it, and of all that lies behind it nothing at all. The depth keeps the order */
   if (&c == pen.get() && !late && !t && A >= 1 && (g ? g->full : s.a >= 1) && !c.cl && c.globalCompositeOperation.v == Lay::SourceOver && (P.x0 >= c.cx0 || c.cx0 <= 0) && (P.x1 <= c.cx1 || c.cx1 >= c.work.W) && (P.y0 >= c.cy0 || c.cy0 <= 0) && (P.y1 <= c.cy1 || c.cy1 >= c.work.H)) {
     const int n = P.tn; room(P.n + P.m, 0); roomJ(n); const uint32_t b = uint32_t(nv); points(c, P, s, A, -1); nj -= n; uint32_t* o = J + nj; const uint32_t* q = P.t.p; for (int i = 0; i < n; i++) o[i] = b + q[i]; return; }
   room(P.n + P.m, P.tn); Go* q = &go(c, 0, c.globalCompositeOperation.v, c.cx0, c.cy0, c.cx1, c.cy1); if (t) { tex = unit(*q, t); if (tex < 0) { c.work.tail = -1; q = &go(c, 0, c.globalCompositeOperation.v, c.cx0, c.cy0, c.cx1, c.cy1); tex = unit(*q, t); } }
-  const int b = nv; points(c, P, s, A, tex); tris(P, b); q->n = ni - q->i;
+  if (T && T->sheet) first(c, *T->sheet); const int b = nv; points(c, P, s, A, tex); tris(P, b); q->n = ni - q->i;
 }
 // how often the outline goes round a point, counted in the stencil
 void Flat::count(Pen& c, Line& P, bool odd, double x0, double y0, double x1, double y1) { Go& q = go(c, odd ? 7 : 2, Lay::Copy, x0, y0, x1, y1); const int b = nv, m = P.m; P.m = 0; points(c, P, Ink{ nullptr, &NIL, 1 }, 1, 0); P.m = m; fan(P, b); q.n = ni - q.i; }
@@ -258,7 +260,7 @@ Pic* Flat::texOf(Canvas3& el, bool small_) {
 Pic* Flat::patch(const Image& el, const Image& s, int X, int Y) { Pic* q = texOf(el); dev.upload(q->t, 0, X, Y, s.width, s.height, s.data()); stat.up += int64_t(s.width) * s.height; return q; }
 template <class T> void Flat::image(Pen& c, T& el, double W, double H, double sx, double sy, double sw, double sh, double x, double y, double w, double h) {
   const double alpha = c.globalAlpha; if (!(alpha > 0) || w == 0 || h == 0 || w != w || h != h) return; const double X = c.a * x + c.c * y + c.e, Y = c.b * x + c.d * y + c.f, ux = c.a * w, uy = c.b * w, vx = c.c * h, vy = c.d * h; if (X + mx(0, ux) + mx(0, vx) < c.cx0 || X + mn(0, ux) + mn(0, vx) > c.cx1 || Y + mx(0, uy) + mx(0, vy) < c.cy0 || Y + mn(0, uy) + mn(0, vy) > c.cy1) return;
-  Pic* t; const bool small_ = jhypot(ux, uy) < .62 * std::fabs(sw); if constexpr (std::is_same_v<T, Canvas3>) t = texOf(el, small_); else { t = texOf(el); if constexpr (!std::is_same_v<T, Sheet>) if (small_ && !t->mip) t = smaller(el, t); } if (t) image(c, t, sx / W, sy / H, (sx + sw) / W, (sy + sh) / H, x, y, w, h, 0xffffffff, alpha, false);
+  Pic* t; const bool small_ = jhypot(ux, uy) < .62 * std::fabs(sw); if constexpr (std::is_same_v<T, Canvas3>) t = texOf(el, small_); else { t = texOf(el); if constexpr (!std::is_same_v<T, Sheet>) if (small_ && !t->mip) t = smaller(el, t); } if (t) image(c, t, sx / W, sy / H, (sx + sw) / W, (sy + sh) / H, x, y, w, h, 0xffffffff, alpha, false); if constexpr (std::is_same_v<T, Sheet>) first(c, el);
 }
 template void Flat::image<const Image>(Pen&, const Image&, double, double, double, double, double, double, double, double, double, double); template void Flat::image<Image>(Pen&, Image&, double, double, double, double, double, double, double, double, double, double); template void Flat::image<Sheet>(Pen&, Sheet&, double, double, double, double, double, double, double, double, double, double); template void Flat::image<Canvas3>(Pen&, Canvas3&, double, double, double, double, double, double, double, double, double, double);
 void Flat::image(Pen& c, Pic* t, double u0, double v0, double u1, double v1, double x, double y, double w, double h, uint32_t tint, double alpha, bool snap) {
@@ -297,7 +299,10 @@ const Flat::Glyph* Flat::write(const Look& key, const Face& f, double q, std::st
 void Flat::send() {
   if (r1 >= r0) { dev.upload(ramp, 0, 0, r0, RAMP, r1 - r0 + 1, &rampD[size_t(r0) * RAMP * 4]); r0 = ROWS; r1 = -1; } auto& b = bufs[turn_]; dev.wrote(b.v, size_t(sentV) * 28, size_t(nv) * 28); dev.wrote(b.i, size_t(sentI) * 4, size_t(ni) * 4); sentV = nv; sentI = ni;
 }
-void Flat::flush() { if (sheets.empty()) return; send(); std::vector<Pen*> l; l.swap(sheets); for (Pen* c : l) onto(*c); if (!open && int64_t(dev.number) != seen) turn(); }
+void Flat::flush() { if (sheets.empty()) return; send(); std::vector<Pen*> l; l.swap(sheets);
+  // in the order in which they were begun, but none before those it lays in: the surface of the page is begun first of all, and a cabin painted anew after that would be missing in it for one picture, with its dashboard, wheel and dials
+  while (!l.empty()) { size_t k = 0; for (; k < l.size(); k++) { const auto& n = l[k]->needs; if (std::none_of(n.begin(), n.end(), [&](Pen* q) { return std::find(l.begin(), l.end(), q) != l.end(); })) break; } if (k == l.size()) k = 0; Pen* c = l[k]; l.erase(l.begin() + long(k)); c->needs.clear(); onto(*c); }
+  if (!open && int64_t(dev.number) != seen) turn(); }
 bool Flat::end(Texture* where) {
   if (lost()) return false; stat.v = nv; stat.i = ni + capJ - nj; stat.goes = 0; flush(); send(); dev.wrote(bufs[turn_].j, size_t(nj) * 4, size_t(capJ) * 4); if (!where) { if (!out_ || out_->d.w != width || out_->d.h != height) { dev.free(out_); out_ = dev.texture({ .w = width, .h = height, .target = true, .name = "picture" }); } where = out_; }
   if (!big || big->d.w != width || big->d.h != height || big->d.color != where->d.format) { dev.free(big); big = dev.target({ .w = width, .h = height, .samples = 4, .color = where->d.format, .depth = Format::D24S8, .name = "side" }); } Pass p; p.name = "side"; p.target = big; p.color = where; p.w = width; p.h = height; p.clear[0] = 12 / 255.f; p.clear[1] = 14 / 255.f; p.clear[2] = 16 / 255.f; p.clear[3] = 1; run(*pen, low, p); open = false; pen->work.l.clear(); pen->work.tail = -1; pen->work.clip = nullptr;

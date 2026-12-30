@@ -32,8 +32,8 @@ against figures and recordings of the real cars.
 
 The typeface is Barlow Condensed, under the SIL Open Font License. See fonts/OFL.txt.
 
-The announcers are computer voices, not recordings of people. The deep one was made with ElevenLabs (Eleven v4, a voice of its
-Voice Library, under a paid plan), the high one with Dramabox by Resemble AI (built on LTX-2 by Lightricks, LTX-2 Community
+The announcers are computer voices, not recordings of people. The one of the strip was made with ElevenLabs (Eleven v4, a voice of
+its Voice Library, under a paid plan), the high one, who is no longer heard but whose files are still here, with Dramabox by Resemble AI (built on LTX-2 by Lightricks, LTX-2 Community
 License Agreement) from a written description; neither is meant to be a real person. The spare voice was made the same way with
 VoxCPM2 by OpenBMB (Apache License 2.0). The crowd is made of recordings and, for some of its cheers and all shouted words, of
 computer voices and sounds made with ElevenLabs. The authors and licences of the recordings are in crowd/licences.txt. The music and sounds of the filling stations, the animals, trains and
@@ -46,6 +46,9 @@ computed while you play.
 
 Live weather, only when you choose it: weather data by Open-Meteo.com, Creative Commons: By Attribution 4.0,
 https://creativecommons.org/licenses/by/4.0/. It is asked for a fixed famous place in each land, never for yours.
+
+The announcers of the twelve places of their own (Cinder Flat, Moti Khedi, Level Minus Two and the others) and the people of the story, from Uncle Bert to Carla Reyes, are computer voices made with ElevenLabs
+(Eleven v4, voices of its Voice Library, under a paid plan). The people of the workshops keep their voices in it. All names are made up.
 
 Marta, Ollie, Rick, the trainee, the cousin, both sellers, the car dealer, the girl, the buyer, the bank clerk and the three customers are computer voices made with ElevenLabs (Eleven v4,
 voices of its Voice Library, under a paid plan).

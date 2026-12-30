@@ -2,9 +2,11 @@
 #include "page.hpp"
 #include "../gfx/text.hpp"
 #include "../gfx/world3d.hpp"
+#include <atomic>
 #include <chrono>
 #include <cstdio>
 #include <fstream>
+#include <thread>
 namespace rt { } void prepare(); void startGame(const char* role);      // the translated game
 namespace host {
 using Clock = std::chrono::steady_clock; static double ms(Clock::time_point a) { return std::chrono::duration<double, std::milli>(Clock::now() - a).count(); }
@@ -15,9 +17,9 @@ struct Lasting { std::unique_ptr<gfx::TextEngine> type; std::unique_ptr<gfx::Fla
 void dynoDoors();
 
 // ---- canvases in the page ----
-struct Seen { ui::Element* e; Canvas* c; std::unique_ptr<pen::Shown> s; uint32_t sum = 0; }; static std::vector<Seen> seen;
-void standsIn(ui::Element* e, Canvas* c) { seen.push_back({e, c, std::make_unique<pen::Shown>()}); }
-static void gone(Canvas* c) { std::erase_if(seen, [&](Seen& q) { if (q.c != c) return false; if (q.e->picture == q.s.get()) { q.e->picture = nullptr; if (page().doc) page().doc->needPaint = true; } if (L.pen) L.pen->forget(q.s.get()); return true; }); }
+struct Seen { ui::Element* e; Canvas* c; std::unique_ptr<pen::Shown> s; uint32_t sum = 0; }; static std::vector<Seen> seen; static std::atomic<std::thread::id> pages{};      // only the thread that has the page may look into this list. A canvas of a helper is never in it, and the helper clears it away at a moment of its own
+void standsIn(ui::Element* e, Canvas* c) { pages = std::this_thread::get_id(); seen.push_back({e, c, std::make_unique<pen::Shown>()}); }
+static void gone(Canvas* c) { if (pages.load() != std::this_thread::get_id()) return; std::erase_if(seen, [&](Seen& q) { if (q.c != c) return false; if (q.e->picture == q.s.get()) { q.e->picture = nullptr; if (page().doc) page().doc->needPaint = true; } if (L.pen) L.pen->forget(q.s.get()); return true; }); }
 static void show() {
   for (Seen& q : seen) {
     if (!q.e->isConnected()) continue; Canvas& c = *q.c; pen::Shown& s = *q.s; gfx::Texture* t = nullptr; const uint8_t* px = nullptr; bool low = false; uint32_t v = c.changed;
@@ -27,7 +29,7 @@ static void show() {
   }
 }
 
-struct Game::In { rt::Heap heap; Size size; bool moving = false, stands = false; size_t rounds = 0; };
+struct Game::In { rt::Heap heap; Size size; double small = 1 /* laidOut */; bool moving = false, stands = false; size_t rounds = 0; };
 static void complain(Value why) {      // the way the web version heard of it: report.js listens to console.error
   std::string s; try { s = T(why.obj() && !why.o()->get(name("stack")).undef() ? why.o()->get(name("stack")) : why); } catch (Thrown&) { s = "?"; }
   static thread_local bool in = false; if (!in && P.world) { in = true; try { const Value c = P.world->get(name("console")); if (c.obj()) call(c.o()->get(name("error")), c, utf8(s)); in = false; return; } catch (...) { in = false; } } shell.say(2, s);
@@ -56,10 +58,18 @@ Game::Game(const Size& z) : in(new In) {
 }
 Game::~Game() { saveStore(true); setPainter(nullptr); canvasGone = [](Canvas*) {}; for (Seen& q : seen) if (L.pen) L.pen->forget(q.s.get()); seen.clear(); delete in; in = nullptr; const auto t0 = Clock::now(); if (!helpersGone(15000)) shell.say(2, "a helper of the game before does not go home"); else if (ms(t0) > 300) { char b[80]; std::snprintf(b, sizeof b, "the helpers went home after %.0f ms", ms(t0)); shell.say(0, b); } page().doc.reset(); if (shell.soundAnew) shell.soundAnew(); }
 
-void Game::size(const Size& z) {
-  const bool first = !in->stands; in->size = z; Page& p = page(); p.left = z.left; p.top = z.top; p.right = z.right; p.bottom = z.bottom; p.angle = z.angle; ui::Env e; e.W = z.W; e.H = z.H; e.dpr = z.dpr; e.top = z.top; e.right = z.right; e.bottom = z.bottom; e.left = z.left; e.reduce = z.reduce; p.doc->setEnv(e); if (first) return; tell(event("resize")); tell(event("orientationchange"));
+// The page is laid out for a phone of 440 x 956 points (rule 13). A narrower phone of the same shape (402 x 874, 393 x 852, 390 x 844) gets the very same page, smaller, not a second layout.
+// Here and in touch() alone points of the glass become points of the page and back: page = glass / small, so that page x dpr stays the true number of pixels
+static double laidOut(Size& z) {
+  const double a = std::min(z.W, z.H), b = std::max(z.W, z.H); if (a >= 440 || b < a * 2.1 || b > a * 2.25) return 1; const double k = a / 440;
+  (z.W < z.H ? z.W : z.H) = 440; (z.W < z.H ? z.H : z.W) = b / k; z.dpr *= k; const bool up = z.W < z.H; const double low = up ? 34 : 21;
+  z.top = std::min(z.top / k, 62.); z.right = std::min(z.right / k, 62.); z.bottom = std::min(z.bottom / k, low); z.left = std::min(z.left / k, 62.); return k;      // no more room at the edges than the large phone gives: its camera and its bar need 56 and 16 of these points at most, and the page stays the same to the point
 }
-void Game::touch(const char* type, int id, double x, double y, const char* kind) { page().doc->touch(type, id, x, y, sinceStart(), kind); soon(); }
+void Game::size(const Size& glass) {
+  Size z = glass; in->small = laidOut(z); const bool first = !in->stands; in->size = z; Page& p = page(); p.left = z.left; p.top = z.top; p.right = z.right; p.bottom = z.bottom; p.angle = z.angle; ui::Env e; e.W = z.W; e.H = z.H; e.dpr = z.dpr; e.top = z.top; e.right = z.right; e.bottom = z.bottom; e.left = z.left; e.reduce = z.reduce; p.doc->setEnv(e); if (first) return; tell(event("resize")); tell(event("orientationchange"));
+}
+static void finger(const char* type, int id, double x, double y, const char* kind = "touch", double ago = 0) { page().doc->touch(type, id, x, y, sinceStart() - std::clamp(ago, 0., 5000.), kind); soon(); }
+void Game::touch(const char* type, int id, double x, double y, const char* kind, double ago) { finger(type, id, x / in->small, y / in->small, kind, ago); }
 void Game::key(bool down, const std::string& k, const std::string& code, bool shift, bool again) { (void)again; page().doc->key(down ? "keydown" : "keyup", k, code, sinceStart(), shift); soon(); }
 void Game::typed(const std::string& s) { page().doc->typed(s); soon(); }
 void Game::hide(bool away) { page().hidden = away; tell(event("visibilitychange")); if (away) { tell(event("pagehide")); saveStore(true); } }
@@ -78,13 +88,13 @@ void Game::picture(double at) {
 std::string Game::state() {
   char b[400]; const auto& s = shell.dev->last; std::snprintf(b, sizeof b, "mail %.1f code %.1f page %.1f menu %.1f%s chip %.1f tidy %.1f | held %.1f MB, rounds %zu, mean %.1f worst %.1f ms | draws %d passes %d textures %.1f MB", took.mail, took.code, took.page, took.menu, took.painted ? "*" : "", took.chip, took.tidy, memory() / 1e6, in->heap.rounds, in->heap.spent / double(std::max<size_t>(1, in->heap.rounds)), in->heap.worst, static_cast<int>(s.draws), static_cast<int>(s.passes), static_cast<double>(s.textures) / 1e6); return b;
 }
-// for tests: what a name of the game is worth, or a tap on the first element a selector finds
+// for tests: what a name of the game is worth, or a tap on the first element a selector finds (in points of the page)
 std::string Game::ask(const std::string& code) {
   try { const size_t k = code.find(' '); const std::string w = code.substr(0, k), r = k == std::string::npos ? "" : code.substr(k + 1); ui::Document& D = *page().doc;
-    if (w == "tap") { ui::Element* e = D.querySelector(r); if (!e) return "nothing there"; const ui::Rect q = e->getBoundingClientRect(); { bool in = false; if (q.w >= 1 && q.h >= 1) for (ui::Node* n = D.elementFromPoint(q.x + q.w / 2, q.y + q.h / 2); n; n = n->parent) in |= n == e; if (!in) return "out of reach"; } touch("pointerdown", 9, q.x + q.w / 2, q.y + q.h / 2); touch("pointerup", 9, q.x + q.w / 2, q.y + q.h / 2); return "tapped"; }
-    if (w == "hold" || w == "let") { const size_t j = r.find(' '); ui::Element* e = D.querySelector(r.substr(j + 1)); if (!e) return "nothing there"; const ui::Rect q = e->getBoundingClientRect(); touch(w == "hold" ? "pointerdown" : "pointerup", std::atoi(r.c_str()), q.x + q.w / 2, q.y + q.h * .1); return "ok"; }      // one finger down or up again, near the top of it: a pedal pressed far
+    if (w == "tap") { ui::Element* e = D.querySelector(r); if (!e) return "nothing there"; const ui::Rect q = e->getBoundingClientRect(); { bool in = false; if (q.w >= 1 && q.h >= 1) for (ui::Node* n = D.elementFromPoint(q.x + q.w / 2, q.y + q.h / 2); n; n = n->parent) in |= n == e; if (!in) return "out of reach"; } finger("pointerdown", 9, q.x + q.w / 2, q.y + q.h / 2); finger("pointerup", 9, q.x + q.w / 2, q.y + q.h / 2); return "tapped"; }
+    if (w == "hold" || w == "let") { const size_t j = r.find(' '); ui::Element* e = D.querySelector(r.substr(j + 1)); if (!e) return "nothing there"; const ui::Rect q = e->getBoundingClientRect(); finger(w == "hold" ? "pointerdown" : "pointerup", std::atoi(r.c_str()), q.x + q.w / 2, q.y + q.h * .1); return "ok"; }      // one finger down or up again, near the top of it: a pedal pressed far
     if (w == "any") { std::vector<std::pair<ui::Element*, ui::Rect>> l; for (ui::Element* e : D.querySelectorAll("button, a, input, select, [data-p], [data-go], label")) { const ui::Rect q = e->getBoundingClientRect(); if (q.w < 4 || q.h < 4 || q.x < 0 || q.y < 0 || q.x + q.w > D.view->w || q.y + q.h > D.view->h) continue; ui::Element* t = D.elementFromPoint(q.x + q.w / 2, q.y + q.h / 2); bool in = false; for (ui::Node* n = t; n; n = n->parent) in |= n == e; if (in) l.push_back({e, q}); }      // for tests: one of the buttons one can reach, by a number
-      if (l.empty()) return "nothing to tap"; const auto& [e, q] = l[static_cast<size_t>(std::atoll(r.c_str())) % l.size()]; std::string o = e->outerHTML().substr(0, 90) + " " + e->textContent().substr(0, 30); const double x = q.x + q.w / 2, y = q.y + q.h / 2; touch("pointerdown", 1, x, y); touch("pointerup", 1, x, y); for (char& c : o) if (c == '\n') c = ' '; return o; }
+      if (l.empty()) return "nothing to tap"; const auto& [e, q] = l[static_cast<size_t>(std::atoll(r.c_str())) % l.size()]; std::string o = e->outerHTML().substr(0, 90) + " " + e->textContent().substr(0, 30); const double x = q.x + q.w / 2, y = q.y + q.h / 2; finger("pointerdown", 1, x, y); finger("pointerup", 1, x, y); for (char& c : o) if (c == '\n') c = ' '; return o; }
     if (w == "html") { std::string o; for (ui::Element* e : D.querySelectorAll(r)) { o += e->outerHTML().substr(0, 160) + " | "; if (o.size() > 2000) break; } return o; }
     if (w == "layers") { std::string o; for (Seen& q : seen) { if (!q.e->isConnected()) continue; const ui::Rect b = q.e->getBoundingClientRect(); if (b.w < 1) continue; char l[240]; std::snprintf(l, sizeof l, "%s%s %dx%d %s at %.0f,%.0f %.0fx%.0f %s; ", q.e->getAttribute("id").value_or("?").c_str(), q.e->hasAttribute("data-on") ? "(3D)" : "", q.c->w, q.c->h, q.c->flat ? "chip" : q.c->three ? "three" : q.c->paper ? "paper" : q.c->sheet ? "sheet" : "-", b.x, b.y, b.w, b.h, q.e->picture ? "shown" : "empty"); o += l;  if (q.e->box && q.e->box->s) { const auto& S_ = *q.e->box->s; int nr = 0; if (q.e->box->up) for (auto* k : q.e->box->up->kids) { if (k == q.e->box) break; nr++; } size_t ink = 0; if (q.c->paper) { const uint8_t* px = q.c->paper->pixels(); for (int i = 0; i < q.c->w * q.c->h; i++) ink += px[i * 4 + 3] > 0; } std::snprintf(l, sizeof l, "[z %d%s, %d. of its box, %zu%% ink] ", S_.z, S_.zAuto ? " auto" : "", nr, ink * 100 / size_t(std::max(1, q.c->w * q.c->h))); o += l; } } return o; }
     if (w == "text") { ui::Element* e = D.querySelector(r); return e ? e->textContent() : "nothing there"; } if (w == "get") { Value v = P.world; size_t i = 0; while (i <= r.size()) { const size_t j = std::min(r.find('.', i), r.size()); if (!v.obj()) return "undefined"; v = v.o()->get(name(r.substr(i, j - i))); i = j + 1; } const Value J = P.world->get(name("JSON")); return v.obj() ? T(call(J.o()->get(name("stringify")), J, v)) : T(v); }

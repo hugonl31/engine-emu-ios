@@ -76,7 +76,7 @@ static std::vector<EngineSpec> allEngines() {
         s.steep = 1.2; s.crackle = 0.45; s.exNoise = 1.0;
         s.runnerLen = 0.24; s.plenum = 9; s.ductLen = 0.15; s.inLevel = 0.62; s.mechLevel = 0.30; s.gearWhine = 0.35;
         s.block = {{900, 2100, 4000}};
-        s.mass = 1197; s.vmax = 240; s.gears = 5; s.shiftTime = 0.28; s.grip = 0.85;
+        s.mass = 1197; s.vmax = 280; s.gears = 5; s.shiftTime = 0.28; s.grip = 0.85;
     });
 
     add("Mid-engined Hatch", "1.4 L of 1980 behind the seats, one big turbo", [](EngineSpec& s) {
@@ -145,7 +145,7 @@ static std::vector<EngineSpec> allEngines() {
         s.mass = 1415; s.vmax = 250; s.gears = 5; s.shiftTime = 0.38; s.grip = 0.86;
     });
 
-    add("Fan Car V12", "4.0 L of 2022, 12,100 r/min, a fan at the back and a gear lever", [](EngineSpec& s) {
+    add("Fan Car V12", "4.0 L of 2023, 12,100 r/min, a fan at the back and a gear lever", [](EngineSpec& s) {
         // 65 degrees between the banks, fires evenly all the same; each bank has its own short pipes, both end in one flat box over the fan. Four throttles low down at the box of air.
         s.cyl = layout(even(12), {0, 1}, {0.433, 0.436, 0.439, 0.431, 0.435, 0.438, 0.432, 0.437, 0.434, 0.440, 0.433, 0.436});
         s.litres = 3.994; s.boreStroke = 1.277; s.compression = 14; s.idle = 1050; s.redline = 12100; s.inertia = 0.105;
@@ -166,7 +166,7 @@ static std::vector<EngineSpec> allEngines() {
         s.exhaust = {{0.85, 0.060, 11000, 0.985}, {1.65, 0.076, 12000, 0.99}, {0.35, 0.105, 11000, 0.985}};
         s.crossAfter = 0; s.crossMix = 0.85; s.steep = 1.45; s.exNoise = 1.3; s.crackle = 0.85;
         s.runnerLen = 0.36; s.plenum = 4; s.inLevel = 0.45; s.mechLevel = 0.15;
-        s.mass = 1545; s.vmax = 250; s.gears = 6; s.shiftTime = 0.36; s.grip = 0.88;
+        s.mass = 1620; s.vmax = 250; s.gears = 6; s.shiftTime = 0.36; s.grip = 0.88;
     });
 
     add("Tin Can Hatch", "1.6 L of 1996, one camshaft, many owners, a tin as wide as a plate", [](EngineSpec& s) {
@@ -250,7 +250,7 @@ static std::vector<EngineSpec> allEngines() {
     at(41, "Two-seat Hatch", "1.4 L turbo of 2014, two seats, a loud pipe and nothing it does not need", [](EngineSpec& s) {
         // Fires 1-3-4-2. Cylinders 1 and 4, 2 and 3 share a pipe each up to the flange of the turbo; the ways are nearly alike, so here they are one set. Behind the turbo a short, wide pipe with a flap that lets it pass the silencer: open here, as the car has it in its loud setting.
         s.cyl = layout(even(4), {0}, {0.24, 0.236, 0.236, 0.24});
-        s.litres = 1.368; s.boreStroke = 0.857; s.compression = 9.0; s.rodRatio = 1.535; s.idle = 800; s.redline = 6500; s.inertia = 0.12;
+        s.litres = 1.368; s.boreStroke = 0.857; s.compression = 9.8; s.rodRatio = 1.535; s.idle = 800; s.redline = 6500; s.inertia = 0.12;
         s.evo = 138; s.evc = 368; s.ivo = 352; s.ivc = 582; s.burnVar = 0.045; s.burnDur = 50; s.even = 0.4;
         s.headerDia = 0.034;
         s.exhaust = {{0.16, 0.046, 4200, 0.88}, {1.45, 0.058, 8000, 0.96}, {0.36, 0.125, 5200, 0.96}, {0.35, 0.054, 11000, 0.98}};
@@ -258,7 +258,7 @@ static std::vector<EngineSpec> allEngines() {
         s.blown = Blown::Turbo; s.boostBar = 1.1; s.spool = 0.6; s.bov = Valve::BlowOff; s.whistle = 1.1;
         s.runnerLen = 0.26; s.plenum = 2.0; s.ductLen = 0.40; s.inLevel = 0.44; s.mechLevel = 0.22; s.gearWhine = 0.16;
         s.block = {{1040, 2300, 4200}};
-        s.mass = 1072; s.vmax = 230; s.gears = 5; s.shiftTime = 0.28; s.grip = 0.80;
+        s.mass = 1135; s.vmax = 230; s.gears = 5; s.shiftTime = 0.28; s.grip = 0.80;
     });
 
     at(42, "Centre-seat V12", "6.1 L of 1994, twelve throttles under a box of carbon, gold leaf round the engine", [](EngineSpec& s) {
@@ -271,7 +271,7 @@ static std::vector<EngineSpec> allEngines() {
         s.crossAfter = 0; s.crossMix = 0.35; s.steep = 1.0; s.crackle = 0.25; s.exNoise = 0.8;
         s.runnerLen = 0.33; s.plenum = 9; s.ductLen = 0.90; s.inLevel = 0.62; s.mechLevel = 0.22; s.gearWhine = 0.30;
         s.block = {{900, 1950, 3700}};
-        s.mass = 1215; s.vmax = 371; s.gears = 6; s.shiftTime = 0.25; s.grip = 1.10;
+        s.mass = 1335; s.vmax = 371; s.gears = 6; s.shiftTime = 0.25; s.grip = 1.10;
     });
 
     at(43, "Carbon V10 Coupe", "4.8 L of 2010, seventy-two degrees, ten throttles, tuned by ear", [](EngineSpec& s) {
@@ -463,7 +463,7 @@ static std::vector<EngineSpec> allEngines() {
         s.steep = 1.2; s.exNoise = 0.7; s.crackle = 0.22;
         s.runnerLen = 0.33; s.plenum = 2.0; s.ductLen = 0.55; s.inLevel = 0.50; s.mechLevel = 0.36; s.gearWhine = 0.18;      // the hydraulic tappets of this one are heard ticking
         s.block = {{980, 2200, 4100}};
-        s.mass = 1030; s.vmax = 186; s.gears = 5; s.shiftTime = 0.28; s.grip = 0.80;
+        s.mass = 1030; s.vmax = 190; s.gears = 5; s.shiftTime = 0.28; s.grip = 0.80;
     });
 
     at(57, "Narrow-six Hatch", "2.8 L of 1992, six cylinders under one head in a family hatch", [](EngineSpec& s) {
@@ -503,7 +503,7 @@ static std::vector<EngineSpec> allEngines() {
         s.crossAfter = 0; s.crossMix = 0.30; s.crackle = 0.30; s.steep = 0.9;
         s.runnerLen = 0.38; s.plenum = 3.2; s.inLevel = 0.32; s.mechLevel = 0.18; s.gearWhine = 0.16;
         s.block = {{820, 1800, 3400}};
-        s.mass = 1550; s.vmax = 240; s.gears = 5; s.shiftTime = 0.40; s.grip = 0.74;
+        s.mass = 1550; s.vmax = 235; s.gears = 5; s.shiftTime = 0.40; s.grip = 0.74;
     });
 
     at(60, "Sideways Coupe", "2.0 L turbo of 1991, sixteen valves, a light coupe that likes to go sideways", [](EngineSpec& s) {
@@ -551,6 +551,11 @@ static std::vector<EngineSpec> allEngines() {
 
     // 3 has the crank of 46: the 5.2 litre ten of 2014 shares its pins between two cylinders at 90 degrees, so it fires 90, 54, 90, 54 degrees apart (evo.co.uk; Wikipedia, Lamborghini V10). Both banks end in one box, so they mix as far as they can.
     list[3].blurb = "5.2 L, ten cylinders that fire unevenly, two five-cylinder banks"; for (size_t k = 1; k < 10; k += 2) list[3].cyl[k].fireDeg += 18; list[3].crossMix = 0.5;
+
+    // Figures of the real cars where Firing Order was a little off (work/carbook, sources there and in data/cars.sheet.json): compression, and 8 has 2,110 cm3, just under the limit of its class.
+    constexpr struct { int car; double cr; } PRESSED[] = {{0, 10.7}, {2, 12.5}, {3, 12.7}, {4, 13.6}, {5, 12.6}, {7, 8.5}, {8, 7.5}, {10, 8.2}, {12, 9.2}, {20, 12.65}, {22, 7.7}};
+    for (const auto& p : PRESSED) list[static_cast<size_t>(p.car)].compression = p.cr;
+    list[8].litres = 2.11; list[8].blurb = "2.1 L turbo, offbeat warble, flutter, bangs"; list[13].blurb = "1.0 L, 14,500 rpm, race can";
 
     // Pipes, damping, header lengths and valve times (within 8 degrees of the papers) as they came out of the comparison with recordings, over the starting figures above.
     for (const auto& f : FITTED) setField(list[static_cast<size_t>(f.car)], f.field, f.value);

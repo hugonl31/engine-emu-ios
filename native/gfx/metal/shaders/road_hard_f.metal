@@ -148,14 +148,14 @@ float _noise(thread const float2& p)
     float2 f = fract(p);
     f = (f * f) * (float2(3.0) - (f * 2.0));
     float2 param = i;
-    float _1036 = hash(param);
+    float _1059 = hash(param);
     float2 param_1 = i + float2(1.0, 0.0);
-    float _1041 = hash(param_1);
+    float _1064 = hash(param_1);
     float2 param_2 = i + float2(0.0, 1.0);
-    float _1049 = hash(param_2);
+    float _1072 = hash(param_2);
     float2 param_3 = i + float2(1.0);
-    float _1054 = hash(param_3);
-    return mix(mix(_1036, _1041, f.x), mix(_1049, _1054, f.x), f.y);
+    float _1077 = hash(param_3);
+    return mix(mix(_1059, _1064, f.x), mix(_1072, _1077, f.x), f.y);
 }
 
 static inline __attribute__((always_inline))
@@ -218,7 +218,7 @@ float dipped(thread const float3& q, thread const float3& to, thread const float
 }
 
 static inline __attribute__((always_inline))
-float high(thread const float3& q, thread const float3& to, thread const float& gap)
+float high(thread const float3& q, thread const float3& to, thread const float& gap, constant Given& _222)
 {
     float a = dot(q.xz, to.xz);
     if ((a < 2.0) || (a > 600.0))
@@ -227,8 +227,9 @@ float high(thread const float3& q, thread const float3& to, thread const float& 
     }
     float b = dot(q.xz, float2(-to.z, to.x));
     float w = (gap + 0.89999997615814208984375) + (0.100000001490116119384765625 * a);
+    float k = (gap + 3.0) + (0.5 * a);
     float v = fast::max(0.0, q.y - (a * (to.y + 0.0350000001490116119384765625)));
-    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / 95.0)) * exp(((-b) * b) / (w * w))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
+    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / (95.0 * fast::max(1.0, _222.lamp.y)))) * (exp(((-b) * b) / (w * w)) + (0.37999999523162841796875 * exp(((-b) * b) / (k * k))))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
 }
 
 static inline __attribute__((always_inline))
@@ -250,7 +251,7 @@ float beam(thread const float3& p, constant Given& _222)
             float3 param_3 = q;
             float3 param_4 = float3(_222.lampTo);
             float param_5 = _222.lamp.w;
-            e += ((1.39999997615814208984375 * _222.lamp.y) * high(param_3, param_4, param_5));
+            e += ((1.39999997615814208984375 * fast::min(1.0, _222.lamp.y)) * high(param_3, param_4, param_5, _222));
         }
     }
     for (int i = 0; i < 4; i++)
@@ -314,16 +315,16 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
     if (_222.part < 1.0)
     {
         float q = fract(52.98291778564453125 * fract(dot(gl_FragCoord.xy, float2(0.067110560834407806396484375, 0.005837149918079376220703125))));
-        bool _1195;
+        bool _1218;
         if (_222.part >= 0.0)
         {
-            _1195 = q > _222.part;
+            _1218 = q > _222.part;
         }
         else
         {
-            _1195 = q <= (-_222.part);
+            _1218 = q <= (-_222.part);
         }
-        if (_1195)
+        if (_1218)
         {
             discard_fragment();
         }
@@ -406,28 +407,28 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
         c *= (1.0 - (mid * fast::max(0.4199999868869781494140625 * ln(param_6, param_7, param_8), 0.300000011920928955078125 * ln(param_9, param_10, param_11))));
     }
     float fs_ = fwidth(s);
-    float _1595;
+    float _1618;
     if (made == 3)
     {
-        _1595 = 0.0;
+        _1618 = 0.0;
     }
     else
     {
-        _1595 = fast::clamp((0.7200000286102294921875 - paintK) * 0.62000000476837158203125, 0.0, 0.3400000035762786865234375);
+        _1618 = fast::clamp((0.7200000286102294921875 - paintK) * 0.62000000476837158203125, 0.0, 0.3400000035762786865234375);
     }
-    float lost = _1595;
+    float lost = _1618;
     float hw = 0.119999997317790985107421875 + (0.02999999932944774627685546875 * step(0.5, in.A.w));
-    float _1614;
+    float _1637;
     if (made == 3)
     {
-        _1614 = 1.0;
+        _1637 = 1.0;
     }
     else
     {
         float2 param_12 = float2(x * 6.0, s * 1.7000000476837158203125);
-        _1614 = (0.36000001430511474609375 + (0.63999998569488525390625 * paintK)) * (1.0 - ((0.2800000011920928955078125 * _noise(param_12)) * near));
+        _1637 = (0.36000001430511474609375 + (0.63999998569488525390625 * paintK)) * (1.0 - ((0.2800000011920928955078125 * _noise(param_12)) * near));
     }
-    float wear = _1614;
+    float wear = _1637;
     float m = 0.0;
     float3 paint = _222.edgeCol;
     float3 line = float3(_222.midCol);
@@ -443,7 +444,7 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
         float param_17 = (left - (L * (in.A.y - 1.0))) - 1.7799999713897705078125;
         float param_18 = hw * 1.14999997615814208984375;
         e1 = fast::max(e1, ln(param_16, param_17, param_18) * ew);
-        float _1719;
+        float _1742;
         for (float i = 0.0; i < 2.0; i += 1.0)
         {
             if ((i + 1.0) < (n - 0.4000000059604644775390625))
@@ -451,19 +452,19 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
                 float param_19 = x;
                 float param_20 = (-L) * (i + 0.5);
                 float param_21 = hw;
-                float _1716 = ln(param_19, param_20, param_21);
+                float _1739 = ln(param_19, param_20, param_21);
                 if (made == 3)
                 {
-                    _1719 = 1.0;
+                    _1742 = 1.0;
                 }
                 else
                 {
                     float param_22 = s;
                     float param_23 = _222.dash.x;
                     float param_24 = _222.dash.y;
-                    _1719 = dashes(param_22, param_23, param_24);
+                    _1742 = dashes(param_22, param_23, param_24);
                 }
-                e1 = fast::max(e1, _1716 * _1719);
+                e1 = fast::max(e1, _1739 * _1742);
             }
             if ((i + 1.0) < (in.A.y - 0.4000000059604644775390625))
             {
@@ -500,7 +501,7 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
                 float param_41 = _222.dash.z;
                 float param_42 = _222.dash.w;
                 float one = ln(param_37, param_38, param_39) * dashes(param_40, param_41, param_42);
-                float _1843;
+                float _1866;
                 if (_222.twin > 0.5)
                 {
                     float param_43 = x;
@@ -509,16 +510,16 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
                     float param_46 = x;
                     float param_47 = c0 + 0.10999999940395355224609375;
                     float param_48 = 0.10999999940395355224609375;
-                    _1843 = fast::max(ln(param_43, param_44, param_45), ln(param_46, param_47, param_48));
+                    _1866 = fast::max(ln(param_43, param_44, param_45), ln(param_46, param_47, param_48));
                 }
                 else
                 {
                     float param_49 = x;
                     float param_50 = c0;
                     float param_51 = hw * 1.14999997615814208984375;
-                    _1843 = ln(param_49, param_50, param_51);
+                    _1866 = ln(param_49, param_50, param_51);
                 }
-                float two = _1843;
+                float two = _1866;
                 if (in.A.z > 0.800000011920928955078125)
                 {
                     float param_52 = x;
@@ -535,56 +536,56 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
             }
         }
     }
-    bool _1919 = lost > 0.0040000001899898052215576171875;
-    bool _1926;
-    if (_1919)
+    bool _1942 = lost > 0.0040000001899898052215576171875;
+    bool _1949;
+    if (_1942)
     {
-        _1926 = (e1 + m) > 0.0040000001899898052215576171875;
+        _1949 = (e1 + m) > 0.0040000001899898052215576171875;
     }
     else
     {
-        _1926 = _1919;
+        _1949 = _1942;
     }
-    if (_1926)
+    if (_1949)
     {
         float j = floor((left - x) / L);
-        float _1939;
+        float _1962;
         if (x > 0.5)
         {
-            _1939 = 0.0;
+            _1962 = 0.0;
         }
         else
         {
-            float _1950;
+            float _1973;
             if (x > ((-L) * (n - 1.0)))
             {
-                _1950 = 3.0 + floor((-x) / L);
+                _1973 = 3.0 + floor((-x) / L);
             }
             else
             {
-                float _1963;
+                float _1986;
                 if (x > left)
                 {
-                    _1963 = 1.0;
+                    _1986 = 1.0;
                 }
                 else
                 {
-                    float _1972;
+                    float _1995;
                     if (j < (in.A.y - 1.5))
                     {
-                        _1972 = 5.0 + j;
+                        _1995 = 5.0 + j;
                     }
                     else
                     {
-                        _1972 = 2.0;
+                        _1995 = 2.0;
                     }
-                    _1963 = _1972;
+                    _1986 = _1995;
                 }
-                _1950 = _1963;
+                _1973 = _1986;
             }
-            _1939 = _1950;
+            _1962 = _1973;
         }
-        float k_1 = _1939;
+        float k_1 = _1962;
         float param_58 = s;
         float param_59 = k_1;
         float param_60 = lost;
@@ -600,17 +601,17 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
         e1 = fast::max(e1, lanes * fast::clamp(((0.0900000035762786865234375 - abs(s)) / fs) + 0.5, 0.0, 1.0));
         e1 = fast::max(e1, (lanes * 0.800000011920928955078125) * fast::clamp(((0.02999999932944774627685546875 - abs(s + 0.300000011920928955078125)) / fs) + 0.5, 0.0, 1.0));
         float q_1 = s - in.E.x;
-        bool _2046 = q_1 > (-fs);
-        bool _2053;
-        if (_2046)
+        bool _2069 = q_1 > (-fs);
+        bool _2076;
+        if (_2069)
         {
-            _2053 = q_1 < (1.60000002384185791015625 + fs);
+            _2076 = q_1 < (1.60000002384185791015625 + fs);
         }
         else
         {
-            _2053 = _2046;
+            _2076 = _2069;
         }
-        if (_2053)
+        if (_2076)
         {
             float ch = float(step(0.5, fract(x * 0.625)) == step(0.800000011920928955078125, mod(q_1, 1.60000002384185791015625)));
             c = mix(c, mix(float3(0.100000001490116119384765625), float3(0.89999997615814208984375), float3(ch)), float3((lanes * fast::clamp((q_1 / fs) + 0.5, 0.0, 1.0)) * fast::clamp(((1.60000002384185791015625 - q_1) / fs) + 0.5, 0.0, 1.0)));
@@ -621,31 +622,31 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
     if (in.E.z > 0.5)
     {
         float q_2 = in.E.z - 50.0;
-        bool _2129 = (abs(q_2) < 2.0) && (x < 1.85000002384185791015625);
-        bool _2142;
-        if (_2129)
+        bool _2152 = (abs(q_2) < 2.0) && (x < 1.85000002384185791015625);
+        bool _2165;
+        if (_2152)
         {
-            _2142 = x > ((left - (L * (in.A.y - 1.0))) - 1.85000002384185791015625);
+            _2165 = x > ((left - (L * (in.A.y - 1.0))) - 1.85000002384185791015625);
         }
         else
         {
-            _2142 = _2129;
+            _2165 = _2152;
         }
-        if (_2142)
+        if (_2165)
         {
             c = mix(c, float3(0.86000001430511474609375), float3((step(0.5, fract(x)) * wear) * (1.0 - ((0.449999988079071044921875 * tracks) * (1.0 - paintK)))));
         }
-        bool _2169 = (abs(q_2 + 4.0) < 0.25) && (x < 1.75);
-        bool _2180;
-        if (_2169)
+        bool _2192 = (abs(q_2 + 4.0) < 0.25) && (x < 1.75);
+        bool _2203;
+        if (_2192)
         {
-            _2180 = x > (((-L) * (n - 1.0)) - 1.75);
+            _2203 = x > (((-L) * (n - 1.0)) - 1.75);
         }
         else
         {
-            _2180 = _2169;
+            _2203 = _2192;
         }
-        if (_2180)
+        if (_2203)
         {
             c = mix(c, float3(0.87999999523162841796875), float3(wear));
         }
@@ -693,8 +694,8 @@ fragment road_hard_f_out road_hard_f(road_hard_f_in in [[stage_in]], constant Gi
     float3 param_70 = c;
     float3 param_71 = o;
     float3 param_72 = in.P;
-    float3 _2522 = lampOn(param_70, param_71, param_72, gShade, _222);
-    float3 param_73 = _2522;
+    float3 _2545 = lampOn(param_70, param_71, param_72, gShade, _222);
+    float3 param_73 = _2545;
     float3 param_74 = in.P;
     out.O = float4(air(param_73, param_74, _222, gl_FragCoord), 1.0);
     if (d > 260.0)

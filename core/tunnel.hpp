@@ -11,6 +11,7 @@ struct Tunnel {
     static constexpr int MOST = Bench::MOST, LINES = 16, LEN = 8192, H = MOST / 2 + 1, PRE = 16384, EARLY = 28;
     static constexpr double NEAR = 3.2;                                                 // m from the car to the ears outside: the nearer, the less of the tube one hears beside it
     static constexpr double EAR[3] = {1.0, 0.34, 0.50};                                 // outside, under the bonnet, in the cabin: how much of the answer gets there (est.)
+    double post = -1, beat = 1, beat0 = 1;                                                // metres to the next pillar of a gallery, -1: none; what it makes of the first answers, now and a moment ago
     double k = 0, sec = 3, wide = 9.5, high = 6.2, knock = 0;                            // what the road says: how deep we are in it 0..1, seconds to fade by 60 dB, metres
     double secNow = 0, wideNow = 0; int rest = 0;
     float line[LINES][LEN + MOST] = {}, pre[PRE] = {}, ap[4][1024] = {}; int size[LINES], tap[2][EARLY] = {}, w = 0, h = 0, odd = 0; float tg[2][EARLY] = {}, mid[LINES] = {}, edge[LINES] = {}, last[LINES] = {}, last2[LINES] = {}, was[2][2] = {}, prev[2] = {}, held[2] = {};
@@ -42,6 +43,10 @@ struct Tunnel {
     }
     void fading() { secNow = sec; const double lo = sec, hi = 1 / (1 / sec + 0.62); for (int i = 0; i < LINES; ++i) { const double g0 = std::pow(10, -3.0 * size[i] / (lo * RATE / 2)), g1 = std::pow(10, -3.0 * size[i] / (hi * RATE / 2)), b = std::min(0.25, 0.5 * (1 - g1 / g0)); mid[i] = static_cast<float>(0.25 * g0 * (1 - 2 * b)); edge[i] = static_cast<float>(0.25 * g0 * b); } }      // the air eats the high notes: 4 kHz fades by 60 dB in 1.6 s even between perfect walls
     static constexpr double TAIL = 0.105;                                               // joins the tail to the end of the first answers, set by measuring (core/check/tunnel.mjs)
+    // Open to one side: between two pillars the sound goes out, beside each one it is thrown back at the ear. That is the beat one hears in a gallery, the faster we drive the quicker (7 m apart, as echo.js has them)
+    static constexpr double BAY = 7;
+    void pillar(double m) { if (post < -0.5 || std::fabs(m - post) > 0.8) post = clampd(m, 0, BAY); }
+    void roll(double way) { beat0 = beat; if (post < -0.5) { beat = 1; return; } post -= way; while (post < 0) post += BAY; while (post > BAY) post -= BAY; const double x = std::min(post, BAY - post) / 0.95; beat = 0.72 + 0.95 * std::exp(-x * x); if (k <= 1e-4) post = -1; }
     // send: what rings in the tube. out: what is heard; the answer is added to it.
     void run(const float* send, float* out, int n, int mic) {
         if (k > 1e-4 && rest == 0) quiet(); if (k > 1e-4) rest = static_cast<int>(RATE * (sec + 0.5)); else rest -= n;
@@ -68,6 +73,6 @@ struct Tunnel {
             const float* q = tail[c]; float* o = early[c]; float a = prev[c], b = held[c]; int g = 0, i = 0; if (!first && n) { o[0] += tl * 2 * b; i = 1; }
             for (; i + 1 < n; i += 2) { a = b; b = q[g++]; o[i] += tl * (a + b); o[i + 1] += tl * 2 * b; } if (i < n) { a = b; b = q[g++]; o[i] += tl * (a + b); } prev[c] = a; held[c] = b;
         }
-        for (int j = 0; j < n; ++j) { const float g = static_cast<float>(g0 + g1 * (j + 1)); out[j * 2] += g * early[0][j]; out[j * 2 + 1] += g * early[1][j]; }
+        for (int j = 0; j < n; ++j) { const float g = static_cast<float>((g0 + g1 * (j + 1)) * (beat0 + (beat - beat0) * (j + 1) / n)); out[j * 2] += g * early[0][j]; out[j * 2 + 1] += g * early[1][j]; }
     }
 };

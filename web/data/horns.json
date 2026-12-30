@@ -22,7 +22,7 @@
     { "n": 23, "name": "Grand saloon pair", "note": "Very deep, very calm. Doors open by themselves.", "kind": "shell", "land": "europe", "fits": ["car"], "price": 110, "sale": true, "joke": false },
     { "n": 24, "name": "Town and road", "note": "The French way: a tap is polite, keep holding and the trumpets come in.", "kind": "air", "land": "europe", "fits": ["car"], "price": 140, "sale": true, "joke": false },
     { "n": 25, "name": "Motor klaxon", "note": "A motor, a toothed wheel, a diaphragm. Winds up, winds down, clears the lane.", "kind": "klaxon", "land": "america", "fits": ["car", "motorcycle", "truck"], "price": 190, "sale": true, "joke": false },
-    { "n": 26, "name": "Triple chime", "note": "Three railway trumpets and a tank in the boot. The neighbours will look for a crossing.", "kind": "chime", "land": "america", "fits": ["car", "truck"], "price": 690, "sale": true, "joke": false },
+    { "n": 26, "name": "Triple chime", "note": "Three railway trumpets and a tank as big as a suitcase. The neighbours will look for a crossing.", "kind": "chime", "land": "america", "fits": ["car", "truck"], "price": 690, "sale": true, "joke": false },
     { "n": 27, "name": "Five-trumpet fanfare", "note": "Plays its own little tune. Once. Then everybody knows you are here.", "kind": "tune", "land": "europe", "fits": ["car", "truck"], "price": 210, "sale": true, "joke": true },
     { "n": 28, "name": "Monsoon minibus", "note": "Runs up and down as long as you hold it. In the right country it means hello.", "kind": "tune", "land": "asia", "fits": ["car", "motorcycle", "truck"], "price": 130, "sale": true, "joke": true },
     { "n": 29, "name": "The cow", "note": "Works better on cows than on traffic.", "kind": "cow", "land": "any", "fits": ["car", "motorcycle", "truck"], "price": 75, "sale": true, "joke": true },
@@ -31,18 +31,7 @@
     { "n": 32, "name": "Compact air horn", "note": "Fist-sized, two notes, much louder than it looks.", "kind": "air", "land": "any", "fits": ["motorcycle", "car"], "price": 65, "sale": true, "joke": false },
     { "n": 33, "name": "Steam whistle", "note": "Three brass pipes and a lot of air. For people who miss the railway.", "kind": "whistle", "land": "america", "fits": ["car", "truck"], "price": 380, "sale": true, "joke": true }
   ],
-  "cars": {
-    "0": { "n": 3 }, "1": { "n": 3 }, "2": { "n": 8 }, "3": { "n": 8 }, "4": { "n": 8 },
-    "5": { "n": 0, "text": "No horn. He raises a fist." },
-    "6": { "n": 2 }, "7": { "n": 4 }, "8": { "n": 1 }, "9": { "n": 4 }, "10": { "n": 4 }, "11": { "n": 4 },
-    "12": { "n": 7 }, "13": { "n": 6 },
-    "14": { "n": 0, "text": "No horn on a dirt bike. Shout." },
-    "15": { "n": 9 },
-    "16": { "n": 13, "text": "No horn, only the undercarriage warning." }, "17": { "n": 13, "text": "No horn, only the undercarriage warning." },
-    "18": { "n": 14 }, "19": { "n": 1 }, "20": { "n": 6 }, "21": { "n": 2 }, "22": { "n": 5 },
-    "23": { "n": 0, "text": "No horn. Flash the headlights." },
-    "24": { "n": 3 }, "25": { "n": 4 }, "26": { "n": 2 }, "27": { "n": 20 }, "28": { "n": 24 }, "29": { "n": 8 }, "30": { "n": 5 }, "31": { "n": 1 }, "32": { "n": 2 }, "33": { "n": 2 }, "34": { "n": 4 }, "35": { "n": 4 }, "58": { "n": 24 }, "61": { "n": 5 }
-  },
+  "cars": {"0":{"n":3},"1":{"n":3},"2":{"n":8},"3":{"n":8},"4":{"n":8},"5":{"n":5},"6":{"n":2},"7":{"n":4},"8":{"n":1},"9":{"n":4},"10":{"n":4},"11":{"n":4},"12":{"n":7},"13":{"n":6},"14":{"n":6},"15":{"n":9},"16":{"n":13,"text":"No horn, only the undercarriage warning."},"17":{"n":13,"text":"No horn, only the undercarriage warning."},"18":{"n":14},"19":{"n":1},"20":{"n":6},"21":{"n":2},"22":{"n":5},"23":{"n":5},"24":{"n":3},"25":{"n":4},"26":{"n":2},"27":{"n":20},"28":{"n":24},"29":{"n":8},"30":{"n":5},"31":{"n":1},"32":{"n":2},"33":{"n":2},"34":{"n":4},"35":{"n":4},"36":{"n":3},"37":{"n":8},"38":{"n":4},"39":{"n":4},"40":{"n":1},"41":{"n":8},"42":{"n":2},"43":{"n":4},"44":{"n":5},"45":{"n":4},"46":{"n":8},"47":{"n":1},"48":{"n":2},"49":{"n":5},"50":{"n":5},"51":{"n":8},"52":{"n":20},"53":{"n":8},"54":{"n":4},"55":{"n":4},"56":{"n":4},"57":{"n":1},"58":{"n":24},"59":{"n":3},"60":{"n":4},"61":{"n":5},"62":{"n":4}},
   "traffic": {
     "about": "For whoever honks out there: numbers for fo_honk by country and vehicle; take any, not the same twice in a row.",
     "europe": { "car": [1, 2, 1, 8], "old": [5, 20], "truck": [10, 10, 11], "motorcycle": [6], "minibus": [1, 11] },

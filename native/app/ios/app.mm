@@ -70,10 +70,10 @@ static NSString* S(const std::string& s) { return [NSString stringWithUTF8String
 @end
 @implementation Glass { std::map<const void*, int> _ids; }
 + (Class)layerClass { return CAMetalLayer.class; }
-static void send(const char* type, int id, CGPoint p) { touchedAt = CACurrentMediaTime(); const std::string t = type; const double x = p.x, y = p.y; host::later([t, id, x, y] { if (game) game->touch(t.c_str(), id, x, y); }); }
-- (void)touchesBegan:(NSSet<UITouch*>*)l withEvent:(UIEvent*)e { for (UITouch* t in l) { int n = 1; for (bool free = false; !free;) { free = true; for (auto& [k, v] : _ids) if (v == n) { free = false; n++; break; } } _ids[(__bridge const void*)t] = n; send("pointerdown", n, [t locationInView:self]); } }
-- (void)touchesMoved:(NSSet<UITouch*>*)l withEvent:(UIEvent*)e { for (UITouch* t in l) if (auto q = _ids.find((__bridge const void*)t); q != _ids.end()) send("pointermove", q->second, [t locationInView:self]); }
-- (void)over:(NSSet<UITouch*>*)l as:(const char*)w { for (UITouch* t in l) if (auto q = _ids.find((__bridge const void*)t); q != _ids.end()) { send(w, q->second, [t locationInView:self]); _ids.erase(q); } }
+static void send(const char* type, int id, CGPoint p, double at) { touchedAt = CACurrentMediaTime(); const std::string t = type; const double x = p.x, y = p.y; host::later([t, id, x, y, at] { if (game) game->touch(t.c_str(), id, x, y, "touch", (CACurrentMediaTime() - at) * 1000); }); }      // the time of the finger, not of the game: a short tap stays short when a picture hangs
+- (void)touchesBegan:(NSSet<UITouch*>*)l withEvent:(UIEvent*)e { for (UITouch* t in l) { int n = 1; for (bool free = false; !free;) { free = true; for (auto& [k, v] : _ids) if (v == n) { free = false; n++; break; } } _ids[(__bridge const void*)t] = n; send("pointerdown", n, [t locationInView:self], t.timestamp); } }
+- (void)touchesMoved:(NSSet<UITouch*>*)l withEvent:(UIEvent*)e { for (UITouch* t in l) if (auto q = _ids.find((__bridge const void*)t); q != _ids.end()) send("pointermove", q->second, [t locationInView:self], t.timestamp); }
+- (void)over:(NSSet<UITouch*>*)l as:(const char*)w { for (UITouch* t in l) if (auto q = _ids.find((__bridge const void*)t); q != _ids.end()) { send(w, q->second, [t locationInView:self], t.timestamp); _ids.erase(q); } }
 - (void)touchesEnded:(NSSet<UITouch*>*)l withEvent:(UIEvent*)e { [self over:l as:"pointerup"]; }
 - (void)touchesCancelled:(NSSet<UITouch*>*)l withEvent:(UIEvent*)e { [self over:l as:"pointercancel"]; }
 // typing: the game has its own field, the phone only gives letters

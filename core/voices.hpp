@@ -28,7 +28,7 @@ inline Type type(const Sheet& s, double litres) {
     if (s.starter == S::s_external) return GP;
     if (s.starter == S::s_heavy) return TRUCK;
     if (s.body == B::s_open) return litres < 0.15 ? JOKE : BIKE;
-    if (s.poweron == P::s_race) return s.body == B::s_half ? (s.year < 1985 ? DRAG : PROTO) : RALLY;
+    if (s.poweron == P::s_race) return s.body == B::s_half ? (s.year < 1975 ? DRAG : PROTO) : RALLY;
     if ((s.starter == S::s_direct6v && litres > 1) || (s.starter == S::s_direct && s.poweron == P::s_click && s.cda > 1)) return VAN;
     if (s.poweron == P::s_luxury) return EXOTIC;
     return litres > 5 ? MUSCLE : CAR;

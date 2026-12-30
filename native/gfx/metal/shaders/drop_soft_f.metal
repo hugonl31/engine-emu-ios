@@ -68,7 +68,7 @@ float dipped(thread const float3& q, thread const float3& to, thread const float
 }
 
 static inline __attribute__((always_inline))
-float high(thread const float3& q, thread const float3& to, thread const float& gap)
+float high(thread const float3& q, thread const float3& to, thread const float& gap, constant Given& _86)
 {
     float a = dot(q.xz, to.xz);
     if ((a < 2.0) || (a > 600.0))
@@ -77,8 +77,9 @@ float high(thread const float3& q, thread const float3& to, thread const float& 
     }
     float b = dot(q.xz, float2(-to.z, to.x));
     float w = (gap + 0.89999997615814208984375) + (0.100000001490116119384765625 * a);
+    float k = (gap + 3.0) + (0.5 * a);
     float v = fast::max(0.0, q.y - (a * (to.y + 0.0350000001490116119384765625)));
-    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / 95.0)) * exp(((-b) * b) / (w * w))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
+    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / (95.0 * fast::max(1.0, _86.lamp.y)))) * (exp(((-b) * b) / (w * w)) + (0.37999999523162841796875 * exp(((-b) * b) / (k * k))))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
 }
 
 static inline __attribute__((always_inline))
@@ -100,7 +101,7 @@ float beam(thread const float3& p, constant Given& _86)
             float3 param_3 = q;
             float3 param_4 = _86.lampTo;
             float param_5 = _86.lamp.w;
-            e += ((1.39999997615814208984375 * _86.lamp.y) * high(param_3, param_4, param_5));
+            e += ((1.39999997615814208984375 * fast::min(1.0, _86.lamp.y)) * high(param_3, param_4, param_5, _86));
         }
     }
     for (int i = 0; i < 4; i++)
@@ -144,26 +145,26 @@ fragment drop_soft_f_out drop_soft_f(drop_soft_f_in in [[stage_in]], constant Gi
 {
     drop_soft_f_out out = {};
     float gShade = 0.0;
-    bool _512 = _86.how.z > 0.5;
-    bool _518;
-    if (_512)
+    bool _535 = _86.how.z > 0.5;
+    bool _541;
+    if (_535)
     {
-        _518 = _86.how.z < 1.5;
+        _541 = _86.how.z < 1.5;
     }
     else
     {
-        _518 = _512;
+        _541 = _535;
     }
-    float _519;
-    if (_518)
+    float _542;
+    if (_541)
     {
-        _519 = step(abs(in.T.y) + (abs(in.T.x) * 0.75), 1.0);
+        _542 = step(abs(in.T.y) + (abs(in.T.x) * 0.75), 1.0);
     }
     else
     {
-        _519 = (1.0 - (in.T.y * in.T.y)) * (1.0 - smoothstep(0.60000002384185791015625, 1.0, abs(in.T.x)));
+        _542 = (1.0 - (in.T.y * in.T.y)) * (1.0 - smoothstep(0.60000002384185791015625, 1.0, abs(in.T.x)));
     }
-    float k = _519;
+    float k = _542;
     float a = (_86.tint.w * in.A) * k;
     if (a < 0.008000000379979610443115234375)
     {

@@ -81,7 +81,7 @@ float dipped(thread const float3& q, thread const float3& to, thread const float
 }
 
 static inline __attribute__((always_inline))
-float high(thread const float3& q, thread const float3& to, thread const float& gap)
+float high(thread const float3& q, thread const float3& to, thread const float& gap, constant Given& _59)
 {
     float a = dot(q.xz, to.xz);
     if ((a < 2.0) || (a > 600.0))
@@ -90,8 +90,9 @@ float high(thread const float3& q, thread const float3& to, thread const float& 
     }
     float b = dot(q.xz, float2(-to.z, to.x));
     float w = (gap + 0.89999997615814208984375) + (0.100000001490116119384765625 * a);
+    float k = (gap + 3.0) + (0.5 * a);
     float v = fast::max(0.0, q.y - (a * (to.y + 0.0350000001490116119384765625)));
-    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / 95.0)) * exp(((-b) * b) / (w * w))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
+    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / (95.0 * fast::max(1.0, _59.lamp.y)))) * (exp(((-b) * b) / (w * w)) + (0.37999999523162841796875 * exp(((-b) * b) / (k * k))))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
 }
 
 static inline __attribute__((always_inline))
@@ -113,7 +114,7 @@ float beam(thread const float3& p, constant Given& _59)
             float3 param_3 = q;
             float3 param_4 = _59.lampTo;
             float param_5 = _59.lamp.w;
-            e += ((1.39999997615814208984375 * _59.lamp.y) * high(param_3, param_4, param_5));
+            e += ((1.39999997615814208984375 * fast::min(1.0, _59.lamp.y)) * high(param_3, param_4, param_5, _59));
         }
     }
     for (int i = 0; i < 4; i++)
@@ -176,47 +177,47 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     float gShade = 0.0;
     float4 q = s.sample(sSmplr, in.T);
     float d = length(in.P.xz);
-    float a = (q.w * (1.0 - smoothstep(_59.how.z * 0.819999992847442626953125, _59.how.z, d))) * smoothstep(1.2000000476837158203125, 3.400000095367431640625, d);
-    bool _721 = a < ((_59.how.w > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
-    bool _734;
-    if (!_721)
+    float a = (q.w * (1.0 - smoothstep(_59.how.z * 0.819999992847442626953125, _59.how.z, d))) * smoothstep((_59.how.y > 0.5) ? 0.699999988079071044921875 : 1.2000000476837158203125, (_59.how.y > 0.5) ? 1.10000002384185791015625 : 3.400000095367431640625, d);
+    bool _754 = a < ((_59.how.w > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
+    bool _767;
+    if (!_754)
     {
-        bool _727 = _59.how.w > 1.5;
-        bool _733;
-        if (_727)
+        bool _760 = _59.how.w > 1.5;
+        bool _766;
+        if (_760)
         {
-            _733 = q.w >= 0.5;
+            _766 = q.w >= 0.5;
         }
         else
         {
-            _733 = _727;
+            _766 = _760;
         }
-        _734 = _733;
+        _767 = _766;
     }
     else
     {
-        _734 = _721;
+        _767 = _754;
     }
-    bool _747;
-    if (!_734)
+    bool _780;
+    if (!_767)
     {
-        bool _740 = _59.how.w == 1.0;
-        bool _746;
-        if (_740)
+        bool _773 = _59.how.w == 1.0;
+        bool _779;
+        if (_773)
         {
-            _746 = q.w < 0.5;
+            _779 = q.w < 0.5;
         }
         else
         {
-            _746 = _740;
+            _779 = _773;
         }
-        _747 = _746;
+        _780 = _779;
     }
     else
     {
-        _747 = _734;
+        _780 = _767;
     }
-    if (_747)
+    if (_780)
     {
         discard_fragment();
     }
@@ -241,8 +242,8 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     float3 param_3 = raw * 0.800000011920928955078125;
     float3 param_4 = c;
     float3 param_5 = in.P;
-    float3 _818 = lampOn(param_3, param_4, param_5, gShade, _59);
-    c = _818;
+    float3 _850 = lampOn(param_3, param_4, param_5, gShade, _59);
+    c = _850;
     float3 param_6 = c;
     float3 param_7 = in.P;
     out.O = float4(air(param_6, param_7, _59, gl_FragCoord), 1.0) * a;

@@ -1,0 +1,19 @@
+name: shapes
+on:
+  push:
+    branches: [shapes]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure the screens of all iPhones
+        run: |
+          ls -d /Applications/Xcode*.app
+          swiftc -O shapes.swift -o shapes
+          { ls -d /Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone*.simdevicetype 2>/dev/null; for x in /Applications/Xcode*.app; do ls -d "$x"/Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone*.simdevicetype 2>/dev/null; done; } > list.txt || true
+          wc -l list.txt
+          ./shapes $(true) < list.txt

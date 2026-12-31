@@ -32,6 +32,8 @@
 { "car_hard", "car_hard_v", "car_soft_f", true },
 { "glow_soft", "glow_soft_v", "glow_soft_f", false },
 { "glow_hard", "glow_soft_v", "glow_soft_f", false },
+{ "pool_soft", "pool_soft_v", "pool_soft_f", false },
+{ "pool_hard", "pool_soft_v", "pool_soft_f", false },
 { "soft_soft", "glow_soft_v", "soft_soft_f", false },
 { "soft_hard", "glow_soft_v", "soft_soft_f", false },
 { "calm", "calm_v", "calm_f", false },

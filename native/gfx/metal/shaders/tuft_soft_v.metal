@@ -39,6 +39,7 @@ struct Given
     float3 lampAt;
     float3 lampTo;
     float3 flood;
+    float3 lush;
 };
 
 struct tuft_soft_v_out

@@ -41,10 +41,11 @@ struct Given
     float line;
     packed_float3 flood;
     float bright;
-    packed_float3 poleCol;
+    packed_float3 lush;
     float veil;
-    packed_float3 paint;
+    packed_float3 poleCol;
     float face;
+    float3 paint;
     float3 paint2;
     float3 toSun;
     float3 dayWhite;

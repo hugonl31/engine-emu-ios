@@ -27,6 +27,7 @@ struct Given
     float3 lampAt;
     float3 lampTo;
     float3 flood;
+    float3 lush;
 };
 
 struct glow_soft_f_out

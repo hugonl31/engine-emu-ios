@@ -54,7 +54,7 @@ public:
     Store* const store; struct Sim; Sim* sim;
 private:
     struct Snap { int64_t nr; std::vector<float> tel; }; struct Happened { int64_t nr; float kind, a, b; }; std::deque<Snap> snaps; std::deque<Happened> evs; int epoch = -1; bool known = false, wanted = false, lagKnown = false; double off = 0, lag = 0; int64_t seen = -1; std::atomic<uint32_t> turn{0}; Output* out = nullptr;
-    struct Where { std::string file; double start, seconds; }; std::unordered_map<std::string, Where> words; std::vector<float> yard[2]; std::vector<Ref<AudioNode>> far; std::vector<struct News> box; std::vector<std::vector<float>> spare; double retry = 0; uint32_t stalls = 0;
+    struct Where { std::string file; double start, seconds; }; std::unordered_map<std::string, Where> words; std::vector<float> yard[2]; std::vector<Ref<AudioNode>> far; std::vector<struct News> box; std::vector<std::vector<float>> spare; double retry = 0; uint32_t stalls = 0; double stood = 0 /* how long the phone had not asked for sound at the last stall, ms; small: a false alarm */;
     void take(struct News& d); bool restart(); static void pull(void* who, float* l, float* r, int n, double when);
     struct Meter { std::atomic<uint32_t> calls{0}, late{0}; std::atomic<int64_t> sum{0}, worst{0}, gap{0}, last{0}; std::atomic<int> frames{0}; } meter; uint32_t metered = 0;
 };

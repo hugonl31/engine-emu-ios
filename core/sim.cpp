@@ -138,7 +138,7 @@ struct Sim {
     std::string text;
 
     // what the player does
-    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, lifted = 9, aim = 0, rest = 0, felt = 0, spun = 0, lid = 1, held = 1, fed = 0, /* the automatic's */ temper = 0, floating = 0, wetGrip = 1; double nosKit = 0;
+    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, lifted = 9, aim = 0, rest = 0, felt = 0, spun = 0, lid = 1, held = 1, fed = 0, kept = 0, keptI = 0 /* Cruise on the brake, downhill */, /* the automatic's */ temper = 0, floating = 0, wetGrip = 1; double nosKit = 0;
     // how hard the rules are: 0 nothing breaks, 1 like the real thing. hurtE engine and turbo, hurtB gearbox, shaft and clutch, hurtT tyres
     double hurtE = 1, hurtB = 1, hurtT = 1, ownVol = 1, bangVol = 1; int warmth = 2; bool endless = false, proTree = false, listen = false;      // warmth: 0 always warm, 1 short warm-up, 2 real
 
@@ -589,14 +589,17 @@ struct Sim {
     }
     // cruise control: moves the gas like a patient foot; brake, clutch, neutral or a dead engine switch it off
     double cruising(double dt) {
-        Engine& E = *e; E.mod.hold = 0; E.mod.cruise = cruise > 0; if (cruise <= 0) return 0;
-        if (brk > 0.02 || clt > 0.1 || strip || demo || !runs || (E.gear <= 0 && !E.shifting)) { cruise = 0; E.mod.cruise = false; return 0; }
+        Engine& E = *e; E.mod.hold = 0; E.mod.cruise = cruise > 0; if (cruise <= 0) return kept = keptI = 0;
+        if (brk > 0.02 || clt > 0.1 || strip || demo || !runs || (E.gear <= 0 && !E.shifting)) { cruise = kept = keptI = 0; E.mod.cruise = false; return 0; }
         if (gas > 0.05) lifted = 0; else if (E.accel > -0.15 && aim <= cruise / 3.6 + 0.05) lifted = std::min(9.0, lifted + dt);      // the player's own foot is on the gas, or was until just now and the car is still gliding down to the speed that was set
         // Taking over from a foot: first it holds the speed there is, so that the gearbox can go up in peace, and after a second it lets the car glide down to the speed that was set. To slow down at once meant no gas in a low gear, and the engine braked
         const double goal = cruise / 3.6; if (gas > 0.05) { aim = E.vel; rest = felt = 0; fed = std::max(fed, gas); } else if ((rest += dt) < 0.5) { aim = E.vel; felt = 0; } else if (rest > 1.2) aim -= (0.5 + 0.2 * (aim - goal)) * dt;
         aim = std::max(goal, std::min(aim, E.vel + 0.2));
-        if (E.shifting) return fed = std::max(clampd(cruiseI, 0, 1), fed - 3 * dt);
         const double err = aim - E.vel, near = clampd(err, -2, 2);
+        // Downhill a lower gear holds it back first; where that is not enough, a light foot on the brake, as modern cars do it. A lorry set to 40 ran down 7.8 % at 100. It comes softly from 2.5 km/h too fast on, goes softly, and never more than a third of the pedal; where the tyres have little, less
+        { const double over = -err; keptI = gas > 0.05 || rest < 1.2 || E.mod.slope > -0.1 /* on the level it glides down to a lower speed by itself, as ever */ ? 0 : clampd(keptI + 0.045 * clampd(over - (keptI > 0 ? 0.35 : 0.7), -1.5, 1.5) * dt, 0, 0.30);
+          const double want = keptI <= 0 ? 0 : clampd(keptI + 0.05 * (over - 0.35), 0, 0.34); kept += clampd(want - kept, -0.5 * dt, 0.25 * dt); if (E.slip < -0.06) kept = std::max(0.0, kept - 1.0 * dt); }
+        if (E.shifting) return fed = std::max(clampd(cruiseI, 0, 1), fed - 3 * dt);
         // Wheels that spin while it holds the speed (rule 434): it takes gas away until they grip again, traction control or not. The car gets slower rather than the engine louder
         // A lid on the gas: down fast while they spin, then back at once to a little under what they last held, and from there slowly up. Without the way back the gas stood at nothing and the car starved on a snowy pass (rule 536)
         const double loose = E.locked && E.slip > 0 ? E.slip - 0.14 : 0;
@@ -639,7 +642,7 @@ struct Sim {
             if (smoke && !strip && revved && r < 0.6 * s.idle) revved = false;
             revved = (smoke || legs) && (revved || r > s.idle + (legs ? 0.6 : 0.45) * (red - s.idle));                    // a burnout: revs first, then the clutch; the other way round kills a light engine
             const bool over = strip && phase >= DONE;
-            E.setThrottle(!runs && !cranking ? 0 : cranking ? gas * 0.2 : smoke ? 1.0 : over || halt ? 0 : foot); E.setBrake(smoke ? 0 : over || halt ? 1 : m.held ? eased() : brk);
+            E.setThrottle(!runs && !cranking ? 0 : cranking ? gas * 0.2 : smoke ? 1.0 : over || halt ? 0 : foot); E.setBrake(smoke ? 0 : over || halt ? 1 : m.held ? eased() : std::max(brk, kept));
             E.setClutch(smoke || legs ? (revved ? clt : 1) : strip && phase == READY && !m.held && (away ? box == 1 && foot < 0.05 && (std::fabs(E.wheel * E.ratio(E.gear)) < 1.5 * s.idle * PI / 30 || r / s.idle + 0.15 * E.rateLP < 1.3) : brk < 0.35) ? 1 : clt);          // before staging the gas only revs the engine
             E.setAutomatic(box == 0 && boxHp > 0 && !(held && E.gear > 0) && !may);
             if (held && !away && E.gear >= 0 && !m.held && brk < 0.05 && gas < 0.02 && !smoke) E.setBrake(0.3);              // it does not roll off by itself

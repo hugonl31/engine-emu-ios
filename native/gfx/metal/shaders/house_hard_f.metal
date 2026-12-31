@@ -32,6 +32,7 @@ struct Given
     packed_float3 lampTo;
     float dim;
     float3 flood;
+    float3 lush;
     float3 was;
     float3 toSun;
     float3 dayWhite;

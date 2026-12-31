@@ -35,7 +35,7 @@ vertex throwL_v_out throwL_v(throwL_v_in in [[stage_in]], constant Given& _17 [[
     out.V = 1.0;
     out.T = float4(float(abs(in.w.y - 0.001000000047497451305389404296875) < 9.9999997473787516355514526367188e-06));
     int k = int((in.col.w * 255.0) + 0.5);
-    if ((_17._all < 0.5) && (k != 3))
+    if (((_17._all < 0.5) && (k != 3)) && (k != 19))
     {
         q = float3(10000000.0);
     }

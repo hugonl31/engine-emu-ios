@@ -731,7 +731,7 @@ private:
         }
         // Exhaust gas left in the cylinder slows and sometimes kills the burn -> lumpy idle.
         double dil = clampd((residual - 0.16) / 0.40, 0, 1);
-        if ((spec.kind == Kind::Rotary || spec.kind == Kind::TwoStroke) && !plain && spark && catchT <= 0 && ((gear == 0 && !shifting) || (mod.autoClutch && !locked))) dil *= 0.15 + 0.85 * smooth01((rpm() / spec.idle - 0.5) / 0.22);      // rotaries and two-strokes miss at low revs, but do not die of it by themselves while the clutch is open
+        if ((spec.kind == Kind::Rotary || spec.kind == Kind::TwoStroke) && !plain && spark && catchT <= 0 && ((gear == 0 && !shifting) || ((mod.autoClutch || !mod.stall) && !locked))) dil *= 0.15 + 0.85 * smooth01((rpm() / spec.idle - 0.5) / 0.22);      // rotaries and two-strokes miss at low revs, but do not die of it by themselves while the clutch is open
         // Combustion is steadier at full load than at idle, but no two burns are alike.
         const double steady = 1 - 0.65 * clampd(pPlenum / PATM, 0, 1), luck = clampd(rng.gauss(), -2.5, 2.5), least = plain ? 0 : 1 - loose;
         const double vary = spec.kind == Kind::Rotary ? 0 : 0.14 * least * (1 - spec.even);              // more would stall the Rotary

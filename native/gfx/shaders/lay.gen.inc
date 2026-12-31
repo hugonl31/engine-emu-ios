@@ -1,11 +1,12 @@
 // made by tools/shaders.mjs from GL.LAY of web/js/ahead/gl.js
-{ "land", 3, { { 3, false }, { 4, true }, { 2, false } } },
+{ "land", 4, { { 3, false }, { 4, true }, { 2, false }, { 4, true } } },
 { "road", 8, { { 3, false }, { 2, false }, { 4, false }, { 4, false }, { 4, false }, { 4, true }, { 4, true }, { 4, true } } },
 { "mend", 3, { { 3, false }, { 3, false }, { 4, true } } },
 { "card", 2, { { 3, false }, { 2, false } } },
 { "car", 3, { { 3, false }, { 4, false }, { 3, false } } },
 { "glow", 3, { { 3, false }, { 2, false }, { 4, false } } },
 { "soft", 3, { { 3, false }, { 2, false }, { 4, false } } },
+{ "pool", 7, { { 3, false }, { 2, false }, { 4, false }, { 4, false }, { 4, false }, { 4, false }, { 4, false } } },
 { "sky", 1, { { 2, false } } },
 { "cloud", 1, { { 2, false } } },
 { "hills", 1, { { 2, false } } },

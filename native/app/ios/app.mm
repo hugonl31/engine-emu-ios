@@ -38,7 +38,7 @@ static NSString* S(const std::string& s) { return [NSString stringWithUTF8String
 - (void)run {
   pthread_setname_np("game"); app::gameThread(); { std::unique_ptr<host::Game> g; again_ = false;
   @autoreleasepool { [self fit]; const double t = CACurrentMediaTime(); g = std::make_unique<host::Game>(_size); game = g.get(); char b[80]; snprintf(b, sizeof b, "{\"ms\":%.0f,\"foot\":%.0f}", (CACurrentMediaTime() - t) * 1000, app::footprint()); app::line("stands", b);
-    NSData* d = [NSData dataWithContentsOfFile:S(pipesFile)] ?: [NSData dataWithContentsOfFile:S(host::shell.web + "pipelines.txt")]; if (d.length) gfx::warmPipelines(chip.get(), std::string_view(static_cast<const char*>(d.bytes), d.length));
+    for (const std::string& f : { pipesFile, host::shell.web + "pipelines.txt" }) if (NSData* d = [NSData dataWithContentsOfFile:S(f)]; d.length) gfx::warmPipelines(chip.get(), std::string_view(static_cast<const char*>(d.bytes), d.length));      /* what this phone has used before, and what came with this build: a new program (puddles) is in no older list */
     _link = [CADisplayLink displayLinkWithTarget:self selector:@selector(picture:)]; _link.preferredFrameRateRange = CAFrameRateRangeMake(60, 60, 60); _link.paused = _away; [_link addToRunLoop:NSRunLoop.currentRunLoop forMode:NSRunLoopCommonModes]; app::playing(!_away); if (_away) g->hide(true); }
   while (!again_) @autoreleasepool { [NSRunLoop.currentRunLoop runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:.25]]; }
   app::playing(false); [_link invalidate]; _link = nil; game = nullptr; } app::line("again", "null"); dispatch_async(dispatch_get_main_queue(), ^{ [self start]; });      // the game asked for a new start (another player)

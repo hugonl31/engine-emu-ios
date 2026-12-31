@@ -45,7 +45,7 @@ static std::string hrefOf(Value v) { return v.obj() ? T(v.o()->get(name("href"))
 // ---- fetch ----
 struct Got { int status = 200; std::string body; std::string file; size_t size = 0; }; static Obj *RESPONSE = nullptr, *FILE_ = nullptr;
 static Value answer(std::shared_ptr<Got> g) { const Value v = give<std::shared_ptr<Got>>(RESPONSE, std::move(g)); return v; }
-static bool plain(const std::string& f) { const size_t d = f.find_last_of('.'); const std::string e = d == std::string::npos ? "" : f.substr(d + 1); return e == "json" || e == "txt" || e == "html" || e == "css"; }
+static bool plain(const std::string& f) { const size_t d = f.find_last_of('.'); const std::string e = d == std::string::npos ? "" : f.substr(d + 1); return e == "json" || e == "txt" || e == "html" || e == "css" || e == "jpg"; }
 static Value fetch(const Call& c) {
   const std::string u = joined(hrefOf(c[0]), HERE); const Value p = promise(); const Keep w = hold(p);
   auto done = [w](std::shared_ptr<Got> g) { later([w, g] { if (!w->here()) return; if (!g->status) reject(w->v, errorValue("TypeError", "nobody answered")); else resolve(w->v, answer(g)); }); };

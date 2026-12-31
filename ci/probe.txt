@@ -69,3 +69,59 @@ tap [data-way=road]
 wait 5000
 mark 12_anew_road
 state
+tap #clock
+wait 500
+tap [data-go=road]
+wait 3000
+place 3 7 17682
+wait 9000
+mark 11_thai_side
+place 3 7 103970
+wait 9000
+mark 12_khmer_side
+place 3 7 75961
+wait 9000
+mark 13_burmese_side
+place 3 21 127183
+wait 9000
+mark 14_hindi_side
+state
+tap #clock
+wait 500
+tap #three
+place 3 7 17640
+wait 16000
+mark 15_thai_ahead
+place 3 7 103880
+wait 16000
+mark 16_khmer_ahead
+place 3 7 75925
+wait 16000
+mark 17_burmese_ahead
+place 3 21 127147
+wait 16000
+mark 18_hindi_ahead
+state
+tap #clock
+wait 500
+tap #settings
+wait 700
+tap [data-p=page][data-v=main]
+wait 700
+bring [data-p=hello]
+wait 300
+tap [data-p=hello]
+wait 2500
+mark 19_welcome_tilt
+state
+tap #hello .next
+wait 2500
+mark 20_welcome_lands
+turn side
+wait 1500
+mark 21_welcome_lands_side
+turn up
+wait 1000
+tap #hello .skip
+wait 1500
+state

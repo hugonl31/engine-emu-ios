@@ -31,6 +31,7 @@ struct Given
     float3 lampAt;
     float3 lampTo;
     float3 flood;
+    float3 lush;
 };
 
 struct tuft_hard_v_out

@@ -48,10 +48,11 @@ struct Given
     float line;
     packed_float3 flood;
     float bright;
-    packed_float3 poleCol;
+    packed_float3 lush;
     float veil;
-    packed_float3 paint;
+    packed_float3 poleCol;
     float face;
+    float3 paint;
     float3 paint2;
     float3 toSun;
     float3 dayWhite;
@@ -325,7 +326,7 @@ fragment car_soft_f_out car_soft_f(car_soft_f_in in [[stage_in]], constant Given
             float3 _933;
             if (k == 1)
             {
-                _933 = float3(_56.paint);
+                _933 = _56.paint;
             }
             else
             {

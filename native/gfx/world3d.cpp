@@ -12,6 +12,7 @@ static const VertexLayout LAY[] = {
 const VertexLayout* layoutOf(Kind k) { static uint32_t H[sizeof LAY / sizeof *LAY]; if (!H[0]) for (size_t i = 0; i < std::size(LAY); i++) H[i] = hashOf(LAY[i].name); for (size_t i = 0; i < std::size(LAY); i++) if (H[i] == k.h) return LAY + i; return nullptr; }
 
 struct Prog3 {
+  const VertexLayout* fits = nullptr; bool told = false;      // the corners it was last drawn with, looked at once
   const ProgramText* t; uint32_t h; Program *p = nullptr, *whole = nullptr; std::vector<uint8_t> block; bool dirty = true; uint64_t frame = 0; Frame u; int unit[4] = { 0, 0, 0, 0 }; int part = -1; struct Slot { uint32_t h = 0; int i = -1; }; Slot table[128];      // i: which uniform, from 1000 on: which sampler
   void add(const char* s, int i) { const uint32_t v = hashOf(s); int k = v & 127; while (table[k].i >= 0) k = (k + 1) & 127; table[k] = { v, i }; }
   int find(uint32_t v) const { int k = v & 127; while (table[k].i >= 0) { if (table[k].h == v) return table[k].i; k = (k + 1) & 127; } return -1; }
@@ -68,7 +69,10 @@ GL::Leg& GL::leg() { if (legs.empty() || legs.back().to != g.to || legs.back().s
 // writes down how everything stands now
 void GL::stand() { g.dirty = false; Fixed f{}; f.s = g.s; f.s.cull = !g.cull ? Cull::None : g.face == Context::FRONT ? Cull::Front : Cull::Back; if (!f.s.depthTest) f.s.depthWrite = false; if (g.offs) { f.s.slope = g.slope_; f.s.units = g.units_; } if (!f.s.blend.on) f.s.blend = {}; memcpy(f.vp, g.vp, sizeof f.vp); memcpy(f.sc, g.sc, sizeof f.sc); f.scis = g.scis; fixed.push_back(f); }
 void GL::order(const VertexLayout* lay, Buffer* b, size_t at, Buffer* ib, Prim prim, int first, int n) {
-  if (now.i < 0 || !b) return; Prog3& q = *progs[size_t(now.i)]; Leg& e = leg(); if (g.dirty || fixed.empty()) stand(); Cmd m; m.clear = false; m.prog = &q; m.whole = q.whole && q.part >= 0 && q.number(q.part) >= 1; m.fixed = int(fixed.size()) - 1; m.lay = lay; m.vb = b; m.at = at; m.ib = ib; m.prim = prim; m.first = first; m.n = n;
+  if (now.i < 0 || !b) return; Prog3& q = *progs[size_t(now.i)];
+  // corners of one kind with the program of another: a browser says nothing and draws nonsense, Metal refuses the pipeline. So everybody hears it at once, on the PC too
+  if (lay != q.fits) { q.fits = lay; const VertexLayout* own = nullptr; for (const VertexLayout& y : LAY) if (!strcmp(y.name, q.t->name)) own = &y; bool ok = !own || own == lay || own->count <= lay->count; if (own && ok) for (int i = 0; i < own->count; i++) if (own->a[i].n != lay->a[i].n || own->a[i].bytes != lay->a[i].bytes) ok = false; if (!ok && !q.told) { q.told = true; Device::log(std::string("program ") + q.t->name + " is drawn with the corners of " + lay->name); } }
+  Leg& e = leg(); if (g.dirty || fixed.empty()) stand(); Cmd m; m.clear = false; m.prog = &q; m.whole = q.whole && q.part >= 0 && q.number(q.part) >= 1; m.fixed = int(fixed.size()) - 1; m.lay = lay; m.vb = b; m.at = at; m.ib = ib; m.prim = prim; m.first = first; m.n = n;
   if (q.t->size && (q.dirty || q.frame != dev.number)) { q.u = dev.frame(size_t(q.t->size)); memcpy(q.u.at, q.block.data(), q.block.size()); q.dirty = false; q.frame = dev.number; } m.u = q.u; m.nTex = uint8_t(q.t->nSamplers); for (int i = 0; i < q.t->nSamplers; i++) { Texture* t = g.units[q.unit[i] & 15]; const bool map = !half && !strncmp(q.t->samplers[i], "map", 3); if (!t || t->d.compare != map) t = map ? noDepth : none; t->used = dev.number; m.tex[i] = t; } l.push_back(m); e.till++;
 }
 void GL::draw(const Mesh* m, double from, double n) { if (!m) return; int k = n < 0 ? m->n - int(from) : int(n); if (from + k > m->n) k = m->n - int(from); if (k <= 0) return; order(m->lay, m->b, 0, m->ib, Prim::Triangles, int(from), k); calls++; }

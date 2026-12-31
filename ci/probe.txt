@@ -1,228 +1,71 @@
 wait 4000
 mark 01_start
-tap [data-way=garage]
-wait 3000
-mark 02_garage
-tap [data-go=drive]
-wait 1500
-tap #slotB
-wait 5000
-hold 1 #gas
-wait 2500
-mark 03_dyno
-let 1 #gas
-tap #clock
-wait 500
-tap [data-go=road]
-wait 3000
-tap #up
-wait 700
-hold 1 #gas
-wait 3500
-tap #up
-wait 5000
-mark 04_road
-state
+tap [data-way=road]
+wait 6000
+place 3 7 30212
+wait 8000
 tap #clock
 wait 500
 tap #three
-wait 30000
-mark 05_road3d
+wait 25000
+get app.tour.three
+mark 02_potholes
 state
-turn side
-wait 5000
-mark 06_road3d_side
-state
-turn up
+tap #slotB
 wait 3000
+tap #up
+wait 500
+hold 1 #gas
+wait 2000
+mark 03_marks_and_holes
+wait 3000
+mark 04_holes_at_speed
 let 1 #gas
+hold 2 #brake
+wait 3500
+let 2 #brake
+mark 05_stopped
+tap #clock
+wait 500
+tap #settings
+wait 800
+tap [data-p=open][data-v="tour.weather"]
+wait 600
+tap [data-p=band][data-v=Rain]
+wait 500
+tap [data-p="tour.weather"][data-v="6"]
+wait 500
+tap [data-p=close]
+wait 12000
+get app.tour.set.weather
+mark 06_rain
+hold 1 #gas
+wait 3000
+mark 07_marks_in_rain
+turn side
+wait 3000
+mark 08_rain_side
+let 1 #gas
+turn up
+wait 2000
 tap #clock
 wait 500
 tap [data-go=strip]
 wait 8000
-mark 07_strip3d
-state
-turn side
-wait 4000
-mark 08_strip3d_side
-turn up
-wait 3000
-tap #clock
-wait 500
-tap #three
-wait 3000
-mark 09_strip
-tap #clock
-wait 500
-tap [data-go=career]
-wait 5000
-mark 10_career
-state
-tap #settings
-wait 500
-tap [data-p=page][data-v=driver]
-wait 500
-tap [data-p=newdriver]
-wait 6000
-mark 11_anew
-tap [data-way=road]
-wait 5000
-mark 12_anew_road
-state
-tap #clock
-wait 500
-tap [data-go=road]
-wait 3000
-place 3 7 17682
-wait 9000
-mark 11_thai_side
-place 3 7 103970
-wait 9000
-mark 12_khmer_side
-place 3 7 75961
-wait 9000
-mark 13_burmese_side
-place 3 21 127183
-wait 9000
-mark 14_hindi_side
-place 7 1 6781
-wait 9000
-mark 22_japan_coop_side
-place 7 1 163949
-wait 9000
-mark 23_japan_family_side
-state
-tap #clock
-wait 500
-tap #three
-place 0 9 110000
-wait 16000
-mark 24_limestone_ahead
-place 2 7 150000
-wait 16000
-mark 25_canyon_ahead
-state
-place 3 7 17640
-wait 16000
-mark 15_thai_ahead
-place 3 7 103880
-wait 16000
-mark 16_khmer_ahead
-place 3 7 75925
-wait 16000
-mark 17_burmese_ahead
-place 3 21 127147
-wait 16000
-mark 18_hindi_ahead
-state
-get app.tour.three
-tap #clock
-wait 500
-tap #settings
-wait 700
-mark 30_settings
-turn side
-wait 1500
-mark 31_settings_side
-turn up
-wait 1000
-tap [data-p=open][data-v="tour.weather"]
-wait 700
-mark 32_weather_list
-tap [data-p=band][data-v=Winter]
-wait 500
-tap [data-p="tour.weather"][data-v="9"]
-wait 500
-get app.tour.set.weather
-tap [data-p=open][data-v="tour.weather"]
-wait 500
-tap [data-p="tour.weather"][data-v="3"]
-wait 500
-get app.tour.set.weather
-tap [data-p=page][data-v=driver]
-wait 700
-bring [data-p=hello]
-wait 300
-tap [data-p=hello]
-wait 2500
-mark 19_welcome_tilt
-state
-tap #hello .next
-wait 2500
-mark 20_welcome_lands
-turn side
-wait 1500
-mark 21_welcome_lands_side
-turn up
-wait 1000
-tap #hello .skip
-wait 1500
-state
-tap [data-p=close]
-wait 500
-place 1 9 110300
-wait 14000
-tap #clock
-wait 500
-tap #settings
-wait 700
-tap [data-p=page][data-v=display]
-wait 700
-tap [data-p=open][data-v="show.hudroad"]
-wait 500
-tap [data-p="show.hudroad"][data-v="1"]
-wait 500
-bring [data-v="ctl.see"]
-wait 300
-tap [data-p=open][data-v="ctl.see"]
-wait 500
-tap [data-p="ctl.see"][data-v="2"]
-wait 700
-mark 26_setting_gauges
-tap [data-p=close]
-wait 5500
-mark 27_less_bottom
-tap #clock
-wait 500
-tap #settings
-wait 700
-tap [data-p=page][data-v=display]
-wait 700
-bring [data-p="ctl.gauge"]
-wait 300
-tap [data-p="ctl.gauge"][data-v="1"]
-wait 300
-tap [data-p=close]
-wait 5500
-mark 28_less_thumbs
-turn side
-wait 5500
-mark 29_less_side
-turn up
-wait 1500
-get app.S.ctl.gauge
-state
-place 3 7 30212
-wait 14000
-mark 33_potholes
 tap #slotB
-wait 3000
+wait 2500
 tap #up
+wait 500
+hold 2 #brake
+wait 2000
 hold 1 #gas
-wait 5000
-tap #clock
-wait 500
-tap #settings
-wait 600
-mark 34_strip_on_the_way
-tap [data-p=open][data-v="tour.weather"]
-wait 500
-mark 35_strip_weather
-tap [data-p="tour.weather"][data-v="6"]
 wait 1500
-get app.tour.set.weather
-get app.S.gas
+let 2 #brake
+wait 3000
+get app.host.now.phase
+mark 09_race
+turn side
+wait 2500
+mark 10_race_side
 let 1 #gas
-wait 8000
-mark 36_strip_gone
 state

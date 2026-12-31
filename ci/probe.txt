@@ -85,6 +85,12 @@ mark 13_burmese_side
 place 3 21 127183
 wait 9000
 mark 14_hindi_side
+place 7 1 6781
+wait 9000
+mark 22_japan_coop_side
+place 7 1 163949
+wait 9000
+mark 23_japan_family_side
 state
 tap #clock
 wait 500
@@ -102,6 +108,17 @@ place 3 21 127147
 wait 16000
 mark 18_hindi_ahead
 state
+turn side
+wait 1500
+place 0 9 110000
+wait 16000
+mark 24_limestone_side
+place 2 7 150000
+wait 16000
+mark 25_canyon_side
+state
+turn up
+wait 1500
 tap #clock
 wait 500
 tap #settings

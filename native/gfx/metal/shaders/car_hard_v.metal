@@ -50,6 +50,7 @@ struct Given
     float3 toSun;
     float3 dayWhite;
     float3 lamps;
+    float3 lift;
     float2 tile;
 };
 

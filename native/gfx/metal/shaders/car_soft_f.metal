@@ -57,6 +57,7 @@ struct Given
     float3 toSun;
     float3 dayWhite;
     float3 lamps;
+    float3 lift;
     float2 tile;
 };
 
@@ -425,6 +426,7 @@ fragment car_soft_f_out car_soft_f(car_soft_f_in in [[stage_in]], constant Given
     float3 param_6 = in.P;
     float3 _1472 = lampOn(param_4, param_5, param_6, gShade, _56);
     o = _1472;
+    o = fast::max(o, (fast::clamp(raw, float3(0.0), float3(1.0)) * _56.lift) * (0.7200000286102294921875 + (0.36000001430511474609375 * fast::max(0.0, up))));
     if (_56.poles[0].w > 0.0)
     {
         float e_1 = 0.0;

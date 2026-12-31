@@ -58,11 +58,11 @@ struct pool_soft_f_in
 static inline __attribute__((always_inline))
 float _noise(thread const float2& p)
 {
-    float2 i = floor(p);
-    float2 f = p - i;
+    float4 g = floor(float4(p, p + float2(1.0)));
+    float2 f = p - g.xy;
     f = (f * f) * (float2(3.0) - (f * 2.0));
-    float4 x = fract(float2(i.x, i.x + 1.0) * 0.103100001811981201171875).xyxy;
-    float4 y = fract(float2(i.y, i.y + 1.0) * 0.112999998033046722412109375).xxyy;
+    float4 x = fract(g.xz * 0.103100001811981201171875).xyxy;
+    float4 y = fract(g.yw * 0.112999998033046722412109375).xxyy;
     float4 s = x + y;
     float4 q = ((x * 2.0) * y) + (s * 33.3300018310546875);
     float4 h = fract(((s + (q * 2.0)) * (x + q)) * 17.3099994659423828125);
@@ -188,26 +188,26 @@ float rings(thread const float2& g, thread const float& s, thread const float& p
     float2 i = floor(g);
     float2 f = fract(g) - float2(0.5);
     float2 param = i + float2(s);
-    float _791 = hash(param);
-    float h = _791;
+    float _792 = hash(param);
+    float h = _792;
     float t = (_75.time * (1.60000002384185791015625 + h)) + (h * 7.0);
     float k = floor(t);
     float2 param_1 = ((i * 1.7000000476837158203125) + float2(k)) + float2(s);
-    float _817 = hash(param_1);
-    if (_817 > _75.drops)
+    float _818 = hash(param_1);
+    if (_818 > _75.drops)
     {
         return 0.0;
     }
     t -= k;
     float2 param_2 = (i + float2(k * 1.2999999523162841796875)) + float2(3.0);
-    float _837 = hash(param_2);
-    float R = mix(0.119999997317790985107421875, 0.4199999868869781494140625, _837) * sqrt(t);
+    float _838 = hash(param_2);
+    float R = mix(0.119999997317790985107421875, 0.4199999868869781494140625, _838) * sqrt(t);
     float w = fast::max(0.04500000178813934326171875, px);
     float2 param_3 = i + float2(k);
-    float _852 = hash(param_3);
+    float _853 = hash(param_3);
     float2 param_4 = (i + float2(k)) + float2(9.0);
-    float _860 = hash(param_4);
-    f += ((float2(_852, _860) - float2(0.5)) * 0.14000000059604644775390625);
+    float _861 = hash(param_4);
+    f += ((float2(_853, _861) - float2(0.5)) * 0.14000000059604644775390625);
     return (((1.0 - smoothstep(0.0, w, abs(length(f) - R))) * (1.0 - t)) * (1.0 - t)) * fast::min(1.0, 0.0900000035762786865234375 / w);
 }
 
@@ -257,8 +257,8 @@ fragment pool_soft_f_out pool_soft_f(pool_soft_f_in in [[stage_in]], constant Gi
         float3 param_3 = float3(0.4199999868869781494140625, 0.36000001430511474609375, 0.2700000107288360595703125);
         float3 param_4 = day(param_2, _75);
         float3 param_5 = in.P;
-        float3 _1024 = lampOn(param_3, param_4, param_5, gShade, _75);
-        deep = _1024 * (0.920000016689300537109375 + (0.1599999964237213134765625 * w));
+        float3 _1025 = lampOn(param_3, param_4, param_5, gShade, _75);
+        deep = _1025 * (0.920000016689300537109375 + (0.1599999964237213134765625 * w));
     }
     else
     {
@@ -272,16 +272,16 @@ fragment pool_soft_f_out pool_soft_f(pool_soft_f_in in [[stage_in]], constant Gi
         float2 param_12 = p;
         float4 param_13 = in.A3;
         float3 f = ((blob(param_6, param_7) + blob(param_8, param_9)) + blob(param_10, param_11)) + blob(param_12, param_13);
-        float _1117;
+        float _1118;
         if (f.x < 0.001000000047497451305389404296875)
         {
-            _1117 = -1.0;
+            _1118 = -1.0;
         }
         else
         {
-            _1117 = fast::clamp((f.x - 0.5625) / fast::max(length(f.yz), 0.300000011920928955078125), -1.0, 1.0);
+            _1118 = fast::clamp((f.x - 0.5625) / fast::max(length(f.yz), 0.300000011920928955078125), -1.0, 1.0);
         }
-        float e = _1117;
+        float e = _1118;
         if (in.C.x != 0.0)
         {
             e = fast::min(e, abs(in.C.x) - (in.T.x * sign(in.C.x)));

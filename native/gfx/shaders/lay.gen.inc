@@ -7,6 +7,7 @@
 { "glow", 3, { { 3, false }, { 2, false }, { 4, false } } },
 { "soft", 3, { { 3, false }, { 2, false }, { 4, false } } },
 { "pool", 7, { { 3, false }, { 2, false }, { 4, false }, { 4, false }, { 4, false }, { 4, false }, { 4, false } } },
+{ "pit", 7, { { 3, false }, { 2, false }, { 4, false }, { 4, false }, { 4, false }, { 4, false }, { 4, false } } },
 { "sky", 1, { { 2, false } } },
 { "cloud", 1, { { 2, false } } },
 { "hills", 1, { { 2, false } } },

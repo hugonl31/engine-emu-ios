@@ -8,6 +8,9 @@ using namespace metal;
 
 struct Given
 {
+    float4 gale;
+    float4 wave;
+    float4 runs;
     float4x4 view;
     float4 sunA;
     float4 sunB;
@@ -23,9 +26,9 @@ struct Given
     float4 frosty;
     float4 how;
     packed_float3 stand;
-    float lampsOn;
-    packed_float3 at;
     float time;
+    packed_float3 at;
+    float lampsOn;
     float3 sunY;
     float3 eye;
     float3 lampAt;
@@ -44,10 +47,11 @@ struct card_soft_f_out
 
 struct card_soft_f_in
 {
-    float2 T [[user(locn0)]];
+    float2 T0 [[user(locn0)]];
     float Die [[user(locn1)]];
     float Near [[user(locn2)]];
-    float3 P [[user(locn3)]];
+    float4 Sway [[user(locn3)]];
+    float3 P [[user(locn4)]];
 };
 
 static inline __attribute__((always_inline))
@@ -180,88 +184,106 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     card_soft_f_out out = {};
     float onBody = 0.0;
     float gShade = 0.0;
-    float4 q = s.sample(sSmplr, in.T);
+    float2 T = in.T0;
+    if (in.Sway.w > 0.0)
+    {
+        float x = fract(T.x * 8.0);
+        float h = 1.0 - fract(T.y * 8.0);
+        float r = (2.0 * x) - 1.0;
+        float e = (x + (in.Sway.x * (h - (h * h)))) + (((in.Sway.z * h) * h) * ((0.60000002384185791015625 * sin(((_60.time * 2.099999904632568359375) + (h * 8.0)) + in.Sway.w)) + (0.4000000059604644775390625 * sin((((_60.time * 4.69999980926513671875) + (x * 15.0)) + (h * 11.0)) + in.Sway.w))));
+        float up = h + ((((0.5 * in.Sway.z) * h) * h) * sin(((_60.time * 2.900000095367431640625) + (x * 9.0)) + (in.Sway.w * 2.0)));
+        if (in.Sway.y != 0.0)
+        {
+            float w = smoothstep(0.4199999868869781494140625, 0.699999988079071044921875, h);
+            float k = r * in.Sway.y;
+            float far = step(k, 0.0);
+            e -= ((((((0.5 * in.Sway.y) * r) * r) * (1.0 + (0.300000011920928955078125 * sin(((_60.time * 4.599999904632568359375) + (4.0 * r)) + in.Sway.w)))) * mix(0.2199999988079071044921875, 1.0, far)) * w);
+            up -= (((0.100000001490116119384765625 * abs(k)) * mix(1.0, 0.5, far)) * w);
+        }
+        T = float2((floor(T.x * 8.0) + fast::clamp(e, 0.008000000379979610443115234375, 0.99199998378753662109375)) / 8.0, ((floor(T.y * 8.0) + 1.0) - fast::clamp(up, 0.008000000379979610443115234375, 0.99199998378753662109375)) / 8.0);
+    }
+    float4 q = s.sample(sSmplr, T);
     float d = length(in.P.xz);
-    float _725;
+    float _902;
     if (_60.how.w > 2.5)
     {
-        _725 = 1.0 - smoothstep(60.0, 150.0, d);
+        _902 = 1.0 - smoothstep(60.0, 150.0, d);
     }
     else
     {
-        _725 = 0.0;
+        _902 = 0.0;
     }
-    float own = _725;
+    float own = _902;
     float rim = ((q.w - 0.5) / fast::max(fwidth(q.w), 0.0199999995529651641845703125)) + 0.5;
     float a = ((q.w * in.Near) * (1.0 - smoothstep(_60.how.z * 0.819999992847442626953125, _60.how.z, d))) * smoothstep((_60.how.y > 0.5) ? 0.699999988079071044921875 : 1.2000000476837158203125, (_60.how.y > 0.5) ? 1.10000002384185791015625 : 3.400000095367431640625, d);
-    bool _783 = a < ((_60.how.w > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
-    bool _802;
-    if (!_783)
+    bool _958 = a < ((_60.how.w > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
+    bool _977;
+    if (!_958)
     {
-        bool _789 = _60.how.w > 1.5;
-        bool _795;
-        if (_789)
+        bool _964 = _60.how.w > 1.5;
+        bool _970;
+        if (_964)
         {
-            _795 = _60.how.w < 2.5;
+            _970 = _60.how.w < 2.5;
         }
         else
         {
-            _795 = _789;
+            _970 = _964;
         }
-        bool _801;
-        if (_795)
+        bool _976;
+        if (_970)
         {
-            _801 = q.w >= 0.5;
+            _976 = q.w >= 0.5;
         }
         else
         {
-            _801 = _795;
+            _976 = _970;
         }
-        _802 = _801;
+        _977 = _976;
     }
     else
     {
-        _802 = _783;
+        _977 = _958;
     }
-    bool _815;
-    if (!_802)
+    bool _990;
+    if (!_977)
     {
-        bool _808 = _60.how.w == 1.0;
-        bool _814;
-        if (_808)
+        bool _983 = _60.how.w == 1.0;
+        bool _989;
+        if (_983)
         {
-            _814 = q.w < 0.5;
+            _989 = q.w < 0.5;
         }
         else
         {
-            _814 = _808;
+            _989 = _983;
         }
-        _815 = _814;
+        _990 = _989;
     }
     else
     {
-        _815 = _802;
+        _990 = _977;
     }
-    bool _829;
-    if (!_815)
+    bool _1004;
+    if (!_990)
     {
-        bool _821 = _60.how.w == 3.0;
-        bool _828;
-        if (_821)
+        bool _996 = _60.how.w == 3.0;
+        bool _1003;
+        if (_996)
         {
-            _828 = rim < (0.3499999940395355224609375 * own);
+            _1003 = rim < (0.3499999940395355224609375 * own);
         }
         else
         {
-            _828 = _821;
+            _1003 = _996;
         }
-        _829 = _828;
+        _1004 = _1003;
     }
     else
     {
-        _829 = _815;
+        _1004 = _990;
     }
-    if (_829)
+    if (_1004)
     {
         discard_fragment();
     }
@@ -272,29 +294,29 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     float3 c = q.xyz / float3(fast::max(q.w, 0.0040000001899898052215576171875));
     if (_60.how.x > 1.0)
     {
-        c *= ((1.0 + ((_60.how.x - 1.0) * (0.23999999463558197021484375 - (0.62000000476837158203125 * fract(in.T.y * 8.0))))) * (1.0 + (((_60.how.x - 1.0) * 0.5) * (fract(sin(dot(floor(in.T * 8.0), float2(12.98980045318603515625, 78.233001708984375))) * 43758.546875) - 0.5))));
+        c *= ((1.0 + ((_60.how.x - 1.0) * (0.23999999463558197021484375 - (0.62000000476837158203125 * fract(T.y * 8.0))))) * (1.0 + (((_60.how.x - 1.0) * 0.5) * (fract(sin(dot(floor(T * 8.0), float2(12.98980045318603515625, 78.233001708984375))) * 43758.546875) - 0.5))));
     }
     float snow = 0.0;
-    bool _899 = _60.how.y > 0.100000001490116119384765625;
-    bool _905;
-    if (_899)
+    bool _1073 = _60.how.y > 0.100000001490116119384765625;
+    bool _1079;
+    if (_1073)
     {
-        _905 = _60.how.y < 0.4000000059604644775390625;
+        _1079 = _60.how.y < 0.4000000059604644775390625;
     }
     else
     {
-        _905 = _899;
+        _1079 = _1073;
     }
-    if (_905)
+    if (_1079)
     {
         c *= (float3(1.0) + (float3(0.0949999988079071044921875, 0.0599999986588954925537109375, -0.0199999995529651641845703125) * in.Die));
-        c *= (1.0 + ((0.319999992847442626953125 * (1.0 - smoothstep(0.14000000059604644775390625, 0.3400000035762786865234375, dot(c, float3(0.33329999446868896484375))))) * (1.0 - (0.800000011920928955078125 * fract(in.T.y * 8.0)))));
+        c *= (1.0 + ((0.319999992847442626953125 * (1.0 - smoothstep(0.14000000059604644775390625, 0.3400000035762786865234375, dot(c, float3(0.33329999446868896484375))))) * (1.0 - (0.800000011920928955078125 * fract(T.y * 8.0)))));
         if (_60.frosty.w > 0.0199999995529651641845703125)
         {
-            float v = fract(in.T.y * 8.0);
-            float e = fast::min(0.00340000004507601261138916015625, v / 8.0);
-            float u1 = s.sample(sSmplr, (in.T - float2(0.0, e * 0.449999988079071044921875))).w;
-            float u2 = s.sample(sSmplr, (in.T - float2(0.0, e))).w;
+            float v = fract(T.y * 8.0);
+            float e_1 = fast::min(0.00340000004507601261138916015625, v / 8.0);
+            float u1 = s.sample(sSmplr, (T - float2(0.0, e_1 * 0.449999988079071044921875))).w;
+            float u2 = s.sample(sSmplr, (T - float2(0.0, e_1))).w;
             snow = _60.frosty.w * fast::min(0.920000016689300537109375, ((0.920000016689300537109375 * smoothstep(0.1500000059604644775390625, 0.699999988079071044921875, q.w - fast::min(u1, u2))) + (0.2199999988079071044921875 * smoothstep(0.119999997317790985107421875, 0.300000011920928955078125, dot(c, float3(0.33329999446868896484375))))) + (0.100000001490116119384765625 * (1.0 - v)));
         }
     }
@@ -323,8 +345,8 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     float3 param_3 = raw * 0.800000011920928955078125;
     float3 param_4 = c;
     float3 param_5 = in.P;
-    float3 _1069 = lampOn(param_3, param_4, param_5, gShade, _60);
-    c = _1069;
+    float3 _1242 = lampOn(param_3, param_4, param_5, gShade, _60);
+    c = _1242;
     float3 param_6 = c;
     float3 param_7 = in.P;
     out.O = float4(air(param_6, param_7, _60, gl_FragCoord), 1.0) * a;

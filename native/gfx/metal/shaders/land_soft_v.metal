@@ -19,6 +19,7 @@ struct Given
     float4 lampsTo[4];
     float4 glow;
     float4 frosty;
+    float4 loft;
     packed_float3 at;
     float lampsOn;
     packed_float3 sunY;

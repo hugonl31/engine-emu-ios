@@ -1,11 +1,23 @@
 // made by tools/shaders.mjs with glslang and SPIRV-Cross from the shaders of the web version. Do not change by hand.
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
 #include <metal_stdlib>
 #include <simd/simd.h>
 
 using namespace metal;
 
+// Implementation of the GLSL mod() function, which is slightly different than Metal fmod()
+template<typename Tx, typename Ty>
+inline Tx mod(Tx x, Ty y)
+{
+    return x - y * floor(x / y);
+}
+
 struct Given
 {
+    float4 gale;
+    float4 wave;
+    float4 runs;
     float4x4 view;
     float4 sunA;
     float4 sunB;
@@ -21,9 +33,9 @@ struct Given
     float4 frosty;
     float4 how;
     packed_float3 stand;
-    float lampsOn;
-    packed_float3 at;
     float time;
+    packed_float3 at;
+    float lampsOn;
     float3 sunY;
     float3 eye;
     float3 lampAt;
@@ -37,10 +49,11 @@ struct Given
 
 struct card_soft_v_out
 {
-    float2 T [[user(locn0)]];
+    float2 T0 [[user(locn0)]];
     float Die [[user(locn1)]];
     float Near [[user(locn2)]];
-    float3 P [[user(locn3)]];
+    float4 Sway [[user(locn3)]];
+    float3 P [[user(locn4)]];
     float4 gl_Position [[position]];
 };
 
@@ -50,21 +63,35 @@ struct card_soft_v_in
     float2 uv [[attribute(1)]];
 };
 
-vertex card_soft_v_out card_soft_v(card_soft_v_in in [[stage_in]], constant Given& _22 [[buffer(0)]])
+static inline __attribute__((always_inline))
+float gustAt(thread const float2& p, thread const float2& w, constant Given& _26)
+{
+    float x = (dot(p, _26.gale.xy) + (13.0 * sin((w.x * 0.02099999971687793731689453125) + (w.y * 0.0130000002682209014892578125)))) + (7.0 * sin((w.x * 0.0170000009238719940185546875) - (w.y * 0.034000001847743988037109375)));
+    return (_26.wave.z * sin(_26.wave.x - (x * _26.runs.x))) + (_26.wave.w * sin(_26.wave.y - (x * _26.runs.y)));
+}
+
+vertex card_soft_v_out card_soft_v(card_soft_v_in in [[stage_in]], constant Given& _26 [[buffer(0)]])
 {
     card_soft_v_out out = {};
-    float3 q = in.pos + float3(_22.at);
+    float3 q = in.pos + float3(_26.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
         q.y = mix(q.y, fast::min(q.y, -25.0), far);
     }
     out.P = q;
-    out.T = in.uv;
-    out.Near = 1.0;
-    if (in.uv.x > 1.5)
+    float code = floor(in.uv.y * 0.5);
+    float dice = floor(in.uv.x * 0.25);
+    float2 T = in.uv;
+    if (code > 0.5)
     {
-        out.T.x -= 2.0;
+        T -= float2(4.0 * dice, 2.0 * code);
+    }
+    out.Near = 1.0;
+    out.Sway = float4(0.0);
+    if (T.x > 1.5)
+    {
+        T.x -= 2.0;
         out.Near = 1.0 - smoothstep(520.0, 700.0, length(q.xz));
         if (out.Near <= 0.0)
         {
@@ -72,27 +99,102 @@ vertex card_soft_v_out card_soft_v(card_soft_v_in in [[stage_in]], constant Give
         }
         out.P = q;
     }
-    bool _95 = _22.face.x != 0.0;
-    bool _102;
-    if (!_95)
+    bool _190 = _26.face.x != 0.0;
+    bool _197;
+    if (!_190)
     {
-        _102 = _22.face.y != 0.0;
+        _197 = _26.face.y != 0.0;
     }
     else
     {
-        _102 = _95;
+        _197 = _190;
     }
-    if (_102)
+    if (_197)
     {
-        float3 _113 = q;
-        float2 _115 = _113.xz + ((_22.face - float2(1.0, 0.0)) * in.pos.x);
-        q.x = _115.x;
-        q.z = _115.y;
+        float3 _208 = q;
+        float2 _210 = _208.xz + ((_26.face - float2(1.0, 0.0)) * in.pos.x);
+        q.x = _210.x;
+        q.z = _210.y;
         out.P = q;
     }
-    float2 at_ = q.xz + float2(_22.stand[0], _22.stand[2]);
+    float2 at_ = q.xz + float2(_26.stand[0], _26.stand[2]);
     out.Die = (0.60000002384185791015625 * sin((at_.x * 0.23000000417232513427734375) + (at_.y * 0.17000000178813934326171875))) + (0.4000000059604644775390625 * sin(((at_.x * 0.0610000006854534149169921875) - (at_.y * 0.09700000286102294921875)) + 1.7000000476837158203125));
-    out.gl_Position = _22.view * float4(q, 1.0);
+    bool _253 = code > 0.5;
+    bool _260;
+    if (_253)
+    {
+        _260 = _26.gale.z > 0.300000011920928955078125;
+    }
+    else
+    {
+        _260 = _253;
+    }
+    if (_260)
+    {
+        float kind = mod(floor(code * 0.5), 4.0);
+        float W = 1.2000000476837158203125 * powr(1.12999999523162841796875, floor(code / 8.0));
+        float h = 1.0 - fract(T.y * 8.0);
+        float2 param = q.xz;
+        float2 param_1 = at_;
+        float u = _26.gale.z * (1.0 + (_26.gale.w * gustAt(param, param_1, _26)));
+        float _305;
+        if (kind < 0.5)
+        {
+            _305 = 0.60000002384185791015625;
+        }
+        else
+        {
+            float _311;
+            if (kind < 1.5)
+            {
+                _311 = 1.0;
+            }
+            else
+            {
+                _311 = (kind < 2.5) ? 1.35000002384185791015625 : 0.75;
+            }
+            _305 = _311;
+        }
+        float l = ((0.0004499999922700226306915283203125 * u) * u) * _305;
+        l /= (1.0 + (3.599999904632568359375 * l));
+        float t = ((_26.time * (0.86000001430511474609375 + (0.0089999996125698089599609375 * dice))) * 7.19999980926513671875) / sqrt(W);
+        float a = l * (1.0 + ((0.4199999868869781494140625 - (0.60000002384185791015625 * l)) * sin(t + (dice * 2.400000095367431640625))));
+        float b = (l * 0.4199999868869781494140625) * sin((t * 0.829999983310699462890625) + (dice * 5.099999904632568359375));
+        float sd = dot(_26.gale.xy, _26.runs.zw);
+        float see = (1.60000002384185791015625 * sd) / sqrt(((1.559999942779541015625 * sd) * sd) + 0.3499999940395355224609375);
+        float2 D = (_26.runs.zw * ((see * a) + b)) + (((float2(_26.runs.w, -_26.runs.z) * dot(_26.gale.xy, float2(_26.runs.w, -_26.runs.z))) * 0.300000011920928955078125) * a);
+        float turn = (mod(code, 2.0) > 0.5) ? (-1.0) : 1.0;
+        float d = length(q.xz);
+        float lat = dot(D, _26.runs.zw) * turn;
+        D *= (W * fast::max(0.0, h - 0.039999999105930328369140625));
+        float3 _451 = q;
+        float2 _453 = _451.xz + D;
+        q.x = _453.x;
+        q.z = _453.y;
+        q.y -= ((((0.5 * l) * l) * W) * h);
+        out.P = q;
+        float _477;
+        if ((kind > 1.5) && (kind < 2.5))
+        {
+            _477 = ((((see * turn) < 0.0) ? (-1.0) : 1.0) * fast::min(0.75, 4.19999980926513671875 * a)) * (0.300000011920928955078125 + (0.699999988079071044921875 * fast::min(1.0, abs(see))));
+        }
+        else
+        {
+            _477 = 0.0;
+        }
+        float _501;
+        if (kind < 0.5)
+        {
+            _501 = 0.0089999996125698089599609375;
+        }
+        else
+        {
+            _501 = (kind < 1.5) ? 0.02999999932944774627685546875 : 0.00999999977648258209228515625;
+        }
+        out.Sway = float4(lat, _477, (_501 * (1.0 - smoothstep(90.0, 240.0, d))) * fast::min(1.0, l * 15.0), 1.0 + dice);
+    }
+    out.T0 = T;
+    out.gl_Position = _26.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

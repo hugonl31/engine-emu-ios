@@ -120,7 +120,26 @@ tap #clock
 wait 500
 tap #settings
 wait 700
-tap [data-p=page][data-v=main]
+mark 30_settings
+turn side
+wait 1500
+mark 31_settings_side
+turn up
+wait 1000
+tap [data-p=open][data-v="tour.weather"]
+wait 700
+mark 32_weather_list
+tap [data-p=band][data-v=Winter]
+wait 500
+tap [data-p="tour.weather"][data-v="9"]
+wait 500
+get app.tour.set.weather
+tap [data-p=open][data-v="tour.weather"]
+wait 500
+tap [data-p="tour.weather"][data-v="3"]
+wait 500
+get app.tour.set.weather
+tap [data-p=page][data-v=driver]
 wait 700
 bring [data-p=hello]
 wait 300
@@ -147,14 +166,16 @@ tap #clock
 wait 500
 tap #settings
 wait 700
-tap [data-p=page][data-v=main]
+tap [data-p=page][data-v=display]
+wait 700
+tap [data-p=open][data-v="show.hudroad"]
 wait 500
-bring [data-p="show.hudroad"]
-wait 300
 tap [data-p="show.hudroad"][data-v="1"]
 wait 500
-bring [data-p="ctl.see"]
+bring [data-v="ctl.see"]
 wait 300
+tap [data-p=open][data-v="ctl.see"]
+wait 500
 tap [data-p="ctl.see"][data-v="2"]
 wait 700
 mark 26_setting_gauges
@@ -165,8 +186,8 @@ tap #clock
 wait 500
 tap #settings
 wait 700
-tap [data-p=page][data-v=main]
-wait 500
+tap [data-p=page][data-v=display]
+wait 700
 bring [data-p="ctl.gauge"]
 wait 300
 tap [data-p="ctl.gauge"][data-v="1"]
@@ -180,4 +201,28 @@ mark 29_less_side
 turn up
 wait 1500
 get app.S.ctl.gauge
+state
+place 3 7 30212
+wait 14000
+mark 33_potholes
+tap #slotB
+wait 3000
+tap #up
+hold 1 #gas
+wait 5000
+tap #clock
+wait 500
+tap #settings
+wait 600
+mark 34_strip_on_the_way
+tap [data-p=open][data-v="tour.weather"]
+wait 500
+mark 35_strip_weather
+tap [data-p="tour.weather"][data-v="6"]
+wait 1500
+get app.tour.set.weather
+get app.S.gas
+let 1 #gas
+wait 8000
+mark 36_strip_gone
 state

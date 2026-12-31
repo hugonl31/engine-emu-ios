@@ -34,6 +34,8 @@
 { "glow_hard", "glow_soft_v", "glow_soft_f", false },
 { "pool_soft", "pool_soft_v", "pool_soft_f", false },
 { "pool_hard", "pool_soft_v", "pool_soft_f", false },
+{ "pit_soft", "pit_soft_v", "pit_soft_f", false },
+{ "pit_hard", "pit_soft_v", "pit_soft_f", false },
 { "soft_soft", "glow_soft_v", "soft_soft_f", false },
 { "soft_hard", "glow_soft_v", "soft_soft_f", false },
 { "calm", "calm_v", "calm_f", false },

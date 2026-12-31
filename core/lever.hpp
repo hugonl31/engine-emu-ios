@@ -38,7 +38,7 @@ struct Lever {
     }
     Make m = make(NONE); Hold hold = NOTHING; int up = 0, split = 0; double shift = 0.35, tilt = 0, loud = 0, inside = 1, old = 0; bool open = false; Knocker near, box, breath; Rng rng{0x6C8E9CF5u}; OnePole wall, floor1; Biquad boot;
     struct Event { double t; int what, knock; double energy, tilt, longer; }; static constexpr int Q = 64; Event q[Q]; int n = 0; double now = 0, scrapeTo = 0, scrape = 0, stick = 0;
-    double handAt = 0, handTo = 0, pull = 1; int teeth = 7, tooth = 0; double motorT = -9, motorLen = 0.9, motorHz = 0, phM = 0, phG = 0, shiver = 0; bool motorOn = false; double pedal = 0, pedalWait = 0; Biquad whirr; int mic = 2;
+    double handAt = 0, handTo = 0, pull = 1; int teeth = 7, tooth = 0; double motorT = -9, motorLen = 0.9, motorHz = 0, phM = 0, phG = 0, shiver = 0; bool motorOn = false, held = false; double pedal = 0, pedalWait = 0; Biquad whirr; int mic = 2;
     enum { NEAR, BOX, BREATH, SCRAPE };
 
     static Kind kindOf(const Sheet& s, double litres) {
@@ -113,9 +113,9 @@ struct Lever {
         const bool electric = m.kind == PADDLE || m.kind == CLICKER || m.kind == GP; if (electric) { at(0, NEAR, to < 0 ? K_BUTTON : m.out, m.o, to < 0 ? -1.5 : m.tilt); at(0.115, NEAR, to < 0 ? K_BUTTON : m.in, m.i, to < 0 ? -2 : m.tilt - 1); return; }     // the gearbox computer says no: only the paddle is heard
         at(0, NEAR, m.side, m.s, m.tilt); at(some(0.07, 0.2), NEAR, m.out, m.i - 1, m.tilt - 2.2); at(some(0.10, 0.2), BOX, K_BOX, m.i - 8, -3); if (teethPerSecond <= 0) at(some(0.24, 0.2), NEAR, m.out, m.i - 5, m.tilt - 2.2);
     }
-    void hand(double x) { if (hold == NOTHING) return; const double to = clampd(x, 0, 1); if (std::fabs(to - handTo) < 1e-6) return; const bool on = to > handTo; const double was = handTo; handTo = to;
+    void hand(double x, bool latch = true) { if (hold == NOTHING) return; if (x > handTo) held = !latch; const double to = clampd(x, 0, 1); if (std::fabs(to - handTo) < 1e-6) return; const bool on = to > handTo; const double was = handTo; handTo = to;
         switch (hold) {
-        case RATCHET: case UMBRELLA: if (!on) { at(0, NEAR, K_BUTTON, -49, 0); } break;
+        case RATCHET: case UMBRELLA: if (on ? held && was < 0.05 : !held && to < 0.05) at(0, NEAR, K_BUTTON, -49, 0); break;      // the button is pressed to let it go, or before the pull by who only wants it for as long as he holds it
         case HYDRAULIC: if (on && was < 0.3 && to >= 0.3) { at(0, NEAR, K_BOX, -47, -1); at(0.05, NEAR, K_ROD_OUT, -46, -1); } else if (!on && was >= 0.3 && to < 0.3) at(0, NEAR, K_ROD_IN, -44, -0.5); break;
         case LINELOCK: if (on && was < 0.5 && to >= 0.5) { at(0, NEAR, K_BUTTON, -54, 0); at(0.02, BOX, K_BUTTON, -47, -1.5); } else if (!on && was >= 0.5 && to < 0.5) { at(0, NEAR, K_BUTTON, -58, 0); at(0.012, BOX, K_BUTTON, -49, -2); } break;
         case AIR: if (on && was < 0.5 && to >= 0.5) { at(0, NEAR, K_BUTTON, -46, -2); at(0.02, BREATH, K_AIR, -52, 1, 0.1); at(0.05, BREATH, K_AIR, -30, 0, 1); at(some(0.95, 0.15), NEAR, K_PADDLE, -55, -1.5); at(0.09, BOX, K_ROD_IN, -46, -2); } else if (!on && was >= 0.5 && to < 0.5) { at(0, NEAR, K_BUTTON, -47, -2); at(0.04, BREATH, K_AIR, -43, -1.5, 0.5); at(0.35, BOX, K_ROD_IN, -48, -3); } break;
@@ -131,8 +131,8 @@ struct Lever {
         if (now < scrapeTo) { stick += (rng.uni() - stick) * std::min(1.0, dt * 45); if (rng.uni() < 420 * dt * stick * stick * 2) near.hit(KNOCKS[m.out], m.o - 21 + 5 * rng.bi() + 12 * std::log10(std::max(0.1, scrape)), -1.6, 0, 0.7); }      // the lever rubbing through its ball, the rubber, the grease: it sticks and slips
         if ((hold == RATCHET || hold == UMBRELLA) && handAt != handTo) {
             if (handTo > handAt) { if (rng.uni() < 130 * dt) near.hit(KNOCKS[K_ROD_OUT], -72 + loud + 4 * rng.bi(), 0.4, 0, 0.8);      // the cable tightening
-                handAt = std::min(handTo, handAt + dt / 0.42 * pull * (1.35 - 0.75 * handAt) * (hold == UMBRELLA ? 0.7 : 1)); const int c = static_cast<int>(handAt * teeth + 1e-6); if (c > tooth) { tooth = c; pull = 0.65 + 0.8 * rng.uni(); near.hit(KNOCKS[K_TOOTH], (hold == UMBRELLA ? -51 : -54) + loud + 4.0 * rng.bi() + 0.4 * c, tilt + 0.18 * c - 0.6 + 1.3 * rng.bi()); } }      // each tooth a little tighter than the last
-            else { handAt = std::max(handTo, handAt - dt / 0.42); const int c = static_cast<int>(handAt * teeth + 1e-6); if (c < tooth) { tooth = c; if (rng.uni() < 0.35) near.hit(KNOCKS[K_TOOTH], -66 + loud, 0); } if (handAt <= 0) near.hit(KNOCKS[K_LAND], -48 + loud, 0); }
+                handAt = std::min(handTo, handAt + dt / 0.42 * pull * (1.35 - 0.75 * handAt) * (hold == UMBRELLA ? 0.7 : 1)); const int c = static_cast<int>(handAt * teeth + 1e-6); if (held) tooth = c; else if (c > tooth) { tooth = c; pull = 0.65 + 0.8 * rng.uni(); near.hit(KNOCKS[K_TOOTH], (hold == UMBRELLA ? -51 : -54) + loud + 4.0 * rng.bi() + 0.4 * c, tilt + 0.18 * c - 0.6 + 1.3 * rng.bi()); } }      // each tooth a little tighter than the last
+            else { handAt = std::max(handTo, handAt - dt / 0.17); tooth = static_cast<int>(handAt * teeth + 1e-6); if (handAt <= 0) near.hit(KNOCKS[K_LAND], -48 + loud, -1.0); }      // with the button in the pawl is lifted: the lever falls without a click and lands on its rubber (rule 602)
         } else handAt = handTo;
         if (motorT > -1) { motorT += dt; if (motorT > motorLen + 0.12) { motorT = -9; } else if (motorT > 0) { const double x = motorT / motorLen, bite = motorOn ? smooth01((x - 0.55) / 0.45) : 1 - smooth01(x / 0.35); motorHz = (x > 1 ? 0 : 1) * (205 - 75 * bite) * std::min(1.0, motorT / 0.04 + 0.15); if (motorT < motorLen && motorT + dt >= motorLen) near.hit(KNOCKS[K_LIGHT], -56 + loud, 0); } }
     }

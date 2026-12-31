@@ -75,6 +75,7 @@ struct Given
     float4 lampsTo[4];
     float4 glow;
     float4 frosty;
+    float4 loft;
     packed_float3 at;
     float lampsOn;
     packed_float3 sunY;
@@ -95,8 +96,8 @@ struct Given
     float3 rift0;
 };
 
-constant spvUnsafeArray<float3, 15> _2362 = spvUnsafeArray<float3, 15>({ float3(0.689999997615814208984375, 0.611999988555908203125, 0.486000001430511474609375), float3(0.611999988555908203125, 0.505999982357025146484375, 0.3729999959468841552734375), float3(0.72899997234344482421875, 0.64300000667572021484375, 0.513999998569488525390625), float3(0.64300000667572021484375, 0.3219999969005584716796875, 0.2269999980926513671875), float3(0.72899997234344482421875, 0.40799999237060546875, 0.2899999916553497314453125), float3(0.65100002288818359375, 0.3449999988079071044921875, 0.2430000007152557373046875), float3(0.74500000476837158203125, 0.4239999949932098388671875, 0.3059999942779541015625), float3(0.6349999904632568359375, 0.33700001239776611328125, 0.2430000007152557373046875), float3(0.70599997043609619140625, 0.361000001430511474609375, 0.2669999897480010986328125), float3(0.675000011920928955078125, 0.556999981403350830078125, 0.4550000131130218505859375), float3(0.573000013828277587890625, 0.564999997615814208984375, 0.43900001049041748046875), float3(0.54100000858306884765625, 0.3919999897480010986328125, 0.2899999916553497314453125), float3(0.611999988555908203125, 0.361000001430511474609375, 0.2750000059604644775390625), float3(0.43900001049041748046875, 0.2980000078678131103515625, 0.2669999897480010986328125), float3(0.361000001430511474609375, 0.2669999897480010986328125, 0.250999987125396728515625) });
-constant spvUnsafeArray<float, 15> _2384 = spvUnsafeArray<float, 15>({ 2240.0, 2150.0, 2084.0, 1974.0, 1880.0, 1812.0, 1752.0, 1680.0, 1606.0, 1442.0, 1330.0, 1214.0, 1150.0, 960.0, 700.0 });
+constant spvUnsafeArray<float3, 15> _2535 = spvUnsafeArray<float3, 15>({ float3(0.689999997615814208984375, 0.611999988555908203125, 0.486000001430511474609375), float3(0.611999988555908203125, 0.505999982357025146484375, 0.3729999959468841552734375), float3(0.72899997234344482421875, 0.64300000667572021484375, 0.513999998569488525390625), float3(0.64300000667572021484375, 0.3219999969005584716796875, 0.2269999980926513671875), float3(0.72899997234344482421875, 0.40799999237060546875, 0.2899999916553497314453125), float3(0.65100002288818359375, 0.3449999988079071044921875, 0.2430000007152557373046875), float3(0.74500000476837158203125, 0.4239999949932098388671875, 0.3059999942779541015625), float3(0.6349999904632568359375, 0.33700001239776611328125, 0.2430000007152557373046875), float3(0.70599997043609619140625, 0.361000001430511474609375, 0.2669999897480010986328125), float3(0.675000011920928955078125, 0.556999981403350830078125, 0.4550000131130218505859375), float3(0.573000013828277587890625, 0.564999997615814208984375, 0.43900001049041748046875), float3(0.54100000858306884765625, 0.3919999897480010986328125, 0.2899999916553497314453125), float3(0.611999988555908203125, 0.361000001430511474609375, 0.2750000059604644775390625), float3(0.43900001049041748046875, 0.2980000078678131103515625, 0.2669999897480010986328125), float3(0.361000001430511474609375, 0.2669999897480010986328125, 0.250999987125396728515625) });
+constant spvUnsafeArray<float, 15> _2557 = spvUnsafeArray<float, 15>({ 2240.0, 2150.0, 2084.0, 1974.0, 1880.0, 1812.0, 1752.0, 1680.0, 1606.0, 1442.0, 1330.0, 1214.0, 1150.0, 960.0, 700.0 });
 
 struct land_soft_f_out
 {
@@ -110,36 +111,6 @@ struct land_soft_f_in
     float4 D [[user(locn2)]];
     float3 P [[user(locn3)]];
 };
-
-static inline __attribute__((always_inline))
-float3 day(thread const float3& c, constant Given& _109)
-{
-    return (_109.lit * float4(c, 1.0)).xyz;
-}
-
-static inline __attribute__((always_inline))
-float3 meadow(thread const float3& c, thread const float& k, constant Given& _109)
-{
-    return c * (float3(1.0) + ((_109.lush + (float3(1.0, 1.0, 0.800000011920928955078125) * ((0.5 * _109.lush.y) * (1.0 - smoothstep(0.3300000131130218505859375, 0.4699999988079071044921875, c.y))))) * ((k * smoothstep(-0.0240000002086162567138671875, 0.017999999225139617919921875, c.y - fast::max(c.x, c.z))) * smoothstep(0.0, 0.04500000178813934326171875, c.y - c.z))));
-}
-
-static inline __attribute__((always_inline))
-float3 shine(thread const float3& c, thread bool& under, thread float& mown, constant Given& _109)
-{
-    float3 _1384;
-    if (under)
-    {
-        _1384 = (_109.lit2 * float4(c, 1.0)).xyz;
-    }
-    else
-    {
-        float3 param = c;
-        float3 param_1 = day(param, _109);
-        float param_2 = mown;
-        _1384 = meadow(param_1, param_2, _109);
-    }
-    return _1384;
-}
 
 static inline __attribute__((always_inline))
 float dipped(thread const float3& q, thread const float3& to, thread const float& gap)
@@ -229,6 +200,36 @@ float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thre
     }
     raw *= (1.0 - (0.3400000035762786865234375 * smoothstep(0.3499999940395355224609375, 0.85000002384185791015625, dot(raw, float3(0.3300000131130218505859375)))));
     return c + (((raw * float3(1.0, 0.930000007152557373046875, 0.800000011920928955078125)) * e) * (float3(1.0) - (c * 0.75)));
+}
+
+static inline __attribute__((always_inline))
+float3 day(thread const float3& c, constant Given& _109)
+{
+    return (_109.lit * float4(c, 1.0)).xyz;
+}
+
+static inline __attribute__((always_inline))
+float3 meadow(thread const float3& c, thread const float& k, constant Given& _109)
+{
+    return c * (float3(1.0) + ((_109.lush + (float3(1.0, 1.0, 0.800000011920928955078125) * ((0.5 * _109.lush.y) * (1.0 - smoothstep(0.3300000131130218505859375, 0.4699999988079071044921875, c.y))))) * ((k * smoothstep(-0.0240000002086162567138671875, 0.017999999225139617919921875, c.y - fast::max(c.x, c.z))) * smoothstep(0.0, 0.04500000178813934326171875, c.y - c.z))));
+}
+
+static inline __attribute__((always_inline))
+float3 shine(thread const float3& c, thread bool& under, thread float& mown, constant Given& _109)
+{
+    float3 _1384;
+    if (under)
+    {
+        _1384 = (_109.lit2 * float4(c, 1.0)).xyz;
+    }
+    else
+    {
+        float3 param = c;
+        float3 param_1 = day(param, _109);
+        float param_2 = mown;
+        _1384 = meadow(param_1, param_2, _109);
+    }
+    return _1384;
 }
 
 static inline __attribute__((always_inline))
@@ -436,186 +437,251 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
     }
     int k = int((in.C.w * 255.0) + 0.5);
     bool _1454 = (k == 0) || (k == 20);
-    bool _1464;
+    bool _1465;
     if (!_1454)
     {
-        _1464 = (k > 23) && (k < 28);
+        _1465 = (k > 23) && (k < 28);
     }
     else
     {
-        _1464 = _1454;
+        _1465 = _1454;
     }
-    float _1465;
-    if (_1464)
+    float _1466;
+    if (_1465)
     {
-        _1465 = 1.0;
+        _1466 = 1.0;
     }
     else
     {
-        float _1471;
+        float _1472;
         if (k == 4)
         {
-            _1471 = 1.0 - smoothstep(0.20000000298023223876953125, 0.5, in.D.w);
+            _1472 = 1.0 - smoothstep(0.20000000298023223876953125, 0.5, in.D.w);
         }
         else
         {
-            _1471 = 0.0;
+            _1472 = 0.0;
         }
-        _1465 = _1471;
+        _1466 = _1472;
     }
-    mown = _1465;
+    mown = _1466;
     float3 c = in.C.xyz;
     float d = length(in.P);
-    if ((k > 15) && (k < 20))
+    if (((k > 15) && (k < 20)) || (k == 28))
     {
         float3 e = c;
-        if (k == 19)
+        if (k == 28)
         {
-            float2 q_1 = in.P.xz - float2(_109.lampAt[0], _109.lampAt[2]);
-            float a = dot(q_1, float2(_109.lampTo[0], _109.lampTo[2]));
-            float b = length(q_1 - (float2(_109.lampTo[0], _109.lampTo[2]) * a));
-            float3 param = c;
-            float3 param_1 = c;
-            float3 param_2 = shine(param, under, mown, _109);
-            float3 param_3 = in.P;
-            float3 _1533 = lampOn(param_1, param_2, param_3, gShade, _109);
-            e = _1533;
-            e = mix(e, fast::max(e, c * 0.959999978542327880859375), float3(((fast::clamp(_109.lamp.z * (_109.lamp.x + _109.lamp.y), 0.0, 1.0) * smoothstep(0.0, 8.0, a)) * (1.0 - smoothstep(110.0, 250.0, a))) * (1.0 - smoothstep(0.300000011920928955078125, 0.75, b / fast::max(a, 1.0)))));
-        }
-        else
-        {
-            if (k == 17)
+            if (in.D.z > 0.9900000095367431640625)
             {
-                e = mix(float3(0.62000000476837158203125, 0.7200000286102294921875, 0.959999978542327880859375), float3(1.0, 0.98500001430511474609375, 0.954999983310699462890625), float3(fast::min(_109.lampDay, 1.0))) * c;
+                float3 param = c;
+                float3 param_1 = mix(fast::min((c * _109.loft.xyz) * 1.2999999523162841796875, c), c, float3(_109.loft.w));
+                float3 param_2 = in.P;
+                float3 _1532 = lampOn(param, param_1, param_2, gShade, _109);
+                e = _1532;
             }
             else
             {
-                bool _1590 = k == 18;
-                bool _1598;
-                if (_1590)
+                float2 h = in.D.xy * 25.5;
+                float2 _1543;
+                if (h.x > 0.0)
                 {
-                    _1598 = in.W.x > 0.5;
+                    _1543 = fast::min(abs(in.W) / h, float2(1.0));
                 }
                 else
                 {
-                    _1598 = _1590;
+                    _1543 = float2(0.699999988079071044921875);
                 }
-                if (_1598)
+                float2 u = _1543;
+                float g = 0.0;
+                float l = in.D.z * 25.5;
+                bool _1564 = _109.loft.w > 0.0;
+                bool _1570;
+                if (_1564)
                 {
-                    bool raw = in.W.x > 9999.0;
-                    float2 _1608;
-                    if (raw)
-                    {
-                        _1608 = in.W - float2(10000.0, 0.0);
-                    }
-                    else
-                    {
-                        _1608 = in.W;
-                    }
-                    float2 q_2 = _1608;
-                    float n2 = 1.0 - smoothstep(60.0, 220.0, d);
-                    float run = 0.0;
-                    if (n2 > 0.0)
-                    {
-                        float2 q1 = float2x2(float2(0.800000011920928955078125, 0.60000002384185791015625), float2(-0.60000002384185791015625, 0.800000011920928955078125)) * q_2;
-                        float n1 = 1.0 - smoothstep(6.0, 30.0, d);
-                        float _1642;
-                        if (n1 > 0.0)
-                        {
-                            float2 param_4 = q1 * 15.0;
-                            _1642 = _noise(param_4) - 0.5;
-                        }
-                        else
-                        {
-                            _1642 = 0.0;
-                        }
-                        float near_ = _1642;
-                        float _1654;
-                        if (raw)
-                        {
-                            _1654 = 1.0;
-                        }
-                        else
-                        {
-                            _1654 = mix(0.4199999868869781494140625, 1.0, smoothstep(2.5, 2.7999999523162841796875, q_2.y));
-                        }
-                        float paint_ = _1654;
-                        if (raw)
-                        {
-                            float2 param_5 = (q1 * 1.2999999523162841796875) + float2(11.0);
-                            float a_1 = _noise(param_5) - 0.5;
-                            float2 param_6 = (q1.yx * 3.099999904632568359375) + float2(5.0 * a_1);
-                            float b_1 = _noise(param_6) - 0.5;
-                            e *= ((1.0 + (((0.550000011920928955078125 * a_1) + (0.319999992847442626953125 * b_1)) * n2)) * (1.0 + ((0.2599999904632568359375 * near_) * n1)));
-                        }
-                        else
-                        {
-                            float2 param_7 = (q1 * float2(0.2700000107288360595703125, 0.4600000083446502685546875)) + float2(3.0);
-                            float a_2 = _noise(param_7) - 0.5;
-                            float2 param_8 = float2((q_2.x * 2.2999999523162841796875) + (2.0 * a_2), q_2.y * 0.23999999463558197021484375);
-                            run = _noise(param_8) - 0.5;
-                            e *= (((1.0 + (((0.3400000035762786865234375 * a_2) * n2) * paint_)) * (1.0 + ((0.2199999988079071044921875 * run) * n2))) * (1.0 + (((0.17000000178813934326171875 * near_) * n1) * paint_)));
-                        }
-                    }
-                    if ((!raw) && (n2 > 0.0))
-                    {
-                        float2 g = float2(q_2.x / 2.5, q_2.y / 1.2999999523162841796875);
-                        float2 f = fast::max(fwidth(g), float2(0.001000000047497451305389404296875));
-                        float2 h = float2(0.01600000075995922088623046875, 0.02199999988079071044921875);
-                        float2 s = fast::clamp(((h - abs(fract(g + float2(0.5)) - float2(0.5))) / f) + float2(0.5), float2(0.0), float2(1.0)) * fast::min(float2(1.0), (h * 2.0) / f);
-                        e *= (1.0 - ((0.20000000298023223876953125 * fast::max(s.x, s.y)) * n2));
-                    }
-                    e *= (1.0 - (0.2800000011920928955078125 * (1.0 - smoothstep(0.0, 1.5, q_2.y))));
+                    _1570 = h.x > 0.0;
                 }
                 else
                 {
-                    if (k == 16)
+                    _1570 = _1564;
+                }
+                if (_1570)
+                {
+                    g = 0.449999988079071044921875;
+                    if (l > 0.0)
                     {
-                        float2 w1 = float2x2(float2(0.800000011920928955078125, -0.60000002384185791015625), float2(0.60000002384185791015625, 0.800000011920928955078125)) * in.W;
-                        float2 w2 = float2x2(float2(0.36000001430511474609375, 0.930000007152557373046875), float2(-0.930000007152557373046875, 0.36000001430511474609375)) * in.W;
-                        float2 param_9 = w1 * float2(0.04500000178813934326171875, 0.0599999986588954925537109375);
-                        float n = _noise(param_9) - 0.5;
-                        w2 += float2(5.0 * n);
-                        float2 param_10 = w2 * 0.12999999523162841796875;
-                        w1 += float2(3.0 * _noise(param_10));
-                        float2 param_11 = (w2 * float2(0.17000000178813934326171875, 0.2899999916553497314453125)) + float2(7.0);
-                        float m = _noise(param_11) - 0.5;
-                        float2 param_12 = (w1 * float2(0.3300000131130218505859375, 0.23999999463558197021484375)) + float2(11.0);
-                        m = (0.699999988079071044921875 * m) + (0.5 * (abs(_noise(param_12) - 0.5) - 0.2199999988079071044921875));
-                        float2 param_13 = (w1 * float2(1.10000002384185791015625, 0.800000011920928955078125)) + float2(3.0);
-                        float2 param_14 = w2 * float2(2.2999999523162841796875, 2.900000095367431640625);
-                        float t = (_noise(param_13) - 0.5) + (0.5 * (_noise(param_14) - 0.5));
-                        c *= (((1.0 + (0.3400000035762786865234375 * n)) + ((0.2599999904632568359375 * m) * (1.0 - smoothstep(300.0, 1100.0, d)))) + ((0.20000000298023223876953125 * t) * (1.0 - smoothstep(40.0, 260.0, d))));
-                        float3 _1933;
-                        if (_109.lampDay > 1.5)
+                        float2 a = float2(abs(in.W.x) - l, in.W.y - ((in.D.w - 0.5) * 20.0));
+                        float _1603;
+                        if (l > 9.0)
                         {
-                            float3 param_15 = c;
-                            _1933 = shine(param_15, under, mown, _109);
+                            _1603 = exp(((-in.W.x) * in.W.x) * 0.1599999964237213134765625);
                         }
                         else
                         {
-                            _1933 = mix((c * float3(0.4199999868869781494140625, 0.4600000083446502685546875, 0.62000000476837158203125)) + float3(0.0199999995529651641845703125, 0.026000000536441802978515625, 0.0500000007450580596923828125), c, float3(_109.lampDay));
+                            _1603 = 0.0;
                         }
-                        float3 param_16 = c;
-                        float3 param_17 = _1933;
-                        float3 param_18 = in.P;
-                        float3 _1957 = lampOn(param_16, param_17, param_18, gShade, _109);
-                        e = _1957;
+                        g = (exp(((-a.x) * a.x) * 0.1599999964237213134765625) + _1603) * (exp(((-(a.y - 2.5)) * (a.y - 2.5)) * 0.1599999964237213134765625) + exp(((-(a.y + 2.5)) * (a.y + 2.5)) * 0.1599999964237213134765625));
+                    }
+                    g = 0.23999999463558197021484375 + (0.3400000035762786865234375 * g);
+                }
+                u *= u;
+                float3 param_3 = c;
+                float3 param_4 = c * ((_109.loft.xyz * (1.08000004291534423828125 - ((0.319999992847442626953125 * (1.0 - u.x)) * (1.0 - u.y)))) + ((float3(1.0, 0.949999988079071044921875, 0.839999973773956298828125) * g) * _109.loft.w));
+                float3 param_5 = in.P;
+                float3 _1674 = lampOn(param_3, param_4, param_5, gShade, _109);
+                e = _1674;
+            }
+        }
+        else
+        {
+            if (k == 19)
+            {
+                float2 q_1 = in.P.xz - float2(_109.lampAt[0], _109.lampAt[2]);
+                float a_1 = dot(q_1, float2(_109.lampTo[0], _109.lampTo[2]));
+                float b = length(q_1 - (float2(_109.lampTo[0], _109.lampTo[2]) * a_1));
+                float3 param_6 = c;
+                float3 param_7 = c;
+                float3 param_8 = shine(param_6, under, mown, _109);
+                float3 param_9 = in.P;
+                float3 _1711 = lampOn(param_7, param_8, param_9, gShade, _109);
+                e = _1711;
+                e = mix(e, fast::max(e, c * 0.959999978542327880859375), float3(((fast::clamp(_109.lamp.z * (_109.lamp.x + _109.lamp.y), 0.0, 1.0) * smoothstep(0.0, 8.0, a_1)) * (1.0 - smoothstep(110.0, 250.0, a_1))) * (1.0 - smoothstep(0.300000011920928955078125, 0.75, b / fast::max(a_1, 1.0)))));
+            }
+            else
+            {
+                if (k == 17)
+                {
+                    e = mix(float3(0.62000000476837158203125, 0.7200000286102294921875, 0.959999978542327880859375), float3(1.0, 0.98500001430511474609375, 0.954999983310699462890625), float3(fast::min(_109.lampDay, 1.0))) * c;
+                }
+                else
+                {
+                    bool _1767 = k == 18;
+                    bool _1773;
+                    if (_1767)
+                    {
+                        _1773 = in.W.x > 0.5;
                     }
                     else
                     {
-                        float3 param_19 = c;
-                        float3 param_20 = c;
-                        float3 param_21 = in.P;
-                        float3 _1965 = lampOn(param_19, param_20, param_21, gShade, _109);
-                        e = _1965;
+                        _1773 = _1767;
+                    }
+                    if (_1773)
+                    {
+                        bool raw = in.W.x > 9999.0;
+                        float2 _1783;
+                        if (raw)
+                        {
+                            _1783 = in.W - float2(10000.0, 0.0);
+                        }
+                        else
+                        {
+                            _1783 = in.W;
+                        }
+                        float2 q_2 = _1783;
+                        float n2 = 1.0 - smoothstep(60.0, 220.0, d);
+                        float run = 0.0;
+                        if (n2 > 0.0)
+                        {
+                            float2 q1 = float2x2(float2(0.800000011920928955078125, 0.60000002384185791015625), float2(-0.60000002384185791015625, 0.800000011920928955078125)) * q_2;
+                            float n1 = 1.0 - smoothstep(6.0, 30.0, d);
+                            float _1817;
+                            if (n1 > 0.0)
+                            {
+                                float2 param_10 = q1 * 15.0;
+                                _1817 = _noise(param_10) - 0.5;
+                            }
+                            else
+                            {
+                                _1817 = 0.0;
+                            }
+                            float near_ = _1817;
+                            float _1829;
+                            if (raw)
+                            {
+                                _1829 = 1.0;
+                            }
+                            else
+                            {
+                                _1829 = mix(0.4199999868869781494140625, 1.0, smoothstep(2.5, 2.7999999523162841796875, q_2.y));
+                            }
+                            float paint_ = _1829;
+                            if (raw)
+                            {
+                                float2 param_11 = (q1 * 1.2999999523162841796875) + float2(11.0);
+                                float a_2 = _noise(param_11) - 0.5;
+                                float2 param_12 = (q1.yx * 3.099999904632568359375) + float2(5.0 * a_2);
+                                float b_1 = _noise(param_12) - 0.5;
+                                e *= ((1.0 + (((0.550000011920928955078125 * a_2) + (0.319999992847442626953125 * b_1)) * n2)) * (1.0 + ((0.2599999904632568359375 * near_) * n1)));
+                            }
+                            else
+                            {
+                                float2 param_13 = (q1 * float2(0.2700000107288360595703125, 0.4600000083446502685546875)) + float2(3.0);
+                                float a_3 = _noise(param_13) - 0.5;
+                                float2 param_14 = float2((q_2.x * 2.2999999523162841796875) + (2.0 * a_3), q_2.y * 0.23999999463558197021484375);
+                                run = _noise(param_14) - 0.5;
+                                e *= (((1.0 + (((0.3400000035762786865234375 * a_3) * n2) * paint_)) * (1.0 + ((0.2199999988079071044921875 * run) * n2))) * (1.0 + (((0.17000000178813934326171875 * near_) * n1) * paint_)));
+                            }
+                        }
+                        if ((!raw) && (n2 > 0.0))
+                        {
+                            float2 g_1 = float2(q_2.x / 2.5, q_2.y / 1.2999999523162841796875);
+                            float2 f = fast::max(fwidth(g_1), float2(0.001000000047497451305389404296875));
+                            float2 h_1 = float2(0.01600000075995922088623046875, 0.02199999988079071044921875);
+                            float2 s = fast::clamp(((h_1 - abs(fract(g_1 + float2(0.5)) - float2(0.5))) / f) + float2(0.5), float2(0.0), float2(1.0)) * fast::min(float2(1.0), (h_1 * 2.0) / f);
+                            e *= (1.0 - ((0.20000000298023223876953125 * fast::max(s.x, s.y)) * n2));
+                        }
+                        e *= (1.0 - (0.2800000011920928955078125 * (1.0 - smoothstep(0.0, 1.5, q_2.y))));
+                    }
+                    else
+                    {
+                        if (k == 16)
+                        {
+                            float2 w1 = float2x2(float2(0.800000011920928955078125, -0.60000002384185791015625), float2(0.60000002384185791015625, 0.800000011920928955078125)) * in.W;
+                            float2 w2 = float2x2(float2(0.36000001430511474609375, 0.930000007152557373046875), float2(-0.930000007152557373046875, 0.36000001430511474609375)) * in.W;
+                            float2 param_15 = w1 * float2(0.04500000178813934326171875, 0.0599999986588954925537109375);
+                            float n = _noise(param_15) - 0.5;
+                            w2 += float2(5.0 * n);
+                            float2 param_16 = w2 * 0.12999999523162841796875;
+                            w1 += float2(3.0 * _noise(param_16));
+                            float2 param_17 = (w2 * float2(0.17000000178813934326171875, 0.2899999916553497314453125)) + float2(7.0);
+                            float m = _noise(param_17) - 0.5;
+                            float2 param_18 = (w1 * float2(0.3300000131130218505859375, 0.23999999463558197021484375)) + float2(11.0);
+                            m = (0.699999988079071044921875 * m) + (0.5 * (abs(_noise(param_18) - 0.5) - 0.2199999988079071044921875));
+                            float2 param_19 = (w1 * float2(1.10000002384185791015625, 0.800000011920928955078125)) + float2(3.0);
+                            float2 param_20 = w2 * float2(2.2999999523162841796875, 2.900000095367431640625);
+                            float t = (_noise(param_19) - 0.5) + (0.5 * (_noise(param_20) - 0.5));
+                            c *= (((1.0 + (0.3400000035762786865234375 * n)) + ((0.2599999904632568359375 * m) * (1.0 - smoothstep(300.0, 1100.0, d)))) + ((0.20000000298023223876953125 * t) * (1.0 - smoothstep(40.0, 260.0, d))));
+                            float3 _2107;
+                            if (_109.lampDay > 1.5)
+                            {
+                                float3 param_21 = c;
+                                _2107 = shine(param_21, under, mown, _109);
+                            }
+                            else
+                            {
+                                _2107 = mix((c * float3(0.4199999868869781494140625, 0.4600000083446502685546875, 0.62000000476837158203125)) + float3(0.0199999995529651641845703125, 0.026000000536441802978515625, 0.0500000007450580596923828125), c, float3(_109.lampDay));
+                            }
+                            float3 param_22 = c;
+                            float3 param_23 = _2107;
+                            float3 param_24 = in.P;
+                            float3 _2131 = lampOn(param_22, param_23, param_24, gShade, _109);
+                            e = _2131;
+                        }
+                        else
+                        {
+                            float3 param_25 = c;
+                            float3 param_26 = c;
+                            float3 param_27 = in.P;
+                            float3 _2139 = lampOn(param_25, param_26, param_27, gShade, _109);
+                            e = _2139;
+                        }
                     }
                 }
             }
         }
-        float3 param_22 = e;
-        float3 param_23 = in.P;
-        out.O = float4(air(param_22, param_23, _109, gl_FragCoord), 1.0);
+        float3 param_28 = e;
+        float3 param_29 = in.P;
+        out.O = float4(air(param_28, param_29, _109, gl_FragCoord), 1.0);
         if (d > 260.0)
         {
             out.O.w = 0.300000011920928955078125;
@@ -639,18 +705,18 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
             }
             if (up > 0.5)
             {
-                float _2025;
+                float _2199;
                 if (k == 3)
                 {
-                    _2025 = 0.20999999344348907470703125;
+                    _2199 = 0.20999999344348907470703125;
                 }
                 else
                 {
-                    _2025 = (k > 20) ? 0.4000000059604644775390625 : 0.02999999932944774627685546875;
+                    _2199 = (k > 20) ? 0.4000000059604644775390625 : 0.02999999932944774627685546875;
                 }
-                float3 param_24 = in.P;
-                float param_25 = _2025;
-                gShade = shaded(param_24, param_25, onBody, _109, mapA, mapASmplr, mapB, mapBSmplr) * ((k == 1) ? 0.3499999940395355224609375 : 1.0);
+                float3 param_30 = in.P;
+                float param_31 = _2199;
+                gShade = shaded(param_30, param_31, onBody, _109, mapA, mapASmplr, mapB, mapBSmplr) * ((k == 1) ? 0.3499999940395355224609375 : 1.0);
             }
         }
     }
@@ -664,58 +730,58 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
         float in_ = 1.0;
         if (nr > 0.0)
         {
-            float2 param_26 = floor(in.W / float2(1.2000000476837158203125)) * 1.7000000476837158203125;
-            n_2 = _noise(param_26) - 0.5;
-            float2 param_27 = in.W * float2(1.2999999523162841796875, 1.89999997615814208984375);
-            m_1 = _noise(param_27) - 0.5;
+            float2 param_32 = floor(in.W / float2(1.2000000476837158203125)) * 1.7000000476837158203125;
+            n_2 = _noise(param_32) - 0.5;
+            float2 param_33 = in.W * float2(1.2999999523162841796875, 1.89999997615814208984375);
+            m_1 = _noise(param_33) - 0.5;
         }
         float3 own = c;
         if (in.D.w > 0.00200000009499490261077880859375)
         {
-            float g_1 = ((in.D.w - 0.5) * length(float2(dfdx(in.W.x), dfdy(in.W.x)) + float2(dfdx(in.W.y), dfdy(in.W.y)))) / fast::max(length(float2(dfdx(in.D.w), dfdy(in.D.w))), 9.9999997473787516355514526367188e-06);
+            float g_2 = ((in.D.w - 0.5) * length(float2(dfdx(in.W.x), dfdy(in.W.x)) + float2(dfdx(in.W.y), dfdy(in.W.y)))) / fast::max(length(float2(dfdx(in.D.w), dfdy(in.D.w))), 9.9999997473787516355514526367188e-06);
             float w = fast::max(0.02999999932944774627685546875, 0.699999988079071044921875 * fast::max(fwidth(in.W.x), fwidth(in.W.y)));
-            in_ = smoothstep(-w, w, g_1);
-            c = mix(in.D.xyz, float3(0.62000000476837158203125, 0.62000000476837158203125, 0.60000002384185791015625), float3(smoothstep(0.1599999964237213134765625 + w, 0.1599999964237213134765625 - w, g_1)));
+            in_ = smoothstep(-w, w, g_2);
+            c = mix(in.D.xyz, float3(0.62000000476837158203125, 0.62000000476837158203125, 0.60000002384185791015625), float3(smoothstep(0.1599999964237213134765625 + w, 0.1599999964237213134765625 - w, g_2)));
             own *= (1.0 + (((_109.bare * 0.25) * m_1) * nr));
         }
         c *= ((1.0 + (_109.bare * (((0.14000000059604644775390625 * n_2) * nr) + ((0.070000000298023223876953125 * m_1) * nr)))) * (1.0 - ((0.3400000035762786865234375 * fast::max(q_3.x, q_3.y)) * _109.bare)));
         c = mix(own, c, float3(in_));
-        float3 param_28 = c;
-        float3 param_29 = c;
-        float3 param_30 = shine(param_28, under, mown, _109);
-        float3 param_31 = c;
-        float3 param_32 = cold(param_29, param_30, _109);
-        float3 param_33 = in.P;
-        float3 _2227 = lampOn(param_31, param_32, param_33, gShade, _109);
-        float3 param_34 = _2227;
-        float3 param_35 = in.P;
-        out.O = float4(air(param_34, param_35, _109, gl_FragCoord), 1.0);
+        float3 param_34 = c;
+        float3 param_35 = c;
+        float3 param_36 = shine(param_34, under, mown, _109);
+        float3 param_37 = c;
+        float3 param_38 = cold(param_35, param_36, _109);
+        float3 param_39 = in.P;
+        float3 _2400 = lampOn(param_37, param_38, param_39, gShade, _109);
+        float3 param_40 = _2400;
+        float3 param_41 = in.P;
+        out.O = float4(air(param_40, param_41, _109, gl_FragCoord), 1.0);
     }
     else
     {
         if (k == 6)
         {
             float far = 1.0 - smoothstep(2500.0, 6000.0, d);
-            float2 param_36 = float2(in.W.x / 90.0, 3.0);
-            float n1_1 = _noise(param_36) - 0.5;
-            float2 param_37 = float2(in.W.x / 470.0, (in.W.y / 900.0) + 11.0);
-            float n0 = _noise(param_37) - 0.5;
-            float2 param_38 = float2(in.W.x / 21.0, 8.0 + (in.W.y / 60.0));
-            float n2_1 = _noise(param_38) - 0.5;
-            float h_1 = ((in.W.y + (46.0 * n0)) + (13.0 * n1_1)) + (5.0 * n2_1);
-            float g_2 = fast::max(fwidth(in.W.y), 0.4000000059604644775390625);
+            float2 param_42 = float2(in.W.x / 90.0, 3.0);
+            float n1_1 = _noise(param_42) - 0.5;
+            float2 param_43 = float2(in.W.x / 470.0, (in.W.y / 900.0) + 11.0);
+            float n0 = _noise(param_43) - 0.5;
+            float2 param_44 = float2(in.W.x / 21.0, 8.0 + (in.W.y / 60.0));
+            float n2_1 = _noise(param_44) - 0.5;
+            float h_2 = ((in.W.y + (46.0 * n0)) + (13.0 * n1_1)) + (5.0 * n2_1);
+            float g_3 = fast::max(fwidth(in.W.y), 0.4000000059604644775390625);
             float3 q_4 = float3(0.689999997615814208984375, 0.611999988555908203125, 0.486000001430511474609375);
             for (int i = 1; i < 15; i++)
             {
-                q_4 = mix(q_4, _2362[i], float3(fast::clamp(((_2384[i] - h_1) / g_2) + 0.5, 0.0, 1.0)));
+                q_4 = mix(q_4, _2535[i], float3(fast::clamp(((_2557[i] - h_2) / g_3) + 0.5, 0.0, 1.0)));
             }
-            float2 param_39 = float2((in.W.x / 38.0) + (2.0 * n0), h_1 / 210.0);
-            float f_2 = _noise(param_39) - 0.5;
+            float2 param_45 = float2((in.W.x / 38.0) + (2.0 * n0), h_2 / 210.0);
+            float f_2 = _noise(param_45) - 0.5;
             float lum = dot(c, float3(0.4000000059604644775390625)) / 0.864000022411346435546875;
             float rock = 1.0;
             float3 own_1 = c;
             c = q_4 * fast::clamp(0.519999980926513671875 + (0.2700000107288360595703125 * lum), 0.5, 0.800000011920928955078125);
-            float v = (h_1 / 23.0) + (1.10000002384185791015625 * f_2);
+            float v = (h_2 / 23.0) + (1.10000002384185791015625 * f_2);
             float i_1 = floor(v);
             float led = smoothstep(0.550000011920928955078125 + (0.300000011920928955078125 * n1_1), 0.9700000286102294921875, fract(v)) * smoothstep(-0.25, 0.1500000059604644775390625, f_2 + (0.5 * n2_1));
             float cl = 1.0 - smoothstep(350.0, 1500.0, d);
@@ -723,10 +789,10 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
             float jt = 0.0;
             if (cl > 0.0)
             {
-                float2 param_40 = float2((in.W.x / 6.0) + (3.0 * n2_1), h_1 / 60.0) + float2(40.0);
-                jt = smoothstep(0.550000011920928955078125, 0.89999997615814208984375, _noise(param_40));
-                float2 param_41 = float2(in.W.x / 90.0, h_1 / 5.0);
-                b_2 = _noise(param_41) - 0.5;
+                float2 param_46 = float2((in.W.x / 6.0) + (3.0 * n2_1), h_2 / 60.0) + float2(40.0);
+                jt = smoothstep(0.550000011920928955078125, 0.89999997615814208984375, _noise(param_46));
+                float2 param_47 = float2(in.W.x / 90.0, h_2 / 5.0);
+                b_2 = _noise(param_47) - 0.5;
             }
             c *= (1.0 - (((0.20000000298023223876953125 * led) + (0.2199999988079071044921875 * jt)) * cl));
             c *= (((1.0 + ((0.4000000059604644775390625 * f_2) * far)) + ((0.2599999904632568359375 * n2_1) * far)) + ((0.23999999463558197021484375 * b_2) * cl));
@@ -735,16 +801,16 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                 rock = smoothstep(-0.100000001490116119384765625, 0.100000001490116119384765625, ((in.D.w * 1.2000000476837158203125) - 0.100000001490116119384765625) - fast::clamp(((0.5 + (0.699999988079071044921875 * n2_1)) + (0.5 * f_2)) + (0.25 * b_2), 0.0, 1.0));
                 c = mix(own_1 * (float3(1.0) + ((float3(0.23999999463558197021484375, 0.17000000178813934326171875, 0.070000000298023223876953125) * n2_1) * far)), c, float3(rock));
             }
-            float3 param_42 = c;
-            float3 param_43 = c;
-            float3 param_44 = shine(param_42, under, mown, _109);
-            float3 param_45 = c;
-            float3 param_46 = cold(param_43, param_44, _109);
-            float3 param_47 = in.P;
-            float3 _2564 = lampOn(param_45, param_46, param_47, gShade, _109);
-            float3 param_48 = _2564;
-            float3 param_49 = in.P;
-            out.O = float4(air(param_48, param_49, _109, gl_FragCoord), 1.0);
+            float3 param_48 = c;
+            float3 param_49 = c;
+            float3 param_50 = shine(param_48, under, mown, _109);
+            float3 param_51 = c;
+            float3 param_52 = cold(param_49, param_50, _109);
+            float3 param_53 = in.P;
+            float3 _2737 = lampOn(param_51, param_52, param_53, gShade, _109);
+            float3 param_54 = _2737;
+            float3 param_55 = in.P;
+            out.O = float4(air(param_54, param_55, _109, gl_FragCoord), 1.0);
         }
         else
         {
@@ -753,74 +819,74 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                 float f0 = 1.0 - smoothstep(70.0, 330.0, d);
                 float f1 = 1.0 - smoothstep(8.0, 42.0, d);
                 float s_1 = in.D.w;
-                float _2598;
+                float _2771;
                 if (f1 > 0.0)
                 {
-                    float2 param_50 = (float2x2(float2(0.800000011920928955078125, 0.60000002384185791015625), float2(-0.60000002384185791015625, 0.800000011920928955078125)) * in.W) * float2(4.599999904632568359375, 5.30000019073486328125);
-                    _2598 = _noise(param_50) - 0.5;
+                    float2 param_56 = (float2x2(float2(0.800000011920928955078125, 0.60000002384185791015625), float2(-0.60000002384185791015625, 0.800000011920928955078125)) * in.W) * float2(4.599999904632568359375, 5.30000019073486328125);
+                    _2771 = _noise(param_56) - 0.5;
                 }
                 else
                 {
-                    _2598 = 0.0;
+                    _2771 = 0.0;
                 }
-                float t_1 = _2598;
+                float t_1 = _2771;
                 if (f0 > 0.0)
                 {
                     if (k == 21)
                     {
-                        float2 param_51 = float2(in.W.x * 0.37000000476837158203125, in.W.y * 0.89999997615814208984375);
-                        float a_3 = _noise(param_51) - 0.5;
-                        float b_3 = in.W.y + (0.300000011920928955078125 * a_3);
+                        float2 param_57 = float2(in.W.x * 0.37000000476837158203125, in.W.y * 0.89999997615814208984375);
+                        float a_4 = _noise(param_57) - 0.5;
+                        float b_3 = in.W.y + (0.300000011920928955078125 * a_4);
                         float i_2 = floor(b_3);
                         float v_1 = b_3 - i_2;
                         float h1 = fract(sin((i_2 * 12.98980045318603515625) + 4.099999904632568359375) * 43758.546875);
-                        float g_3 = fast::max(fwidth(b_3), 0.01200000010430812835693359375);
+                        float g_4 = fast::max(fwidth(b_3), 0.01200000010430812835693359375);
                         float wide = 1.2999999523162841796875 + (2.599999904632568359375 * h1);
-                        float u = (((in.W.x + (0.550000011920928955078125 * a_3)) + ((h1 - 0.5) * v_1)) / wide) + (17.0 * h1);
-                        float j = floor(u + 0.5);
+                        float u_1 = (((in.W.x + (0.550000011920928955078125 * a_4)) + ((h1 - 0.5) * v_1)) / wide) + (17.0 * h1);
+                        float j = floor(u_1 + 0.5);
                         float h2 = fract(sin((j * 78.233001708984375) + (i_2 * 37.700000762939453125)) * 43758.546875);
-                        float gu = fast::max(fwidth(u), 0.0040000001899898052215576171875);
-                        float2 param_52 = float2((in.W.x * 0.89999997615814208984375) + (i_2 * 7.30000019073486328125), in.W.y * 2.900000095367431640625);
-                        float n_3 = _noise(param_52) - 0.5;
-                        float seam = ((1.0 - smoothstep(0.0199999995529651641845703125 + (0.039999999105930328369140625 * h1), (0.039999999105930328369140625 + (0.0500000007450580596923828125 * h1)) + g_3, v_1 + (0.100000001490116119384765625 * n_3))) * fast::min(1.0, 0.0599999986588954925537109375 / g_3)) * step(0.20000000298023223876953125, h1);
-                        float joint_1 = ((1.0 - smoothstep(0.0, (0.5 * gu) + ((0.0350000001490116119384765625 / wide) * (1.0 + (2.0 * n_3))), abs((u + (0.100000001490116119384765625 * n_3)) - j))) * fast::min(1.0, 0.0500000007450580596923828125 / (wide * gu))) * step(0.3499999940395355224609375, h2);
-                        c *= ((1.0 + (f0 * (((((0.2199999988079071044921875 * a_3) + (0.20000000298023223876953125 * n_3)) + (0.1599999964237213134765625 * (fract(sin((floor(u) * 39.299999237060546875) + (i_2 * 11.1000003814697265625)) * 43758.546875) - 0.5))) - (0.3400000035762786865234375 * seam)) - (0.319999992847442626953125 * joint_1)))) + ((0.2199999988079071044921875 * t_1) * f1));
-                        s_1 += ((((f0 * s_1) * (1.0 - s_1)) * 2.2000000476837158203125) * (a_3 + n_3));
+                        float gu = fast::max(fwidth(u_1), 0.0040000001899898052215576171875);
+                        float2 param_58 = float2((in.W.x * 0.89999997615814208984375) + (i_2 * 7.30000019073486328125), in.W.y * 2.900000095367431640625);
+                        float n_3 = _noise(param_58) - 0.5;
+                        float seam = ((1.0 - smoothstep(0.0199999995529651641845703125 + (0.039999999105930328369140625 * h1), (0.039999999105930328369140625 + (0.0500000007450580596923828125 * h1)) + g_4, v_1 + (0.100000001490116119384765625 * n_3))) * fast::min(1.0, 0.0599999986588954925537109375 / g_4)) * step(0.20000000298023223876953125, h1);
+                        float joint_1 = ((1.0 - smoothstep(0.0, (0.5 * gu) + ((0.0350000001490116119384765625 / wide) * (1.0 + (2.0 * n_3))), abs((u_1 + (0.100000001490116119384765625 * n_3)) - j))) * fast::min(1.0, 0.0500000007450580596923828125 / (wide * gu))) * step(0.3499999940395355224609375, h2);
+                        c *= ((1.0 + (f0 * (((((0.2199999988079071044921875 * a_4) + (0.20000000298023223876953125 * n_3)) + (0.1599999964237213134765625 * (fract(sin((floor(u_1) * 39.299999237060546875) + (i_2 * 11.1000003814697265625)) * 43758.546875) - 0.5))) - (0.3400000035762786865234375 * seam)) - (0.319999992847442626953125 * joint_1)))) + ((0.2199999988079071044921875 * t_1) * f1));
+                        s_1 += ((((f0 * s_1) * (1.0 - s_1)) * 2.2000000476837158203125) * (a_4 + n_3));
                     }
                     else
                     {
                         if (k == 22)
                         {
-                            float2 param_53 = float2(in.W.x * 0.300000011920928955078125, in.W.y * 0.5);
-                            float2 param_54 = float2((in.W.x * 1.14999997615814208984375) + (0.5 * _noise(param_53)), in.W.y * 0.1599999964237213134765625);
-                            float r = _noise(param_54) - 0.5;
-                            float2 param_55 = float2(in.W.x * 0.3300000131130218505859375, in.W.y * 0.62000000476837158203125) + float2(9.0);
-                            float n_4 = _noise(param_55) - 0.5;
-                            float _2853;
+                            float2 param_59 = float2(in.W.x * 0.300000011920928955078125, in.W.y * 0.5);
+                            float2 param_60 = float2((in.W.x * 1.14999997615814208984375) + (0.5 * _noise(param_59)), in.W.y * 0.1599999964237213134765625);
+                            float r = _noise(param_60) - 0.5;
+                            float2 param_61 = float2(in.W.x * 0.3300000131130218505859375, in.W.y * 0.62000000476837158203125) + float2(9.0);
+                            float n_4 = _noise(param_61) - 0.5;
+                            float _3026;
                             if (f1 > 0.0)
                             {
-                                float2 param_56 = (in.W * float2(4.30000019073486328125, 5.900000095367431640625)) + float2(31.0);
-                                _2853 = smoothstep(0.7200000286102294921875, 0.7799999713897705078125, _noise(param_56) + (0.1599999964237213134765625 * t_1));
+                                float2 param_62 = (in.W * float2(4.30000019073486328125, 5.900000095367431640625)) + float2(31.0);
+                                _3026 = smoothstep(0.7200000286102294921875, 0.7799999713897705078125, _noise(param_62) + (0.1599999964237213134765625 * t_1));
                             }
                             else
                             {
-                                _2853 = 0.0;
+                                _3026 = 0.0;
                             }
-                            float st = _2853;
+                            float st = _3026;
                             c *= ((1.0 + (f0 * ((0.300000011920928955078125 * fast::min(r, 0.119999997317790985107421875)) + (0.20000000298023223876953125 * n_4)))) + ((0.1599999964237213134765625 * t_1) * f1));
                             c = mix(c, float3(dot(c, float3(0.4199999868869781494140625))) + float3(0.0599999986588954925537109375), float3((0.20000000298023223876953125 * st) * f1));
                             s_1 += ((((f0 * s_1) * (1.0 - s_1)) * 2.2000000476837158203125) * (n_4 + r));
                         }
                         else
                         {
-                            float2 u_1 = in.W / float2(2.400000095367431640625, 2.2000000476837158203125);
-                            float2 w_1 = fast::max(fwidth(u_1), float2(0.00200000009499490261077880859375));
-                            float2 q_5 = fast::clamp(((abs(fract(u_1) - float2(0.5)) - float2(0.4000000059604644775390625)) / w_1) + float2(0.5), float2(0.0), float2(1.0)) * fast::min(float2(1.0), float2(0.20000000298023223876953125) / w_1);
+                            float2 u_2 = in.W / float2(2.400000095367431640625, 2.2000000476837158203125);
+                            float2 w_1 = fast::max(fwidth(u_2), float2(0.00200000009499490261077880859375));
+                            float2 q_5 = fast::clamp(((abs(fract(u_2) - float2(0.5)) - float2(0.4000000059604644775390625)) / w_1) + float2(0.5), float2(0.0), float2(1.0)) * fast::min(float2(1.0), float2(0.20000000298023223876953125) / w_1);
                             float bar = fast::max(q_5.x, q_5.y);
-                            float2 param_57 = float2(in.W.x * 1.7000000476837158203125, in.W.y * 0.12999999523162841796875);
-                            float run_1 = _noise(param_57) - 0.5;
-                            float2 param_58 = (in.W * float2(0.310000002384185791015625, 0.4199999868869781494140625)) + float2(5.0);
-                            float n_5 = _noise(param_58) - 0.5;
+                            float2 param_63 = float2(in.W.x * 1.7000000476837158203125, in.W.y * 0.12999999523162841796875);
+                            float run_1 = _noise(param_63) - 0.5;
+                            float2 param_64 = (in.W * float2(0.310000002384185791015625, 0.4199999868869781494140625)) + float2(5.0);
+                            float n_5 = _noise(param_64) - 0.5;
                             float3 field_ = mix(c * (0.89999997615814208984375 + (0.300000011920928955078125 * n_5)), (float3(0.2700000107288360595703125, 0.3300000131130218505859375, 0.189999997615814208984375) * dot(c, float3(0.62000000476837158203125))) * 1.7000000476837158203125, float3(0.550000011920928955078125 * smoothstep(0.0199999995529651641845703125, 0.300000011920928955078125, n_5 + (0.300000011920928955078125 * run_1))));
                             c = mix(field_, c * 1.12999999523162841796875, float3(bar * f0)) * ((1.0 + ((0.2599999904632568359375 * run_1) * f0)) + ((0.100000001490116119384765625 * t_1) * f1));
                         }
@@ -828,39 +894,39 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                 }
                 mown = smoothstep(0.36000001430511474609375, 0.63999998569488525390625, s_1);
                 c = mix(c, in.D.xyz * (1.0 + ((0.300000011920928955078125 * t_1) * f1)), float3(mown));
-                float3 param_59 = c;
-                float3 param_60 = c;
-                float3 param_61 = shine(param_59, under, mown, _109);
-                float3 param_62 = c;
-                float3 param_63 = cold(param_60, param_61, _109);
-                float3 param_64 = in.P;
-                float3 _3039 = lampOn(param_62, param_63, param_64, gShade, _109);
-                float3 param_65 = _3039;
-                float3 param_66 = in.P;
-                out.O = float4(air(param_65, param_66, _109, gl_FragCoord), 1.0);
+                float3 param_65 = c;
+                float3 param_66 = c;
+                float3 param_67 = shine(param_65, under, mown, _109);
+                float3 param_68 = c;
+                float3 param_69 = cold(param_66, param_67, _109);
+                float3 param_70 = in.P;
+                float3 _3212 = lampOn(param_68, param_69, param_70, gShade, _109);
+                float3 param_71 = _3212;
+                float3 param_72 = in.P;
+                out.O = float4(air(param_71, param_72, _109, gl_FragCoord), 1.0);
             }
             else
             {
                 if (k == 7)
                 {
                     float f_3 = fwidth(in.W.y);
-                    float2 param_67 = float2(in.W.x * 0.0599999986588954925537109375, in.W.y * 0.20999999344348907470703125);
-                    float n_6 = _noise(param_67) - 0.5;
-                    float2 param_68 = float2(in.W.x * 0.2899999916553497314453125, floor(in.W.y) * 3.7000000476837158203125);
-                    float m_2 = _noise(param_68) - 0.5;
+                    float2 param_73 = float2(in.W.x * 0.0599999986588954925537109375, in.W.y * 0.20999999344348907470703125);
+                    float n_6 = _noise(param_73) - 0.5;
+                    float2 param_74 = float2(in.W.x * 0.2899999916553497314453125, floor(in.W.y) * 3.7000000476837158203125);
+                    float m_2 = _noise(param_74) - 0.5;
                     float v_2 = abs(fract(in.W.y + (0.5 * n_6)) - 0.5) * 2.0;
                     float s_2 = mix(smoothstep(0.4600000083446502685546875, 0.89999997615814208984375, v_2 + (0.2199999988079071044921875 * m_2)), 0.300000011920928955078125, smoothstep(0.119999997317790985107421875, 0.4199999868869781494140625, f_3));
                     c *= ((1.0 - (0.4199999868869781494140625 * s_2)) * ((1.0 + (0.2599999904632568359375 * n_6)) + ((0.119999997317790985107421875 * m_2) * (1.0 - smoothstep(200.0, 700.0, d)))));
-                    float3 param_69 = c;
-                    float3 param_70 = c;
-                    float3 param_71 = shine(param_69, under, mown, _109);
-                    float3 param_72 = c;
-                    float3 param_73 = cold(param_70, param_71, _109);
-                    float3 param_74 = in.P;
-                    float3 _3129 = lampOn(param_72, param_73, param_74, gShade, _109);
-                    float3 param_75 = _3129;
-                    float3 param_76 = in.P;
-                    out.O = float4(air(param_75, param_76, _109, gl_FragCoord), 1.0);
+                    float3 param_75 = c;
+                    float3 param_76 = c;
+                    float3 param_77 = shine(param_75, under, mown, _109);
+                    float3 param_78 = c;
+                    float3 param_79 = cold(param_76, param_77, _109);
+                    float3 param_80 = in.P;
+                    float3 _3302 = lampOn(param_78, param_79, param_80, gShade, _109);
+                    float3 param_81 = _3302;
+                    float3 param_82 = in.P;
+                    out.O = float4(air(param_81, param_82, _109, gl_FragCoord), 1.0);
                 }
                 else
                 {
@@ -872,39 +938,39 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                         float f2 = 1.0 - smoothstep(260.0, 1100.0, d);
                         float f3 = 1.0 - smoothstep(700.0, 2600.0, d);
                         float wd_ = step(0.00200000009499490261077880859375, in.D.w);
-                        float _3180;
+                        float _3354;
                         if ((f3 * wd_) > 0.0)
                         {
-                            float2 param_77 = w1_1 * float2(0.100000001490116119384765625, 0.12999999523162841796875);
-                            _3180 = _noise(param_77) - 0.5;
+                            float2 param_83 = w1_1 * float2(0.100000001490116119384765625, 0.12999999523162841796875);
+                            _3354 = _noise(param_83) - 0.5;
                         }
                         else
                         {
-                            _3180 = 0.0;
+                            _3354 = 0.0;
                         }
-                        float n_7 = _3180;
-                        float _3196;
+                        float n_7 = _3354;
+                        float _3370;
                         if ((f2 * wd_) > 0.0)
                         {
-                            float2 param_78 = (wb.yx * float2(0.2700000107288360595703125, 0.3300000131130218505859375)) + float2(3.0);
-                            _3196 = _noise(param_78) - 0.5;
+                            float2 param_84 = (wb.yx * float2(0.2700000107288360595703125, 0.3300000131130218505859375)) + float2(3.0);
+                            _3370 = _noise(param_84) - 0.5;
                         }
                         else
                         {
-                            _3196 = 0.0;
+                            _3370 = 0.0;
                         }
-                        float m_3 = _3196;
-                        float _3215;
+                        float m_3 = _3370;
+                        float _3389;
                         if ((f1_1 * wd_) > 0.0)
                         {
-                            float2 param_79 = (w1_1 * float2(0.800000011920928955078125, 0.89999997615814208984375)) + float2(9.0);
-                            _3215 = _noise(param_79) - 0.5;
+                            float2 param_85 = (w1_1 * float2(0.800000011920928955078125, 0.89999997615814208984375)) + float2(9.0);
+                            _3389 = _noise(param_85) - 0.5;
                         }
                         else
                         {
-                            _3215 = 0.0;
+                            _3389 = 0.0;
                         }
-                        float t_2 = _3215;
+                        float t_2 = _3389;
                         float see = 0.0;
                         float cr = 0.0;
                         float one = 0.0;
@@ -920,25 +986,25 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                         if (see > 0.0)
                         {
                             float2 id = floor(q_6);
-                            float2 param_80 = id * 1.37000000476837158203125;
-                            float2 param_81 = (id * 1.90999996662139892578125) + float2(5.0);
-                            float2 h2_1 = float2(_noise(param_80), _noise(param_81));
+                            float2 param_86 = id * 1.37000000476837158203125;
+                            float2 param_87 = (id * 1.90999996662139892578125) + float2(5.0);
+                            float2 h2_1 = float2(_noise(param_86), _noise(param_87));
                             cr = length((fract(q_6) - float2(0.5)) - ((h2_1 - float2(0.5)) * 0.699999988079071044921875));
                             one = h2_1.x - 0.5;
                             float is = step(fract((h2_1.x * 7.69999980926513671875) + (h2_1.y * 3.099999904632568359375)), in.D.w) * (1.0 - smoothstep(0.4000000059604644775390625, 0.560000002384185791015625, cr + (0.89999997615814208984375 * fast::max(0.0, 0.5 - in.D.w))));
                             cover = mix(cover, fast::max(is, smoothstep(0.699999988079071044921875, 0.949999988079071044921875, in.D.w)), see);
                         }
-                        float _3399;
+                        float _3573;
                         if ((f1_1 * wd_) > 0.0)
                         {
-                            float2 param_82 = (w1_1 * float2(1.2999999523162841796875, 1.5)) + float2(4.0);
-                            _3399 = smoothstep(-0.3400000035762786865234375, 0.3400000035762786865234375, ((_noise(param_82) - 0.5) + (0.5 * t_2)) + (0.300000011920928955078125 * m_3)) - 0.5;
+                            float2 param_88 = (w1_1 * float2(1.2999999523162841796875, 1.5)) + float2(4.0);
+                            _3573 = smoothstep(-0.3400000035762786865234375, 0.3400000035762786865234375, ((_noise(param_88) - 0.5) + (0.5 * t_2)) + (0.300000011920928955078125 * m_3)) - 0.5;
                         }
                         else
                         {
-                            _3399 = 0.0;
+                            _3573 = 0.0;
                         }
-                        float tuft = _3399;
+                        float tuft = _3573;
                         float3 w_2 = in.D.xyz * ((((1.0 + ((0.4199999868869781494140625 * n_7) * f3)) + (((0.300000011920928955078125 * m_3) * f2) * (0.25 + (0.75 * on)))) + ((0.2599999904632568359375 * tuft) * f1_1)) + (see * ((0.20000000298023223876953125 - (0.4199999868869781494140625 * smoothstep(0.119999997317790985107421875, 0.660000026226043701171875, cr))) + (0.2599999904632568359375 * one))));
                         if ((cover < 0.9900000095367431640625) && (d < 2600.0))
                         {
@@ -947,78 +1013,78 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                             float h2_2 = 1.0 - smoothstep(30.0, 120.0, d);
                             float h3 = 1.0 - smoothstep(170.0, 460.0, d);
                             float h4 = (1.0 - h3) * (1.0 - smoothstep(1400.0, 2600.0, d));
-                            float _3498;
+                            float _3671;
                             if (h2_2 > 0.0)
                             {
-                                float2 param_83 = g2 * float2(0.62000000476837158203125, 0.85000002384185791015625);
-                                _3498 = (0.17000000178813934326171875 * (_noise(param_83) - 0.5)) * h2_2;
+                                float2 param_89 = g2 * float2(0.62000000476837158203125, 0.85000002384185791015625);
+                                _3671 = (0.17000000178813934326171875 * (_noise(param_89) - 0.5)) * h2_2;
                             }
                             else
                             {
-                                _3498 = 0.0;
+                                _3671 = 0.0;
                             }
-                            float _3514;
+                            float _3687;
                             if (g1 > 0.0)
                             {
-                                float2 param_84 = w1_1 * float2(5.30000019073486328125, 6.69999980926513671875);
-                                _3514 = (0.1599999964237213134765625 * (_noise(param_84) - 0.5)) * g1;
+                                float2 param_90 = w1_1 * float2(5.30000019073486328125, 6.69999980926513671875);
+                                _3687 = (0.1599999964237213134765625 * (_noise(param_90) - 0.5)) * g1;
                             }
                             else
                             {
-                                _3514 = 0.0;
+                                _3687 = 0.0;
                             }
-                            float _3547;
+                            float _3720;
                             if (h3 > 0.0)
                             {
-                                float2 param_85 = (w1_1 * float2(0.085000000894069671630859375, 0.115000002086162567138671875)) + float2(7.0);
-                                _3547 = _noise(param_85) - 0.5;
+                                float2 param_91 = (w1_1 * float2(0.085000000894069671630859375, 0.115000002086162567138671875)) + float2(7.0);
+                                _3720 = _noise(param_91) - 0.5;
                             }
                             else
                             {
-                                _3547 = 0.0;
+                                _3720 = 0.0;
                             }
-                            float _3566;
+                            float _3739;
                             if (h4 > 0.0)
                             {
-                                float2 param_86 = (g2 * float2(0.02099999971687793731689453125, 0.02700000070035457611083984375)) + float2(3.0);
-                                _3566 = _noise(param_86) - 0.5;
+                                float2 param_92 = (g2 * float2(0.02099999971687793731689453125, 0.02700000070035457611083984375)) + float2(3.0);
+                                _3739 = _noise(param_92) - 0.5;
                             }
                             else
                             {
-                                _3566 = 0.0;
+                                _3739 = 0.0;
                             }
-                            c *= (float3(1.0) + ((float3(_3498 + _3514) + (mix(float3(0.17000000178813934326171875), float3(0.23999999463558197021484375, 0.17000000178813934326171875, 0.070000000298023223876953125), float3(fast::clamp(((c.x + c.y) - (2.0 * c.z)) * 5.0, 0.0, 1.0))) * ((_3547 * h3) + (_3566 * h4)))) * _109.bare));
+                            c *= (float3(1.0) + ((float3(_3671 + _3687) + (mix(float3(0.17000000178813934326171875), float3(0.23999999463558197021484375, 0.17000000178813934326171875, 0.070000000298023223876953125), float3(fast::clamp(((c.x + c.y) - (2.0 * c.z)) * 5.0, 0.0, 1.0))) * ((_3720 * h3) + (_3739 * h4)))) * _109.bare));
                         }
                         c = mix(c, w_2, float3(cover));
-                        float3 param_87 = c;
-                        float3 param_88 = c;
-                        float3 param_89 = shine(param_87, under, mown, _109);
-                        float3 e_1 = cold(param_88, param_89, _109);
+                        float3 param_93 = c;
+                        float3 param_94 = c;
+                        float3 param_95 = shine(param_93, under, mown, _109);
+                        float3 e_1 = cold(param_94, param_95, _109);
                         if (_109.frosty.w > 0.0199999995529651641845703125)
                         {
                             e_1 = mix(e_1, _109.frosty.xyz * 0.920000016689300537109375, float3((_109.frosty.w * cover) * fast::clamp((0.4600000083446502685546875 + ((0.800000011920928955078125 * m_3) * f2)) + ((0.5 * t_2) * f1_1), 0.0, 0.89999997615814208984375)));
                         }
-                        float3 param_90 = c;
-                        float3 param_91 = e_1;
-                        float3 param_92 = in.P;
-                        float3 _3638 = lampOn(param_90, param_91, param_92, gShade, _109);
-                        float3 param_93 = _3638;
-                        float3 param_94 = in.P;
-                        out.O = float4(air(param_93, param_94, _109, gl_FragCoord), 1.0);
+                        float3 param_96 = c;
+                        float3 param_97 = e_1;
+                        float3 param_98 = in.P;
+                        float3 _3811 = lampOn(param_96, param_97, param_98, gShade, _109);
+                        float3 param_99 = _3811;
+                        float3 param_100 = in.P;
+                        out.O = float4(air(param_99, param_100, _109, gl_FragCoord), 1.0);
                     }
                     else
                     {
-                        bool _3652 = (k == 0) || (k == 20);
-                        bool _3661;
-                        if (!_3652)
+                        bool _3825 = (k == 0) || (k == 20);
+                        bool _3834;
+                        if (!_3825)
                         {
-                            _3661 = (k > 23) && (k < 28);
+                            _3834 = (k > 23) && (k < 28);
                         }
                         else
                         {
-                            _3661 = _3652;
+                            _3834 = _3825;
                         }
-                        if (_3661)
+                        if (_3834)
                         {
                             float3 rk = in.D.xyz;
                             bool bare_ = k == 27;
@@ -1032,79 +1098,79 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                             if (bed)
                             {
                                 float up_1 = in.P.y + _109.stand.y;
-                                float _3718;
+                                float _3890;
                                 if (level_)
                                 {
-                                    _3718 = 0.0;
+                                    _3890 = 0.0;
                                 }
                                 else
                                 {
-                                    _3718 = 0.01200000010430812835693359375 * in.W.x;
+                                    _3890 = 0.01200000010430812835693359375 * in.W.x;
                                 }
-                                B = float2(((in.W.x + in.W.y) - (1.39999997615814208984375 * up_1)) * 0.75, (up_1 * 0.38999998569488525390625) + _3718);
+                                B = float2(((in.W.x + in.W.y) - (1.39999997615814208984375 * up_1)) * 0.75, (up_1 * 0.38999998569488525390625) + _3890);
                                 gb = fast::max(fwidth(B.y), 0.00999999977648258209228515625);
                                 k = 0;
                             }
                             float2 w1_2 = float2x2(float2(0.800000011920928955078125, 0.60000002384185791015625), float2(-0.60000002384185791015625, 0.800000011920928955078125)) * W0;
-                            float2 _3743;
+                            float2 _3915;
                             if ((bed && (!solid_)) && (!level_))
                             {
-                                _3743 = float2(B.x * 4.099999904632568359375, B.y * 0.550000011920928955078125);
+                                _3915 = float2(B.x * 4.099999904632568359375, B.y * 0.550000011920928955078125);
                             }
                             else
                             {
-                                _3743 = w1_2;
+                                _3915 = w1_2;
                             }
-                            float2 wd = _3743;
+                            float2 wd = _3915;
                             float2 w2_1 = float2x2(float2(0.36000001430511474609375, 0.930000007152557373046875), float2(-0.930000007152557373046875, 0.36000001430511474609375)) * (W0 - (float2(1.2000000476837158203125, 1.60000002384185791015625) * (in.P.y + _109.stand.y)));
                             float f1_2 = 1.0 - smoothstep(4.0, 26.0, d);
                             float f2_1 = 1.0 - smoothstep(30.0, 120.0, d);
                             float f3_1 = 1.0 - smoothstep(170.0, 460.0, d);
                             float f4 = smoothstep(170.0, 460.0, d) * (1.0 - smoothstep(1400.0, 2600.0, d));
-                            float _3788;
+                            float _3960;
                             if (f1_2 > 0.0)
                             {
-                                float2 param_95 = w1_2 * float2(5.30000019073486328125, 6.69999980926513671875);
-                                _3788 = _noise(param_95) - 0.5;
+                                float2 param_101 = w1_2 * float2(5.30000019073486328125, 6.69999980926513671875);
+                                _3960 = _noise(param_101) - 0.5;
                             }
                             else
                             {
-                                _3788 = 0.0;
+                                _3960 = 0.0;
                             }
-                            float t_3 = _3788;
-                            float _3801;
+                            float t_3 = _3960;
+                            float _3973;
                             if (f2_1 > 0.0)
                             {
-                                float2 param_96 = w2_1 * float2(0.62000000476837158203125, 0.85000002384185791015625);
-                                _3801 = _noise(param_96) - 0.5;
+                                float2 param_102 = w2_1 * float2(0.62000000476837158203125, 0.85000002384185791015625);
+                                _3973 = _noise(param_102) - 0.5;
                             }
                             else
                             {
-                                _3801 = 0.0;
+                                _3973 = 0.0;
                             }
-                            float n_8 = _3801;
-                            float _3814;
+                            float n_8 = _3973;
+                            float _3986;
                             if (f3_1 > 0.0)
                             {
-                                float2 param_97 = (wd * float2(0.085000000894069671630859375, 0.115000002086162567138671875)) + float2(7.0);
-                                _3814 = _noise(param_97) - 0.5;
+                                float2 param_103 = (wd * float2(0.085000000894069671630859375, 0.115000002086162567138671875)) + float2(7.0);
+                                _3986 = _noise(param_103) - 0.5;
                             }
                             else
                             {
-                                _3814 = 0.0;
+                                _3986 = 0.0;
                             }
-                            float m_4 = _3814;
-                            float _3829;
+                            float m_4 = _3986;
+                            float _4001;
                             if (f4 > 0.0)
                             {
-                                float2 param_98 = (w2_1 * float2(0.02099999971687793731689453125, 0.02700000070035457611083984375)) + float2(3.0);
-                                _3829 = _noise(param_98) - 0.5;
+                                float2 param_104 = (w2_1 * float2(0.02099999971687793731689453125, 0.02700000070035457611083984375)) + float2(3.0);
+                                _4001 = _noise(param_104) - 0.5;
                             }
                             else
                             {
-                                _3829 = 0.0;
+                                _4001 = 0.0;
                             }
-                            float M = _3829;
+                            float M = _4001;
                             float q_7 = 0.0;
                             float3 a_ = float3(0.0);
                             float3 b_ = a_;
@@ -1112,82 +1178,82 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                             float3 pa = a_;
                             float ha = 0.5;
                             float he = 0.5;
-                            bool _3858;
+                            bool _4030;
                             if (solid_)
                             {
-                                _3858 = in.D.w > 0.00200000009499490261077880859375;
+                                _4030 = in.D.w > 0.00200000009499490261077880859375;
                             }
                             else
                             {
-                                _3858 = solid_;
+                                _4030 = solid_;
                             }
-                            if (_3858 && (d < 420.0))
+                            if (_4030 && (d < 420.0))
                             {
                                 float up_2 = in.P.y + _109.stand.y;
                                 float x_1 = in.P.x + _109.stand.x;
                                 float y = in.P.z + _109.stand.z;
                                 pa = float3((((in.P.x * 0.949999988079071044921875) + (in.P.z * 0.300000011920928955078125)) + (up_2 * 0.1599999964237213134765625)) + (0.25 * n_8), ((((in.P.z * 0.930000007152557373046875) - (in.P.x * 0.36000001430511474609375)) + (up_2 * 0.2199999988079071044921875)) + 40.0) - (0.25 * n_8), ((up_2 * 0.89999997615814208984375) + (in.P.x * 0.3400000035762786865234375)) - (in.P.z * 0.2700000107288360595703125)) + _109.rift;
-                                float param_99 = pa.x / 9.0;
-                                float param_100 = _109.rift0.x;
-                                float param_101 = up_2;
-                                a_ = joint(param_99, param_100, param_101);
-                                float param_102 = pa.y / 11.0;
-                                float param_103 = _109.rift0.y;
-                                float param_104 = up_2;
-                                b_ = joint(param_102, param_103, param_104);
-                                float param_105 = pa.z / 13.0;
-                                float param_106 = _109.rift0.z;
-                                float param_107 = x_1 - y;
-                                e_ = joint(param_105, param_106, param_107);
+                                float param_105 = pa.x / 9.0;
+                                float param_106 = _109.rift0.x;
+                                float param_107 = up_2;
+                                a_ = joint(param_105, param_106, param_107);
+                                float param_108 = pa.y / 11.0;
+                                float param_109 = _109.rift0.y;
+                                float param_110 = up_2;
+                                b_ = joint(param_108, param_109, param_110);
+                                float param_111 = pa.z / 13.0;
+                                float param_112 = _109.rift0.z;
+                                float param_113 = x_1 - y;
+                                e_ = joint(param_111, param_112, param_113);
                                 ha = fract(sin((a_.y * 7.13000011444091796875) + (b_.y * 3.71000003814697265625)) * 4375.85009765625);
                                 he = fract(sin((e_.y * 5.36999988555908203125) + (a_.y * 1.92999994754791259765625)) * 2917.300048828125);
                             }
-                            float3 _3985;
+                            float3 _4157;
                             if (solid_)
                             {
-                                _3985 = smoothstep(float3(0.300000011920928955078125), float3(0.60000002384185791015625), float3(fwidth(pa.x), fwidth(pa.y), fwidth(pa.z)) / float3(fast::max(fast::max(length(dfdx(in.P)), length(dfdy(in.P))), 9.9999997473787516355514526367188e-05)));
+                                _4157 = smoothstep(float3(0.300000011920928955078125), float3(0.60000002384185791015625), float3(fwidth(pa.x), fwidth(pa.y), fwidth(pa.z)) / float3(fast::max(fast::max(length(dfdx(in.P)), length(dfdy(in.P))), 9.9999997473787516355514526367188e-05)));
                             }
                             else
                             {
-                                _3985 = float3(0.0);
+                                _4157 = float3(0.0);
                             }
-                            float3 gr_ = _3985;
+                            float3 gr_ = _4157;
                             float chip_ = ((ha - 0.5) + (he - 0.5)) * fast::min(gr_.x, fast::min(gr_.y, gr_.z));
                             if (in.D.w > 0.00200000009499490261077880859375)
                             {
                                 float2 gx = float2(dfdx(in.D.w), dfdy(in.D.w));
-                                float2 a_4 = float2(length(dfdx(in.W)), length(dfdy(in.W)));
-                                float px = fast::max(a_4.x, a_4.y);
-                                float g_4 = (in.D.w - 0.5) / fast::max(length(gx / fast::max(a_4, float2(9.9999997473787516355514526367188e-06))), 9.9999997473787516355514526367188e-06);
+                                float2 a_5 = float2(length(dfdx(in.W)), length(dfdy(in.W)));
+                                float px = fast::max(a_5.x, a_5.y);
+                                float g_5 = (in.D.w - 0.5) / fast::max(length(gx / fast::max(a_5, float2(9.9999997473787516355514526367188e-06))), 9.9999997473787516355514526367188e-06);
                                 float w_3 = fast::max(0.3499999940395355224609375, 0.699999988079071044921875 * px);
                                 if (k == 0)
                                 {
                                     float at = fast::min(1.0, 3.0 * fast::min(in.D.w, 1.0 - in.D.w));
-                                    float _4090;
+                                    float _4262;
                                     if (solid_)
                                     {
-                                        _4090 = ((((0.4199999868869781494140625 * m_4) * f3_1) + (((0.3400000035762786865234375 * chip_) * f3_1) * f2_1)) + ((0.3400000035762786865234375 * n_8) * f2_1)) + ((0.1599999964237213134765625 * t_3) * f1_2);
+                                        _4262 = ((((0.4199999868869781494140625 * m_4) * f3_1) + (((0.3400000035762786865234375 * chip_) * f3_1) * f2_1)) + ((0.3400000035762786865234375 * n_8) * f2_1)) + ((0.1599999964237213134765625 * t_3) * f1_2);
                                     }
                                     else
                                     {
-                                        float _4116;
+                                        float _4288;
                                         if (level_)
                                         {
-                                            _4116 = (((0.300000011920928955078125 * m_4) * f3_1) + ((0.449999988079071044921875 * n_8) * f2_1)) + ((0.2199999988079071044921875 * t_3) * f1_2);
+                                            _4288 = (((0.300000011920928955078125 * m_4) * f3_1) + ((0.449999988079071044921875 * n_8) * f2_1)) + ((0.2199999988079071044921875 * t_3) * f1_2);
                                         }
                                         else
                                         {
-                                            _4116 = (((0.85000002384185791015625 * m_4) * f3_1) + ((0.60000002384185791015625 * n_8) * f2_1)) + ((0.20000000298023223876953125 * t_3) * f1_2);
+                                            _4288 = (((0.85000002384185791015625 * m_4) * f3_1) + ((0.60000002384185791015625 * n_8) * f2_1)) + ((0.20000000298023223876953125 * t_3) * f1_2);
                                         }
-                                        _4090 = _4116;
+                                        _4262 = _4288;
                                     }
-                                    q_7 = smoothstep(-w_3, w_3, g_4 + ((at * _4090) / fast::max(length(gx / fast::max(a_4, float2(9.9999997473787516355514526367188e-06))), 9.9999997473787516355514526367188e-06)));
+                                    q_7 = smoothstep(-w_3, w_3, g_5 + ((at * _4262) / fast::max(length(gx / fast::max(a_5, float2(9.9999997473787516355514526367188e-06))), 9.9999997473787516355514526367188e-06)));
                                     float e_2 = smoothstep(0.0599999986588954925537109375, 0.439999997615814208984375, in.D.w + (at * (((0.1599999964237213134765625 * n_8) * f2_1) + ((0.100000001490116119384765625 * t_3) * f1_2))));
                                     c = mix(c, mix(c, rk, float3(0.550000011920928955078125)) * float3(0.930000007152557373046875, 0.87000000476837158203125, 0.790000021457672119140625), float3(0.85000002384185791015625 * e_2));
                                 }
                                 else
                                 {
-                                    q_7 = smoothstep(-w_3, w_3, ((g_4 + ((0.5 * m_4) * f3_1)) + ((0.300000011920928955078125 * n_8) * f2_1)) + ((0.300000011920928955078125 * t_3) * f1_2));
+                                    q_7 = smoothstep(-w_3, w_3, ((g_5 + ((0.5 * m_4) * f3_1)) + ((0.300000011920928955078125 * n_8) * f2_1)) + ((0.300000011920928955078125 * t_3) * f1_2));
                                 }
                             }
                             if ((solid_ && (q_7 > 0.00999999977648258209228515625)) && (d < 420.0))
@@ -1198,43 +1264,43 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                                 float far_1 = 1.0 - smoothstep(120.0, 420.0, d);
                                 float px_1 = fast::max(fwidth(in.P.x) + fwidth(in.P.z), fwidth(in.P.y));
                                 float lies = abs(fast::normalize(cross(dfdx(in.P), dfdy(in.P))).y);
-                                float3 a_5 = a_;
+                                float3 a_6 = a_;
                                 float3 b_4 = b_;
                                 float3 e_3 = e_;
                                 float3 run_ = smoothstep(float3(0.2199999988079071044921875), float3(0.5), float3(length(float2(dfdx(pa.x), dfdy(pa.x))), length(float2(dfdx(pa.y), dfdy(pa.y))), length(float2(dfdx(pa.z), dfdy(pa.z)))) / float3(fast::max(px_1, 9.9999997473787516355514526367188e-05)));
                                 float tone = (0.1500000059604644775390625 * (ha - 0.5)) + (0.119999997317790985107421875 * (he - 0.5));
                                 float cr_1 = 0.0;
-                                float3 param_108 = a_5;
-                                float param_109 = 9.0;
-                                float param_110 = px_1;
-                                float param_111 = d;
-                                cr_1 = fast::max(cr_1, (step(0.25, fract((a_5.y * 0.617999970912933349609375) + (floor((up_3 / 21.0) + (0.37000000476837158203125 * a_5.y)) * 0.37000000476837158203125))) * crack(param_108, param_109, param_110, param_111)) * run_.x);
-                                float3 param_112 = b_4;
-                                float param_113 = 11.0;
-                                float param_114 = px_1;
-                                float param_115 = d;
-                                cr_1 = fast::max(cr_1, ((0.800000011920928955078125 * step(0.449999988079071044921875, fract((b_4.y * 0.617999970912933349609375) + (floor((up_3 / 17.0) + (0.61000001430511474609375 * b_4.y)) * 0.4099999964237213134765625)))) * crack(param_112, param_113, param_114, param_115)) * run_.y);
-                                float3 param_116 = e_3;
-                                float param_117 = 13.0;
-                                float param_118 = px_1;
-                                float param_119 = d;
-                                cr_1 = fast::max(cr_1, ((0.800000011920928955078125 * step(0.550000011920928955078125, he)) * crack(param_116, param_117, param_118, param_119)) * run_.z);
-                                float hw = fract(sin((a_5.y * 91.6999969482421875) + 2.2999999523162841796875) * 7351.7001953125);
+                                float3 param_114 = a_6;
+                                float param_115 = 9.0;
+                                float param_116 = px_1;
+                                float param_117 = d;
+                                cr_1 = fast::max(cr_1, (step(0.25, fract((a_6.y * 0.617999970912933349609375) + (floor((up_3 / 21.0) + (0.37000000476837158203125 * a_6.y)) * 0.37000000476837158203125))) * crack(param_114, param_115, param_116, param_117)) * run_.x);
+                                float3 param_118 = b_4;
+                                float param_119 = 11.0;
+                                float param_120 = px_1;
+                                float param_121 = d;
+                                cr_1 = fast::max(cr_1, ((0.800000011920928955078125 * step(0.449999988079071044921875, fract((b_4.y * 0.617999970912933349609375) + (floor((up_3 / 17.0) + (0.61000001430511474609375 * b_4.y)) * 0.4099999964237213134765625)))) * crack(param_118, param_119, param_120, param_121)) * run_.y);
+                                float3 param_122 = e_3;
+                                float param_123 = 13.0;
+                                float param_124 = px_1;
+                                float param_125 = d;
+                                cr_1 = fast::max(cr_1, ((0.800000011920928955078125 * step(0.550000011920928955078125, he)) * crack(param_122, param_123, param_124, param_125)) * run_.z);
+                                float hw = fract(sin((a_6.y * 91.6999969482421875) + 2.2999999523162841796875) * 7351.7001953125);
                                 float uw = fract((up_3 / 26.0) + hw);
-                                float wet_ = (((((step(0.550000011920928955078125, hw) * smoothstep(0.12999999523162841796875, 0.0199999995529651641845703125, a_5.x + (0.0500000007450580596923828125 * abs(m_4)))) * smoothstep(1.0, 0.959999978542327880859375, uw)) * smoothstep(0.25, 0.75, uw)) * run_.x) * far_1) * smoothstep(0.7200000286102294921875, 0.5, lies);
+                                float wet_ = (((((step(0.550000011920928955078125, hw) * smoothstep(0.12999999523162841796875, 0.0199999995529651641845703125, a_6.x + (0.0500000007450580596923828125 * abs(m_4)))) * smoothstep(1.0, 0.959999978542327880859375, uw)) * smoothstep(0.25, 0.75, uw)) * run_.x) * far_1) * smoothstep(0.7200000286102294921875, 0.5, lies);
                                 rk *= ((1.0 + (far_1 * ((tone + ((0.2199999988079071044921875 * m_4) * f3_1)) + ((0.100000001490116119384765625 * n_8) * f2_1)))) - (0.519999980926513671875 * cr_1));
                                 if (wet_ > 0.0040000001899898052215576171875)
                                 {
-                                    float2 param_120 = float2(a_5.y * 0.37000000476837158203125, up_3 * 0.02099999971687793731689453125);
-                                    rk = mix(rk, rk * float3(0.660000026226043701171875, 0.689999997615814208984375, 0.7200000286102294921875), float3((0.699999988079071044921875 * wet_) * smoothstep(0.449999988079071044921875, 0.62000000476837158203125, _noise(param_120))));
+                                    float2 param_126 = float2(a_6.y * 0.37000000476837158203125, up_3 * 0.02099999971687793731689453125);
+                                    rk = mix(rk, rk * float3(0.660000026226043701171875, 0.689999997615814208984375, 0.7200000286102294921875), float3((0.699999988079071044921875 * wet_) * smoothstep(0.449999988079071044921875, 0.62000000476837158203125, _noise(param_126))));
                                 }
                                 if (!bare_)
                                 {
                                     float turf = (step(0.4199999868869781494140625, fract((e_3.y * 0.617999970912933349609375) + 0.20000000298023223876953125)) * smoothstep(1.5, 0.300000011920928955078125, (((e_3.x * 13.0) + (1.60000002384185791015625 * m_4)) + ((2.599999904632568359375 * n_8) * f2_1)) + ((1.2000000476837158203125 * t_3) * f1_2))) * (1.0 - smoothstep(200.0, 420.0, d));
                                     if (turf > 0.0040000001899898052215576171875)
                                     {
-                                        float2 param_121 = float2((x_2 * 0.100000001490116119384765625) + (e_3.y * 7.30000019073486328125), y_1 * 0.100000001490116119384765625);
-                                        turf *= smoothstep(0.5, 0.699999988079071044921875, _noise(param_121) + ((0.300000011920928955078125 * n_8) * f2_1));
+                                        float2 param_127 = float2((x_2 * 0.100000001490116119384765625) + (e_3.y * 7.30000019073486328125), y_1 * 0.100000001490116119384765625);
+                                        turf *= smoothstep(0.5, 0.699999988079071044921875, _noise(param_127) + ((0.300000011920928955078125 * n_8) * f2_1));
                                     }
                                     if (turf > 0.0040000001899898052215576171875)
                                     {
@@ -1246,23 +1312,23 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                             {
                                 if (((bed && (!solid_)) && (q_7 > 0.00999999977648258209228515625)) && (d < 480.0))
                                 {
-                                    float a_6 = m_4;
-                                    float jx = (B.x * 0.061999998986721038818359375) + (bend * (((0.100000001490116119384765625 * sin((B.y * 0.37000000476837158203125) + (B.x * 0.02099999971687793731689453125))) + (0.0500000007450580596923828125 * sin((B.y * 0.829999983310699462890625) + 2.0))) + (0.0599999986588954925537109375 * a_6)));
+                                    float a_7 = m_4;
+                                    float jx = (B.x * 0.061999998986721038818359375) + (bend * (((0.100000001490116119384765625 * sin((B.y * 0.37000000476837158203125) + (B.x * 0.02099999971687793731689453125))) + (0.0500000007450580596923828125 * sin((B.y * 0.829999983310699462890625) + 2.0))) + (0.0599999986588954925537109375 * a_7)));
                                     float bl = floor(jx);
                                     float h2_3 = fract(sin((bl * 78.233001708984375) + 1.7000000476837158203125) * 43758.546875);
-                                    float b_5 = (((B.y + ((bend * 0.5) * a_6)) + (1.0499999523162841796875 * sin((B.y * 0.61000001430511474609375) + ((bend * B.x) * 0.02300000004470348358154296875)))) + (0.60000002384185791015625 * sin(((B.y * 0.2700000107288360595703125) - ((bend * B.x) * 0.0130000002682209014892578125)) + 1.0))) + (bend * ((1.39999997615814208984375 * h2_3) + (((h2_3 - 0.5) * 2.599999904632568359375) * (fract(jx) - 0.5))));
+                                    float b_5 = (((B.y + ((bend * 0.5) * a_7)) + (1.0499999523162841796875 * sin((B.y * 0.61000001430511474609375) + ((bend * B.x) * 0.02300000004470348358154296875)))) + (0.60000002384185791015625 * sin(((B.y * 0.2700000107288360595703125) - ((bend * B.x) * 0.0130000002682209014892578125)) + 1.0))) + (bend * ((1.39999997615814208984375 * h2_3) + (((h2_3 - 0.5) * 2.599999904632568359375) * (fract(jx) - 0.5))));
                                     float i_3 = floor(b_5);
                                     float h1_1 = fract(sin((i_3 * 12.98980045318603515625) + 4.099999904632568359375) * 43758.546875);
-                                    float _4672;
+                                    float _4844;
                                     if (level_)
                                     {
-                                        _4672 = smoothstep(0.86000001430511474609375, 0.60000002384185791015625, abs(fast::normalize(cross(dfdx(in.P), dfdy(in.P))).y));
+                                        _4844 = smoothstep(0.86000001430511474609375, 0.60000002384185791015625, abs(fast::normalize(cross(dfdx(in.P), dfdy(in.P))).y));
                                     }
                                     else
                                     {
-                                        _4672 = 1.0;
+                                        _4844 = 1.0;
                                     }
-                                    float far_2 = ((1.0 - smoothstep(130.0, 480.0, d)) * smoothstep(0.119999997317790985107421875, 0.449999988079071044921875, in.D.w)) * _4672;
+                                    float far_2 = ((1.0 - smoothstep(130.0, 480.0, d)) * smoothstep(0.119999997317790985107421875, 0.449999988079071044921875, in.D.w)) * _4844;
                                     float v_3 = b_5 - i_3;
                                     float e1 = fast::min(fract(jx), 1.0 - fract(jx));
                                     float over_1 = 0.0;
@@ -1270,29 +1336,29 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                                     float line = 1.0 - (0.75 * smoothstep(40.0, 260.0, d));
                                     if ((h1_1 > 0.37999999523162841796875) && (v_3 < 0.519999980926513671875))
                                     {
-                                        float2 param_122 = float2((B.x * 0.07500000298023223876953125) + (i_3 * 5.099999904632568359375), (i_3 * 2.2999999523162841796875) + (B.y * 0.1500000059604644775390625));
-                                        float u_2 = smoothstep(0.36000001430511474609375, 0.920000016689300537109375, _noise(param_122));
-                                        float top = (0.039999999105930328369140625 + ((0.4600000083446502685546875 * u_2) * h1_1)) + gb;
-                                        over_1 = (((smoothstep(top, 0.1500000059604644775390625 * top, v_3) * smoothstep(-gb, gb, v_3)) * (0.25 + (0.75 * u_2))) * smoothstep(0.0, 0.3499999940395355224609375, u_2)) * smoothstep(0.0, 0.1599999964237213134765625, e1);
+                                        float2 param_128 = float2((B.x * 0.07500000298023223876953125) + (i_3 * 5.099999904632568359375), (i_3 * 2.2999999523162841796875) + (B.y * 0.1500000059604644775390625));
+                                        float u_3 = smoothstep(0.36000001430511474609375, 0.920000016689300537109375, _noise(param_128));
+                                        float top = (0.039999999105930328369140625 + ((0.4600000083446502685546875 * u_3) * h1_1)) + gb;
+                                        over_1 = (((smoothstep(top, 0.1500000059604644775390625 * top, v_3) * smoothstep(-gb, gb, v_3)) * (0.25 + (0.75 * u_3))) * smoothstep(0.0, 0.3499999940395355224609375, u_3)) * smoothstep(0.0, 0.1599999964237213134765625, e1);
                                     }
                                     if ((e1 < 0.0500000007450580596923828125) && (h2_3 > 0.550000011920928955078125))
                                     {
-                                        float2 param_123 = float2(B.y * 0.60000002384185791015625, bl);
-                                        cr_2 = ((0.4000000059604644775390625 + (0.60000002384185791015625 * h2_3)) * smoothstep(0.0500000007450580596923828125, 0.0, e1)) * smoothstep(0.3499999940395355224609375, 0.60000002384185791015625, _noise(param_123));
+                                        float2 param_129 = float2(B.y * 0.60000002384185791015625, bl);
+                                        cr_2 = ((0.4000000059604644775390625 + (0.60000002384185791015625 * h2_3)) * smoothstep(0.0500000007450580596923828125, 0.0, e1)) * smoothstep(0.3499999940395355224609375, 0.60000002384185791015625, _noise(param_129));
                                     }
                                     float hold = (-m_4) * f3_1;
-                                    float _4791;
+                                    float _4963;
                                     if (f2_1 > 0.0)
                                     {
-                                        float2 param_124 = float2(B.x * 0.800000011920928955078125, B.y * 1.7000000476837158203125);
-                                        _4791 = (_noise(param_124) - 0.5) * f2_1;
+                                        float2 param_130 = float2(B.x * 0.800000011920928955078125, B.y * 1.7000000476837158203125);
+                                        _4963 = (_noise(param_130) - 0.5) * f2_1;
                                     }
                                     else
                                     {
-                                        _4791 = 0.0;
+                                        _4963 = 0.0;
                                     }
-                                    float fl = _4791;
-                                    rk *= (1.0 + (far_2 * (((((0.119999997317790985107421875 * (h1_1 - 0.5)) + (0.300000011920928955078125 * a_6)) + (0.3400000035762786865234375 * hold)) - ((((0.319999992847442626953125 * over_1) * fast::min(1.0, 0.300000011920928955078125 / gb)) + (0.17000000178813934326171875 * cr_2)) * line)) + (0.300000011920928955078125 * fl))));
+                                    float fl = _4963;
+                                    rk *= (1.0 + (far_2 * (((((0.119999997317790985107421875 * (h1_1 - 0.5)) + (0.300000011920928955078125 * a_7)) + (0.3400000035762786865234375 * hold)) - ((((0.319999992847442626953125 * over_1) * fast::min(1.0, 0.300000011920928955078125 / gb)) + (0.17000000178813934326171875 * cr_2)) * line)) + (0.300000011920928955078125 * fl))));
                                     rk *= mix(float3(1.0), float3(1.0299999713897705078125, 1.0, 0.939999997615814208984375), float3(fast::clamp(0.5 + (2.0 * hold), 0.0, 1.0) * far_2));
                                 }
                             }
@@ -1302,80 +1368,80 @@ fragment land_soft_f_out land_soft_f(land_soft_f_in in [[stage_in]], constant Gi
                                 mown *= (1.0 - q_7);
                             }
                             c = mix(c, rk, float3(q_7));
-                            bool _4866 = f1_2 > 0.0;
-                            bool _4872;
-                            if (_4866)
+                            bool _5038 = f1_2 > 0.0;
+                            bool _5044;
+                            if (_5038)
                             {
-                                _4872 = in.D.w > 0.00200000009499490261077880859375;
+                                _5044 = in.D.w > 0.00200000009499490261077880859375;
                             }
                             else
                             {
-                                _4872 = _4866;
+                                _5044 = _5038;
                             }
-                            if (_4872 && (k == 0))
+                            if (_5044 && (k == 0))
                             {
-                                float2 u_3 = w1_2 * 15.0;
-                                float2 id_1 = mod(floor(u_3), float2(97.0));
-                                float2 h_2 = fract(sin(float2(dot(id_1, float2(12.71000003814697265625, 31.1700000762939453125)), dot(id_1, float2(26.950000762939453125, 18.3299999237060546875)))) * 437.584991455078125);
-                                float w_4 = fast::max(fast::max(fwidth(u_3.x), fwidth(u_3.y)), 0.0199999995529651641845703125);
-                                float2 r_1 = fast::normalize((h_2 * 2.0) - float2(0.9900000095367431640625));
-                                float2 v_4 = (fract(u_3) - float2(0.5)) + ((h_2.yx - float2(0.5)) * 0.36000001430511474609375);
+                                float2 u_4 = w1_2 * 15.0;
+                                float2 id_1 = mod(floor(u_4), float2(97.0));
+                                float2 h_3 = fract(sin(float2(dot(id_1, float2(12.71000003814697265625, 31.1700000762939453125)), dot(id_1, float2(26.950000762939453125, 18.3299999237060546875)))) * 437.584991455078125);
+                                float w_4 = fast::max(fast::max(fwidth(u_4.x), fwidth(u_4.y)), 0.0199999995529651641845703125);
+                                float2 r_1 = fast::normalize((h_3 * 2.0) - float2(0.9900000095367431640625));
+                                float2 v_4 = (fract(u_4) - float2(0.5)) + ((h_3.yx - float2(0.5)) * 0.36000001430511474609375);
                                 v_4 = float2(dot(v_4, r_1), (v_4.y * r_1.x) - (v_4.x * r_1.y));
-                                float lump = (0.5 * length(v_4)) + (0.5 * fast::max(abs(v_4.x), fast::max(abs((0.5 * v_4.x) + (0.87000000476837158203125 * v_4.y)) * (1.0 + (0.5 * h_2.y)), abs((0.5 * v_4.x) - (0.87000000476837158203125 * v_4.y)) * (1.4500000476837158203125 - (0.449999988079071044921875 * h_2.x)))));
-                                float st_1 = step(h_2.x, in.D.w * 1.25) * (1.0 - smoothstep(-w_4, w_4, (lump - 0.070000000298023223876953125) - ((0.20999999344348907470703125 * h_2.y) * h_2.y)));
-                                c = mix(mix(g0, c, float3(0.75)), in.D.xyz * ((0.839999973773956298828125 + (0.2800000011920928955078125 * fract((h_2.x * 7.30000019073486328125) + h_2.y))) + (0.5 * v_4.x)), float3((st_1 * f1_2) * 0.699999988079071044921875));
+                                float lump = (0.5 * length(v_4)) + (0.5 * fast::max(abs(v_4.x), fast::max(abs((0.5 * v_4.x) + (0.87000000476837158203125 * v_4.y)) * (1.0 + (0.5 * h_3.y)), abs((0.5 * v_4.x) - (0.87000000476837158203125 * v_4.y)) * (1.4500000476837158203125 - (0.449999988079071044921875 * h_3.x)))));
+                                float st_1 = step(h_3.x, in.D.w * 1.25) * (1.0 - smoothstep(-w_4, w_4, (lump - 0.070000000298023223876953125) - ((0.20999999344348907470703125 * h_3.y) * h_3.y)));
+                                c = mix(mix(g0, c, float3(0.75)), in.D.xyz * ((0.839999973773956298828125 + (0.2800000011920928955078125 * fract((h_3.x * 7.30000019073486328125) + h_3.y))) + (0.5 * v_4.x)), float3((st_1 * f1_2) * 0.699999988079071044921875));
                             }
                             c *= (float3(1.0) + ((float3(((0.17000000178813934326171875 * n_8) * f2_1) + ((0.1599999964237213134765625 * t_3) * f1_2)) + (mix(float3(0.17000000178813934326171875), float3(0.23999999463558197021484375, 0.17000000178813934326171875, 0.070000000298023223876953125), float3(fast::clamp(((c.x + c.y) - (2.0 * c.z)) * 5.0, 0.0, 1.0))) * ((m_4 * f3_1) + (M * f4)))) * _109.bare));
-                            float3 param_125 = c;
-                            float3 param_126 = c;
-                            float3 param_127 = shine(param_125, under, mown, _109);
-                            float3 param_128 = c;
-                            float3 param_129 = cold(param_126, param_127, _109);
-                            float3 param_130 = in.P;
-                            float3 _5083 = lampOn(param_128, param_129, param_130, gShade, _109);
-                            float3 param_131 = _5083;
-                            float3 param_132 = in.P;
-                            out.O = float4(air(param_131, param_132, _109, gl_FragCoord), 1.0);
+                            float3 param_131 = c;
+                            float3 param_132 = c;
+                            float3 param_133 = shine(param_131, under, mown, _109);
+                            float3 param_134 = c;
+                            float3 param_135 = cold(param_132, param_133, _109);
+                            float3 param_136 = in.P;
+                            float3 _5254 = lampOn(param_134, param_135, param_136, gShade, _109);
+                            float3 param_137 = _5254;
+                            float3 param_138 = in.P;
+                            out.O = float4(air(param_137, param_138, _109, gl_FragCoord), 1.0);
                         }
                         else
                         {
                             if (k == 1)
                             {
-                                float2 param_133 = (in.W * float2(0.3499999940395355224609375, 0.0500000007450580596923828125)) + float2(_109.time * 0.25, 0.0);
-                                float2 param_134 = (in.W * float2(1.7000000476837158203125, 0.2199999988079071044921875)) - float2(_109.time * 0.5, 0.0);
-                                float w_5 = (_noise(param_133) * 0.60000002384185791015625) + (_noise(param_134) * 0.4000000059604644775390625);
+                                float2 param_139 = (in.W * float2(0.3499999940395355224609375, 0.0500000007450580596923828125)) + float2(_109.time * 0.25, 0.0);
+                                float2 param_140 = (in.W * float2(1.7000000476837158203125, 0.2199999988079071044921875)) - float2(_109.time * 0.5, 0.0);
+                                float w_5 = (_noise(param_139) * 0.60000002384185791015625) + (_noise(param_140) * 0.4000000059604644775390625);
                                 float f_4 = smoothstep(4.0, 500.0, d);
-                                float3 param_135 = c;
-                                float3 e_4 = shine(param_135, under, mown, _109);
+                                float3 param_141 = c;
+                                float3 e_4 = shine(param_141, under, mown, _109);
                                 e_4 = mix(e_4, float3(dot(e_4, float3(0.300000011920928955078125, 0.550000011920928955078125, 0.1500000059604644775390625))), float3(0.449999988079071044921875 * _109.glow.w));
                                 e_4 = mix(e_4, _109.sky, float3(((0.300000011920928955078125 + (0.100000001490116119384765625 * _109.glow.w)) + ((0.449999988079071044921875 - (0.0599999986588954925537109375 * _109.glow.w)) * f_4)) + ((0.2199999988079071044921875 * (w_5 - 0.5)) * (1.0 - (0.5 * f_4)))));
                                 e_4 += (((_109.disc * _109.glow.z) * powr(fast::max(0.0, dot(fast::normalize(in.P.xz), _109.glow.xy)), 60.0)) * smoothstep(0.550000011920928955078125, 0.800000011920928955078125, w_5));
-                                float3 param_136 = c;
-                                float3 param_137 = e_4;
-                                float3 param_138 = in.P;
-                                float3 _5189 = lampOn(param_136, param_137, param_138, gShade, _109);
-                                float3 param_139 = _5189;
-                                float3 param_140 = in.P;
-                                out.O = float4(air(param_139, param_140, _109, gl_FragCoord), 1.0);
+                                float3 param_142 = c;
+                                float3 param_143 = e_4;
+                                float3 param_144 = in.P;
+                                float3 _5360 = lampOn(param_142, param_143, param_144, gShade, _109);
+                                float3 param_145 = _5360;
+                                float3 param_146 = in.P;
+                                out.O = float4(air(param_145, param_146, _109, gl_FragCoord), 1.0);
                             }
                             else
                             {
                                 if (k == 2)
                                 {
-                                    float3 param_141 = c;
-                                    float3 param_142 = in.P;
-                                    out.O = float4(air(param_141, param_142, _109, gl_FragCoord), 1.0);
+                                    float3 param_147 = c;
+                                    float3 param_148 = in.P;
+                                    out.O = float4(air(param_147, param_148, _109, gl_FragCoord), 1.0);
                                 }
                                 else
                                 {
-                                    float3 param_143 = c;
-                                    float3 param_144 = c;
-                                    float3 param_145 = shine(param_143, under, mown, _109);
-                                    float3 param_146 = in.P;
-                                    float3 _5221 = lampOn(param_144, param_145, param_146, gShade, _109);
-                                    float3 param_147 = _5221;
-                                    float3 param_148 = in.P;
-                                    out.O = float4(air(param_147, param_148, _109, gl_FragCoord), 1.0);
+                                    float3 param_149 = c;
+                                    float3 param_150 = c;
+                                    float3 param_151 = shine(param_149, under, mown, _109);
+                                    float3 param_152 = in.P;
+                                    float3 _5392 = lampOn(param_150, param_151, param_152, gShade, _109);
+                                    float3 param_153 = _5392;
+                                    float3 param_154 = in.P;
+                                    out.O = float4(air(param_153, param_154, _109, gl_FragCoord), 1.0);
                                 }
                             }
                         }

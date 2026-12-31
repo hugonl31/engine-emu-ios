@@ -153,7 +153,7 @@ struct Sim {
     int revReal = 0, gearStart = 0; bool lineSelf = false, lineHold = false, lineStop = false;             // keys 71, 72, 73, 88
     double stay = 0;                                     // the automatic holds the car on a hill: how hard its brake is on, 0: not at all
     bool waits = false, walks = false, feet = false;      // waits: at the start line and on the road, also on a hill, nothing moves before the driver has touched something. walks (key 130): out of gear and at a standstill a motorcycle is walked backwards, feet down, as long as the button is held
-    double handSet = 0, hand = 0, handSaid = 0, clutchSaid = 0, handLock = 0, share = 1, burnt = 0, haze = 0; int leverAt = 0; double leverT = -9, gateT = -9;
+    double handSet = 0, hand = 0, handSaid = 0, clutchSaid = 0, handLock = 0, share = 1, burnt = 0, haze = 0; int leverAt = 0; bool handLatch = true; double leverT = -9, gateT = -9;
     bool away = false, lurched = false, lowSaid = false, tugging = false, burnGear = false; int bogged = 0;      // away: not on the starting line, the driver has to bring it there
     double cutT = -1, dragT = 0;                                       // seconds since a crash stopped the engine (-1: none did); the clutch still pulls it down
     double lowT = 0;                                                   // a light engine may hang on one compression for a moment when the throttle flies open, and go on; in automatic it is helped over that point
@@ -522,7 +522,7 @@ struct Sim {
         Engine& E = *e; auto& m = E.mod; const Live& c = liveNow; const HandKind kind = handKind(c, drive.of(index), strip); const double v = std::fabs(E.vel); m.handD = m.handN = 0; m.most = 1e9; m.split = 0.35;
         const double to = E.spec.propeller || (kind == HandKind::Chocks && v > 0.6) ? 0 : handSet;
         hand += clampd(to - hand, -dt / 0.12, dt / 0.18); if (std::fabs(hand - to) < 1e-6) hand = to;
-        if (std::fabs(hand - handSaid) > 0.02 || (hand != handSaid && hand == to)) { handSaid = hand; lever.hand(hand); }
+        if (std::fabs(hand - handSaid) > 0.02 || (hand != handSaid && hand == to)) { handSaid = hand; lever.hand(hand, handLatch); }
         if (std::fabs(E.clutchPedal - clutchSaid) > 0.02) { clutchSaid = E.clutchPedal; lever.clutch(clutchSaid); }
         const Sheet* s = drive.of(index); const bool fwd = front(), all = s && s->drive == Sheet_drive::s_awd; const double a = E.accel / 9.81, wet = wetGrip;
         if (hand <= 0 && !m.held) { handLock = std::max(0.0, handLock - dt * 8); return; }
@@ -1026,6 +1026,7 @@ API void  fo_near(int id, int kind, double x, double z, double v, double load) {
 API void  fo_set(int what, double v) {
     switch (what) {
         case 0: S->box = static_cast<int>(v); if (S->box == 2 && S->e && S->waits) S->toNeutral(); break;      // the clutch in your own hands: it waits out of gear
+        case 131: S->rolling.knock(clampd(v, 0, 1.3)); break;                // an open hole right under the front wheels: how hard
         case 130: S->walks = v > 0; break;                                  // a motorcycle, walked backwards
         case 1: S->tc = v > 0; break;
         case 2: if (S->demo != (v > 0)) { S->demo = v > 0; S->driver.reset(); if (S->e) S->pull.free(*S->e); S->pull.reset(); if (S->e) S->e->mod.leverN = !S->demo && S->listen; if (!S->demo) S->e->neutral(); } break;
@@ -1079,6 +1080,7 @@ API void  fo_set(int what, double v) {
         case 122: S->voices.wink(v > 0); break;                             // the indicator lights (1) or goes out (0)
         case 116: S->temper = std::max(0, std::min(2, static_cast<int>(v))) - 1; break;      // the automatic: 0 eco, 1 normal, 2 sport
         case 115: S->sideways = std::fabs(v); break;                       // m/s^2 across, from a change of lane: the tyres protest
+        case 142: S->handLatch = v > 0.5; break;                                      // pulled to stay (the ratchet clicks), or with its button held in
         case 70: S->handSet = clampd(v, 0, 1); break;                              // handbrake
         case 71: S->revReal = static_cast<int>(v); break;                          // reverse while rolling: 0 refused, 1 like the real car
         case 72: S->gearStart = static_cast<int>(v); break;                        // starter in gear: 0 the gear comes out, 1 like the real car, 2 no car has a switch

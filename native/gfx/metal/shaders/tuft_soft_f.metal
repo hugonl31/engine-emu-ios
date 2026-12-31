@@ -11,6 +11,9 @@ struct Given
     float4 sunA;
     float4 sunB;
     float4 sunTo;
+    float4 gale;
+    float4 wave;
+    float4 runs;
     float4x4 view;
     float4x4 lit;
     float4x4 lit2;
@@ -21,7 +24,7 @@ struct Given
     float4 lampsTo[4];
     float4 glow;
     float4 frosty;
-    packed_float3 blow;
+    packed_float3 stand;
     float time;
     packed_float3 sunY;
     float lampsOn;
@@ -193,8 +196,8 @@ fragment tuft_soft_f_out tuft_soft_f(tuft_soft_f_in in [[stage_in]], constant Gi
     float3 param_3 = c * 0.89999997615814208984375;
     float3 param_4 = e;
     float3 param_5 = in.P;
-    float3 _804 = lampOn(param_3, param_4, param_5, gShade, _60);
-    c = _804;
+    float3 _805 = lampOn(param_3, param_4, param_5, gShade, _60);
+    c = _805;
     float3 param_6 = c;
     float3 param_7 = in.P;
     out.O = float4(air(param_6, param_7, _60, gl_FragCoord), 1.0) * a;

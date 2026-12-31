@@ -11,6 +11,9 @@ struct Given
     float4 sunA;
     float4 sunB;
     float4 sunTo;
+    float4 gale;
+    float4 wave;
+    float4 runs;
     float4x4 view;
     float4x4 lit;
     float4x4 lit2;
@@ -21,7 +24,7 @@ struct Given
     float4 lampsTo[4];
     float4 glow;
     float4 frosty;
-    packed_float3 blow;
+    packed_float3 stand;
     float time;
     packed_float3 sunY;
     float lampsOn;
@@ -51,7 +54,7 @@ struct tuft_hard_v_in
 };
 
 static inline __attribute__((always_inline))
-float over(depth2d<float> m, sampler mSmplr, thread const float2& g, thread const float& h, constant Given& _160)
+float over(depth2d<float> m, sampler mSmplr, thread const float2& g, thread const float& h, constant Given& _165)
 {
     float2 c = (g * 2048.0) + float2(0.5);
     float2 b0 = floor(c);
@@ -66,26 +69,26 @@ float over(depth2d<float> m, sampler mSmplr, thread const float2& g, thread cons
     {
         for (int x = 0; x < 3; x++)
         {
-            float3 _176 = float3((b0 + (float2(u[x], v[y]) * _160.sunTo.w)) / float2(2048.0), 0.5 - (h / 800.0));
-            l += ((wu[x] * wv[y]) * m.sample_compare(mSmplr, _176.xy, _176.z, level(0.0)));
+            float3 _181 = float3((b0 + (float2(u[x], v[y]) * _165.sunTo.w)) / float2(2048.0), 0.5 - (h / 800.0));
+            l += ((wu[x] * wv[y]) * m.sample_compare(mSmplr, _181.xy, _181.z, level(0.0)));
         }
     }
-    float _191;
-    if (_160.sunTo.w > 1.5)
+    float _196;
+    if (_165.sunTo.w > 1.5)
     {
-        _191 = 1.0 - (l / 144.0);
+        _196 = 1.0 - (l / 144.0);
     }
     else
     {
-        _191 = smoothstep(0.23999999463558197021484375, 0.7599999904632568359375, 1.0 - (l / 144.0));
+        _196 = smoothstep(0.23999999463558197021484375, 0.7599999904632568359375, 1.0 - (l / 144.0));
     }
-    return _191;
+    return _196;
 }
 
 static inline __attribute__((always_inline))
-float shaded(thread const float3& p, thread const float& rise, constant Given& _160, depth2d<float> mapA, sampler mapASmplr, depth2d<float> mapB, sampler mapBSmplr)
+float shaded(thread const float3& p, thread const float& rise, constant Given& _165, depth2d<float> mapA, sampler mapASmplr, depth2d<float> mapB, sampler mapBSmplr)
 {
-    if (_160.sunTo.z < 0.00999999977648258209228515625)
+    if (_165.sunTo.z < 0.00999999977648258209228515625)
     {
         return 0.0;
     }
@@ -94,33 +97,40 @@ float shaded(thread const float3& p, thread const float& rise, constant Given& _
     {
         return 0.0;
     }
-    float2 g = p.xz + (_160.sunTo.xy * p.y);
-    float2 a = (g * _160.sunA.z) + _160.sunA.xy;
-    float2 b = (g * _160.sunB.z) + _160.sunB.xy;
+    float2 g = p.xz + (_165.sunTo.xy * p.y);
+    float2 a = (g * _165.sunA.z) + _165.sunA.xy;
+    float2 b = (g * _165.sunB.z) + _165.sunB.xy;
     float2 f = abs(a - float2(0.5));
     float e = smoothstep(0.4699999988079071044921875, 0.49500000476837158203125, fast::max(f.x, f.y));
     float s = 0.0;
     if (e < 1.0)
     {
         float2 param = a;
-        float param_1 = (p.y + rise) + _160.sunA.w;
-        s = over(mapA, mapASmplr, param, param_1, _160);
+        float param_1 = (p.y + rise) + _165.sunA.w;
+        s = over(mapA, mapASmplr, param, param_1, _165);
     }
     if (e > 0.0)
     {
         f = abs(b - float2(0.5));
         float2 param_2 = b;
-        float param_3 = ((p.y + rise) + 0.0599999986588954925537109375) + _160.sunB.w;
-        s = mix(s, over(mapB, mapBSmplr, param_2, param_3, _160) * (1.0 - smoothstep(0.4600000083446502685546875, 0.5, fast::max(f.x, f.y))), e);
+        float param_3 = ((p.y + rise) + 0.0599999986588954925537109375) + _165.sunB.w;
+        s = mix(s, over(mapB, mapBSmplr, param_2, param_3, _165) * (1.0 - smoothstep(0.4600000083446502685546875, 0.5, fast::max(f.x, f.y))), e);
     }
-    return (s * _160.sunTo.z) * (1.0 - smoothstep(170.0, 240.0, d));
+    return (s * _165.sunTo.z) * (1.0 - smoothstep(170.0, 240.0, d));
 }
 
-vertex tuft_hard_v_out tuft_hard_v(tuft_hard_v_in in [[stage_in]], constant Given& _160 [[buffer(0)]], depth2d<float> mapA [[texture(1)]], depth2d<float> mapB [[texture(2)]], sampler mapASmplr [[sampler(1)]], sampler mapBSmplr [[sampler(2)]])
+static inline __attribute__((always_inline))
+float gustAt(thread const float2& p, thread const float2& w, constant Given& _165)
+{
+    float x = (dot(p, _165.gale.xy) + (13.0 * sin((w.x * 0.02099999971687793731689453125) + (w.y * 0.0130000002682209014892578125)))) + (7.0 * sin((w.x * 0.0170000009238719940185546875) - (w.y * 0.034000001847743988037109375)));
+    return (_165.wave.z * sin(_165.wave.x - (x * _165.runs.x))) + (_165.wave.w * sin(_165.wave.y - (x * _165.runs.y)));
+}
+
+vertex tuft_hard_v_out tuft_hard_v(tuft_hard_v_in in [[stage_in]], constant Given& _165 [[buffer(0)]], depth2d<float> mapA [[texture(1)]], depth2d<float> mapB [[texture(2)]], sampler mapASmplr [[sampler(1)]], sampler mapBSmplr [[sampler(2)]])
 {
     tuft_hard_v_out out = {};
     float onBody = 0.0;
-    float3 q = in.pos + float3(_160.at);
+    float3 q = in.pos + float3(_165.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -131,11 +141,27 @@ vertex tuft_hard_v_out tuft_hard_v(tuft_hard_v_in in [[stage_in]], constant Give
     out.C = in.col;
     float3 param = q;
     float param_1 = 0.0500000007450580596923828125;
-    out.S = shaded(param, param_1, _160, mapA, mapASmplr, mapB, mapBSmplr);
-    float gust = (0.60000002384185791015625 + (0.4000000059604644775390625 * sin(((q.x * 0.20999999344348907470703125) + (q.z * 0.17000000178813934326171875)) - (_160.time * 2.2999999523162841796875)))) + (0.25 * sin(((_160.time * 5.099999904632568359375) + (in.pos.x * 3.7000000476837158203125)) + (in.pos.z * 2.099999904632568359375)));
-    q += (((float3(_160.blow) * in.col.w) * gust) * 0.1599999964237213134765625);
+    out.S = shaded(param, param_1, _165, mapA, mapASmplr, mapB, mapBSmplr);
+    float2 w = q.xz + float2(_165.stand[0], _165.stand[2]);
+    float2 param_2 = q.xz;
+    float2 param_3 = w;
+    float g = gustAt(param_2, param_3, _165);
+    float u = _165.gale.z * (1.0 + (_165.gale.w * g));
+    float l = ((0.002199999988079071044921875 * u) * u) / (1.0 + ((0.00260000000707805156707763671875 * u) * u));
+    float sd = dot(_165.gale.xy, _165.runs.zw);
+    float2 D = (((((_165.gale.xy + (_165.runs.zw * (((1.60000002384185791015625 * sd) / sqrt(((1.559999942779541015625 * sd) * sd) + 0.3499999940395355224609375)) - sd))) * in.col.w) * 1.82000005245208740234375) * l) * (1.0 + (0.449999988079071044921875 * sin(((_165.time * (4.400000095367431640625 + (0.800000011920928955078125 * sin(w.x * 0.699999988079071044921875)))) + (w.x * 1.7000000476837158203125)) + (w.y * 1.10000002384185791015625))))) + ((((_165.runs.zw * in.col.w) * 0.89999997615814208984375) * l) * sin(((_165.time * (3.599999904632568359375 + (0.699999988079071044921875 * sin(w.y * 0.89999997615814208984375)))) + (w.x * 1.2999999523162841796875)) - (w.y * 1.89999997615814208984375)));
+    float3 _580 = q;
+    float2 _582 = _580.xz + D;
+    q.x = _582.x;
+    q.z = _582.y;
+    q.y -= ((0.4000000059604644775390625 * l) * length(D));
+    float4 _605 = out.C;
+    float3 _607 = _605.xyz * (1.0 + (((0.5 * l) * _165.gale.w) * g));
+    out.C.x = _607.x;
+    out.C.y = _607.y;
+    out.C.z = _607.z;
     out.P = q;
-    out.gl_Position = _160.view * float4(q, 1.0);
+    out.gl_Position = _165.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

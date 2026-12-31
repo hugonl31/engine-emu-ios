@@ -54,7 +54,10 @@ struct BaseAudioContext::Inner {
 // ==== parameters, on the audio side ===============================================================================
 struct Par {
     double v = 0, lo = -1e38, hi = 1e38; Event* head = nullptr; int mode = SET; double t0 = 0, v0 = 0, goal = 0, tau = 1; bool vary = false; float k = 0; alignas(16) float a[QUANTUM]; std::atomic<float> shown{0}; bool every = false;      // every: per sample, or only its value at the start of the block
-    void add(Event* e, uint64_t now) { if (e->kind == LINEAR || e->kind == EXPONENTIAL) { if (!head && mode == TARGET) { mode = SET; t0 = double(now); v0 = v; } else if (!head) { t0 = double(now); v0 = v; } } Event** p = &head; while (*p && (*p)->t <= e->t) p = &(*p)->next; e->next = *p; *p = e; }
+    // what is due by then
+    void happen(double by, BaseAudioContext::Inner& in) { while (head && head->t <= by) { Event* e = head; if (mode == TARGET) { mode = SET; } switch (e->kind) { case TARGET: if (e->tau <= 0) v = e->v; else { mode = TARGET; goal = e->v; tau = e->tau; } break; default: v = e->v; } t0 = e->t; v0 = v; head = e->next; in.back(Back::EVENT, e); } }
+    // Nobody listens to this sound: then nobody takes away what is long past, while the game goes on telling it 60 times a second. After a quarter of an hour the lists were so long that the callback missed its time (rule 605)
+    void add(Event* e, uint64_t now, BaseAudioContext::Inner& in) { happen(double(now) - 4096, in); if (e->kind == LINEAR || e->kind == EXPONENTIAL) { if (!head && mode == TARGET) { mode = SET; t0 = double(now); v0 = v; } else if (!head) { t0 = double(now); v0 = v; } } Event** p = &head; while (*p && (*p)->t <= e->t) p = &(*p)->next; e->next = *p; *p = e; }
     void cancel(double t, BaseAudioContext::Inner& in) { Event** p = &head; bool ramp = false; while (*p) { if ((*p)->t >= t) { Event* e = *p; ramp |= e == head && (e->kind == LINEAR || e->kind == EXPONENTIAL); *p = e->next; in.back(Back::EVENT, e); } else p = &(*p)->next; } if (ramp && !head && mode == SET) v = v0; }
     void drain(BaseAudioContext::Inner& in) { while (head) { Event* e = head; head = e->next; in.back(Back::EVENT, e); } }
     float clip(double x) const { return float(x < lo ? lo : x > hi ? hi : x); }
@@ -63,7 +66,7 @@ struct Par {
         const double now = double(r.frame); vary = false; int i = 0; if (!head && mode != TARGET) { k = clip(v); return; }
         const double was = v; bool flat = true; float first = 0;
         while (i < QUANTUM) {
-            while (head && head->t <= now + i + 1e-6) { Event* e = head; if (mode == TARGET) { mode = SET; } switch (e->kind) { case TARGET: if (e->tau <= 0) v = e->v; else { mode = TARGET; goal = e->v; tau = e->tau; } break; default: v = e->v; } t0 = e->t; v0 = v; head = e->next; r.in->back(Back::EVENT, e); }
+            happen(now + i + 1e-6, *r.in);
             const int j = head ? int(min<double>(QUANTUM, std::ceil(head->t - now - 1e-6))) : QUANTUM; float* q = a + i; const int n = j - i;
             if (head && (head->kind == LINEAR || head->kind == EXPONENTIAL) && mode != TARGET) {
                 const double span = max(1e-9, head->t - t0), v1 = head->v, x0 = (now + i - t0) / span, dx = 1 / span;
@@ -262,7 +265,7 @@ void BaseAudioContext::Inner::apply() {
         switch (c.op) {
         case Cmd::CONNECT: { auto* e = static_cast<Edge*>(c.a); Edge** q = &e->dst->in[e->in]; while (*q) q = &(*q)->next; *q = e; } break;
         case Cmd::CUT: { auto* e = static_cast<Edge*>(c.a); Edge** q = &e->dst->in[e->in]; while (*q && *q != e) q = &(*q)->next; if (*q) *q = e->next; back(Back::EDGE, e); } break;
-        case Cmd::EVENT: c.par->add(static_cast<Event*>(c.a), r.frame); break;
+        case Cmd::EVENT: c.par->add(static_cast<Event*>(c.a), r.frame, *this); break;
         case Cmd::CANCEL: c.par->cancel(c.x, *this); break;
         case Cmd::MODE: p->count = c.i; p->how = c.j; break;
         case Cmd::KILL: { if (c.i) { SourceProc** q = &sources; while (*q && *q != p) q = &(*q)->next; if (*q) *q = (*q)->next; } back(Back::PROC, p); } break;

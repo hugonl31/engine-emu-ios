@@ -11,6 +11,10 @@ struct Given
     float4 how;
     float4 eaveA[3];
     float4 eaveB[3];
+    float4 puff;
+    float4 gale;
+    float4 wave;
+    float4 runs;
     float4x4 view;
     float4 sunA;
     float4 sunB;
@@ -32,6 +36,8 @@ struct Given
     packed_float3 mid;
     float lampsOn;
     float3 trail;
+    float3 land;
+    float3 stand;
     float3 at;
     float3 sunY;
     float3 eye;
@@ -159,16 +165,25 @@ fragment drop_soft_f_out drop_soft_f(drop_soft_f_in in [[stage_in]], constant Gi
     {
         _544 = _538;
     }
-    float _545;
-    if (_544)
+    bool _552;
+    if (!_544)
     {
-        _545 = step(abs(in.T.y) + (abs(in.T.x) * 0.75), 1.0);
+        _552 = _90.how.z > 4.5;
     }
     else
     {
-        _545 = (1.0 - (in.T.y * in.T.y)) * (1.0 - smoothstep(0.60000002384185791015625, 1.0, abs(in.T.x)));
+        _552 = _544;
     }
-    float k = _545;
+    float _553;
+    if (_552)
+    {
+        _553 = step(abs(in.T.y) + (abs(in.T.x) * 0.75), 1.0);
+    }
+    else
+    {
+        _553 = (1.0 - (in.T.y * in.T.y)) * (1.0 - smoothstep(0.60000002384185791015625, 1.0, abs(in.T.x)));
+    }
+    float k = _553;
     float a = (_90.tint.w * in.A) * k;
     if (a < 0.008000000379979610443115234375)
     {

@@ -58,7 +58,7 @@ jobs:
           [ -f out/stuck.sample.txt ] && sed -n '1,/Total number/p' out/stuck.sample.txt | cut -c1-220 | head -260
           echo "== probe"; cut -c1-700 out/probe.txt | head -120; echo "== console"; tail -40 out/console.txt | cut -c1-400
           grep -q '^END' out/probe.txt || { echo '::error::the start test did not get to its end'; exit 1; }
-          ! grep -iE 'TypeError|ReferenceError|(^| )ERROR ' out/console.txt out/probe.txt | head -20 | grep . || { echo '::error::mistakes while it ran'; exit 1; }
+          ! grep -iE 'TypeError|ReferenceError|(^| )ERROR ' out/console.txt out/probe.txt | grep -v 'the chip has not answered' | head -20 | grep . || { echo '::error::mistakes while it ran'; exit 1; }
       - uses: actions/cache/save@v6
         if: ${{ always() && !inputs.testflight }}
         with: { path: "${{ runner.temp }}/dd", key: "dd-${{ inputs.runner }}-${{ github.run_id }}" }

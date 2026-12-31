@@ -2,6 +2,7 @@
 // Its callers there (view.js, sunmap.js, sky.js ...) also speak to WebGL itself, as gl.g: that is Context here, with the few orders they use, by the same names.
 // Nothing is drawn at once. The orders of a picture go into a list; flush() reads it as a whole, so it knows for every target what has to be kept in memory and what may be forgotten with the tiles of the chip.
 #pragma once
+#include <unordered_set>
 #include "gfx.hpp"
 #include "keys.hpp"
 #include <memory>
@@ -73,7 +74,7 @@ private:
   struct Fixed { State s; int vp[4], sc[4]; bool scis; };
   struct Cmd { Prog3* prog; bool whole, clear; uint8_t bits, mask, nTex; int fixed; Frame u; Texture* tex[4]; const VertexLayout* lay; Buffer *vb, *ib; size_t at; Prim prim; int first, n; float rgba[4]; float z; uint8_t st; };
   struct Leg { const Tex* to; int from, till; bool color = false, depth = false; float rgba[4] = {}, z = 1; uint8_t st = 0; bool shot = false; int w = 0, h = 0; };      // what goes to one target in one go; shot: then the picture is copied
-  std::vector<Cmd> l; std::vector<Fixed> fixed; std::vector<Leg> legs; std::vector<std::unique_ptr<Prog3>> progs; std::vector<Tex*> all; Target *main = nullptr, *thin = nullptr; Texture *made = nullptr, *none = nullptr, *noDepth = nullptr;
+  std::vector<Cmd> l; std::vector<Fixed> fixed; std::vector<Leg> legs; std::vector<std::unique_ptr<Prog3>> progs; std::vector<Tex*> all; std::unordered_set<Mesh*> meshes; /* all it made: what the game has not given back goes with it (another land took 8 to 12 MB for good) */ Target *main = nullptr, *thin = nullptr; Texture *made = nullptr, *none = nullptr, *noDepth = nullptr;
   Leg& leg(); void order(const VertexLayout*, Buffer*, size_t, Buffer*, Prim, int, int); Prog3* find(uint32_t h); void put(Prog3&, int i, const Val&); void stand();      // stand: writes down how everything stands now
 };
 

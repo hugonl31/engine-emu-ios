@@ -122,7 +122,7 @@ public:
   void ahead(const Key& k_) {      // in the background
     const Key k = k_;      // a copy: a block keeps of a reference only the reference
     { std::lock_guard<std::mutex> g(mu); if (pipes.count(k)) return; pipes[k] = { nil, true }; made.push_back(k); }
-    [dev newRenderPipelineStateWithDescriptor:describe(k) completionHandler:^(id<MTLRenderPipelineState> p, NSError* e) { if (!p) log(std::string("pipeline: ") + (e ? e.localizedDescription.UTF8String : "?")); { std::lock_guard<std::mutex> g(mu); pipes[k] = { p, false }; } cv.notify_all(); }];
+    [dev newRenderPipelineStateWithDescriptor:describe(k) completionHandler:^(id<MTLRenderPipelineState> p, NSError* e) { if (!p) log(std::string("pipeline: ") + (e ? e.localizedDescription.UTF8String : "?")); { std::lock_guard<std::mutex> g(mu); pipes[k] = { p, false }; if (!p) std::erase(made, k); /* a line of an older build: not told again */ } cv.notify_all(); }];
   }
   void settle() { std::unique_lock<std::mutex> g(mu); cv.wait(g, [&] { for (auto& q : pipes) if (q.second.under) return false; return true; }); }
   void prepare(Program* p, const VertexLayout* l, const State& s, Format c, Format d, int n) override { if (p) ahead({ static_cast<Prog*>(p)->n, layId(l), packBlend(s.blend), s.mask, uint8_t(c), uint8_t(d), uint8_t(n) }); }

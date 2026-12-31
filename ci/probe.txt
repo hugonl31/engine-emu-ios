@@ -95,6 +95,13 @@ state
 tap #clock
 wait 500
 tap #three
+place 0 9 110000
+wait 16000
+mark 24_limestone_ahead
+place 2 7 150000
+wait 16000
+mark 25_canyon_ahead
+state
 place 3 7 17640
 wait 16000
 mark 15_thai_ahead
@@ -108,17 +115,7 @@ place 3 21 127147
 wait 16000
 mark 18_hindi_ahead
 state
-turn side
-wait 1500
-place 0 9 110000
-wait 16000
-mark 24_limestone_side
-place 2 7 150000
-wait 16000
-mark 25_canyon_side
-state
-turn up
-wait 1500
+get app.tour.three
 tap #clock
 wait 500
 tap #settings

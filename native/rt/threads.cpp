@@ -40,9 +40,23 @@ struct Unpacker {
   }
 };
 
+static double ms() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 // ---- post ----  Every thread has one room for its letters. An address in it is a number; address 0 is the thread itself
-struct Room { std::mutex m; std::condition_variable cv; struct Letter { uint32_t to; Mail mail; std::string oops; }; std::deque<Letter> l; std::atomic<bool> stop{false}; void halt() { { std::lock_guard k(m); stop = true; } cv.notify_one(); } void post(Letter q) { { std::lock_guard k(m); l.push_back(std::move(q)); } cv.notify_one(); } };
-struct Desk : Thing { std::shared_ptr<Room> room = std::make_shared<Room>(); std::unordered_map<uint32_t, Value> at; uint32_t ids = 0; std::shared_ptr<Room> up; uint32_t upTo = 0; void hold(Heap& h) override { for (auto& [k, v] : at) h.mark(v); } };
+// A helper that works calmly (below) gets no time at all when the system is very busy, and then it cannot hurry by itself either: 3D was given up after 30 s without a step (simulated iPhone, 31 December). It comes round once a second at least, even with nothing to do; whoever started it looks, whenever he reads his own letters, whether it still does, and lifts it. All of it under the room's lock
+static constexpr double LEFT = 2000;
+struct Lift {
+#if defined(__APPLE__)
+  pthread_t who{}; bool here = false, calm = false; pthread_override_t o = nullptr;
+  bool o_() const { return o != nullptr; }
+  bool start() { if (!here || !calm || o) return false; o = pthread_override_qos_class_start_np(who, QOS_CLASS_USER_INITIATED, 0); return o != nullptr; }
+  bool end() { if (!o) return false; pthread_override_qos_class_end_np(o); o = nullptr; return true; }
+#else
+  bool here = false, calm = false; bool o_() const { return false; } bool start() { return false; } bool end() { return false; }
+#endif
+};
+struct Room { std::mutex m; std::condition_variable cv; struct Letter { uint32_t to; Mail mail; std::string oops; }; std::deque<Letter> l; std::atomic<bool> stop{false}; std::atomic<double> beat{0}; /* when it last came round */ Lift lift; void halt() { { std::lock_guard k(m); stop = true; } cv.notify_one(); } void post(Letter q) { { std::lock_guard k(m); l.push_back(std::move(q)); } cv.notify_one(); }
+  bool left() { if (ms() - beat < LEFT) return false; std::lock_guard k(m); return lift.start(); } };
+struct Desk : Thing { std::shared_ptr<Room> room = std::make_shared<Room>(); std::unordered_map<uint32_t, Value> at; uint32_t ids = 0; std::shared_ptr<Room> up; uint32_t upTo = 0; std::vector<std::weak_ptr<Room>> helpers; void hold(Heap& h) override { for (auto& [k, v] : at) h.mark(v); } };
 static constinit thread_local Desk* D = nullptr;
 struct Hand : Thing { std::shared_ptr<Room> to; uint32_t address = 0, mine = 0; bool worker = false; ~Hand() override { if (worker && to) to->halt(); } };      // the end of a line: writes to `address` there, hears at `mine` here
 static Mail pack(const Call& c) { Packer p; Value l = c[1]; static const Name TR = name("transfer"); if (l.obj() && !l.is(Kind::Arr)) l = l.o()->get(TR); if (l.is(Kind::Arr)) { Arr* a = static_cast<Arr*>(l.o()); for (uint32_t i = 0; i < a->n; i++) if (a->a[i].is(Kind::Bytes)) p.give.push_back(static_cast<Bytes*>(a->a[i].o())); } p.put(c[0]); return std::move(p.m); }
@@ -51,7 +65,7 @@ void (*threadBegins)(const char* role) = [](const char*) {}; void (*program)(con
 
 // everything that has come in meanwhile, in order; true when something came
 bool mail() {
-  static const Name ON = name("onmessage"), ERR = name("onerror"), ME = name("message"); bool any = false; for (;;) { std::unique_lock k(D->room->m); if (D->room->l.empty() || D->room->stop) return any; Room::Letter q = std::move(D->room->l.front()); D->room->l.pop_front(); k.unlock(); any = true;
+  static const Name ON = name("onmessage"), ERR = name("onerror"), ME = name("message"); bool any = false; for (size_t i = D->helpers.size(); i--;) if (auto r = D->helpers[i].lock(); !r || r->stop) D->helpers.erase(D->helpers.begin() + static_cast<std::ptrdiff_t>(i)); else if (r->left()) sayLine(0, "a helper was left waiting: it hurries now"); for (;;) { std::unique_lock k(D->room->m); if (D->room->l.empty() || D->room->stop) return any; Room::Letter q = std::move(D->room->l.front()); D->room->l.pop_front(); k.unlock(); any = true;
     Obj* o = P.world; if (q.to) { auto f = D->at.find(q.to); if (f == D->at.end()) continue; o = f->second.o(); } if (!q.oops.empty()) { const Value f = o->get(ERR); Obj* e = object(); e->put(ME, utf8(q.oops)); if (f.is(Kind::Fn)) call(f, o, Value(e)); else sayLine(2, "worker: " + q.oops); continue; }
     const Value f = o->get(ON); if (!f.is(Kind::Fn)) continue; Unpacker u{q.mail}; const Value d = u.get(); keep(u.seen); try { Inside in; call(f, o, event(d)); } catch (Thrown& t) { lost(t.v); } soon(); }
 }
@@ -60,7 +74,6 @@ void sleepFor(double ms) { std::unique_lock k(D->room->m); D->room->cv.wait_for(
 
 struct Birth { std::string role; std::shared_ptr<Room> room, up; uint32_t upTo; };
 // A helper hurries while it has much to do (a new world, or 250 km/h). After eight seconds with less than a fifth of its time in use it works on the sparing cores of the phone, where the same work costs a third of the heat (IPHONE.md); half of its time in use there, and it hurries again
-static double ms() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 static void calmly([[maybe_unused]] bool on) {
 #if defined(__APPLE__)
   pthread_set_qos_class_self_np(on ? QOS_CLASS_UTILITY : QOS_CLASS_USER_INITIATED, 0);
@@ -76,8 +89,12 @@ static void* live(void* q) {
   pthread_setname_np(b->role.c_str());      // so the log can say who works
 #endif
   { Heap h; h.of = "worker"; h.bottom = reinterpret_cast<char*>((reinterpret_cast<uint64_t>(&here) + 256) & ~7ull); setup(); D->room = b->room; D->up = b->up; D->upTo = b->upTo; lost = [](Value v) { std::string s; try { s = narrow(toStr(v.obj() ? v.o()->get(name("stack")) : v)); } catch (Thrown&) { s = "?"; } if (D->up) D->up->post({D->upTo, {}, s}); };
-    try { program(b->role.c_str()); double since = ms(), busy = 0; int easy = 0; bool brisk = true; calmly(false); while (!b->room->stop) { const double t0 = ms();
-      if (t0 - since > 2000) { const double k = busy / (t0 - since); since = t0; busy = 0; if (brisk) { easy = k < .22 ? easy + 1 : 0; if (easy >= 4) { calmly(!(brisk = false)); } } else if (k > .5) { brisk = true; easy = 0; calmly(false); } }
+    try { program(b->role.c_str()); double since = ms(), busy = 0; int easy = 0; bool brisk = true; calmly(false); { std::lock_guard k(b->room->m);
+#if defined(__APPLE__)
+      b->room->lift.who = pthread_self();
+#endif
+      b->room->lift.here = true; } struct Out { Room& r; ~Out() { std::lock_guard k(r.m); r.lift.end(); r.lift.here = false; } } out{*b->room}; while (!b->room->stop) { const double t0 = ms(); b->room->beat = t0;
+      if (t0 - since > 2000) { const double k = busy / (t0 - since); since = t0; busy = 0; bool lifted; { std::lock_guard g(b->room->m); lifted = b->room->lift.o_(); } if (brisk) { easy = k < .22 ? easy + 1 : 0; if (easy >= 4) { calmly(!(brisk = false)); } } else if (k > .5 || lifted) { brisk = true; easy = 0; calmly(false); } { std::lock_guard g(b->room->m); b->room->lift.calm = !brisk; if (brisk) b->room->lift.end(); } }
       const bool more = turn(); mail(); soon(); if (b->room->stop) break; if (Heap::strict) h.collect(false); else if (!h.step(more ? 2 : 1e9)) h.step(more ? 1 : 1e9); busy += ms() - t0; sleepFor(more ? nextTimer() : 1000); } } catch (Thrown& t) { lost(t.v); } programEnds(); }
   return nullptr;
 }
@@ -86,7 +103,7 @@ void setupThreads() {
   D = new Desk; static thread_local Value root; root = hosted(D, nullptr); Heap::here->root(&root); static const Name PR = name("prototype"); Obj* W = P.world; W->put(name("onmessage"), null);
   def(W, "postMessage", 2, [](const Call& c) -> Value { if (D->up) D->up->post({D->upTo, pack(c), ""}); return undefined; });
   Obj* w = child(P.object); static const Name WO = name("Worker"); Fn* K = function([](const Call& c) -> Value {
-    std::string u = narrow(toStr(c[0])); u = u.substr(u.find_last_of('/') + 1); u = u.substr(0, u.find('.')); auto room = std::make_shared<Room>(); const Value v = hand(room, 0, P.world->get(WO).o()->get(PR).o()); Hand* h = thing<Hand>(v); h->worker = true; auto* b = new Birth{u, room, D->room, h->mine};
+    std::string u = narrow(toStr(c[0])); u = u.substr(u.find_last_of('/') + 1); u = u.substr(0, u.find('.')); auto room = std::make_shared<Room>(); const Value v = hand(room, 0, P.world->get(WO).o()->get(PR).o()); Hand* h = thing<Hand>(v); h->worker = true; D->helpers.push_back(room); auto* b = new Birth{u, room, D->room, h->mine};
     pthread_attr_t a; pthread_attr_init(&a); pthread_attr_setstacksize(&a, 8u << 20); pthread_attr_setdetachstate(&a, PTHREAD_CREATE_DETACHED); { std::lock_guard k(workM); atWork++; } pthread_t t; if (pthread_create(&t, &a, live, b)) { { std::lock_guard k(workM); atWork--; } delete b; fail("Error", "no more threads"); } pthread_attr_destroy(&a); return v; }, "Worker", 1, {}, 3); K->put(PR, w, HIDDEN); W->put(WO, K);
   auto post = [](const Call& c) -> Value { Hand* h = thing<Hand>(c.self); if (h && h->to) h->to->post({h->address, pack(c), ""}); return undefined; }; def(w, "postMessage", 2, post);
   def(w, "terminate", 0, [](const Call& c) -> Value { Hand* h = thing<Hand>(c.self); if (h->to) { h->to->halt(); D->at.erase(h->mine); h->to = nullptr; } return undefined; });

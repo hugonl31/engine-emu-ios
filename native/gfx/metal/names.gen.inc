@@ -29,7 +29,7 @@
 { "mark", "mark_v", "mark_f", false },
 { "blur", "blur_v", "blur_f", false },
 { "car_soft", "car_soft_v", "car_soft_f", true },
-{ "car_hard", "car_hard_v", "car_soft_f", true },
+{ "car_hard", "car_hard_v", "car_hard_f", true },
 { "glow_soft", "glow_soft_v", "glow_soft_f", false },
 { "glow_hard", "glow_soft_v", "glow_soft_f", false },
 { "pool_soft", "pool_soft_v", "pool_soft_f", false },

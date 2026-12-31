@@ -139,3 +139,45 @@ wait 1000
 tap #hello .skip
 wait 1500
 state
+tap [data-p=close]
+wait 500
+place 1 9 110300
+wait 14000
+tap #clock
+wait 500
+tap #settings
+wait 700
+tap [data-p=page][data-v=main]
+wait 500
+bring [data-p="show.hudroad"]
+wait 300
+tap [data-p="show.hudroad"][data-v="1"]
+wait 500
+bring [data-p="ctl.see"]
+wait 300
+tap [data-p="ctl.see"][data-v="2"]
+wait 700
+mark 26_setting_gauges
+tap [data-p=close]
+wait 5500
+mark 27_less_bottom
+tap #clock
+wait 500
+tap #settings
+wait 700
+tap [data-p=page][data-v=main]
+wait 500
+bring [data-p="ctl.gauge"]
+wait 300
+tap [data-p="ctl.gauge"][data-v="1"]
+wait 300
+tap [data-p=close]
+wait 5500
+mark 28_less_thumbs
+turn side
+wait 5500
+mark 29_less_side
+turn up
+wait 1500
+get app.S.ctl.gauge
+state

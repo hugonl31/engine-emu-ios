@@ -59,22 +59,22 @@ struct tuft_soft_v_in
 };
 
 static inline __attribute__((always_inline))
-float over(texture2d<float> m, sampler mSmplr, thread float2& g, thread const float& y, thread const float& k, thread const float& cell, thread const float& first, constant Given& _38)
+float over(texture2d<float> m, sampler mSmplr, thread float2& g, thread const float& y, thread const float& k, thread const float& cell, thread const float& first, thread float& onBody, constant Given& _41)
 {
-    float n = length(_38.sunTo.xy);
+    float n = length(_41.sunTo.xy);
     float tilt = sqrt(1.0 + (n * n));
-    float2 _58;
+    float2 _61;
     if (n > 0.00999999977648258209228515625)
     {
-        _58 = _38.sunTo.xy / float2(n);
+        _61 = _41.sunTo.xy / float2(n);
     }
     else
     {
-        _58 = float2(0.0, 1.0);
+        _61 = float2(0.0, 1.0);
     }
-    float2 t = _58;
+    float2 t = _61;
     float2 u = (t * k) * (0.449999988079071044921875 + (0.550000011920928955078125 * n));
-    g += (((t * k) * _38.sunY[2u]) * 0.5);
+    g += (((t * k) * _41.sunY[2u]) * 0.5);
     float4 q = (m.sample(mSmplr, g, level(first)) + m.sample(mSmplr, (g + u), level(first))) + m.sample(mSmplr, (g - u), level(first));
     if ((q.x + q.z) < 0.0030000000260770320892333984375)
     {
@@ -87,35 +87,36 @@ float over(texture2d<float> m, sampler mSmplr, thread float2& g, thread const fl
     {
         return 0.0;
     }
-    float D = _38.sunY[2u] + ((_38.sunTo.w * dot(c, h)) / (c.x + c.y));
+    float H = dot(c, h) / (c.x + c.y);
+    float D = _41.sunY[2u] + (_41.sunTo.w * H);
     float step_ = (D * tilt) / 6.0;
     float l = fast::clamp(log2(fast::max(D * 0.550000011920928955078125, step_) / cell), 0.89999997615814208984375, 4.0);
     float s = 0.0;
     u = (t * step_) * k;
     float2 v = ((float2(-t.y, t.x) * D) * 0.23999999463558197021484375) * k;
-    float2 _234;
+    float2 _238;
     for (int i = 0; i < 6; i++)
     {
         float x = float(i) - 2.5;
         if (spvSMod(i, 2) == 0)
         {
-            _234 = v;
+            _238 = v;
         }
         else
         {
-            _234 = -v;
+            _238 = -v;
         }
-        q = m.sample(mSmplr, ((g + (u * x)) + _234), level(l));
+        q = m.sample(mSmplr, ((g + (u * x)) + _238), level(l));
         h = (q.yw / fast::max(q.xz, float2(0.001000000047497451305389404296875))) - float2(y);
-        s += ((3.5 - abs(x)) * fast::min(1.0, dot(q.xz, smoothstep(float2(-0.0500000007450580596923828125, 0.300000011920928955078125), float2(0.02999999932944774627685546875, 0.60000002384185791015625), h))));
+        s += ((3.5 - abs(x)) * fast::min(1.0, dot(q.xz, smoothstep(float2(-0.0500000007450580596923828125, 0.300000011920928955078125), fast::max(float2(0.02999999932944774627685546875, 0.60000002384185791015625), float2(H * onBody)), h))));
     }
     return s / 12.0;
 }
 
 static inline __attribute__((always_inline))
-float shaded(thread const float3& p, thread const float& rise, constant Given& _38, texture2d<float> mapA, sampler mapASmplr, texture2d<float> mapB, sampler mapBSmplr)
+float shaded(thread const float3& p, thread const float& rise, thread float& onBody, constant Given& _41, texture2d<float> mapA, sampler mapASmplr, texture2d<float> mapB, sampler mapBSmplr)
 {
-    if (_38.sunTo.z < 0.00999999977648258209228515625)
+    if (_41.sunTo.z < 0.00999999977648258209228515625)
     {
         return 0.0;
     }
@@ -124,40 +125,41 @@ float shaded(thread const float3& p, thread const float& rise, constant Given& _
     {
         return 0.0;
     }
-    float2 g = p.xz + (_38.sunTo.xy * p.y);
-    float2 a = (g * _38.sunA.z) + _38.sunA.xy;
-    float2 b = (g * _38.sunB.z) + _38.sunB.xy;
+    float2 g = p.xz + (_41.sunTo.xy * p.y);
+    float2 a = (g * _41.sunA.z) + _41.sunA.xy;
+    float2 b = (g * _41.sunB.z) + _41.sunB.xy;
     float2 f = abs(a - float2(0.5));
     float e = smoothstep(0.444999992847442626953125, 0.48500001430511474609375, fast::max(f.x, f.y));
     float s = 0.0;
     if (e < 1.0)
     {
         float2 param = a;
-        float param_1 = ((p.y + rise) + _38.sunA.w) - _38.sunY[0u];
-        float param_2 = _38.sunA.z;
-        float param_3 = 1.0 / (768.0 * _38.sunA.z);
+        float param_1 = ((p.y + rise) + _41.sunA.w) - _41.sunY[0u];
+        float param_2 = _41.sunA.z;
+        float param_3 = 1.0 / (768.0 * _41.sunA.z);
         float param_4 = 3.0;
-        float _367 = over(mapA, mapASmplr, param, param_1, param_2, param_3, param_4, _38);
-        s = _367;
+        float _376 = over(mapA, mapASmplr, param, param_1, param_2, param_3, param_4, onBody, _41);
+        s = _376;
     }
     if (e > 0.0)
     {
         f = abs(b - float2(0.5));
         float2 param_5 = b;
-        float param_6 = (((p.y + rise) + 0.0599999986588954925537109375) + _38.sunB.w) - _38.sunY[1u];
-        float param_7 = _38.sunB.z;
-        float param_8 = 1.0 / (768.0 * _38.sunB.z);
+        float param_6 = (((p.y + rise) + 0.0599999986588954925537109375) + _41.sunB.w) - _41.sunY[1u];
+        float param_7 = _41.sunB.z;
+        float param_8 = 1.0 / (768.0 * _41.sunB.z);
         float param_9 = 2.0;
-        float _403 = over(mapB, mapBSmplr, param_5, param_6, param_7, param_8, param_9, _38);
-        s = mix(s, _403 * (1.0 - smoothstep(0.439999997615814208984375, 0.4799999892711639404296875, fast::max(f.x, f.y))), e);
+        float _412 = over(mapB, mapBSmplr, param_5, param_6, param_7, param_8, param_9, onBody, _41);
+        s = mix(s, _412 * (1.0 - smoothstep(0.439999997615814208984375, 0.4799999892711639404296875, fast::max(f.x, f.y))), e);
     }
-    return (s * _38.sunTo.z) * (1.0 - smoothstep(170.0, 240.0, d));
+    return (s * _41.sunTo.z) * (1.0 - smoothstep(170.0, 240.0, d));
 }
 
-vertex tuft_soft_v_out tuft_soft_v(tuft_soft_v_in in [[stage_in]], constant Given& _38 [[buffer(0)]], texture2d<float> mapA [[texture(1)]], texture2d<float> mapB [[texture(2)]], sampler mapASmplr [[sampler(1)]], sampler mapBSmplr [[sampler(2)]])
+vertex tuft_soft_v_out tuft_soft_v(tuft_soft_v_in in [[stage_in]], constant Given& _41 [[buffer(0)]], texture2d<float> mapA [[texture(1)]], texture2d<float> mapB [[texture(2)]], sampler mapASmplr [[sampler(1)]], sampler mapBSmplr [[sampler(2)]])
 {
     tuft_soft_v_out out = {};
-    float3 q = in.pos + float3(_38.at);
+    float onBody = 0.0;
+    float3 q = in.pos + float3(_41.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -168,11 +170,11 @@ vertex tuft_soft_v_out tuft_soft_v(tuft_soft_v_in in [[stage_in]], constant Give
     out.C = in.col;
     float3 param = q;
     float param_1 = 0.0500000007450580596923828125;
-    out.S = shaded(param, param_1, _38, mapA, mapASmplr, mapB, mapBSmplr);
-    float gust = (0.60000002384185791015625 + (0.4000000059604644775390625 * sin(((q.x * 0.20999999344348907470703125) + (q.z * 0.17000000178813934326171875)) - (_38.time * 2.2999999523162841796875)))) + (0.25 * sin(((_38.time * 5.099999904632568359375) + (in.pos.x * 3.7000000476837158203125)) + (in.pos.z * 2.099999904632568359375)));
-    q += (((float3(_38.blow) * in.col.w) * gust) * 0.1599999964237213134765625);
+    out.S = shaded(param, param_1, onBody, _41, mapA, mapASmplr, mapB, mapBSmplr);
+    float gust = (0.60000002384185791015625 + (0.4000000059604644775390625 * sin(((q.x * 0.20999999344348907470703125) + (q.z * 0.17000000178813934326171875)) - (_41.time * 2.2999999523162841796875)))) + (0.25 * sin(((_41.time * 5.099999904632568359375) + (in.pos.x * 3.7000000476837158203125)) + (in.pos.z * 2.099999904632568359375)));
+    q += (((float3(_41.blow) * in.col.w) * gust) * 0.1599999964237213134765625);
     out.P = q;
-    out.gl_Position = _38.view * float4(q, 1.0);
+    out.gl_Position = _41.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

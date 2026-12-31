@@ -52,34 +52,35 @@ float3 grain(thread const float3& c, thread float4& gl_FragCoord)
 }
 
 static inline __attribute__((always_inline))
-float3 air(thread const float3& c, thread const float3& p, thread float4& gl_FragCoord, constant Given& _71)
+float3 air(thread const float3& c, thread const float3& p, thread float4& gl_FragCoord, constant Given& _72)
 {
     float d = length(p.xz);
-    float h = 1.0 - exp(((-3.9119999408721923828125) * d) / _71.haze.w);
+    float h = 1.0 - exp(((-3.9119999408721923828125) * d) / _72.haze.w);
     h *= 0.9700000286102294921875;
-    float3 q = mix(_71.haze.xyz, _71.haze2.xyz, float3(_71.haze2.w * powr(fast::max(0.0, dot(fast::normalize(p.xz + float2(9.9999997473787516355514526367188e-05)), _71.glow.xy)), 6.0)));
+    float3 q = mix(_72.haze.xyz, _72.haze2.xyz, float3(_72.haze2.w * powr(fast::max(0.0, dot(fast::normalize(p.xz + float2(9.9999997473787516355514526367188e-05)), _72.glow.xy)), 6.0)));
     float3 param = mix(c, q, float3(fast::clamp(h, 0.0, 1.0)));
     return grain(param, gl_FragCoord);
 }
 
-fragment soft_soft_f_out soft_soft_f(soft_soft_f_in in [[stage_in]], constant Given& _71 [[buffer(0)]], float4 gl_FragCoord [[position]])
+fragment soft_soft_f_out soft_soft_f(soft_soft_f_in in [[stage_in]], constant Given& _72 [[buffer(0)]], float4 gl_FragCoord [[position]])
 {
     soft_soft_f_out out = {};
+    float onBody = 0.0;
     float gShade = 0.0;
     float r = length(in.T);
-    float _131;
+    float _132;
     if (r > 1.0)
     {
-        _131 = 0.0;
+        _132 = 0.0;
     }
     else
     {
-        _131 = in.C.w * powr(1.0 - (r * r), 1.60000002384185791015625);
+        _132 = in.C.w * powr(1.0 - (r * r), 1.60000002384185791015625);
     }
-    float a = _131;
+    float a = _132;
     float3 param = in.C.xyz;
     float3 param_1 = in.P;
-    float3 c = air(param, param_1, gl_FragCoord, _71);
+    float3 c = air(param, param_1, gl_FragCoord, _72);
     out.O = float4(c * a, a);
     return out;
 }

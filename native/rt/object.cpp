@@ -30,8 +30,9 @@ bool isIndex(Name n, uint32_t* i) { Names& N = names(); std::shared_lock k(N.m);
 static std::mutex shapes; static std::atomic<uint32_t> shapeIds{1};
 static Shape* fresh() { Shape* s = new Shape; s->id = shapeIds++; s->own = false; return s; }
 static void sorted(Shape* s) { if (s->slots.size() <= 8) return; if (!s->index) { s->index = new std::unordered_map<Name, uint32_t>; for (size_t i = 0; i < s->slots.size(); i++) (*s->index)[s->slots[i].n] = static_cast<uint32_t>(i); } }
+static void packed(Shape* s) { const size_t n = s->slots.size(); if (n <= 8) return; if (n >= Shape::NONE) return sorted(s); /* a table written out in the code with hundreds of names */ uint8_t bits = 5; while ((size_t(1) << bits) < 2 * n) bits++; const uint32_t m = (1u << bits) - 1; auto* t = static_cast<uint8_t*>(std::malloc(m + 1)); std::memset(t, Shape::NONE, m + 1); s->shift = static_cast<uint8_t>(32 - bits); for (size_t i = 0; i < n; i++) { uint32_t h = Shape::spot(s->slots[i].n, s->shift); while (t[h] != Shape::NONE) h = (h + 1) & m; t[h] = static_cast<uint8_t>(i); } s->tab = t; }
 Shape* Shape::empty() { static Shape* s = fresh(); return s; }
-Shape* Shape::with(Name n, uint8_t f) { std::lock_guard k(shapes); const uint64_t key = uint64_t(n) << 8 | f; if (auto q = next.find(key); q != next.end()) return q->second; Shape* s = fresh(); s->slots = slots; s->slots.push_back({n, f}); sorted(s); next.emplace(key, s); return s; }
+Shape* Shape::with(Name n, uint8_t f) { std::lock_guard k(shapes); const uint64_t key = uint64_t(n) << 8 | f; if (auto q = next.find(key); q != next.end()) return q->second; Shape* s = fresh(); s->slots.reserve(slots.size() + 1); s->slots = slots; s->slots.push_back({n, f}); packed(s); next.emplace(key, s); return s; }
 Shape* Shape::of(std::initializer_list<const char*> l) { Shape* s = empty(); for (const char* n : l) s = s->with(name(n)); return s; }
 static constexpr size_t MANY = 96;      // from so many names on an object has a shape for itself
 static Shape* mine(Shape* s) { if (s->own) return s; Shape* q = fresh(); q->own = true; q->slots = s->slots; sorted(q); return q; }

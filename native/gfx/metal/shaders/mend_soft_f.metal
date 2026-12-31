@@ -45,6 +45,7 @@ struct mend_soft_f_in
 fragment mend_soft_f_out mend_soft_f(mend_soft_f_in in [[stage_in]])
 {
     mend_soft_f_out out = {};
+    float onBody = 0.0;
     float gShade = 0.0;
     out.O = float4(in.F, 1.0);
     return out;

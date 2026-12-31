@@ -42,23 +42,24 @@ struct glow_soft_f_in
     float3 P [[user(locn2)]];
 };
 
-fragment glow_soft_f_out glow_soft_f(glow_soft_f_in in [[stage_in]], constant Given& _70 [[buffer(0)]])
+fragment glow_soft_f_out glow_soft_f(glow_soft_f_in in [[stage_in]], constant Given& _71 [[buffer(0)]])
 {
     glow_soft_f_out out = {};
+    float onBody = 0.0;
     float gShade = 0.0;
     float r = length(in.T);
-    float _22;
+    float _23;
     if (r > 1.0)
     {
-        _22 = 0.0;
+        _23 = 0.0;
     }
     else
     {
-        _22 = in.C.w * (((0.550000011920928955078125 * exp(((-r) * r) * 22.0)) * 1.60000002384185791015625) + (0.5 * powr(1.0 - r, 2.599999904632568359375)));
+        _23 = in.C.w * (((0.550000011920928955078125 * exp(((-r) * r) * 22.0)) * 1.60000002384185791015625) + (0.5 * powr(1.0 - r, 2.599999904632568359375)));
     }
-    float a = _22;
+    float a = _23;
     float d = length(in.P.xz);
-    a *= exp(((-1.2000000476837158203125) * d) / _70.haze.w);
+    a *= exp(((-1.2000000476837158203125) * d) / _71.haze.w);
     out.O = float4(in.C.xyz * a, 0.0);
     return out;
 }

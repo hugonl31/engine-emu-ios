@@ -59,8 +59,9 @@ struct car_hard_v_out
     float4 T [[user(locn0)]];
     float3 N [[user(locn1)]];
     float Q [[user(locn2)]];
-    float S [[user(locn3)]];
-    float3 P [[user(locn4)]];
+    float S0 [[user(locn3)]];
+    float3 F [[user(locn4)]];
+    float3 P [[user(locn5)]];
     float4 gl_Position [[position]];
 };
 
@@ -72,7 +73,7 @@ struct car_hard_v_in
 };
 
 static inline __attribute__((always_inline))
-float over(depth2d<float> m, sampler mSmplr, thread const float2& g, thread const float& h, constant Given& _43)
+float over(depth2d<float> m, sampler mSmplr, thread const float2& g, thread const float& h, constant Given& _45)
 {
     float2 c = (g * 2048.0) + float2(0.5);
     float2 b0 = floor(c);
@@ -87,26 +88,26 @@ float over(depth2d<float> m, sampler mSmplr, thread const float2& g, thread cons
     {
         for (int x = 0; x < 3; x++)
         {
-            float3 _477 = float3((b0 + (float2(u[x], v[y]) * _43.sunTo.w)) / float2(2048.0), 0.5 - (h / 800.0));
-            l += ((wu[x] * wv[y]) * m.sample_compare(mSmplr, _477.xy, _477.z, level(0.0)));
+            float3 _479 = float3((b0 + (float2(u[x], v[y]) * _45.sunTo.w)) / float2(2048.0), 0.5 - (h / 800.0));
+            l += ((wu[x] * wv[y]) * m.sample_compare(mSmplr, _479.xy, _479.z, level(0.0)));
         }
     }
-    float _491;
-    if (_43.sunTo.w > 1.5)
+    float _493;
+    if (_45.sunTo.w > 1.5)
     {
-        _491 = 1.0 - (l / 144.0);
+        _493 = 1.0 - (l / 144.0);
     }
     else
     {
-        _491 = smoothstep(0.23999999463558197021484375, 0.7599999904632568359375, 1.0 - (l / 144.0));
+        _493 = smoothstep(0.23999999463558197021484375, 0.7599999904632568359375, 1.0 - (l / 144.0));
     }
-    return _491;
+    return _493;
 }
 
 static inline __attribute__((always_inline))
-float shaded(thread const float3& p, thread const float& rise, constant Given& _43, depth2d<float> mapA, sampler mapASmplr, depth2d<float> mapB, sampler mapBSmplr)
+float shaded(thread const float3& p, thread const float& rise, constant Given& _45, depth2d<float> mapA, sampler mapASmplr, depth2d<float> mapB, sampler mapBSmplr)
 {
-    if (_43.sunTo.z < 0.00999999977648258209228515625)
+    if (_45.sunTo.z < 0.00999999977648258209228515625)
     {
         return 0.0;
     }
@@ -115,129 +116,140 @@ float shaded(thread const float3& p, thread const float& rise, constant Given& _
     {
         return 0.0;
     }
-    float2 g = p.xz + (_43.sunTo.xy * p.y);
-    float2 a = (g * _43.sunA.z) + _43.sunA.xy;
-    float2 b = (g * _43.sunB.z) + _43.sunB.xy;
+    float2 g = p.xz + (_45.sunTo.xy * p.y);
+    float2 a = (g * _45.sunA.z) + _45.sunA.xy;
+    float2 b = (g * _45.sunB.z) + _45.sunB.xy;
     float2 f = abs(a - float2(0.5));
     float e = smoothstep(0.4699999988079071044921875, 0.49500000476837158203125, fast::max(f.x, f.y));
     float s = 0.0;
     if (e < 1.0)
     {
         float2 param = a;
-        float param_1 = (p.y + rise) + _43.sunA.w;
-        s = over(mapA, mapASmplr, param, param_1, _43);
+        float param_1 = (p.y + rise) + _45.sunA.w;
+        s = over(mapA, mapASmplr, param, param_1, _45);
     }
     if (e > 0.0)
     {
         f = abs(b - float2(0.5));
         float2 param_2 = b;
-        float param_3 = ((p.y + rise) + 0.0599999986588954925537109375) + _43.sunB.w;
-        s = mix(s, over(mapB, mapBSmplr, param_2, param_3, _43) * (1.0 - smoothstep(0.4600000083446502685546875, 0.5, fast::max(f.x, f.y))), e);
+        float param_3 = ((p.y + rise) + 0.0599999986588954925537109375) + _45.sunB.w;
+        s = mix(s, over(mapB, mapBSmplr, param_2, param_3, _45) * (1.0 - smoothstep(0.4600000083446502685546875, 0.5, fast::max(f.x, f.y))), e);
     }
-    return (s * _43.sunTo.z) * (1.0 - smoothstep(170.0, 240.0, d));
+    return (s * _45.sunTo.z) * (1.0 - smoothstep(170.0, 240.0, d));
 }
 
 static inline __attribute__((always_inline))
-float3 bend(thread float3& p, thread const float3& n, thread const float& k, thread float& R, constant Given& _43)
+float3 bend(thread float3& p, thread const float3& n, thread const float& k, thread float& R, constant Given& _45)
 {
     R = 0.0;
-    if (_43.crush.y < 0.00999999977648258209228515625)
+    if (_45.crush.y < 0.00999999977648258209228515625)
     {
         return p;
     }
-    bool _72 = abs(p.z - _43.crumb.x) < (_43.crumb.y * 1.0299999713897705078125);
-    bool _82;
-    if (_72)
+    bool _74 = abs(p.z - _45.crumb.x) < (_45.crumb.y * 1.0299999713897705078125);
+    bool _84;
+    if (_74)
     {
-        _82 = p.y < (_43.crumb.y * 2.059999942779541015625);
+        _84 = p.y < (_45.crumb.y * 2.059999942779541015625);
     }
     else
     {
-        _82 = _72;
+        _84 = _74;
     }
-    bool _103;
-    if (_82)
+    bool _105;
+    if (_84)
     {
-        bool _91 = (k > 2.5) && (k < 3.5);
-        bool _102;
-        if (!_91)
+        bool _93 = (k > 2.5) && (k < 3.5);
+        bool _104;
+        if (!_93)
         {
-            _102 = (n.x * n.x) > 0.999800026416778564453125;
+            _104 = (n.x * n.x) > 0.999800026416778564453125;
         }
         else
         {
-            _102 = _91;
+            _104 = _93;
         }
-        _103 = _102;
+        _105 = _104;
     }
     else
     {
-        _103 = _82;
+        _105 = _84;
     }
-    bool w = _103;
-    float _108;
+    bool w = _105;
+    float _110;
     if (w)
     {
-        _108 = _43.crumb.x;
+        _110 = _45.crumb.x;
     }
     else
     {
-        _108 = p.z;
+        _110 = p.z;
     }
-    float t = fast::clamp((_43.crush.x - _108) / (_43.crush.x - _43.crumb.z), 0.0, 1.0);
-    float d = _43.crush.y * powr(t, 1.35000002384185791015625);
-    float s = _43.crush.z;
+    float t = fast::clamp((_45.crush.x - _110) / (_45.crush.x - _45.crumb.z), 0.0, 1.0);
+    float d = _45.crush.y * powr(t, 1.35000002384185791015625);
+    float s = _45.crush.z;
     if (w)
     {
-        if ((_43.crush.w * p.x) > 0.00999999977648258209228515625)
+        if ((_45.crush.w * p.x) > 0.00999999977648258209228515625)
         {
             return float3(p.x, -9.0, p.z);
         }
-        float a = ((0.100000001490116119384765625 + (0.1599999964237213134765625 * sin((s * 5.0) + sign(p.x)))) * _43.crush.y) * t;
+        float a = ((0.100000001490116119384765625 + (0.1599999964237213134765625 * sin((s * 5.0) + sign(p.x)))) * _45.crush.y) * t;
         p.z += d;
-        p.x += (((p.z - _43.crumb.x) - d) * a);
+        p.x += (((p.z - _45.crumb.x) - d) * a);
         return p;
     }
-    float up = smoothstep(0.3400000035762786865234375, 0.7200000286102294921875, p.y / _43.crumb.w);
+    float up = smoothstep(0.3400000035762786865234375, 0.7200000286102294921875, p.y / _45.crumb.w);
     float hill = sin(3.1415998935699462890625 * powr(t, 0.800000011920928955078125));
     d *= (1.0 + ((0.1599999964237213134765625 * sin((s * 6.0) + (p.x * 1.89999997615814208984375))) * t));
     p.z += d;
     float saw = abs((fract((t * 3.099999904632568359375) + (0.2199999988079071044921875 * sin((s * 4.0) + (p.x * 2.2000000476837158203125)))) * 2.0) - 1.0) - 0.5;
-    p.y += (_43.crush.y * (((up * hill) * ((0.2599999904632568359375 * (1.0 + (0.4000000059604644775390625 * sin((s * 3.0) + (p.x * 2.599999904632568359375))))) + (0.300000011920928955078125 * saw))) - ((0.0900000035762786865234375 * t) * (1.0 - up))));
-    p.x += (((((sign(p.x) * _43.crush.y) * 0.070000000298023223876953125) * saw) * t) * (1.0 - up));
-    p.x *= (1.0 + ((0.100000001490116119384765625 * _43.crush.y) * t));
-    p += (((sin((p.yzx * float3(9.1000003814697265625, 11.30000019073486328125, 10.19999980926513671875)) + (float3(3.0, 5.0, 7.0) * s)) * float3(0.0500000007450580596923828125, 0.054999999701976776123046875, 0.039999999105930328369140625)) * fast::min(_43.crush.y, 0.800000011920928955078125)) * t);
-    R = t * fast::min(1.0, _43.crush.y * 2.0);
+    p.y += (_45.crush.y * (((up * hill) * ((0.2599999904632568359375 * (1.0 + (0.4000000059604644775390625 * sin((s * 3.0) + (p.x * 2.599999904632568359375))))) + (0.300000011920928955078125 * saw))) - ((0.0900000035762786865234375 * t) * (1.0 - up))));
+    p.x += (((((sign(p.x) * _45.crush.y) * 0.070000000298023223876953125) * saw) * t) * (1.0 - up));
+    p.x *= (1.0 + ((0.100000001490116119384765625 * _45.crush.y) * t));
+    p += (((sin((p.yzx * float3(9.1000003814697265625, 11.30000019073486328125, 10.19999980926513671875)) + (float3(3.0, 5.0, 7.0) * s)) * float3(0.0500000007450580596923828125, 0.054999999701976776123046875, 0.039999999105930328369140625)) * fast::min(_45.crush.y, 0.800000011920928955078125)) * t);
+    R = t * fast::min(1.0, _45.crush.y * 2.0);
     return p;
 }
 
-vertex car_hard_v_out car_hard_v(car_hard_v_in in [[stage_in]], constant Given& _43 [[buffer(0)]], depth2d<float> mapA [[texture(1)]], depth2d<float> mapB [[texture(2)]], sampler mapASmplr [[sampler(1)]], sampler mapBSmplr [[sampler(2)]])
+vertex car_hard_v_out car_hard_v(car_hard_v_in in [[stage_in]], constant Given& _45 [[buffer(0)]], depth2d<float> mapA [[texture(1)]], depth2d<float> mapB [[texture(2)]], sampler mapASmplr [[sampler(1)]], sampler mapBSmplr [[sampler(2)]])
 {
     car_hard_v_out out = {};
-    float3 q = in.pos + float3(_43.at);
+    float onBody = 0.0;
+    float3 q = in.pos + float3(_45.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
         q.y = mix(q.y, fast::min(q.y, -25.0), far);
     }
     out.P = q;
-    float3 param = (_43.turn * float4(in.pos.x, _43.roof, in.pos.z, 1.0)).xyz + float3(_43.at);
-    float param_1 = 0.17000000178813934326171875;
-    out.S = shaded(param, param_1, _43, mapA, mapASmplr, mapB, mapBSmplr);
-    float3 n0 = float3x3(_43.turn[0].xyz, _43.turn[1].xyz, _43.turn[2].xyz) * in.nor;
+    out.F = (_45.turn * float4(in.pos.x, _45.roof, in.pos.z, 1.0)).xyz + float3(_45.at);
+    float _691;
+    if (dot(float3(_45.at), float3(_45.at)) < 1600.0)
+    {
+        _691 = -1.0;
+    }
+    else
+    {
+        float3 param = out.F;
+        float param_1 = 0.17000000178813934326171875;
+        _691 = shaded(param, param_1, _45, mapA, mapASmplr, mapB, mapBSmplr);
+    }
+    out.S0 = _691;
+    float3 n0 = float3x3(_45.turn[0].xyz, _45.turn[1].xyz, _45.turn[2].xyz) * in.nor;
     float3 param_2 = in.pos;
     float3 param_3 = in.nor;
     float param_4 = in.uv.z;
     float param_5;
-    float3 _712 = bend(param_2, param_3, param_4, param_5, _43);
+    float3 _729 = bend(param_2, param_3, param_4, param_5, _45);
     float R = param_5;
-    q = (_43.turn * float4(_712, 1.0)).xyz + float3(_43.at);
+    q = (_45.turn * float4(_729, 1.0)).xyz + float3(_45.at);
     out.Q = R;
-    q += ((n0 * _43.grow) * fast::clamp(length(q) * 0.001599999959580600261688232421875, 0.0040000001899898052215576171875, 0.0500000007450580596923828125));
+    q += ((n0 * _45.grow) * fast::clamp(length(q) * 0.001599999959580600261688232421875, 0.0040000001899898052215576171875, 0.0500000007450580596923828125));
     out.P = q;
     out.T = in.uv;
     out.N = n0;
-    out.gl_Position = _43.view * float4(q, 1.0);
+    out.gl_Position = _45.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

@@ -35,6 +35,8 @@ struct Given
     float3 top;
     float3 disc;
     float3 stand;
+    float3 rift;
+    float3 rift0;
 };
 
 struct land_soft_v_out

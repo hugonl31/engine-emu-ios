@@ -130,8 +130,10 @@ enum : uint8_t { HIDDEN = 1, FIXED = 2, ACCESS = 4 };                           
 struct Shape {
   struct Slot { Name n; uint8_t f; };
   uint32_t id; bool own; std::vector<Slot> slots;                                // own: belongs to one object alone (many names, or names taken away again)
-  std::unordered_map<Name, uint32_t>* index = nullptr; std::unordered_map<uint64_t, Shape*> next;
-  RT_HOT int find(Name n) const { if (RT_LIKELY(!index)) { const Slot* s = slots.data(); for (size_t i = 0, k = slots.size(); i < k; i++) if (s[i].n == n) return static_cast<int>(i); return -1; } auto q = index->find(n); return q == index->end() ? -1 : static_cast<int>(q->second); }
+  std::unordered_map<Name, uint32_t>* index = nullptr; std::unordered_map<uint64_t, Shape*> next;      // index: of one that is own and has more than eight names
+  uint8_t* tab = nullptr; uint8_t shift = 0; static constexpr uint8_t NONE = 255;                       // of a shared one with more than eight (and fewer than 255): places by name, 32 to 256 bytes. A map for each was 34 MB at the start and more with every car
+  static uint32_t spot(Name n, uint8_t shift) { return static_cast<uint32_t>(n) * 0x9E3779B1u >> shift; }
+  RT_HOT int find(Name n) const { if (tab) { const uint32_t m = (1u << (32 - shift)) - 1; for (uint32_t h = spot(n, shift);; h = (h + 1) & m) { const uint8_t i = tab[h]; if (i == NONE) return -1; if (slots[i].n == n) return i; } } if (RT_LIKELY(!index)) { const Slot* s = slots.data(); for (size_t i = 0, k = slots.size(); i < k; i++) if (s[i].n == n) return static_cast<int>(i); return -1; } auto q = index->find(n); return q == index->end() ? -1 : static_cast<int>(q->second); }
   Shape* with(Name n, uint8_t f = 0); static Shape* empty(); static Shape* of(std::initializer_list<const char*> l);
 };
 

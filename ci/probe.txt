@@ -25,11 +25,7 @@ mark 04_road
 state
 tap #clock
 wait 500
-tap #cam
-wait 500
-tap [data-p=three]:not(.on)
-wait 300
-tap #cam
+tap #three[data-on="0"]
 wait 30000
 mark 05_road3d
 state
@@ -114,11 +110,7 @@ turn up
 wait 3000
 tap #clock
 wait 500
-tap #cam
-wait 500
-tap [data-p=three]:not(.on)
-wait 300
-tap #cam
+tap #three[data-on="0"]
 wait 3000
 mark 09_strip
 near
@@ -189,11 +181,7 @@ mark 23_japan_family_side
 state
 tap #clock
 wait 500
-tap #cam
-wait 500
-tap [data-p=three]:not(.on)
-wait 300
-tap #cam
+tap #three[data-on="0"]
 place 0 9 110000
 wait 16000
 mark 24_limestone_ahead
@@ -313,24 +301,23 @@ tap #clock
 wait 500
 tap #settings
 wait 600
-mark 34_strip_on_the_way
+mark 34_settings_on_the_way
 tap [data-p=open][data-v="tour.weather"]
 wait 500
-mark 35_strip_weather
+mark 35_weather_on_the_way
 tap [data-p="tour.weather"][data-v="6"]
 wait 1500
 get app.tour.set.weather
 get app.S.gas
+tap [data-p=close]
 let 1 #gas
 wait 8000
-mark 36_strip_gone
+mark 36_menu_gone
 state
 tap #clock
 wait 500
 tap #cam
-wait 600
-tap [data-p=mic][data-v="2"]
-wait 300
+wait 400
 tap #cam
 wait 12000
 get app.S.mic

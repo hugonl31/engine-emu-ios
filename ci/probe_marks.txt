@@ -6,11 +6,7 @@ place 3 7 30212
 wait 8000
 tap #clock
 wait 500
-tap #cam
-wait 500
-tap [data-p=three]:not(.on)
-wait 300
-tap #cam
+tap #three[data-on="0"]
 wait 25000
 get app.tour.three
 mark 02_potholes

@@ -80,10 +80,10 @@ struct RoadNoise {
         // dirt and verge: louder below, uneven, small stones; ribs of the road a hand's breadth to a metre apart hum when the speed suits them
         const bool off = ground > 0 || groundK > 1e-3 || verge > 1e-3 || vergeTo > 0; double more[5] = {}, tick = 0;
         if (off) {
-            groundK += ((ground > 0 ? 1 : 0) - groundK) * std::min(1.0, dt / 0.15); if (ground > 0) lastGround = ground; verge += (vergeTo - verge) * std::min(1.0, dt / 0.05); const Ground &G0 = GROUNDS[lastGround], &G1 = GROUNDS[vergeKind];
+            groundK += ((ground > 0 ? 1 : 0) - groundK) * std::min(1.0, dt / 0.15); if (ground > 0) lastGround = ground; verge += (std::min(1.0, vergeTo) - verge) * std::min(1.0, dt / 0.05); const Ground &G0 = GROUNDS[lastGround], &G1 = GROUNDS[vergeKind];
             const double flat = 0.115; const double q = 1 - std::exp(-2 * PI * std::min(14.0, 1.5 + v / 1.1) * dt); bump += q * (dice.gauss() - bump); bumpZ = clampd(bump / std::sqrt(q / (2 - q)), -2.4, 2.4); const double shake = std::max(groundK * G0.bumps, verge * G1.bumps);
             combAt -= v * dt; if (combAt < 0) { combAt = 60 + 260 * dice.uni(); comb = lastGround == 2 && dice.uni() < 0.35 ? 0.5 + 0.4 * dice.uni() : 0; } ribs += comb > 0 ? 2 * PI * v / comb * dt * (1 + 0.25 * dice.bi()) : 0; const double rib = comb > 0 && ground == 2 ? 2.2 * std::sin(ribs) * smooth01((v - 5) / 6) * (1 - smooth01((v - 30) / 15)) : 0;
-            for (int k = 0; k < 5; ++k) more[k] = groundK * G0.band[k] + verge * (G1.band[k] - groundK * G0.band[k]) * 0.85 + (k < 3 ? 1 : 0.4) * (shake * bumpZ + rib) - flat * (k < 3 ? 1 : 0.16) * shake * shake;      /* uneven, not louder on the whole */
+            for (int k = 0; k < 5; ++k) more[k] = groundK * G0.band[k] + verge * (G1.band[k] - groundK * G0.band[k]) * (vergeTo > 1 ? 0.85 + 0.15 * (vergeTo - 1) : 0.85) - (vergeTo > 1 && k > 2 && vergeKind != 3 ? 4 * (vergeTo - 1) : 0) /* all four off the road: no tread strikes tar any more, it sounds dull; only gravel stays bright */ + (k < 3 ? 1 : 0.4) * (shake * bumpZ + rib) - flat * (k < 3 ? 1 : 0.16) * shake * shake;      /* uneven, not louder on the whole */
             tick = std::max(groundK * G0.tick, verge * G1.tick);
         }
         for (int k = 0; k < 6; ++k) {

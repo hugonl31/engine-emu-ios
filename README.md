@@ -8,7 +8,7 @@ Every engine sound is computed while you play, cylinder by cylinder. The engine 
 - `core/`: the engine and the car, computed
 - `native/gen/`: the game, translated to C++ by a program of our own from the web version (made by a machine, not meant to be read)
 - `native/rt/`: what the translated game stands on: values, memory, texts, lists
-- `native/gfx/`, `native/pen/`, `native/paper/`: drawing with Metal and CoreGraphics; `native/ui/`: the layout of the menus; `native/audio/`: the sound; `native/host/`: ties them to the game; `native/app/ios/`: the app itself
+- `native/gfx/`, `native/pen/`, `native/paper/`: drawing with Metal and CoreGraphics; `native/ui/`: the layout of the menus; `native/audio/`: the sound; `native/net/`: two players, in the same Wi-Fi or by a code; `native/host/`: ties them to the game; `native/app/ios/`: the app itself
 - `web/`: sounds, music, letters, texts and tables
 
 ## Building

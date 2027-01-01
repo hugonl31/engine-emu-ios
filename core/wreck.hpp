@@ -65,6 +65,7 @@ struct Wreck {
 
     void crash(double kmh, double litres, unsigned any) { smash.rng.s = (smash.rng.s ^ any * 2654435761u) | 1u; hit = clampd(kmh / 130, 0.08, 1.6); crashT = 0; fuel = litres; fireT = -1; smash.aside = 0; smash.hit(kmh); }
     void touch(double kmh, double side) { if (crashT >= 0) return; smash.aside = 0.55 * side; smash.hit(kmh); }      // two cars lean on one another and drive on: only the knock, nothing breaks
+    void rub(double side) { if (crashT >= 0) return; if (smash.t < 0) touch(2.5, side); smash.slide(0, 0.16 + 0.12 * rng.uni(), 0.14 + 0.10 * rng.uni(), 0.6 * side); if (rng.uni() < 0.5) smash.slide(1, 0.14, 0.12 + 0.12 * rng.uni(), 0.5 * side); }      // sheet metal along a rail: short pieces that run into one another
     void engine(int mode, double w, double litres) {
         body = mode; bodyT = 0; bodyW = std::max(60.0, w); size = clampd(std::pow(litres / 4, 0.25), 0.55, 1.7); crank = 0;
         const double f = 1 / size;

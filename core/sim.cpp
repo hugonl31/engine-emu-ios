@@ -26,7 +26,7 @@ static const std::vector<Cal> kCal = {
     X(phase) X(pos) X(runT) X(rt) X(tree) X(foul) X(chute) X(chuteLoad) X(green) X(fade) X(lock) X(nos) X(bottle) X(peakKw) X(peakNm) X(peakG) \
     X(power) X(crank) X(fuelL) X(abs) X(tyres) X(burst) X(finish) X(fire) X(turbo) X(talk) \
     X(vel) X(cruise) X(cons) X(lph) X(range) X(tank) X(aqua) X(thin) X(tyreKind) X(tyreWidth) X(tyreLo) X(tyreHi) \
-    X(hand) X(smoke) X(lowFuel) X(lineUp) X(hold)
+    X(hand) X(smoke) X(lowFuel) X(lineUp) X(hold) X(way)
 
 enum Tel {
 #define X(n) T_##n,
@@ -166,6 +166,7 @@ struct Sim {
     double heatW = 0, fuelW = 0, stop0 = -1, pmaxShow = 0, pk = 0, shiftStart = 0, shiftMs = 0; bool wasShifting = false;
     double bottle = 1, nosNow = 0, backT = 0, lifeK = 1, gripK = 1, treeLate = 0;
     double trackG = 1, trackIn = 1e9, trackMu = 0;      // what the strip is made of (web/js/ground.js): glued as far as trackIn metres, from there trackG of that grip; trackMu > 0: salt, earth or a polished floor, with this grip and no more, whatever the tyre
+    int apart = 0;      // two phones (native/net): 0 no, 1 staged and waiting for lights that both get at one moment (key 140), 2 these lights are set (key 141) and run through whatever we do
     bool notYet = false;      // something stands on the track: whoever lets the cars go waits, but not for ever
     double jointAt = 0, dipAt = 0, hopT = 9, hopA = 0, hopPos = 0; bool hopDip = false;      // a strip laid by hand: metres to a proud joint and to a hollow (0: none). The car rises and settles, and for half a second the tyres carry less, then more
     void plainTrack() { trackG = 1; trackIn = 1e9; trackMu = 0; jointAt = dipAt = 0; hopT = 9; notYet = false; rolling.ground = 0; rolling.slab = rolling.vergeTo = 0; }
@@ -176,7 +177,7 @@ struct Sim {
     Phase phase = READY; double pos = 0, runT = 0, rt = 0, treeT = 0, greenAt = 0, holdT = 0, split = 0, stillT = 0, chuteT = -1, chuteLoad = 0;
     int nextSplit = 0, amber = 0; bool foul = false, torn = false, left = false;
     double shutdown = 400, chuteMax = 0, chuteK = 0, brakeBase = 1;
-    static constexpr double ROLLOUT = 0.3; double FINISH = 402.336;
+    static constexpr double ROLLOUT = 0.3, NEVER = 1e9; double FINISH = 402.336;
 
     void event(int type, double a = 0, double b = 0) {
         const int n = static_cast<int>(ev[0]); if (n >= 64) return;
@@ -575,8 +576,19 @@ struct Sim {
     // standing water, snow and ice: weather.hpp
     void weather(double kPa, double air) {
         if (sky.ground && (road.on || strip)) { wetGrip = sky.grip(set4, wetGrip, std::fabs(e->vel), kPa, air, floating); const double d = sky.drag(e->vel, std::max(150.0, baseMass)); if (d != 0) { if (e->mod.hill) e->mod.slope += d; else e->mod.rollK += std::fabs(d) / 0.13; } }
+        way = !road.on ? 1 : sky.ease(wetGrip * (rolling.ground > 1 ? sky.ground_(rolling.ground, rolling.vergeKind, 0) : 1));
         if (road.on && (rolling.ground > 1 || rolling.vergeTo > 0)) wetGrip *= sky.ground_(rolling.ground, rolling.vergeKind, rolling.vergeTo);
+        if (road.on && rolling.vergeTo > 0) { const double d = sky.soft(rolling.vergeKind, rolling.vergeTo, smooth01(road.wet / 0.35)) * smooth01(std::fabs(e->vel) / 1.5); if (e->mod.hill) e->mod.slope += std::copysign(d, e->vel); else e->mod.rollK += d / 0.13; }
         if (wetGrip != 1) wetGrip = sky.ease(wetGrip);
+    }
+    // A race on the road (web/js/heat): all of it nothing unless the race says so, and then not one sum is another one. skid: how far over its limit the car slides sideways 0..1; scrub: what the tyres eat of the speed doing so, m/s2; tow: the share of the air somebody before us keeps off; bump: speed that a hit still has to give or take, m/s
+    double skid = 0, scrub = 0, tow = 0, bump = 0, bent = 0, way = 1 /* only told, never used here: what rain, snow, ice and the kind of ground leave of the tyres, without the verge; the race steers with it, so that bends and brakes have the same road */;      // bent: the share of the tyres that a bend already takes along the road too, 0..1: brakes and drive get the rest (one circle for both ways)
+    bool raceBox = false;       // the automatic drives as in a race (engine_core.hpp, raceShifts)
+    void racing(double dt) {
+        Engine& E = *e; if (!road.on || strip) { skid = scrub = tow = bump = bent = 0; return; }
+        if (scrub > 0) E.mod.slope += std::copysign(scrub * smooth01(std::fabs(E.vel) / 1.5), E.vel);
+        if (tow > 0) E.mod.wide *= 1 - tow;
+        if (bump != 0) { const double d = clampd(bump, -90 * dt, 90 * dt); bump = std::fabs(bump - d) < 1e-9 ? 0 : bump - d; if (E.vel > 0.1 || d > 0) { const double to = std::max(0.0, E.vel + d); E.wheel += 0.8 * (to - E.vel); E.vel = to; } }      // a knock takes some hundredths of a second; the wheels mostly go along, what is missing one hears
     }
     // what all of the gas does in this gear, m/s2: a lorry 2, a family car in second 5, a racing car in first 30
     double bites() const { const Engine& E = *e; return std::max(0.5, drive.peakNm * E.mod.eff * E.ratio(std::max(1, E.gear)) / E.spec.mass); }
@@ -621,7 +633,7 @@ struct Sim {
     void tick(double dt) {
         Engine& E = *e; const EngineSpec& s = E.spec; auto& m = E.mod;
         const double r = E.rpm(), red = s.redline, wBefore = E.vel;
-        now += dt; key(dt); cold(); outside(dt); const double foot = std::max(gas, cruising(dt));
+        now += dt; key(dt); cold(); outside(dt); if (skid > 0 || scrub > 0 || tow > 0 || bump != 0 || bent > 0) racing(dt); const double foot = std::max(gas, cruising(dt));
 
         // pedals, helpers
         const bool spot = strip && onSpot() && phase <= TREE, held = strip && (phase == TREE || (phase == READY && spot && (!away || brk > 0.35)));      // held: at the line
@@ -664,7 +676,7 @@ struct Sim {
         m.both = hand > 0 || m.held || E.gear < 0 || (E.shifting && E.shiftTo < 0) || away || E.vel < 0 || E.wheel < 0 || (m.lineLock && !strip);
         drive.tick(E, dt, {(demo && !strip) || box == 0, strip, held, m.lineLock || m.held, strip && phase >= SHUTDOWN, crankOn && !runs && !tugging && !(gearStart > 0 && E.gear != 0 && !selfFoot()), runs, box, foot, std::max(brk, stays), tugging});
         if (m.stall && !m.autoClutch && runs && E.gear != 0) m.starve = std::max(m.starve, 0.45 * smooth01((0.65 - r / s.idle) / 0.4));      // it coughs and shudders before it dies
-        E.setTraction(tc); m.temper = static_cast<int>(temper); m.duct.mode = static_cast<int>(temper);
+        E.setTraction(tc); m.temper = raceBox && road.on && !strip ? 2 : static_cast<int>(temper); if (m.temper > 1) { m.side = bent; for (int g = 1; g < 12; ++g) m.best[g] = opt[g]; } m.duct.mode = static_cast<int>(temper);
         limiterT = E.limiting ? 0.12 : std::max(0.0, limiterT - dt);
 
         // nitrous: only flows with the foot flat down, and the bottle lasts six seconds
@@ -711,7 +723,7 @@ struct Sim {
             burning(dt, over);
             // The tyres take about 80 % of the pedal. More than that at speed locks them up.
             // Cold tyres give up sooner. ABS lets go and grabs again eleven times a second.
-            const double limit = (0.83 - 0.05 * (strip ? clampd((1 - m.grip / hold) / 0.2, 0, 1) : 0)) * hold, press = E.brake * (0.75 + 0.25 * fade), above = press - limit; holdAt = clampd(limit / (0.75 + 0.25 * fade), 0, 1);
+            const double left = bent > 0 && road.on && !strip ? 1 - bent : 1; const double limit = (0.83 - 0.05 * (strip ? clampd((1 - m.grip / hold) / 0.2, 0, 1) : 0)) * hold * left, press = E.brake * (0.75 + 0.25 * fade), above = press - limit; holdAt = clampd(limit / (0.75 + 0.25 * fade), 0, 1);
             const bool rolling = speed > (lockUp > 0.3 ? 0.6 : 3.0) && !m.lineLock;
             absPh += dt * 11; absPh -= std::floor(absPh); absOn = abs && rolling && above > 0 && !burst;
             lockUp += ((!rolling ? 0 : absOn ? (absPh < 0.35 ? 0.55 : 0) : smooth01(above / 0.10)) - lockUp) * dt * (absOn ? 90 : 14);
@@ -722,6 +734,7 @@ struct Sim {
             const double fadeAt = sw && sw->fade > 0 ? sw->fade : FADE[index]; fade = 1 - 0.62 * smooth01((brakeT - (road.on ? fadeAt : 430)) / (road.on && fadeAt < 350 ? 300 : 380));
             m.brake = fade * (strip ? brakeBase : 1) * use / std::max(0.05, E.brake);
             m.grip *= strip ? gripK : 1; if (burst) m.grip *= 0.55;
+            if ((bent > 0 || scrub > 0) && road.on && !strip) { const double full = m.stop > 0 ? m.stop : std::min(9.0, s.grip * 10.5); m.grip *= std::max(0.05, left - scrub / std::max(0.5, full * hold)); const double most = std::max(0.0, full * limit - scrub - std::max(0.0, -E.tyreF / M)); if (E.brake > 0 && E.brake * full * m.brake > most) m.brake = most / (E.brake * full); }      // what scrubbing tyres and the engine take is no longer there for the brakes
             tyres(dt, wg);
         }
 
@@ -784,11 +797,12 @@ struct Sim {
             if (tyreWear >= burstAt) { tyreWear = burstAt; burst = true; fx.explode(0.95); wreck.bursts.add(1500, 0.5, 1.8, 0.012, 0); wreck.thud(90, 0.7); fx.chute = 0.9; event(E_BURST, v * 3.6); }
         }
         const double moving = smooth01(v / 1.6), edge = smooth01((E.brake * (0.75 + 0.25 * fade) - 0.70) / 0.13) * smooth01(v / 9) * (abs && absOn ? 0.5 : 1);
-        const bool dirt = E.spec.squeal <= 0 || (strip && trackMu > 0 && rolling.ground >= 2), shiny = strip && trackMu > 0 && !dirt;      // on a sealed, polished floor rubber sticks and slips evenly: it sings at the least slip, and louder
+        const bool dirt = E.spec.squeal <= 0 || rolling.vergeTo > 1.3 || (strip && trackMu > 0 && rolling.ground >= 2), shiny = strip && trackMu > 0 && !dirt;      // on a sealed, polished floor rubber sticks and slips evenly: it sings at the least slip, and louder
         const double spinning = smooth01((spin - 0.8) / 4) * clampd(std::fabs(E.slip) * 3 - 0.35, 0, 1);
         double slide = std::max(lockUp * moving, spinning), howl = std::max(lockUp * moving * (1.05 - 0.45 * smooth01((v - 20) / 40)), spinning * 0.55);
         if (E.brake > 0.1) { slide = std::max(slide, 0.10 * edge); howl = std::max(howl, 0.045 * edge); } if (shiny) { howl = std::min(1.0, howl * 1.5 + 0.10 * smooth01((spin - 0.15) / 0.6)); slide = std::max(slide, 0.12 * smooth01((spin - 0.15) / 0.6)); }     // the tyres start to sing just before they let go
         if (sideways > 0 && road.on) { const double need = sideways / (9.81 * std::max(0.25, wetGrip)), k = smooth01((need - 0.42) / 0.45) * smooth01((v - 9) / 8); slide = std::max(slide, 0.16 * k); howl = std::max(howl, 0.20 * k * (1 - rolling.verge * 0.6)); }      // swerving back: they sing a little, long before they let go
+        if (skid > 0 && road.on) { const double dry = smooth01((wetGrip - 0.3) / 0.4) * (1 - 0.5 * clampd(rolling.vergeTo, 0, 1)); slide = std::max(slide, 0.10 * smooth01(skid / 0.2) + 0.50 * skid); howl = std::max(howl, (0.06 * smooth01(skid / 0.2) + 0.62 * std::pow(skid, 1.4)) * dry); }      // a race: from the first singing to a slide over the front wheels
         rubber.wet = std::max(m_wet(), road.on ? smooth01(road.wet / 0.35) : 0); howl *= 1 - 0.85 * rubber.wet;
         if (dirt) howl = 0;
         if (burst) { slide *= 0.5; howl *= 0.25; }
@@ -809,9 +823,10 @@ struct Sim {
             const bool spot = onSpot();
             if (spot && now - leverT > 1.2 && hand < 0.25 && brk > 0.4 && !burnout && box < 2 && boxHp > 0 && runs && !E.mod.dead && E.gear == 0 && !E.shifting) { E.mod.leverN = false; E.userShift(+1); }      // holding the brake always stages: first goes in by itself, only Pro does it by hand
             holdT = spot && hand < 0.25 && brk > 0.4 && !burnout && E.gear == 1 && runs && !E.mod.dead ? holdT + dt : 0;
-            if (holdT > (notYet ? 20.0 : 0.7)) { phase = TREE; away = false; treeT = 0; amber = 0; greenAt = 1.1 + 1.3 * rng.uni() + (proTree ? 0.4 : 1.5) + treeLate; event(E_STAGED); fx.tone(520); }
+            if (holdT > (notYet ? 20.0 : 0.7)) { phase = TREE; away = false; treeT = 0; amber = 0; if (apart) apart = 1; greenAt = apart ? NEVER : 1.1 + 1.3 * rng.uni() + (proTree ? 0.4 : 1.5) + treeLate; event(E_STAGED); fx.tone(520); }
             return;
         }
+        if (apart == 1 && phase == TREE) { treeT += dt; pos = clampd(pos, 0.0, SPOT_HI); E.vel = std::min(E.vel, 0.0); if (brk <= 0.4 || !runs || E.mod.dead) { phase = READY; holdT = 0; } return; }      // stands in the beam with the foot on the brake; whoever lets go is not staged any more
         treeT += dt;                                                                      // runs on after a stop: the rival is still driving
         if (phase <= TREE) {                                                              // three ambers, half a second apart, then green
             if (proTree) { if (amber < 3 && treeT > greenAt - 0.4) { amber = 3; event(E_AMBER, 3); fx.tone(700); } }            // professional: all three at once, green 0.4 s later
@@ -820,7 +835,8 @@ struct Sim {
         } else if (amber == 3 && treeT >= greenAt) amber = 4;
         if (phase == TREE && brk > 0.4 && v < 0.3) return;                                // still on the brake: it stays put
         if (phase < DONE) { pos += v * dt; if (v < 0 && walls()) return; }
-        if (phase == TREE && pos < SPOT_LO) { phase = READY; away = true; holdT = 0; amber = 0; foul = false; return; }      // rolled back out of the light beam: stage again
+        if (phase == TREE && apart && pos < SPOT_LO) { if (!left && treeT < greenAt) { left = true; phase = RUN; runT = 0; rt = treeT - greenAt; foul = true; event(E_FOUL, rt); fx.tone(300); } }      // backwards out of the beam before the green is as red as forwards; after it nothing is gained, the time runs
+        else if (phase == TREE && pos < SPOT_LO) { phase = READY; away = true; holdT = 0; amber = 0; foul = false; return; }      // rolled back out of the light beam: stage again
         if (!left && pos > ROLLOUT && phase < DONE) {
             left = true; phase = RUN; runT = 0; rt = treeT - greenAt;
             if (rt < 0) { foul = true; event(E_FOUL, rt); fx.tone(300); }
@@ -846,6 +862,10 @@ struct Sim {
         }
     }
 
+    // Two phones, one start (native/net). Nothing here is ever called when one plays alone
+    void lightsWait(bool yes) { if (!strip) return; apart = yes; if (yes && phase == TREE && !left) { greenAt = NEVER; amber = 0; foul = false; } }
+    void lightsAt(double sec) { if (!apart || !strip || phase > TREE || !(sec > 0 && sec < 120)) return; if (phase == READY) { phase = TREE; away = false; treeT = 0; } apart = 2; amber = 0; greenAt = treeT + sec; }
+
     // Into the barrier. Hard enough and the engine stops (CUTS in drive_live.hpp): fuel and spark go at once, the wheels that stand still drag it down if the clutch is closed,
     // a moment later the current goes too. A light touch leaves it running, unless a gear is in and nobody presses the clutch.
     void impact(double hit, double hurt) {
@@ -857,6 +877,11 @@ struct Sim {
         dragT = !closed ? 0 : CUTS[index] < 10 ? 0.15 : 1.0;                     // a car stands there with its gear in; a fallen motorcycle has its wheel in the air
         runs = cranking = false; need = 0.75; flareT = -1;
     }
+
+    // Out on the road. blocked: something is in the way that does not give, a bumper behind us or a wall at walking pace; kmh: how hard our own bumper touched it, 0 not at all.
+    // shed: so many m/s are gone, for a hard bump over the edge of the road or for what rubs along a rail; the engine and the wheels go on. Nobody crashes out here (rule 306)
+    void blocked(double kmh) { if (!e || strip) return; e->vel = 0; if (kmh > 0.5) wreck.touch(clampd(kmh, 2, 11.5), 0); }
+    void shed(double by) { if (!e || strip) return; e->vel = e->vel > 0 ? std::max(0.0, e->vel - by) : std::min(0.0, e->vel + by); }
 
     // The wall behind the start, and the one at the far end for who drives there without racing. True when that was the end of it.
     bool walls() {
@@ -915,7 +940,7 @@ struct Sim {
         Engine& E = *e; const EngineSpec& s = E.spec; const Telemetry q = E.telemetry();
         auto set = [&](Tel i, double v) { tel[i] = std::isfinite(v) ? static_cast<float>(v) : 0.0f; };
         const double r = q.rpm, red = s.redline, n = clampd(r / red, 0, 1.4);
-        set(T_vel, E.vel); set(T_cruise, cruise); set(T_cons, trip.per100()); set(T_lph, trip.perHour()); set(T_range, trip.range(fuelKg / density)); set(T_tank, tankL); set(T_aqua, floating); set(T_thin, E.mod.air); set(T_tyreKind, set4.kind); set(T_tyreWidth, set4.width); { double lo, hi; set4.window(strip, lo, hi); set(T_tyreLo, lo); set(T_tyreHi, hi); }
+        set(T_vel, E.vel); set(T_cruise, cruise); set(T_cons, trip.per100()); set(T_lph, trip.perHour()); set(T_range, trip.range(fuelKg / density)); set(T_tank, tankL); set(T_aqua, floating); set(T_way, way); set(T_thin, E.mod.air); set(T_tyreKind, set4.kind); set(T_tyreWidth, set4.width); { double lo, hi; set4.window(strip, lo, hi); set(T_tyreLo, lo); set(T_tyreHi, hi); }
         set(T_hand, hand); set(T_smoke, haze < 0.005 ? 0 : haze); set(T_lowFuel, lowSaid); set(T_lineUp, strip && phase == READY ? pos : 0);
         set(T_t, now); set(T_rpm, r); set(T_gear, s.propeller ? -1 : q.gear); set(T_kmh, std::fabs(q.kmh)); set(T_throttle, q.throttle); set(T_pedal, q.pedal);
         set(T_brake, q.brake); set(T_clutch, E.clutchPedal); set(T_map, E.pPlenum / 1e5); set(T_boost, E.boost / 1e5);
@@ -939,7 +964,7 @@ struct Sim {
         set(T_engine, engineHp); set(T_gearbox, boxHp); set(T_knocks, knocks); set(T_shiftMs, shiftMs);
         set(T_optRpm, E.gear > 0 && E.gear < s.gears ? opt[E.gear] : 0); set(T_redline, red);
         set(T_phase, phase); set(T_pos, pos); set(T_runT, runT); set(T_rt, rt); set(T_tree, amber); set(T_foul, foul);
-        set(T_chute, torn ? 2 : chuteT >= 0 ? 1 : 0); set(T_chuteLoad, chuteLoad); set(T_green, phase >= TREE ? treeT - greenAt : -9); set(T_fade, fade); set(T_hold, holdAt); set(T_lock, std::max(lockUp, 0.8 * handLock));
+        set(T_chute, torn ? 2 : chuteT >= 0 ? 1 : 0); set(T_chuteLoad, chuteLoad); set(T_green, phase >= TREE && greenAt < NEVER ? treeT - greenAt : -9); set(T_fade, fade); set(T_hold, holdAt); set(T_lock, std::max(lockUp, 0.8 * handLock));
         set(T_nos, nosNow); set(T_bottle, bottle * 100); set(T_peakKw, peakKw); set(T_peakNm, peakNm); set(T_peakG, peakG);
     }
 
@@ -1067,7 +1092,7 @@ API void  fo_set(int what, double v) {
         case 111: S->rolling.slab = clampd(v, 0, 40); break;               // concrete slabs: metres from joint to joint, 0 = none
         case 112: S->rolling.nextJoint(v); break;                          // metres to the next joint, so that picture and sound agree
         case 113: S->rolling.vergeKind = std::max(0, std::min(6, static_cast<int>(v))); break;      // the outer wheels beside the asphalt: on what (as 110)
-        case 114: S->rolling.vergeTo = clampd(v, 0, 1); break;             // and how far
+        case 114: S->rolling.vergeTo = clampd(v, 0, 2); break;             // and how far; 1 to 2: the inner ones too
         case 118: S->trackG = clampd(v, 0.3, 1.2); break;                  // the race strip: what is left of its grip behind the treated part
         case 119: S->trackIn = clampd(v, 0, 1e9); break;                   // so many metres from the start are treated
         case 120: S->trackMu = clampd(v, 0, 1); break;                     // salt, earth or a polished floor: the grip itself, 0 = an ordinary paved strip
@@ -1076,10 +1101,21 @@ API void  fo_set(int what, double v) {
         case 123: S->jointAt = std::max(0.0, v); break;                    // the strip: so many metres after the start a joint stands proud, 0 = none
         case 124: S->dipAt = std::max(0.0, v); break;                      // and there the ground has sunk
         case 125: S->notYet = v > 0; break;                                 // the strip: the track is not free, the lights wait
+        case 140: S->lightsWait(v > 0); break;                               // another phone: the lights wait for 141 / as always
+        case 141: S->lightsAt(v); break;                                    // seconds from now to our green
         case 126: S->tunnel.pillar(v); break;                               // a gallery: metres to the next pillar
         case 122: S->voices.wink(v > 0); break;                             // the indicator lights (1) or goes out (0)
         case 116: S->temper = std::max(0, std::min(2, static_cast<int>(v))) - 1; break;      // the automatic: 0 eco, 1 normal, 2 sport
         case 115: S->sideways = std::fabs(v); break;                       // m/s^2 across, from a change of lane: the tyres protest
+        case 150: S->skid = clampd(v, 0, 1); break;                         // a race on the road (racing above): sliding in a bend
+        case 151: S->scrub = clampd(v, 0, 20); break;                       // m/s2 the tyres lose by it
+        case 152: S->tow = clampd(v, 0, 0.6); break;                        // in the wake of somebody: share of the air that is gone
+        case 154: S->bent = clampd(v, 0, 1); break;                         // share of the tyres' length that a bend takes
+        case 155: S->raceBox = v > 0; break;                                // a race: the automatic's own program
+        case 153: S->bump = clampd(S->bump + v, -40, 40); break;            // a hit: m/s along, more or less, added to what is still to come
+        case 143: S->blocked(std::fabs(v)); break;                                       // on the road: held up by what stands there, with a knock of so many km/h
+        case 144: S->shed(clampd(v, 0, 10)); break;                                      // and slowed down by it, m/s
+        case 145: S->wreck.rub(clampd(v, -1, 1)); break;                              // our flank rubs along a rail or a wall, for the next moment; the sign: on the left or the right
         case 142: S->handLatch = v > 0.5; break;                                      // pulled to stay (the ratchet clicks), or with its button held in
         case 70: S->handSet = clampd(v, 0, 1); break;                              // handbrake
         case 71: S->revReal = static_cast<int>(v); break;                          // reverse while rolling: 0 refused, 1 like the real car

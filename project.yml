@@ -45,6 +45,8 @@ targets:
         includes: ["*.cpp", "*.mm", "*.hpp", "metal/*.mm", "metal/*.metal", "metal/*.hpp", "metal/shaders/*.metal"]
       - path: native/audio
         includes: ["*.cpp", "*.hpp", "ios/*.mm", "ios/*.hpp", "third/pffft/pffft.c", "third/pffft/pffft.h"]
+      - path: native/net         # playing together (work/together.md). seal_apple.swift: CryptoKit, the only Swift here; seal_pc.cpp is the PC's and stays at home
+        includes: ["peer.cpp", "meet.cpp", "duel.cpp", "udp.cpp", "near.mm", "seal_apple.swift", "*.hpp", "game/*.cpp", "game/*.hpp"]
       - path: native/gen         # the game, translated from its JavaScript: warnings in it say nothing
         includes: ["*.cpp"]
         compilerFlags: ["-w"]
@@ -67,6 +69,8 @@ targets:
       - sdk: GameController.framework
       - sdk: WebKit.framework    # only to take over what the earlier versions kept (move.mm)
       - sdk: UniformTypeIdentifiers.framework
+      - sdk: Network.framework   # other phones in the same Wi-Fi (native/net/near.mm)
+      - sdk: CryptoKit.framework
       - sdk: MetricKit.framework
         weak: true
     scheme: {}
@@ -89,7 +93,9 @@ targets:
         CADisableMinimumFrameDurationOnPhone: true
         GCSupportsControllerUserInteraction: true
         # test builds tell the maker's own server how the game runs (native/app/ios/log.mm): the workflow adds its address (LogHost, with a way through App Transport Security for it alone). Without it nothing is sent
-        NSLocalNetworkUsageDescription: This test version tells the maker's own server how smoothly the game runs. Nothing about you.
+        # iOS asks with this sentence when somebody chooses "Same Wi-Fi" for the first time, never at the start; a test build with the measurements adds what it does (ios.yml)
+        NSLocalNetworkUsageDescription: Finds a friend's iPhone on the same Wi-Fi, so you can race each other. Nothing is sent to anyone else.
+        NSBonjourServices: [_engineemu._udp]
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
         GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
         UIApplicationSceneManifest:
@@ -100,5 +106,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hugob.engineemu
         PRODUCT_NAME: EngineEMU
+        SWIFT_VERSION: "5.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic

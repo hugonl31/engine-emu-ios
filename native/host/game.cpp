@@ -34,7 +34,7 @@ static void complain(Value why) {      // the way the web version heard of it: r
   std::string s; try { s = T(why.obj() && !why.o()->get(name("stack")).undef() ? why.o()->get(name("stack")) : why); } catch (Thrown&) { s = "?"; }
   static thread_local bool in = false; if (!in && P.world) { in = true; try { const Value c = P.world->get(name("console")); if (c.obj()) call(c.o()->get(name("error")), c, utf8(s)); in = false; return; } catch (...) { in = false; } } shell.say(2, s);
 }
-static void setups(bool worker) { setupCanvas(worker); if (!worker) { setupPage(); setupThree(); } setupFlat(); if (!worker) setupSound(); setupWorld(worker); if (worker) dynoDoors(); }
+static void setups(bool worker) { setupCanvas(worker); if (!worker) { setupPage(); setupThree(); } setupFlat(); if (!worker) { setupSound(); if (shell.together) shell.together(); } setupWorld(worker); if (worker) dynoDoors(); }
 
 Game::Game(const Size& z) : in(new In) {
   // where the stack of this thread begins: what the caller holds lies above, nothing of the game among it

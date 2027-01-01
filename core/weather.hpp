@@ -34,8 +34,10 @@ struct Sky {
         return g;
     }
     // Ground that is no asphalt, numbers as fo_set 110: dry grip against dry asphalt. Hard dirt .75, gravel .62, grass .45, earth .60, sand or trodden snow .50 (tables of accident research: gravel and dirt .55 to .75, grass .35 to .5).
-    // kind: under all wheels, verge: under the outer ones, which carry half, side: how far they are out there. Under snow and ice it no longer matters what lies below
-    double ground_(int kind, int verge, double side) const { static constexpr double G[7] = {1, 1, 0.75, 0.62, 0.45, 0.60, 0.50}; const double a = G[kind], b = a + (std::min(a, G[verge]) - a) * 0.5 * clampd(side, 0, 1); return 1 + (b - 1) * (1 - loose()); }
+    // kind: under all wheels, verge: under the outer ones, which carry half, side: how far they are out there, 0 to 1; to 2: the inner ones as well, the car is off the road (rule 604). Under snow and ice it no longer matters what lies below
+    double ground_(int kind, int verge, double side) const { static constexpr double G[7] = {1, 1, 0.75, 0.62, 0.45, 0.60, 0.50}; const double a = G[kind], b = a + (std::min(a, G[verge]) - a) * 0.5 * clampd(side, 0, 2); return 1 + (b - 1) * (1 - loose()); }
+    // Soft ground gives way under the wheels and holds them back, m/s2: grass 0.6, earth 0.4, mud 1.3, sand and trodden snow 1.4, gravel 0.3 (rolling resistance of car tyres on unpaved ground: gravel 0.02 to 0.04, meadow 0.05 to 0.08, loose sand 0.1 to 0.3 of the weight). side as above
+    static double soft(int verge, double side, double wet) { static constexpr double D[7] = {0, 0, 0.1, 0.3, 0.6, 0.4, 1.4}; return (D[verge] + (verge == 4 ? 0.4 : verge == 5 ? 0.9 : 0) * clampd(wet, 0, 1)) * 0.5 * clampd(side, 0, 2); }
     double loose() const { return std::max(smooth01(now[0] / 0.6), std::min(1.0, now[1])); }      // how much of the hold is that of snow or ice
     double ease(double g) const { return now[10] == 1 ? g : 1 - (1 - g) * now[10]; }          // realism level Rental: half of the loss
     // Pushing water and snow aside, m/s2 against the way: half the density times the front of two wheels times the depth times v squared; one cannot drive through at speed

@@ -1,0 +1,79 @@
+wait 4000
+mark 01_start
+tap [data-way=road]
+wait 6000
+place 3 7 30212
+wait 8000
+tap #clock
+wait 500
+tap #cam
+wait 500
+tap [data-p=three]:not(.on)
+wait 300
+tap #cam
+wait 25000
+get app.tour.three
+mark 02_potholes
+state
+tap #slotB
+wait 3000
+tap #up
+wait 500
+hold 1 #gas
+wait 2000
+mark 03_marks_and_holes
+wait 3000
+mark 04_holes_at_speed
+let 1 #gas
+hold 2 #brake
+wait 3500
+let 2 #brake
+mark 05_stopped
+tap #clock
+wait 500
+tap #settings
+wait 800
+tap [data-p=open][data-v="tour.weather"]
+wait 600
+tap [data-p=band][data-v=Rain]
+wait 500
+tap [data-p="tour.weather"][data-v="6"]
+wait 500
+tap [data-p=close]
+wait 12000
+get app.tour.set.weather
+mark 06_rain
+hold 1 #gas
+wait 3000
+mark 07_marks_in_rain
+turn side
+wait 3000
+mark 08_rain_side
+let 1 #gas
+turn up
+wait 2000
+tap #clock
+wait 500
+tap [data-go=race]
+wait 700
+tap [data-p=what][data-v=drag]
+wait 500
+tap [data-p=start]
+wait 8000
+tap #slotB
+wait 2500
+tap #up
+wait 500
+hold 2 #brake
+wait 2000
+hold 1 #gas
+wait 1500
+let 2 #brake
+wait 3000
+get app.host.now.phase
+mark 09_race
+turn side
+wait 2500
+mark 10_race_side
+let 1 #gas
+state

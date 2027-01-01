@@ -245,6 +245,7 @@ public:
         double fast = 1, cough = 0, mix = 1;                                  // after the catch the idle control aims this many times above idle; share of burns before the catch, or missed after it; how good the first burns are
         double idleI = 0;                                            // flywheel of the original while idling freely, so that the idle sounds as it did
         double eff = 0.94, stiff = 8.5, down = 0, stop = 0, vlim = 0, prop = 1, peakNm = 0; // driveline losses; brakes, m/s^2; speed limiter, m/s; propeller load factor; full torque
+        double side = 0, best[12] = {};    // a race: 0..1 the bend at work; the revs at which each gear hands over
         int temper = 0;                      // the automatic: -1 eco, 0 normal, 1 sport
         bool hill = false; double slope = 0, norm = 1, head = 0, rho = 1, air = 1, wide = 1, rollK = 1; double tLo = 0, tHi = 0, tK = 1, hold = 0, park = 0, antilag = 0; bool cruise = false; double fuelJ = 0;      // open road: gravity along it, m/s^2, share of the weight on it, head wind, density, charge; tyres: drag of the car, rolling; box: downhill help 0..1
         double gasNm = 0, dragNm = 0;                                // sums for the torque table
@@ -403,7 +404,7 @@ private:
     // gearbox and clutch
     int    gear = 0, shiftFrom = 0, shiftTo = 0, queued = 0;
     bool   shifting = false, swapped = false, quick = false, locked = false, automatic = false, launchHold = false;
-    double shiftT = 0, bite = 1, twist = 0, shaftT = 0, autoWait = 0, userHold = 0, matchedT = 0;
+    double shiftT = 0, bite = 1, twist = 0, shaftT = 0, autoWait = 0, userHold = 0, matchedT = 0, raceHold = 0;
     // car
     double vel = 0, accel = 0, wheel = 0, slip = 0, tyreF = 0, gTop = 1, tcCut = 0, tcHeld = 0, showT = 0;
     bool   tcOn = true;
@@ -622,12 +623,26 @@ private:
         want *= 1 - (legs ? 0.15 + 0.75 * smooth01((rpm() / spec.redline - (spec.blown == Blown::Turbo ? 0.68 : 0.55)) / 0.25) : fromIdle ? 0.25 : mod.hill ? 0.8 + 0.18 * smooth01((vel - 3) / 9) : 0.8 * std::max(smooth01((rpm() / spec.idle - 1.6) / 1.6), smooth01((pedal - 0.94) / 0.05))) * tcCut;
         if (mod.vlim > 0) want *= 1 - smooth01((vel - mod.vlim + 0.6) / 0.9);
     }
+    double handOver(int g) const { const double b = g > 0 && g < 12 ? mod.best[g] : 0; return b > 0 ? std::min(b, spec.redline * 0.985) : spec.redline * 0.97; }
+    void raceShifts() {
+        const double red = spec.redline, r = rpm(), low = gear > 1 ? gearRpm(gear - 1) : 1e9, step = gear > 1 ? ratio(gear - 1) / ratio(gear) : 1;
+        raceHold = mod.side > 0.06 || brake > 0.05 ? 0.7 : std::max(0.0, raceHold - DT);
+        if (gear < spec.gears && locked && std::fabs(slip) < 0.25 && pedal > 0.02) {
+            const double full = handOver(gear), up = raceHold > 0 ? red * 0.985 : full * (0.80 + 0.20 * smooth01((pedal - 0.3) / 0.5));
+            if ((raceHold > 0 ? vel * ratio(gear) * 30 / PI /* spinning wheels in a bend are no reason */ : r) > up && !(mod.hill && r < red * 0.96 && accel < -0.03)) { shift(+1); return; }
+        }
+        if (gear > 1 && locked) {
+            const double to = handOver(gear - 1), least = std::min(0.84 * to, std::max(0.78 * red, 0.56 * red * step));
+            if (low < (brake > 0.1 ? least : pedal > 0.85 ? 0.90 * to : raceHold > 0 ? 0.70 * red : 0.55 * red)) shift(-1);
+        }
+    }
     void automaticShifts() {
         if (autoWait > 0) { autoWait -= DT; flatT = flatR = 0; return; }
         const double red = spec.redline, r = rpm();
         if (!ignition || r < spec.idle * 0.7) return;
         if (gear < 0) return;
         if (gear == 0) { if (pedal > 0.03 && !mod.leverN && vel > -4) shift(+1); return; }
+        if (mod.temper > 1) { raceShifts(); return; }
         bool flat = false;
         if ((flatT += DT) > 0.7) { flat = locked && pedal > 0.6 && r > red * 0.85 && r < flatR * 1.0008 && r > flatR * 0.98; flatT = 0; flatR = r; }
         const double up = flat ? 0 : mod.temper > 0 ? std::max(spec.idle * 1.8, red * (0.52 + 0.455 * pedal)) : mod.temper < 0 && pedal < 0.92 ? std::max(spec.idle * 1.5, red * (0.24 + 0.46 * pedal)) : std::max(spec.idle * 1.8, red * (0.29 + 0.685 * pedal));

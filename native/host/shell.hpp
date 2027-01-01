@@ -16,6 +16,7 @@ struct Shell {
   std::function<void(const std::string& sid, const std::string& lines)> report;   // the lines of report.js
   std::function<void(double strong, double weak)> rumble; std::function<void(double ms)> buzz; std::function<void(bool)> awake;
   std::function<void(const std::string& name, const std::string& data)> share; std::function<void(std::function<void(std::string)>)> open; std::function<double(const std::string& zone, double ms)> hourIn;      // hour of the day there
+  std::function<void()> together; std::function<void(bool)> away;                 // two phones (native/net/game): nobody sets these unless the app was built with it. away: before the sound stops, and after it comes back
   std::function<void(bool)> tilt; std::function<void()> again;                    // tilt: somebody wants to know how the phone is held; again: location.reload()
   std::function<void(const std::string& path)> show; std::function<void(bool on, const std::string& text)> keyboard; std::string version;             // show: a text of the app, such as the licences; keyboard: somebody wants to type, text: what stands there; version: at the foot of the settings
 };

@@ -25,6 +25,7 @@ struct Tune { double boost = 0, limiter = 0, final = 0, launch = 0, fuel = 0; st
 struct Track { double finish = 402.336, shutdown = 0, chuteMax = 0, chuteK = 0, brakeBase = 0; };
 struct Load { int i = 0; bool strip = false; Tune tune; double tankMax = 0, tankStd = 0; std::vector<double> opt; Track track; double temp = 18; };
 struct RivalRun { int i = -1; double launch = 3000, wait = 0; std::vector<double> pos, rpm, gas; };      // pos: metres every .1 s after green, rpm and gas every .05 s; i = -1: nobody
+struct RivalLive { bool on = false; double at = 0, pos = 0, v = 0, a = 0, rpm = 0, gas = 0; int phase = 0; };      // another phone's car as it is at the moment `at` (clock of nowMs()), carried on from there until the next one comes: native/net/game
 struct Clip { std::string id; double start, seconds; }; struct Word { std::string id; double pause = 0, vol = 1; };      // a Word without an id is a pause
 
 double at(const std::vector<double>& a, double k); double along(const std::vector<double>& a, double k);      // rival.js
@@ -43,7 +44,8 @@ public:
     bool startSound(Output* o); void wake(); void hide(bool away); void behind(const std::vector<float>& left, const std::vector<float>& right); void behind(); void wire();
     // ---- what was send('...')
     void load(const Load& d); void tune(const Tune& t, const std::vector<double>& opt); void pedals(double gas, double brake, double clutch); void shift(int v); void set(int k, double v); void power(bool on); void crank(bool on); void quick(bool warm); void refuel(); void chute(); void rebuild(); void reset(); void pause(bool v);
-    void echo(double k, double sec, double w, double h); void road(double slope = 0, double height = 0, double celsius = 15, double wet = 0, double wind = 0); void fuel(double litres); void cruise(double kmh); void tyres(int kind = 0, double width = 1); void rival(const RivalRun& r);
+    void echo(double k, double sec, double w, double h); void road(double slope = 0, double height = 0, double celsius = 15, double wet = 0, double wind = 0); void fuel(double litres); void cruise(double kmh); void tyres(int kind = 0, double width = 1); void rival(const RivalRun& r); void live(const RivalLive& r);
+    bool reached = false;      /* the simulation was as far as the last picture asked; without sound it often is not, and the picture shows the newest there is */ void lightsAt(double at);      // two phones: the own green is to be seen and heard at this moment, clock of nowMs() (key 141)
     void thunder(double dist, double pan); void honk(int kind, int how, double x, double z, double v); void pass(int kind, double x, double z, double v); void near(int id, int kind, double x = 0, double z = 0, double v = 0, double load = 0);
     // The announcers. clips only says what is where: words are read and decoded when they are said. first: forget the others
     void clips(const std::string& file, const std::vector<Clip>& l, bool first); void say(const std::vector<Word>& words, bool cut); void hush();

@@ -395,20 +395,20 @@ fragment pit_soft_f_out pit_soft_f(pit_soft_f_in in [[stage_in]], constant Given
             float3 floor_ = mix(rock, mix(float3(dot(_73.mud, float3(0.333000004291534423828125))), _73.mud, float3(0.62000000476837158203125)) * 0.86000001430511474609375, float3((in.C.w * low) * (1.0 - wall)));
             floor_ *= (st1 * gap);
             float shut = (1.0 - ((0.449999988079071044921875 * wall) * smoothstep(0.0, D, z))) - ((0.2199999988079071044921875 * (1.0 - smoothstep(0.0500000007450580596923828125, 0.20000000298023223876953125, eq))) * (1.0 - wall));
-            float3 hole = (floor_ * ((((1.0 - S) * shut) * 0.920000016689300537109375) + (S * ((lam * free) + 0.12999999523162841796875)))) * mix(1.0, 0.4000000059604644775390625, _73.wet);
+            float3 hole = (floor_ * ((((1.0 - S) * shut) * 0.920000016689300537109375) + (S * ((lam * free) + 0.12999999523162841796875)))) * mix(1.0, mix(0.660000026226043701171875, 0.949999988079071044921875, shore_), _73.wet);
             o = mix(o, hole, float3(in_));
         }
-        bool _1565 = abs((in.C.y + in.T.x) - _73.lines.x) < 0.068999998271465301513671875;
-        bool _1579;
-        if (!_1565)
+        bool _1569 = abs((in.C.y + in.T.x) - _73.lines.x) < 0.068999998271465301513671875;
+        bool _1583;
+        if (!_1569)
         {
-            _1579 = abs((in.C.y + in.T.x) - _73.lines.y) < 0.068999998271465301513671875;
+            _1583 = abs((in.C.y + in.T.x) - _73.lines.y) < 0.068999998271465301513671875;
         }
         else
         {
-            _1579 = _1565;
+            _1583 = _1569;
         }
-        if (_1579)
+        if (_1583)
         {
             o /= mix(float3(1.0), sqrt(_73.paint), float3(in_));
             o *= fast::min(1.0, 1.980000019073486328125 / fast::max(o.x, fast::max(o.y, o.z)));
@@ -429,16 +429,16 @@ fragment pit_soft_f_out pit_soft_f(pit_soft_f_in in [[stage_in]], constant Given
             float ring = (1.0 - smoothstep(0.0, w, abs(e - (0.300000011920928955078125 * w)))) * fast::min(1.0, 0.02999999932944774627685546875 / w);
             float lit_ = ((dot(out_, L.xz) / fast::max(0.3499999940395355224609375, length(L.xz))) * S) * fast::clamp(length(L.xz) / fast::max(L.y, 0.300000011920928955078125), 0.0, 1.39999997615814208984375);
             o = mix(float3(1.0), (float3(in.C.w) * rough) * float3(0.980000019073486328125, 0.9900000095367431640625, 1.019999980926513671875), float3(in_1));
-            float _1704;
+            float _1708;
             if (lit_ > 0.0)
             {
-                _1704 = 1.10000002384185791015625 * lit_;
+                _1708 = 1.10000002384185791015625 * lit_;
             }
             else
             {
-                _1704 = 0.75 * lit_;
+                _1708 = 0.75 * lit_;
             }
-            o *= (1.0 + (ring * _1704));
+            o *= (1.0 + (ring * _1708));
             o *= (1.0 - ((0.300000011920928955078125 * (1.0 - smoothstep(0.0, 0.0350000001490116119384765625 + px, -e))) * (1.0 - in_1)));
         }
         else
@@ -456,16 +456,16 @@ fragment pit_soft_f_out pit_soft_f(pit_soft_f_in in [[stage_in]], constant Given
                 float2 param_24 = (in.T * float2(3.400000095367431640625, 1.10000002384185791015625)) + float2(s);
                 float2 param_25 = (in.T * float2(11.0, 3.0)) + float2(s);
                 float in_3 = smoothstep(-0.0599999986588954925537109375, far, (e + (0.4199999868869781494140625 * (_noise(param_24) - 0.60000002384185791015625))) + ((0.14000000059604644775390625 * (_noise(param_25) - 0.5)) * fine)) * in.C.w;
-                float3 _1809;
+                float3 _1813;
                 if (kind == 4)
                 {
-                    _1809 = _73.sand;
+                    _1813 = _73.sand;
                 }
                 else
                 {
-                    _1809 = _73.mud;
+                    _1813 = _73.mud;
                 }
-                float3 c_2 = _1809;
+                float3 c_2 = _1813;
                 float2 param_26 = (in.T * float2(5.0, 1.60000002384185791015625)) + float2(s);
                 c_2 *= (0.89999997615814208984375 + (0.20000000298023223876953125 * _noise(param_26)));
                 if (kind == 4)
@@ -478,17 +478,17 @@ fragment pit_soft_f_out pit_soft_f(pit_soft_f_in in [[stage_in]], constant Given
                     float2 param_28 = in.T * float2(24.0, 9.0);
                     c_2 *= mix(1.0, 0.7200000286102294921875 + (0.5 * _noise(param_28)), fine);
                 }
-                bool _1878 = abs((in.C.y + in.T.x) - _73.lines.x) < 0.068999998271465301513671875;
-                bool _1892;
-                if (!_1878)
+                bool _1882 = abs((in.C.y + in.T.x) - _73.lines.x) < 0.068999998271465301513671875;
+                bool _1896;
+                if (!_1882)
                 {
-                    _1892 = abs((in.C.y + in.T.x) - _73.lines.y) < 0.068999998271465301513671875;
+                    _1896 = abs((in.C.y + in.T.x) - _73.lines.y) < 0.068999998271465301513671875;
                 }
                 else
                 {
-                    _1892 = _1878;
+                    _1896 = _1882;
                 }
-                if (_1892)
+                if (_1896)
                 {
                     c_2 /= powr(_73.paint, float3(0.800000011920928955078125));
                 }

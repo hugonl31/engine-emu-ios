@@ -65,9 +65,12 @@ struct EngineNode : AudioNode { EngineNode(BaseAudioContext* c, std::shared_ptr<
 
 struct Host::Sim {
     std::shared_ptr<Pipe> pipe = std::make_shared<Pipe>(); std::mutex m; std::vector<std::function<void()>> orders, doing; std::vector<News> news; std::vector<std::vector<float>> spare; std::atomic<bool> stop{false}; std::thread th; int N = 0; float* tel = nullptr;
-    bool clock = true, paused = true; double t0 = 0, playedAt = 0, busy = 0, lastCpu = 0, lastTrace = 0; int64_t produced = 0; double played = 0; int target = START, epoch = 0; uint32_t under = 0; RivalRun rv; int rvCar = -1; int xPhase = 0, xGreen = 0, xPos = 0;
+    bool clock = true, paused = true; double t0 = 0, playedAt = 0, busy = 0, lastCpu = 0, lastTrace = 0; int64_t produced = 0; double played = 0; int target = START, epoch = 0; uint32_t under = 0; RivalRun rv; int rvCar = -1; int xPhase = 0, xGreen = 0, xPos = 0; RivalLive lv; double lvLag = 0;
     void restart() { ++epoch; produced = 0; played = 0; under = 0; t0 = playedAt = nowMs(); }
     void rivalNow() { const double late = rv.wait, g = tel[xGreen] - late, len = double(rv.pos.size() - 1) / 10; if (tel[xPhase] < 1) fo_rival_now(1, 0, 0, 0); else if (g < 0) fo_rival_now(2, 0, 1, 0); else fo_rival_now(g < len ? 3 : 1, at(rv.rpm, g * 20), at(rv.gas, g * 20), along(rv.pos, g * 10) - tel[xPos]); }
+    // Another phone's car: where it will be when this block is seen and heard
+    void liveNow(int k) { if (lv.phase < 0) { fo_rival_now(1, 0, 0, 0); return; } const double d = std::clamp((double(produced + k * BLOCK) / 48 - lvLag - lv.at) / 1000, -.1, .25), v = std::max(0.0, lv.v + lv.a * d); fo_rival_now(3, lv.rpm, lv.gas, lv.pos + (lv.v + v) / 2 * d - tel[xPos]); }
+    double lagHere(int e, bool sure, double lag, double latency) const { const double own = played / 48 - playedAt - latency; return sure && e == epoch && std::fabs(lag - own) < 8 ? lag : own; }      // what the picture reckons with; or, before it knows our newest beginning or while it still comes nearer after a stumble, where it is going
     void pump() {
         if (paused) return; const double start = nowMs();
         if (clock) { played = (start - t0) * 48; playedAt = start; if (played - double(produced) > 12000) { t0 += (played - double(produced) - 1024) / 48; played = double(produced) + 1024; } }
@@ -75,7 +78,7 @@ struct Host::Sim {
         const int n = std::min(40, int(std::ceil((played + (clock ? 768 : target) - double(produced)) / BLOCK))); if (n <= 0) return; News d; d.epoch = epoch; d.first = produced / BLOCK; { std::lock_guard l(m); if (!spare.empty()) { d.tel = std::move(spare.back()); spare.pop_back(); } } d.tel.resize(size_t(n * N)); int k = 0;
         for (; k < n; ++k) {
             const uint32_t w = pipe->w.load(std::memory_order_relaxed); if (!clock && w - pipe->r.load(std::memory_order_acquire) >= SLOTS) break;      // full of an older epoch: the callback has not come by yet
-            if (rv.i != -1 && !rv.pos.empty()) rivalNow(); const float* s = fo_render(BLOCK); if (!clock) { auto& q = pipe->slot[w % SLOTS]; q.epoch = epoch; std::memcpy(q.s, s, sizeof q.s); pipe->w.store(w + 1, std::memory_order_release); }
+            if (lv.on) liveNow(k); else if (rv.i != -1 && !rv.pos.empty()) rivalNow(); const float* s = fo_render(BLOCK); if (!clock) { auto& q = pipe->slot[w % SLOTS]; q.epoch = epoch; std::memcpy(q.s, s, sizeof q.s); pipe->w.store(w + 1, std::memory_order_release); }
             std::memcpy(d.tel.data() + k * N, tel, size_t(N) * 4); const float* e = fo_events(); if (const int c = int(e[0])) { for (int i = 0; i < c; ++i) d.ev.push_back({float(k), e[1 + i * 3], e[2 + i * 3], e[3 + i * 3]}); fo_events_clear(); } }
         if (!k) return; d.n = k; d.tel.resize(size_t(k * N)); produced += k * BLOCK; const double t = nowMs(); busy += t - start; if (t - lastTrace > 30) { lastTrace = t; d.hasTrace = true; std::memcpy(d.trace.data(), fo_trace(), 960); } if (t - lastCpu > 500) { d.cpu = busy / (t - lastCpu); busy = 0; lastCpu = t; }
         d.played = played; d.playedAt = playedAt; d.under = under; d.target = target; std::lock_guard l(m); if (news.size() > 400) news.erase(news.begin(), news.begin() + 200); news.push_back(std::move(d)); }
@@ -104,7 +107,7 @@ const std::vector<double>& Host::frame(double t) {
     if (wanted && sound == "blocked" && nowMs() - retry > 2000) wake(); if (snaps.empty() || !known) return now;
     const double q = off - latency; lag = !lagKnown || std::fabs(q - lag) > 40 ? q : lag + (q - lag) * .04; lagKnown = true; const double at = (t + lag) / (256.0 / 48);
     while (snaps.size() > 2 && double(snaps[1].nr) <= at) { if (spare.size() < 64) spare.push_back(std::move(snaps.front().tel)); snaps.pop_front(); if (onEach) onEach(snaps[0].tel.data(), snaps[0].nr); }
-    const Snap &a = snaps[0], &b = snaps.size() > 1 ? snaps[1] : a; const double f = std::clamp((at - double(a.nr)) / double(std::max<int64_t>(1, b.nr - a.nr)), 0.0, 1.0); for (size_t i = 0; i < names.size(); ++i) now[i] = step[i] ? double(a.tel[i]) : double(a.tel[i]) + (double(b.tel[i]) - double(a.tel[i])) * f;
+    const Snap &a = snaps[0], &b = snaps.size() > 1 ? snaps[1] : a; const double f = std::clamp((at - double(a.nr)) / double(std::max<int64_t>(1, b.nr - a.nr)), 0.0, 1.0); reached = at <= double(b.nr); for (size_t i = 0; i < names.size(); ++i) now[i] = step[i] ? double(a.tel[i]) : double(a.tel[i]) + (double(b.tel[i]) - double(a.tel[i])) * f;
     if (a.nr != seen) { seen = a.nr; if (onSnap) onSnap(now, seen); } while (!evs.empty() && double(evs.front().nr) <= at) { const Happened e = evs.front(); evs.pop_front(); if (onEvent) onEvent(int(e.kind), e.a, e.b); } return now; }
 
 // ---- sound on, off, taken away -------------------------------------------------------------------------------------
@@ -132,6 +135,8 @@ void Host::refuel() { order([] { fo_refuel(); }); } void Host::chute() { order([
 void Host::pause(bool v) { order([s = sim, v] { s->paused = v; if (!v) { s->playedAt = nowMs(); s->t0 = nowMs() - double(s->produced) / 48; } }); }
 void Host::echo(double k, double sec, double w, double h) { order([=] { fo_tunnel(k, sec, w, h); }); } void Host::road(double g, double h, double c, double w, double v) { order([=] { fo_road(g, h, c, w, v); }); } void Host::fuel(double l) { order([=] { fo_fuel(l); }); } void Host::cruise(double v) { order([=] { fo_cruise(v); }); } void Host::tyres(int k, double w) { order([=] { fo_tyres(k, w); }); }
 void Host::rival(const RivalRun& r) { order([s = sim, r] { if (r.i != s->rvCar) { s->rvCar = r.i; fo_rival(r.i, r.launch ? r.launch : 3000); } s->rv = r; }); }
+void Host::live(const RivalLive& r) { order([s = sim, r, e = epoch, k = lagKnown && known, l = lag, y = latency] { s->lv = r; s->lvLag = s->lagHere(e, k, l, y); }); }
+void Host::lightsAt(double at) { order([s = sim, at, e = epoch, k = lagKnown && known, l = lag, y = latency] { fo_set(141, (at + s->lagHere(e, k, l, y) - double(s->produced - BLOCK) / 48) / 1000); }); }      // BLOCK: the picture shows the car as it is at the end of the block that begins to sound
 void Host::thunder(double d, double p) { order([=] { fo_thunder(d, p); }); } void Host::honk(int k, int how, double x, double z, double v) { order([=] { fo_honk(k, how, x, z, v); }); } void Host::pass(int k, double x, double z, double v) { order([=] { fo_pass(k, x, z, v); }); } void Host::near(int id, int k, double x, double z, double v, double l) { order([=] { fo_near(id, k, x, z, v, l); }); }
 
 // ---- the announcers ------------------------------------------------------------------------------------------------

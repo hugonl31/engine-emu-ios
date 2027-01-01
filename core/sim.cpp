@@ -26,7 +26,7 @@ static const std::vector<Cal> kCal = {
     X(phase) X(pos) X(runT) X(rt) X(tree) X(foul) X(chute) X(chuteLoad) X(green) X(fade) X(lock) X(nos) X(bottle) X(peakKw) X(peakNm) X(peakG) \
     X(power) X(crank) X(fuelL) X(abs) X(tyres) X(burst) X(finish) X(fire) X(turbo) X(talk) \
     X(vel) X(cruise) X(cons) X(lph) X(range) X(tank) X(aqua) X(thin) X(tyreKind) X(tyreWidth) X(tyreLo) X(tyreHi) \
-    X(hand) X(smoke) X(lowFuel) X(lineUp) X(hold) X(way)
+    X(hand) X(smoke) X(lowFuel) X(lineUp) X(hold) X(way) X(packFull) X(packHalf) X(packShare) X(packGone)
 
 enum Tel {
 #define X(n) T_##n,
@@ -120,13 +120,14 @@ struct Rival {
 #include "skysound.hpp"
 #include "helmet.hpp"
 #include "pull.hpp"
+#include "rivals.hpp"
 
 struct Tune { double boost = 1, limiter = 1, finalDrive = 1, launch = 0.42; double gear[12] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}; };
 
 struct Sim {
     std::vector<EngineSpec> specs = allEngines();
     std::unique_ptr<Engine> e;
-    Studio studio; AutoDriver driver; PowerRun pull; Fx fx; TyreFx rubber; Wreck wreck; Stands stands; Beside beside; Wind wind; Strain strain; RoadNoise rolling; Lever lever; Whine whine; Bench cell; Tunnel tunnel; Horns horn; Voices voices; bool wasHazed = false; Helmet helmet; Colour colour; SkySound heard; bool deaf = false; double lastLoud = 1; OnePole hazeLp[4]; double wornRev = 0, wornHeat = 0, wornCold = 0, wornBoost = 0, dying = 0, wreckFuel = 0; int dyingMode = 0; bool turboDead = false; Rival rival; OnePole tyreMic[2]; double tyreVol = 0.8; Rng rng{0x2545F491u};
+    Studio studio; AutoDriver driver; PowerRun pull; Fx fx; TyreFx rubber; Wreck wreck; Stands stands; Beside beside; Wind wind; Strain strain; RoadNoise rolling; Lever lever; Whine whine; Bench cell; Tunnel tunnel; Horns horn; Voices voices; bool wasHazed = false; Helmet helmet; Colour colour; AtRest atRest; SkySound heard; bool deaf = false; double lastLoud = 1; OnePole hazeLp[4]; double wornRev = 0, wornHeat = 0, wornCold = 0, wornBoost = 0, dying = 0, wreckFuel = 0; int dyingMode = 0; bool turboDead = false; Rival rival; OnePole tyreMic[2]; double tyreVol = 0.8; Rng rng{0x2545F491u};
     int index = -1; bool strip = false; Drive drive;
     Swaps swaps; const Swap* sw = nullptr; EngineSpec mixed; Sheet keptSheet; int keptAt = -1; Live liveNow = LIVES[0]; double bears = 0; bool fated = true;      // sw: the row of the engine that sits here now; bears: Nm its gearbox takes for ever
     const EngineSpec& road0() const { return sw ? mixed : specs[index]; }
@@ -199,7 +200,7 @@ struct Sim {
     int there(int i) const { return empty(i) ? 0 : i; }
 
     void load(int i, bool onStrip) {
-        i = there(i); unmix(); sw = swaps.of(i); index = sw ? sw->body : std::max(0, std::min(static_cast<int>(specs.size()) - 1, i)); strip = onStrip; tunnel.k = 0;
+        i = there(i); pack.quiet(); if (!pack.make) { pack.make = [this](int k, bool half, Pack::Other& o) { return another(k, half, o); }; pack.spec = [this](int k) -> const EngineSpec* { k = there(k); const Swap* w = Swaps::at(k); const size_t n = static_cast<size_t>(w ? w->engine : std::max(0, k)); return n < specs.size() ? &specs[n] : nullptr; }; } unmix(); sw = swaps.of(i); index = sw ? sw->body : std::max(0, std::min(static_cast<int>(specs.size()) - 1, i)); strip = onStrip; tunnel.k = 0;
         if (sw) { mixed = swaps.mix(*sw, specs); mix(*sw); } liveNow = CORE::live(index); bears = 0; if (sw) { liveNow.rear = sw->rear; bears = sw->bears; }
         const EngineSpec& own = road0(); const int eng = sw ? sw->engine : index; const double litres = specs[index].litres;                  // what the engine is, and what the body was built for
         const bool known = eng < static_cast<int>(kCal.size());
@@ -207,14 +208,19 @@ struct Sim {
         e->still = 0;                                                    // it has never run: nothing in it may be heard until the key is turned (a rotary has no valves, its ports would sigh)
         if (known) { e->gEx = kCal[eng].ex; e->gIn = kCal[eng].in; e->gMech = kCal[eng].mech; }
         e->mod.duct.fit(index == 41 && !sw, SR); e->mod.duct.mode = static_cast<int>(temper); e->mod.thin = e->mod.duct.on ? 0.9 : 0;      // two seats, a bare floor and windows of plastic
-        voices.fit(index, own, sw ? &drive.sheet[index] : nullptr, sw ? eng : -1); helmet.fit(*voices.s); stands.seal = 0.11 + 0.17 * car::seal(*voices.s); studio.roofed = !helmet.on && !car::roadster(*voices.s); studio.sky = car::roadster(*voices.s); studio.lift = index == 56 && !sw ? 3.8 : 1; colour.fit(index); studio.hardGround = !voices.body.own; for (auto& f : hazeLp) f.set(900, RATE); wind.fit(index, *voices.s, litres); rolling.fit(index, strip); heard.fit(*voices.s, litres); lever.fit(index, *voices.s, litres); whine.fit(index, *voices.s, litres, live(index).rev); cell.fit(index, *voices.s, litres); horn.load(index, *voices.s); e->spec.gearWhine = 0; baseShift = e->spec.shiftTime; level = 0; driver.reset(); pull.pulling = pull.tied = false; pull.reset();
+        voices.fit(index, own, sw ? &drive.sheet[index] : nullptr, sw ? eng : -1); helmet.fit(*voices.s); stands.seal = 0.11 + 0.17 * car::seal(*voices.s); studio.roofed = !helmet.on && !car::roadster(*voices.s); studio.sky = car::roadster(*voices.s); studio.lift = index == 56 && !sw ? 3.8 : 1; colour.fit(index); atRest.fit(sw ? -1 : index); studio.hardGround = !voices.body.own; for (auto& f : hazeLp) f.set(900, RATE); wind.fit(index, *voices.s, litres); rolling.fit(index, strip); heard.fit(*voices.s, litres); lever.fit(index, *voices.s, litres); whine.fit(index, *voices.s, litres, live(index).rev); cell.fit(index, *voices.s, litres); horn.load(index, *voices.s); e->spec.gearWhine = 0; baseShift = e->spec.shiftTime; level = 0; driver.reset(); pull.pulling = pull.tied = false; pull.reset();
         e->mod.manual = true; drive.fit(*e, own, index, strip);
         baseIdle = e->spec.idle; baseMass = e->spec.mass; baseFriction = e->spec.friction; density = e->spec.diesel ? 0.84 : 0.745;
         rubber.scale = clampd(std::pow(1500 / baseMass, 0.16), 0.74, 1.35); rubber.fit(*voices.s, litres); { const double big = clampd(std::pow(baseMass / 1500, 0.3), 0.62, 1.7); fx.grind.fit(index * 7 + 91, big); fx.chip.fit(index * 7 + 92, big); } wreck.smash.fit(index, *voices.s);
         runs = crankOn = cranking = false; need = assist = 0; lastCrank = -99; share = 1; burnt = haze = handLock = 0; lowSaid = false; bogged = 0;
-        road.off(); if (strip) { sky.clear(); plainTrack(); } cruise = floating = 0; wetGrip = 1; trip.reset(baseMass > 7000 ? 32 : 4 + e->spec.litres * 1.6);
+        road.off(); if (strip) { sky.clear(); plainTrack(); } cruise = floating = 0; wetGrip = 1; trip.reset(baseMass > 7000 ? 32 : 4 + e->spec.litres * 1.6); raceBox = false; ownM = 0;
         applyTune(); rebuild(); resetRun(); refuel();
         egt = oilT = coolT = clampd(startTemp, 5, 95); keepWarm(); clutchT = 60; tyreT = strip ? 28 : 45; brakeT = 60; stop0 = -1; peakKw = peakNm = peakG = 0; pmaxShow = 0;
+    }
+    Pack pack;      // a race on the road: the others (rivals.hpp)
+    std::unique_ptr<Engine> another(int i, bool half, Pack::Other& o) {
+        i = there(i); const Swap* w = Swaps::at(i); if (!w && !(i >= 0 && i < static_cast<int>(specs.size()))) return nullptr; const Asked a(*this, i); const int k = w ? w->engine : i, b = w ? w->body : i; const bool known = k < static_cast<int>(kCal.size());
+        EngineSpec s = drive.dress(a.spec, a.spec, b, false); if (half && Pack::halve(s, o.off)) o.like = Pack::alike(k); auto x = std::make_unique<Engine>(s, !known); if (known) { x->gEx = kCal[k].ex; x->gIn = kCal[k].in; x->gMech = kCal[k].mech; } x->mod.duct.fit(!w && i == 41, SR); drive.fit(*x, a.spec, b, false); return x;
     }
     void loadRival(int i, double launchRpm) {
         i = there(i);
@@ -333,7 +339,8 @@ struct Sim {
     }
     // What the starter can push with when it has to move the car too, at the crank: its power, four times that over its free speed at a standstill.
     double tug() const {
-        const EngineSpec& s = e->spec; const double kw = s.mass < 500 ? 0.35 + 0.3 * s.litres : s.diesel ? (s.litres > 6 ? 7.0 : 3.4) : 1.0 + 0.12 * s.litres;
+        const EngineSpec& s = e->spec; const double kw = s.mass < 500 ? 0.35 + 0.3 * s.litres : s.diesel ? (s.litres > 6 ? 7.0 : 5.6 /* the small diesel has 19 to 1 to get over from any place it came to rest, with the car on top: with 3.4 it moved 3 times of 12 */) : 1.0 + 0.12 * s.litres;
+        if (s.kind == Kind::TwoStroke) return 4000 * kw * std::max(1.0, s.compression / 8.5) / (2 * drive.crankRpm * PI / 30);      // the one with 13 to 1 needs as much more of a push as one with 8.5
         return 4000 * kw / (2 * drive.crankRpm * PI / 30);
     }
     static constexpr double RESERVE = 0.06;      // share of the tank
@@ -584,6 +591,8 @@ struct Sim {
     // A race on the road (web/js/heat): all of it nothing unless the race says so, and then not one sum is another one. skid: how far over its limit the car slides sideways 0..1; scrub: what the tyres eat of the speed doing so, m/s2; tow: the share of the air somebody before us keeps off; bump: speed that a hit still has to give or take, m/s
     double skid = 0, scrub = 0, tow = 0, bump = 0, bent = 0, way = 1 /* only told, never used here: what rain, snow, ice and the kind of ground leave of the tyres, without the verge; the race steers with it, so that bends and brakes have the same road */;      // bent: the share of the tyres that a bend already takes along the road too, 0..1: brakes and drive get the rest (one circle for both ways)
     bool raceBox = false;       // the automatic drives as in a race (engine_core.hpp, raceShifts)
+    double ownM = 0;            // what the car burns on its drives; the minutes of a race say nothing about how far the tank goes afterwards
+    void racing(bool on) { if (on == raceBox) return; raceBox = on; if (on) ownM = trip.perM; else if (ownM > 0) { trip.perM = ownM; ownM = 0; } }
     void racing(double dt) {
         Engine& E = *e; if (!road.on || strip) { skid = scrub = tow = bump = bent = 0; return; }
         if (scrub > 0) E.mod.slope += std::copysign(scrub * smooth01(std::fabs(E.vel) / 1.5), E.vel);
@@ -627,7 +636,7 @@ struct Sim {
         return fed = std::min(lid, std::max(clampd(u, 0, 1), fed - 3 * dt));      // the gas goes down in a few tenths, not at a blow
     }
     void setCruise(double kmh) { if (kmh > 0 && cruise <= 0) { cruiseI = holds(); /* the gas that holds this speed here, not what the foot has just given */ fed = e->pedal; aim = e->vel; rest = felt = 0; lid = held = 1; spun = 0; } else if (std::fabs(kmh - cruise) > 0.01) aim = kmh / 3.6; /* another speed: at once */ cruise = kmh > 0 ? clampd(kmh, 20, 400) : 0; }
-    double pour(double litres) { const double in = clampd(litres, 0, std::max(0.0, tankL - fuelKg / density)); fuelKg += in * density; if (in > 0) { emptyT = 0; e->mod.starve = 0; } return in; }
+    double pour(double litres) { const double in = clampd(litres, 0, std::max(0.0, tankL - fuelKg / density)); fuelKg += in * density; if (in > 0) { emptyT = 0; e->mod.starve = 0; bottle = tankL - fuelKg / density < 0.05 ? 1 : std::min(1.0, bottle + in / 20); /* the nitrous bottle is changed where one fills up */ } return in; }
 
     // ---- once per millisecond --------------------------------------------------------------------------
     void tick(double dt) {
@@ -675,7 +684,7 @@ struct Sim {
         m.transbrake = strip && (spot || phase > TREE);
         m.both = hand > 0 || m.held || E.gear < 0 || (E.shifting && E.shiftTo < 0) || away || E.vel < 0 || E.wheel < 0 || (m.lineLock && !strip);
         drive.tick(E, dt, {(demo && !strip) || box == 0, strip, held, m.lineLock || m.held, strip && phase >= SHUTDOWN, crankOn && !runs && !tugging && !(gearStart > 0 && E.gear != 0 && !selfFoot()), runs, box, foot, std::max(brk, stays), tugging});
-        if (m.stall && !m.autoClutch && runs && E.gear != 0) m.starve = std::max(m.starve, 0.45 * smooth01((0.65 - r / s.idle) / 0.4));      // it coughs and shudders before it dies
+        if (m.stall && !m.autoClutch && runs && E.gear != 0 && !(s.sure && m.foot <= 0)) m.starve = std::max(m.starve, 0.45 * smooth01((0.65 - r / s.idle) / 0.4));      // it coughs and shudders before it dies
         E.setTraction(tc); m.temper = raceBox && road.on && !strip ? 2 : static_cast<int>(temper); if (m.temper > 1) { m.side = bent; for (int g = 1; g < 12; ++g) m.best[g] = opt[g]; } m.duct.mode = static_cast<int>(temper);
         limiterT = E.limiting ? 0.12 : std::max(0.0, limiterT - dt);
 
@@ -792,7 +801,7 @@ struct Sim {
     void tyres(double dt, double) {                                                     // wear, bursts, and what you hear of them
         Engine& E = *e; const bool back = E.wheel < 0 || E.vel < 0; const double v = std::fabs(E.vel), spin = std::max(0.0, back ? E.gear < 0 ? E.vel - E.wheel : std::fabs(E.wheel - E.vel) : E.wheel - v), lockUp = std::max(this->lockUp, 0.8 * handLock), free = std::max(absOn ? 0 : this->lockUp, 0.12 * handLock);
         if (hurtT > 0 && !burst) {
-            tyreWear += hurtT * set4.k().wear * (free * v * dt / 70 * (v > 12 ? 1 : 0.3) + (road.on ? std::fabs(v) * dt / 4e7 : 0));                                // locked: one patch takes it all
+            tyreWear += hurtT * set4.k().wear * (free * v * dt / 250 * (v > 12 ? 1 : 0.3) + (road.on ? std::fabs(v) * dt / 4e7 : 0));                                // locked: one patch takes it all
             { const double most = strip ? 90 : 215; if (tyreT > most) tyreWear += hurtT * (tyreT - most) / (strip ? 16 : 45) * dt * 0.45; }                        // a burnout that never ends
             if (tyreWear >= burstAt) { tyreWear = burstAt; burst = true; fx.explode(0.95); wreck.bursts.add(1500, 0.5, 1.8, 0.012, 0); wreck.thud(90, 0.7); fx.chute = 0.9; event(E_BURST, v * 3.6); }
         }
@@ -912,11 +921,11 @@ struct Sim {
             const bool hazed = std::abs(voices.open - 1) > 0.01; if (hazed && !wasHazed && cranking && e->rpm() > 0.5 * e->spec.idle) for (int k = 0; k < 4; ++k) hazeLp[k].z = out[done * 2 + (k & 1)]; wasHazed = hazed;      // begins where the sound is, not where it was left the last time
             if (hazed) for (int i = 0; i < n * 2; ++i) { float& v = out[done * 2 + i]; const double l = hazeLp[2 + (i & 1)].lp(hazeLp[i & 1].lp(v)); v = static_cast<float>(l + (v - l) * voices.open); }      // the first burns are a low thud; the hiss and clatter come with the revs
             voices.body.run(out + done * 2, n, e->pedal, e->rpm() / e->spec.idle, seat());
-            colour.run(out + done * 2, n, seat()); cell.hose(out + done * 2, n);
+            colour.run(out + done * 2, n, seat()); atRest.run(out + done * 2, n, e->pedal, e->rpm() / e->spec.idle, seat()); cell.hose(out + done * 2, n);
             const double hush = strain.hush(n / static_cast<double>(RATE), runs);
             const double vol = studio.volume.load(), tv = tyreVol * (0.35 + 0.65 * vol); const int mic = studio.mic.load(), at = seat(), ear = helmet.on && mic == 2 ? 0 : at; helmet.block(n, mic); horn.ground(road.on ? road.wet : 0, sky.now[0], sky.now[2], sky.now[3], sky.now[5], sky.now[14]); horn.block(n, e->vel, at, cranking, runs); fx.grind.hear(at); fx.chip.hear(at); teeth(n / static_cast<double>(RATE));
             const double all = vol / 0.9; rival.all = all;                    // "Everything" turns down everything: also the other car, the announcer, horns and whoever drives past
-            if (strip) rival.mix(out + done * 2, n, n / static_cast<double>(RATE), ear);
+            if (strip) rival.mix(out + done * 2, n, n / static_cast<double>(RATE), ear); else if (pack.any) { pack.level = rival.volume / 0.8 * all; pack.ours(out + done * 2, n, e->pedal, ownVol * all); pack.mine = 460 + Pack::price(*e); pack.mix(out + done * 2, n, n / static_cast<double>(RATE), e->vel, ear, horn.open); }
             const bool tube = tunnel.live(), apart = !tube && !cell.live() && helmet.k <= 0; float ring[CHUNK * 2];      // apart: the announcer gets the room the engine leaves (Beside)
             for (auto& f : tyreMic) f.set(ear == 0 ? 15000 : ear == 1 ? 2200 : 950, RATE);
             for (int i = 0; i < n; ++i) {
@@ -940,7 +949,7 @@ struct Sim {
         Engine& E = *e; const EngineSpec& s = E.spec; const Telemetry q = E.telemetry();
         auto set = [&](Tel i, double v) { tel[i] = std::isfinite(v) ? static_cast<float>(v) : 0.0f; };
         const double r = q.rpm, red = s.redline, n = clampd(r / red, 0, 1.4);
-        set(T_vel, E.vel); set(T_cruise, cruise); set(T_cons, trip.per100()); set(T_lph, trip.perHour()); set(T_range, trip.range(fuelKg / density)); set(T_tank, tankL); set(T_aqua, floating); set(T_way, way); set(T_thin, E.mod.air); set(T_tyreKind, set4.kind); set(T_tyreWidth, set4.width); { double lo, hi; set4.window(strip, lo, hi); set(T_tyreLo, lo); set(T_tyreHi, hi); }
+        set(T_vel, E.vel); set(T_cruise, cruise); set(T_cons, trip.per100()); set(T_lph, trip.perHour()); set(T_range, trip.range(fuelKg / density)); set(T_tank, tankL); set(T_aqua, floating); set(T_way, way); set(T_packFull, pack.full()); set(T_packHalf, pack.halved()); set(T_packShare, pack.share()); set(T_packGone, pack.gone); set(T_thin, E.mod.air); set(T_tyreKind, set4.kind); set(T_tyreWidth, set4.width); { double lo, hi; set4.window(strip, lo, hi); set(T_tyreLo, lo); set(T_tyreHi, hi); }
         set(T_hand, hand); set(T_smoke, haze < 0.005 ? 0 : haze); set(T_lowFuel, lowSaid); set(T_lineUp, strip && phase == READY ? pos : 0);
         set(T_t, now); set(T_rpm, r); set(T_gear, s.propeller ? -1 : q.gear); set(T_kmh, std::fabs(q.kmh)); set(T_throttle, q.throttle); set(T_pedal, q.pedal);
         set(T_brake, q.brake); set(T_clutch, E.clutchPedal); set(T_map, E.pPlenum / 1e5); set(T_boost, E.boost / 1e5);
@@ -1047,7 +1056,7 @@ API void  fo_rival(int i, double launchRpm) {
 API void  fo_rival_now(int mode, double rpm, double gas, double dist) { auto& r = S->rival; r.mode = mode; r.rpm = rpm; r.gas = gas; r.dist = dist; }
 API void  fo_honk(int kind, int how, double x, double z, double v) { S->horn.honk(kind, how, x, z, v); }      // DAY.md, joints
 API void  fo_pass(int kind, double x, double z, double v) { S->horn.pass(kind, x, z, v); }
-API void  fo_near(int id, int kind, double x, double z, double v, double load) { S->horn.nearBy(id, kind, x, z, v, load); }
+API void  fo_near(int id, int kind, double x, double z, double v, double load) { if (id > 40) S->pack.tell(id - 41, kind, x, z, v, load); else S->horn.nearBy(id, kind, x, z, v, load); }      // 41 to 46: the others in a race (rivals.hpp)
 API void  fo_set(int what, double v) {
     switch (what) {
         case 0: S->box = static_cast<int>(v); if (S->box == 2 && S->e && S->waits) S->toNeutral(); break;      // the clutch in your own hands: it waits out of gear
@@ -1111,7 +1120,10 @@ API void  fo_set(int what, double v) {
         case 151: S->scrub = clampd(v, 0, 20); break;                       // m/s2 the tyres lose by it
         case 152: S->tow = clampd(v, 0, 0.6); break;                        // in the wake of somebody: share of the air that is gone
         case 154: S->bent = clampd(v, 0, 1); break;                         // share of the tyres' length that a bend takes
-        case 155: S->raceBox = v > 0; break;                                // a race: the automatic's own program
+        case 155: S->racing(v > 0); break;                                   // a race: the automatic's own program
+        case 156: S->pack.limit = clampd(v, 0, 9); break;                    // a race: how much of a core our sound and the engines of the others may take together, 0.60 as built; for the checks
+        case 158: S->pack.force = v; break;                                 // a race, for the checks: how like the halves of a halved engine are, 0 to 1; below 0 as built
+        case 157: if (!S->strip) S->pack.took(v, 460 + Pack::price(*S->e)); break;          // what the whole sound takes of a core, twice a second (worker.js, native/audio/engine.cpp)
         case 153: S->bump = clampd(S->bump + v, -40, 40); break;            // a hit: m/s along, more or less, added to what is still to come
         case 143: S->blocked(std::fabs(v)); break;                                       // on the road: held up by what stands there, with a knock of so many km/h
         case 144: S->shed(clampd(v, 0, 10)); break;                                      // and slowed down by it, m/s
@@ -1157,6 +1169,8 @@ API void  fo_set(int what, double v) {
         case 31: S->breakBox(static_cast<int>(v)); break;
         case 32: S->wreck.crash(v, S->fuelKg / S->density, S->rng.s); break;
         case 33: S->smash(static_cast<int>(v)); break;
+        case 136: S->heard.hand(v); break;      // a stroke of the wipers begins: seconds for one way; 0: they are in the driver's hands
+        case 137: S->heard.damp(v); break;      // how wet the windscreen is
         default: S->sky.tell(what, v); break;
     }
 }

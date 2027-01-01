@@ -11,6 +11,7 @@
 static void setField(EngineSpec& s, int w, double v) {
     double* f[] = {&s.idle, &s.redline, &s.breath, &s.evo, &s.evc, &s.ivo, &s.ivc, &s.burnVar, &s.burnDur, &s.headerDia, &s.crossMix, &s.steep, &s.exNoise, &s.airHz, &s.runnerLen, &s.plenum, &s.ductLen, &s.boostBar, &s.spool, &s.whistle, &s.crackle, &s.exLevel, &s.inLevel, &s.mechLevel, &s.block[0], &s.block[1], &s.block[2], &s.bare, &s.litres, &s.compression};
     if (w < 30) *f[w] = v; else if (w == 30) s.crossAfter = static_cast<int>(v); else if (w == 31) s.even = v;
+    else if (w < 38) *std::array<double*, 6>{&s.chatter, &s.dryClutch, &s.gearWhine, &s.intakeHiss, &s.topVar, &s.idleHiss}[static_cast<size_t>(w - 32)] = v;
     else if (w >= 40 && w < 60) { if (w - 40 < static_cast<int>(s.cyl.size())) s.cyl[w - 40].headerLen = v; }
     else if (w == 100) s.exhaust.resize(static_cast<size_t>(v), PipeSpec{1, .05, 7000, .97});
     else if (w >= 120) s.cyl[w - 120].bank = static_cast<int>(v);
@@ -549,11 +550,38 @@ static std::vector<EngineSpec> allEngines() {
         s.mass = 958; s.vmax = 241; s.gears = 6; s.shiftTime = 0.32; s.grip = 0.98;
     });
 
+    // ---- two motorcycles ----
+    // Lengths by measurement (core/check/bikes.py seek): with pipes a hand longer every other burn comes out weaker near the red line, and the six sounds like a rough three.
+    at(64, "Six 250", "250 cm3 in six cylinders, works racer of 1966, seven gears and no silencer", [](EngineSpec& s) {
+        // 39 by 34.8 mm, 24 valves, two camshafts driven by gears. Fires evenly, 1-5-3-6-2-4, and every cylinder has a pipe of its own, three on each side: a thin header that opens into a long cone, and nothing in it. Six carburettors with open mouths, no air box.
+        // It does not idle: the rider never lets it fall below 8,000. Ours holds itself at 5,000, where it just stays alive.
+        s.cyl = layout(even(6), {0, 4, 2, 5, 1, 3}, {0.300, 0.308, 0.297, 0.294, 0.306, 0.302});
+        s.litres = 0.2494; s.boreStroke = 1.121; s.compression = 12.0; s.rodRatio = 2.1; s.idle = 5000; s.redline = 18000; s.inertia = 0.005;
+        s.breath = 1.30; s.evo = 102; s.evc = 418; s.ivo = 302; s.ivc = 638; s.burnVar = 0.05; s.topVar = 0.6; s.burnDur = 56; s.friction = 1.5;
+        s.headerDia = 0.024;
+        s.exhaust = {{0.15, 0.031, 17000, 0.99}, {0.15, 0.045, 17000, 0.99}, {0.15, 0.059, 17000, 0.99}};
+        s.steep = 1.35; s.exNoise = 0.8; s.crackle = 0.35; s.runnerLen = 0.15; s.plenum = 0.4; s.ductLen = 0.06; s.intakeHiss = 0.5;
+        s.exLevel = 0.30; s.inLevel = 0.40; s.mechLevel = 0.20; s.chatter = 0.004; s.dryClutch = 0.10; s.gearWhine = 0.35;
+        s.block = {{1500, 3100, 5600}};
+        s.mass = 201; s.vmax = 242; s.gears = 7; s.spread = 2.06; s.shiftTime = 0.12; s.grip = 0.85; s.squeal = 0.5; s.pedalTime = 0.12;
+    });
+
     // 3 has the crank of 46: the 5.2 litre ten of 2014 shares its pins between two cylinders at 90 degrees, so it fires 90, 54, 90, 54 degrees apart (evo.co.uk; Wikipedia, Lamborghini V10). Both banks end in one box, so they mix as far as they can.
     list[3].blurb = "5.2 L, ten cylinders that fire unevenly, two five-cylinder banks"; for (size_t k = 1; k < 10; k += 2) list[3].cyl[k].fireDeg += 18; list[3].crossMix = 0.5;
 
+    // Engines of Firing Order 1.5.0 (work/firingorder15.md): these four sound better in its version, the rest stays as it was to the last bit. Name and description stay ours.
+    constexpr struct { int car; Later from; } NEWER[] = {{13, Later::Crossplane}, {14, Later::DirtBike}, {17, Later::Fighter}, {20, Later::Triple}};
+    const std::vector<EngineSpec> newer = laterEngines();
+    for (const auto& n : NEWER) { EngineSpec& old = list[static_cast<size_t>(n.car)]; EngineSpec s = newer[static_cast<size_t>(n.from)]; s.name = old.name; s.blurb = old.blurb; s.litres = old.litres; s.boreStroke = old.boreStroke; old = s; }
+    if (list.size() > 23) list[23].sure = true;
+    if (list.size() > 63) { list[63] = newer[static_cast<size_t>(Later::DryClutch)]; list[63].name = "Monster Twin"; list[63].dryClutch = 0.8; list[63].blurb = "904 cm3 L-twin of 1993 with valves that are pulled shut, and a dry clutch that rattles"; }
+    // intake and valve gear as loud beside the exhaust as they were, at the engine and at the rider's ear: {place, inLevel, mechLevel}
+    constexpr struct { int car; double in, mech; } BESIDE[] = {{13, .42, .22}, {17, .22, .16}, {20, .70, .28}};
+    for (const auto& b : BESIDE) { list[static_cast<size_t>(b.car)].inLevel = b.in; list[static_cast<size_t>(b.car)].mechLevel = b.mech; }
+    for (const auto& n : NEWER) list[static_cast<size_t>(n.car)].chatter *= 0.3;      // our microphone hangs nearer the chain than theirs
+
     // Figures of the real cars where Firing Order was a little off (work/carbook, sources there and in data/cars.sheet.json): compression, and 8 has 2,110 cm3, just under the limit of its class.
-    constexpr struct { int car; double cr; } PRESSED[] = {{0, 10.7}, {2, 12.5}, {3, 12.7}, {4, 13.6}, {5, 12.6}, {7, 8.5}, {8, 7.5}, {10, 8.2}, {12, 9.2}, {20, 12.65}, {22, 7.7}};
+    constexpr struct { int car; double cr; } PRESSED[] = {{0, 10.7}, {2, 12.5}, {3, 12.7}, {4, 13.6}, {5, 12.6}, {7, 8.5}, {8, 7.5}, {10, 8.2}, {12, 9.2}, {13, 13}, {20, 12.65}, {22, 7.7}};
     for (const auto& p : PRESSED) list[static_cast<size_t>(p.car)].compression = p.cr;
     list[8].litres = 2.11; list[8].blurb = "2.1 L turbo, offbeat warble, flutter, bangs"; list[13].blurb = "1.0 L, 14,500 rpm, race can";
 

@@ -64,15 +64,15 @@ struct TyreSet {
 
 // ---- tank sizes in litres (sources and estimates: work/driving.md, part C) ----------------------------
 inline constexpr double TANKS[] = {72, 60, 86, 80, 92, 125, 74, 70, 120, 50, 60, 72, 18.9, 17, 11, 757, 545, 386, 3, 55, 17.4, 50, 60, 100, 64.3, 65, 70, 130, 93, 80, 20, 70, 70, 80, 80, 45,
-    72, 75, 64, 50, 73, 35, 90, 73, 180, 44, 90, 62, 80, 100, 99, 120, 120, 57, 70, 50, 45, 55, 50, 58, 60, 26, 44};      // 36 on: a 50 among many is a place without a car
+    72, 75, 64, 50, 73, 35, 90, 73, 180, 44, 90, 62, 80, 100, 99, 120, 120, 57, 70, 50, 45, 55, 50, 58, 60, 26, 44, 16, 14};      // 36 on: a 50 among many is a place without a car
 
 // ---- trip computer -------------------------------------------------------------------------------------
-// Braking from 100 km/h to rest on a dry road with everything the tyres give, mean in g (work/driving.md, Brakes): 0, 12, 13 and 15 from tests, the others placed between them by age and tyre.
-inline constexpr double BRAKES[] = {1.03, 0.95, 1.25, 1.27, 1.22, 1.70, 1.05, 1.05, 1.00, 0.98, 1.07, 1.03, 0.87, 0.97, 0.80, 0.50, 0.40, 0.40, 0.60, 0.98, 1.00, 1.10, 0.75, 1.50, 0.80, 1.08, 0.94, 0.88, 0.92, 0.90, 0.72, 0.97, 1.02, 1.28, 1.08, 0.84,
-    0.76, 0.94, 0.82, 1.08, 1.00, 1.10, 1.10, 1.28, 1.10, 1.08, 1.22, 0.88, 1.14, 1.45, 1.45, 1.18, 1.02, 0.98, 1.12, 0.93, 0.94, 0.98, 0.98, 0.84, 0.96, 0.60, 1.08};
+// Braking from 100 km/h to rest on a dry road with everything the tyres give, mean in g (work/driving.md, Brakes): 0, 2, 4, 12, 13 and 15 from tests (work/handling.md, chapter 8), 21 stops as in its test with it, the others placed between them by age and tyre.
+inline constexpr double BRAKES[] = {1.03, 0.95, 1.10, 1.27, 1.12, 1.70, 1.05, 1.05, 1.00, 0.98, 1.07, 1.03, 0.87, 0.97, 0.80, 0.50, 0.40, 0.40, 0.60, 0.98, 1.00, 1.10, 0.75, 1.50, 0.80, 1.08, 0.94, 0.88, 0.92, 0.90, 0.72, 0.97, 1.02, 1.28, 1.08, 0.84,
+    0.76, 0.94, 0.82, 1.08, 1.00, 1.10, 1.10, 1.28, 1.10, 1.08, 1.22, 0.88, 1.14, 1.45, 1.45, 1.18, 1.02, 0.98, 1.12, 0.93, 0.94, 0.98, 0.98, 0.84, 0.96, 0.60, 1.08, 0.95, 0.72};
 // Iron at which the brakes begin to fade on the open road, degrees, mean of front and rear: drums and early discs from 240 to 300, ventilated discs 430, race material 600. Part D
 inline constexpr double FADE[] = {430, 300, 460, 460, 460, 700, 460, 430, 600, 400, 430, 400, 380, 460, 380, 260, 300, 300, 260, 400, 430, 430, 240, 600, 320, 460, 430, 400, 430, 430, 230, 420, 440, 640, 460, 300,
-    280, 410, 330, 470, 410, 450, 460, 620, 520, 430, 470, 360, 500, 600, 640, 500, 460, 430, 460, 390, 380, 420, 400, 300, 430, 240, 430};
+    280, 410, 330, 470, 410, 450, 460, 620, 520, 430, 470, 360, 500, 600, 640, 500, 460, 430, 460, 390, 380, 420, 400, 300, 430, 240, 430, 440, 300};
 struct Trip {
     double burnt = 0, gone = 0, flow = 0, speed = 0, perM = 0;           // litres and metres since reset; smoothed l/s and m/s; litres per metre for the range
     void reset(double guess) { burnt = gone = flow = speed = 0; perM = guess / 1e5; }

@@ -18,6 +18,8 @@ struct Given
     float4 lamp;
     float4 lampsAt[4];
     float4 lampsTo[4];
+    float4 streetAt[20];
+    float4 streetCol[20];
     float4 glow;
     float4 frosty;
     packed_float3 at;
@@ -25,8 +27,9 @@ struct Given
     packed_float3 sunY;
     float lampsOn;
     packed_float3 eye;
+    float streets;
+    packed_float3 lampAt;
     float time;
-    float3 lampAt;
     float3 lampTo;
     float3 flood;
     float3 lush;
@@ -46,10 +49,10 @@ struct mend_soft_v_in
     float4 col [[attribute(2)]];
 };
 
-vertex mend_soft_v_out mend_soft_v(mend_soft_v_in in [[stage_in]], constant Given& _21 [[buffer(0)]])
+vertex mend_soft_v_out mend_soft_v(mend_soft_v_in in [[stage_in]], constant Given& _24 [[buffer(0)]])
 {
     mend_soft_v_out out = {};
-    float3 q = in.pos + float3(_21.at);
+    float3 q = in.pos + float3(_24.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -65,23 +68,23 @@ vertex mend_soft_v_out mend_soft_v(mend_soft_v_in in [[stage_in]], constant Give
         float hw = abs(in.n.z);
         float al = abs(dot(in.n.xy, w));
         float side = sqrt(fast::max(0.0, 1.0 - fast::min(1.0, al * al)));
-        float foot = fast::max((_21.lens2.x * fast::max(d, 2.0)) * (side + (al * fast::min(d / h, 60.0))), abs(dot(in.n.xy, _21.lens2.yz))) * 0.62000000476837158203125;
+        float foot = fast::max((_24.lens2.x * fast::max(d, 2.0)) * (side + (al * fast::min(d / h, 60.0))), abs(dot(in.n.xy, _24.lens2.yz))) * 0.62000000476837158203125;
         float g = fast::max(hw, foot);
         k = hw / g;
-        float3 _145 = q;
-        float2 _147 = _145.xz + (in.n.xy * g);
-        q.x = _147.x;
-        q.z = _147.y;
+        float3 _148 = q;
+        float2 _150 = _148.xz + (in.n.xy * g);
+        q.x = _150.x;
+        q.z = _150.y;
     }
     else
     {
         k = 1.0 - smoothstep(170.0, 330.0, d);
     }
-    k *= (((1.0 - smoothstep(150.0, 320.0, d)) * _21.cover) * exp((-_21.lens2.w) * d));
+    k *= (((1.0 - smoothstep(150.0, 320.0, d)) * _24.cover) * exp((-_24.lens2.w) * d));
     q.y += 0.01200000010430812835693359375;
     out.P = q;
     out.F = mix(float3(0.5), in.col.xyz * 0.996089994907379150390625, float3(k));
-    out.gl_Position = _21.view * float4(q, 1.0);
+    out.gl_Position = _24.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

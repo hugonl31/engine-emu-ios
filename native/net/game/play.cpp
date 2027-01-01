@@ -17,8 +17,8 @@ bool Play::open(int port, int onlyHere) {
 void Play::close() {
     if (!net) return; { std::lock_guard l(net->m); net->duel.leave(net->now()); } near.reset(); net->stop(); net.reset(); host.onEvent = std::move(before); before = nullptr; host.set(140, 0); host.live({}); lit = false; other = {}; }
 void Play::fallen() { Result r; r.dnf = true; net->duel.finished(r); }      // with the lock held
-bool Play::again() { if (!net) return false; std::lock_guard l(net->m); Duel& d = net->duel; if (net->meet.place != TOGETHER || !d.round) return false; if (d.judged) { d.more(); return true; } if (d.lights != Duel::LIVE) return false; if (!d.result[0].there) fallen(); return true; }
-void Play::behindTheLine() { if (!net) return; { std::lock_guard l(net->m); if (net->meet.place != TOGETHER || (net->duel.lights == Duel::LIVE && !net->duel.judged)) return; } host.set(140, 1); }
+bool Play::again() { if (!net) return false; std::lock_guard l(net->m); Duel& d = net->duel; if (net->meet.place != TOGETHER || !d.round || d.onRoad) return false; if (d.judged) { d.more(); return true; } if (d.lights != Duel::LIVE) return false; if (!d.result[0].there) fallen(); return true; }
+void Play::behindTheLine() { if (!net) return; { std::lock_guard l(net->m); if (net->meet.place != TOGETHER || net->duel.onRoad || (net->duel.lights == Duel::LIVE && !net->duel.judged)) return; } host.set(140, 1); }
 void Play::hide(bool away) { if (!net) return; std::lock_guard l(net->m); net->duel.away(away, net->now()); if (!away) net->meet.moved(); }
 
 // The lights have been set for a moment of the clock, but the sound may have stumbled since, and the picture with it: as long as nothing is lit yet they are put right, by whoever sees them wrong for a while
@@ -28,7 +28,7 @@ void Play::watch(double at) {
 void Play::frame(double at) {
     if (!net) return; const auto g = [&](const char* k) { return host.now[size_t(ix(k))]; }; audio::RivalLive live; live.on = true; live.phase = -1; todo.clear(); told.clear(); if (host.now.empty()) return; {
         std::lock_guard l(net->m); Duel& d = net->duel; shift = net->now() - audio::nowMs();      // two clocks: that of the net goes on while the phone sleeps, that of the sound does not
-        for (size_t i = 0; i < x.size(); ++i) x[i] = float(host.now[i]); d.own(tel.state(x.data(), at + shift));
+        clock = net->meet.peer.common(at + shift); for (size_t i = 0; i < x.size(); ++i) x[i] = float(host.now[i]); if (!d.onRoad) d.own(tel.state(x.data(), at + shift));
         for (const Ev& e : evs) if (tel.event(e.k, e.a, e.b, e.rt)) d.finished(tel.result()); else if (e.k == 10) d.event(e.k, e.a, e.b); evs.clear(); if (tel.look(x.data())) d.finished(tel.result());
         if (d.lights == Duel::LIVE && lit) { if (g("phase") >= 1) on1 = true; else if (on1 && !d.result[0].there) fallen(); }      // lifted out of the run by something else, another car or the garage: it is given up
         Order o; while (d.order(o)) todo.push_back(o); News w; while (d.told(w)) told.push_back(w);

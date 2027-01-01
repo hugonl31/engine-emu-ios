@@ -14,6 +14,7 @@ public:
     void tick(double now, std::vector<Bytes>& out);      // what is to be sent now, over whatever way there is
     Bytes probe(double now, u8 flags) { return pack(now, flags, false); }
     bool post(u8 kind, const Bytes& body); bool next(Msg& m) { if (in.empty()) return false; m = std::move(in.front()); in.pop_front(); return true; } size_t waiting() const { return line.size(); }
+    bool cast(u8 slot, const Bytes& b) { if (slot >= SLOTS || b.size() > CASTS || stage != P_OPEN) return false; cars[slot].b = b; ++cars[slot].nr; due[slot] = true; return true; } bool heardOf(Block& b) { if (told.empty()) return false; b = std::move(told.front()); told.pop_front(); return true; }
     std::vector<State> own;      // sent with every packet while there is something in it
     bool fast = false, still = false; u8 flags = 0;      // fast: 30 a second, else 10. still: a run is on, the clock must not jump
     State last[8]; double lastAt[8] = {}; bool has[8] = {}; double heard = -1e18, rtt = 0; u8 theirFlags = 0; u32 bad = 0, old = 0, got = 0, sent = 0, lost = 0;
@@ -22,6 +23,7 @@ public:
 private:
     bool host = false, known = false; std::string secret; u32 finger = 0; u8 sk[32] = {}, pk[32] = {}, their[32] = {}, kOut[32] = {}, kIn[32] = {}, kProof[32] = {}; bool met = false;      // met: their open key is here and the keys are made
     double base = 0, off = 0, offTo = 0, slewAt = 0, nextAt = 0, knockAt = -1e18, metAt = 0; bool soon = false; u32 nr = 0, top = 0; u64 seen = 0; bool any = false;
+    Block cars[SLOTS]; bool due[SLOTS] = {}, anyOf[SLOTS] = {}; u16 topOf[SLOTS] = {}; std::deque<Block> told;
     struct Line { u16 nr; Msg m; double at; }; std::deque<Line> line; u16 lineNr = 0, inNr = 0; std::deque<Msg> in; double theirSend = 0, theirAt = 0; u64 theirRaw = 0; bool echo = false;
     struct Look { double at, rtt, off; }; std::deque<Look> looks; std::vector<Bytes> answers;
     u64 stamp(double now) const { return u64(std::llround(std::fmax(0, now - base) * 1000)); }      // us since start(): on the host's side that is the common clock

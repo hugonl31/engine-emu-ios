@@ -57,6 +57,7 @@ void Duel::take(const Msg& m, double now) {
         case M_RESULT: { const int k = int(i.n8()); Result r; if (!get(i, r) || k != id || lights != LIVE) return; proof = true; if (assumed) { undo(); cardAt = now + 2000; } theirsIs(r); return; }      // assumed: taken for lost, and now the time comes after all
         case M_AGAIN: if (int(i.n8()) == id && lights == LIVE && !again[1]) { again[1] = true; say(News::WANTS); } return;
         case M_AWAY: theirAway = true; say(News::AWAY); return; case M_BACK: theirAway = false; say(News::BACK); return;
+        case M_ROAD: if (road.size() < 400) road.push_back(m.body); return;
         case M_BYE: say(News::LEFT); return;
         default: return; } }
 
@@ -73,5 +74,5 @@ void Duel::tick(double now) {
         Out o; o.n8(u32(id)); for (double t : {amber, green[0], green[1]}) o.n32(u32(std::llround(t * 10))); for (double* t : {&amber, &green[0], &green[1]}) *t = std::round(*t * 10) / 10; p.post(M_TREE, o.b); }
     if (p.isHost() && lights == ASKED && c > amber - 100) { off(1); redoAt = now + 300; }
     const double q = quiet(now); if (q > 10000 && !gone) { gone = true; if (lights == LIVE && !result[1].there) { if (proof) { Result r; r.dnf = true; assumed = true; theirsIs(r); } else off(4); } say(News::GONE); } if (gone && q < 1000) { gone = false; say(News::RETURNED); } if (gone && q > 60000 && !over) { over = true; say(News::LEFT); }
-    p.still = lights != DARK; p.fast = round && !judged; if (fresh) { State s = me; s.t = c - (now - me.t); s.tree = lights == LIVE ? id & 255 : 0; s.round = round & 255; if (iAway) s.flags |= F_AWAY; p.own.assign(1, s); } }
+    p.still = lights != DARK || onRoad; p.fast = (round && !judged) || onRoad; if (fresh) { State s = me; s.t = c - (now - me.t); s.tree = lights == LIVE ? id & 255 : 0; s.round = round & 255; if (iAway) s.flags |= F_AWAY; p.own.assign(1, s); } }
 }

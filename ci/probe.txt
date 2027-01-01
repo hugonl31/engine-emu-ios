@@ -44,6 +44,63 @@ tap #clock
 wait 500
 tap [data-go=race]
 wait 700
+mark 06a_race_menu
+tap [data-p=what][data-v=race]
+wait 300
+tap [data-p=start]
+wait 1500
+mark 06b_race_loading
+wait 12000
+hold 1 #gas
+wait 8000
+get app.tour.heat.now.phase
+mark 06c_race_start
+state
+tap #up
+wait 4000
+tap #up
+wait 6000
+tap #up
+wait 8000
+hold 2 #lanes button
+wait 900
+mark 06d_race_bend
+let 2 #lanes button
+get app.tour.heat.now
+spent
+let 1 #gas
+hold 2 #brake
+wait 14000
+let 2 #brake
+mark 06e_race_card
+turn side
+wait 1500
+mark 06f_race_card_side
+tap [data-x=heat-again]
+wait 14000
+mark 06g_race_grid_side
+hold 1 #gas
+wait 9000
+tap #up
+wait 5000
+mark 06h_race_side
+state
+let 1 #gas
+spent
+hold 2 #brake
+wait 14000
+let 2 #brake
+tap [data-x=heat-back]
+wait 700
+mark 06i_race_menu_side
+turn up
+wait 1500
+tap [data-go=race]
+wait 500
+tap #clock
+wait 500
+tap [data-go=race]
+wait 700
 tap [data-p=what][data-v=drag]
 wait 500
 tap [data-p=start]
@@ -257,4 +314,21 @@ get app.S.gas
 let 1 #gas
 wait 8000
 mark 36_strip_gone
+state
+tap #clock
+wait 500
+tap #cam
+wait 600
+tap [data-p=mic][data-v="2"]
+wait 300
+tap #cam
+wait 12000
+get app.S.mic
+get app.tour.three
+mark 37_wipers
+turn side
+wait 4000
+mark 38_wipers_side
+turn up
+wait 1500
 state

@@ -17,19 +17,22 @@ struct Given
     float4 lamp;
     float4 lampsAt[4];
     float4 lampsTo[4];
+    float4 streetAt[20];
+    float4 streetCol[20];
     float4 glow;
     float4 frosty;
     packed_float3 at;
     float lampsOn;
     packed_float3 sunY;
-    float time;
+    float streets;
     packed_float3 eye;
-    float seen;
+    float time;
     packed_float3 lampAt;
-    float sunny;
+    float seen;
     packed_float3 lampTo;
+    float sunny;
+    packed_float3 flood;
     float dim;
-    float3 flood;
     float3 lush;
     float3 was;
     float3 toSun;
@@ -57,10 +60,10 @@ struct house_soft_v_in
     float4 win [[attribute(4)]];
 };
 
-vertex house_soft_v_out house_soft_v(house_soft_v_in in [[stage_in]], constant Given& _21 [[buffer(0)]])
+vertex house_soft_v_out house_soft_v(house_soft_v_in in [[stage_in]], constant Given& _24 [[buffer(0)]])
 {
     house_soft_v_out out = {};
-    float3 q = in.pos + float3(_21.at);
+    float3 q = in.pos + float3(_24.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -71,7 +74,7 @@ vertex house_soft_v_out house_soft_v(house_soft_v_in in [[stage_in]], constant G
     out.C = in.col;
     out.N = (in.nor.xyz * 2.0) - float3(1.0);
     out.G = in.win;
-    out.gl_Position = _21.view * float4(q, 1.0);
+    out.gl_Position = _24.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

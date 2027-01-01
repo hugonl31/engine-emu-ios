@@ -18,6 +18,8 @@ struct Given
     float4 lamp;
     float4 lampsAt[4];
     float4 lampsTo[4];
+    float4 streetAt[20];
+    float4 streetCol[20];
     float4 glow;
     float4 frosty;
     float3 at;
@@ -25,8 +27,9 @@ struct Given
     float3 sunY;
     float lampsOn;
     float3 eye;
-    float time;
+    float streets;
     float3 lampAt;
+    float time;
     float3 lampTo;
     float3 flood;
     float3 lush;

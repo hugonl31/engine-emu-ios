@@ -18,5 +18,6 @@
 { "drop", 2, { { 3, false }, { 2, false } } },
 { "blur", 1, { { 2, false } } },
 { "mark", 1, { { 2, false } } },
+{ "drip", 3, { { 2, false }, { 2, false }, { 4, false } } },
 { "shade", 3, { { 3, false }, { 2, false }, { 4, false } } },
 { "house", 5, { { 3, false }, { 2, false }, { 4, true }, { 4, true }, { 4, true } } },

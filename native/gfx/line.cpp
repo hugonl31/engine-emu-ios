@@ -19,11 +19,25 @@ void Line::close() { if (!ns || pend) return; c.p[ns - 1] = 1; pend = true; kind
 // an outline that comes again and again (every tree of a kind): its triangles are known already, H, only the points are new. X, Y: where its foot stands; m: how large; wide: how much wider; bend: how far the wind pushes its top. a..f: the measure of the drawing
 void Line::stamp(const Ref<Known>& R, double X, double Y, double m_, double wide, double bend, double a, double b, double c_, double d, double e, double f) {
   const Known& H = *R; const float* q = H.p.data(); const int N = H.n, all = N + H.m; kind = -1; if (ns && !pend && s.p[ns - 1] == n - 1) { n--; ns--; } pend = false; const int o = n; if (size_t(o + N) * 2 > p.cap || !p.own) p.need(size_t(o + N) * 3, size_t(o) * 2); if (int(h.size()) <= ns) h.resize(size_t(ns) + 1); h[size_t(ns)] = R; row(o); float* P = p.p; double X0 = x0, X1 = x1, Y0 = y0, Y1 = y1; int k_ = hn; if (H.m && size_t(k_ + H.m * 2) > hx.cap) hx.need(size_t(std::max(256, (k_ + H.m * 2) * 2)), size_t(k_));
+  // not turned, as nearly always: four corners at a time and no comparison for any of them. The box is the one of the shape itself, never too small. Before, two thirds of the blur of the trees went into this loop
+  if (b == 0 && c_ == 0 && H.box[0] <= H.box[2]) {
+    const float ax = float(a * m_ * wide), bx = float(a * m_ * bend), dx = float(a * X + e), cy = float(-d * m_), dy = float(d * Y + f); const auto lay = [=](const float* __restrict u, float* __restrict w, int k) { for (int i = 0; i < k; i++) { const float v = u[i * 2 + 1]; w[i * 2] = dx + (ax * u[i * 2] + bx * v * v); w[i * 2 + 1] = dy + cy * v; } };
+    lay(q, P + o * 2, N); if (H.m) { lay(q + N * 2, hx.p + k_, H.m); k_ += H.m * 2; }
+    const double l = a * m_ * wide * H.box[0], r = a * m_ * wide * H.box[2], v2 = mx(H.box[1] * H.box[1], H.box[3] * H.box[3]), s_ = a * m_ * bend * v2, t = -d * m_ * H.box[1], u = -d * m_ * H.box[3], ox = a * X + e, oy = d * Y + f;
+    X0 = mn(X0, ox + mn(l, r) + mn(0, s_)); X1 = mx(X1, ox + mx(l, r) + mx(0, s_)); Y0 = mn(Y0, oy + mn(t, u)); Y1 = mx(Y1, oy + mx(t, u));
+  } else
   for (int i = 0; i < all; i++) { const double v = q[i * 2 + 1], u = X + (q[i * 2] * wide + bend * v * v) * m_, w = Y - v * m_, xx = a * u + c_ * w + e, yy = b * u + d * w + f; if (i < N) { P[(o + i) * 2] = float(xx); P[(o + i) * 2 + 1] = float(yy); if (xx < X0) X0 = xx; if (xx > X1) X1 = xx; if (yy < Y0) Y0 = yy; if (yy > Y1) Y1 = yy; } else { hx.p[k_++] = float(xx); hx.p[k_++] = float(yy); } }
   hn = k_; n = o + N; x0 = X0; x1 = X1; y0 = Y0; y1 = Y1; sx = P[o * 2]; sy = P[o * 2 + 1]; x = P[n * 2 - 2]; y = P[n * 2 - 1];
 }
 // the triangles of such an outline, worked out once. l: its points, metres, y upwards
+// Several outlines in one list with a NaN between them are one drawing, see flat.js
 Ref<Known> Line::known(const double* l, int N) {
+  bool many = false; for (int i = 0; i < N && !many; i++) many = l[i * 2] != l[i * 2];
+  if (many) {
+    std::vector<Ref<Known>> K; for (int i = 0, a = 0; i <= N; i++) if (i == N || l[i * 2] != l[i * 2]) { if (i - a > 2) K.push_back(known(l + a * 2, i - a)); a = i + 1; }
+    Ref<Known> R(new Known); Known& Q = *R; Q.n = Q.m = 0; Q.w = K.empty() ? 1 : K[0]->w; Q.no = K.empty(); for (auto& k : K) { Q.n += k->n; Q.m += k->m; if (k->no || k->w != Q.w) Q.no = true; }
+    Q.p.resize(size_t(Q.n + Q.m) * 2); int n = 0, m = 0; for (auto& k : K) { std::copy(k->p.begin(), k->p.begin() + k->n * 2, Q.p.begin() + n * 2); std::copy(k->p.begin() + k->n * 2, k->p.begin() + (k->n + k->m) * 2, Q.p.begin() + (Q.n + m) * 2); for (uint32_t v : k->t) Q.t.push_back(uint32_t(int(v) < k->n ? n + int(v) : Q.n + m + int(v) - k->n)); n += k->n; m += k->m; } return R;
+  }
   Line L(N + 8); for (int i = 0; i < N; i++) { const double X = l[i * 2] * 1000, Y = -l[i * 2 + 1] * 1000; if (i) L.put(X, Y); else L.move(X, Y); } Ref<Known> R(new Known); Known& K = *R; const int kind = L.cut(false), all = L.n + L.m; K.p.resize(size_t(all) * 2); for (int i = 0; i < all * 2; i += 2) { K.p[size_t(i)] = float(double(L.p[size_t(i)]) / 1000); K.p[size_t(i) + 1] = float(-double(L.p[size_t(i) + 1]) / 1000); }
   double A = 0; const float* p = L.p.p; for (int i = 0; i < L.n; i++) { const int j = (i + 1) % L.n; A += double(p[i * 2]) * p[j * 2 + 1] - double(p[j * 2]) * p[i * 2 + 1]; } K.n = L.n; K.m = L.m; K.t.assign(L.t.p, L.t.p + L.tn); K.w = A > 0 ? 1 : -1; K.no = kind != 0 || N < 3; return R;
 }

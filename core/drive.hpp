@@ -17,13 +17,13 @@ struct StartUp { double rpm, crank, peak, at, calm, air; };
 inline constexpr StartUp STARTS[] = {
     {150, 1.1, 2.0, .45, 1.6, 0.0045}, {164, 1.3, 1.4, .36, .8, 0.0069}, {162, .7, 2.4, .42, 1.7, 0.0043}, {205, 1.1, 1.75, .32, 1.0, 0.0045}, {160, .9, 2.0, .34, 1.45, 0.0041}, {0, 0, 1.05, .1, .2, 0.013},
     {205, .75, 1.8, .38, 1.4, 0.0049}, {170, .9, 1.5, .3, 1.1, 0.0052}, {165, .76, 1.15, .25, .5, 0.0065}, {255, .7, 1.6, .36, 1.1, 0.0046}, {186, .75, 1.65, .35, 1.2, 0.0052}, {230, 1.1, 1.5, .33, 1.5, 0.0183},
-    {222, .72, 1.45, .4, 1.5, 0.0042}, {375, .7, 1.5, .28, .9, 0.0052}, {0, 0, 1.38, .3, .65, 0.0013}, {165, 1.35, 1.34, .42, 1.62, 0.1444}, {}, {}, {},
+    {222, .72, 1.45, .4, 1.5, 0.0042}, {375, .7, 1.5, .28, .9, 0.0041}, {0, 0, 1.38, .3, .65, 0.0005}, {165, 1.35, 1.34, .42, 1.62, 0.1444}, {}, {}, {},
     {230, .8, 1.15, .3, .8, 0.1626}, {330, .7, 1.5, .33, .85, 0.004}, {235, .65, 1.5, .3, 1.0, 0.007}, {150, 1.5, 1.7, .6, 2.3, 0.0099}, {230, 1.1, 1.15, .2, .4, 0.0288},
     {165, .8, 1.7, .45, 1.6, 0.0042}, {178, 1.05, 1.5, .4, 1.4, 0.0072}, {185, .85, 1.6, .4, 1.4, 0.0052}, {160, 1.5, 1.7, .4, 1.2, 0.0061}, {270, 1.0, 1.4, .35, 1.2, 0.0082}, {215, 1.0, 1.6, .35, 1.1, 0.0051}, {246, 1.1, 1.4, .35, 1.2, 0.0036},
     {200, .8, 1.6, .35, 1.2, 0.0048}, {195, 1.25, 1.75, .45, 2.6, 0.0064}, {480, .45, 1.9, .22, .8, 0.0035}, {142, .76, 1.45, .45, 1.4, 0.0047}, {162, .7, 1.4, .45, 1.3, 0.0053},
     {185, .54, 1.62, .40, 1.5, 0.0055}, {200, .8, 1.6, .35, 1.3, 0.0060}, {175, .85, 1.7, .40, 1.5, 0.0058}, {215, .9, 1.55, .36, 1.3, 0.0048}, {235, .8, 1.5, .35, 1.2, 0.0050}, {235, .65, 1.6, .35, 1.3, 0.0053}, {210, .9, 1.6, .38, 1.3, .0045}, {255, .65, 1.9, .28, 1.0, .0045}, {215, .9, 1.5, .28, .6, 0.0081}, {225, .75, 1.7, .36, 1.2, 0.0055}, {205, 1.1, 1.7, .32, 1.1, 0.0043}, {165, 1.0, 1.65, .45, 1.8, 0.0073}, {185, .95, 1.45, .42, 1.6, 0.0066}, {205, 1.0, 1.3, .25, .6, 0.0057}, {200, 1.0, 1.4, .28, .7, 0.0057}, {170, .75, 1.9, .40, 1.5, 0.0045}, {155, 1.0, 1.85, .42, 1.6, 0.0052}, {255, .8, 1.45, .40, 1.5, 0.0062}, {225, .75, 1.6, .36, 1.2, 0.0052}, {205, .85, 1.6, .40, 1.3, 0.0056},                                                   // 36 to 55: an empty one is a place with no car yet
     {243, .75, 1.85, .6, 2.4, 0.0073}, {195, .85, 1.5, .36, 1.4, 0.0049},
-    {175, .75, 1.5, .4, 1.3, 0.0059}, {190, .60, 1.87, .30, .85, 0.0048}, {205, 1.0, 1.45, .4, 1.4, 0.0043}, {200, 1.0, 1.7, .4, 1.6, 0.0089}, {235, .75, 1.7, .36, 1.2, 0.0060}};
+    {175, .75, 1.5, .4, 1.3, 0.0059}, {190, .60, 1.87, .30, .85, 0.0048}, {205, 1.0, 1.45, .4, 1.4, 0.0043}, {200, 1.0, 1.7, .4, 1.6, 0.0089}, {235, .75, 1.7, .36, 1.2, 0.0060}, {290, .8, 1.5, .35, 1.0, 0.0017}, {0, 0, 1.05, .1, .2, 0.0169}};
 
 struct Drive {
     static constexpr int CARS = sizeof(SHEETS) / sizeof(SHEETS[0]);
@@ -66,7 +66,7 @@ struct Drive {
         if (s.propeller) return;
         m.idleI = road.inertia;
         m.smooth = c->gearbox == Sheet_gearbox::s_dct;
-        m.eff = c->drive == Sheet_drive::s_awd ? 0.89 : s.mass < 500 ? 0.96 : 0.91;                            // gears and chain only: the tyre's own slip is in the tyre
+        m.eff = c->eff > 0 ? c->eff : c->drive == Sheet_drive::s_awd ? 0.89 : s.mass < 500 ? 0.96 : 0.91;                            // gears and chain only: the tyre's own slip is in the tyre
         if (!strip) m.stiff = 14;                                                                     // road tyres; drag slicks wind up more
         if (s.mass > 500) m.down = 0.5 * 1.2 * pressed(i);                                               // wings and the floor press these on the road
         m.antilag = race(*c) && s.blown == Blown::Turbo && c->drive == Sheet_drive::s_awd ? 0.8 : 0;                                    // works rally cars of 1985 had it (recirculated air)
@@ -77,6 +77,7 @@ struct Drive {
         if (c->gears > 0) { for (int g = 1; g <= s.gears; ++g) m.ratio[g] = c->ratio[g - 1] * 2 * PI; E.gTop = m.ratio[s.gears]; }
         m.rev = E.ratio(1) * back;
         if (c->crr > 0) m.roll = c->crr * 9.81;
+        if (c->hollow > 0) m.biteAt = 0.62;
         for (const Wheel& w : FREEWHEELS) if (w.car == i && c->ratio[w.gear - 1] == SHEETS[i].ratio[w.gear - 1]) m.oneWay = w.gear;      // gone with the gearbox, when another engine brings its own
         if (c->limit_kmh > 0) m.vlim = c->limit_kmh / 3.6;
     }
@@ -116,6 +117,7 @@ struct Drive {
         if (c.torque_to > 0 && n >= tr / 2 && n <= c.torque_to) return c.torque_nm;
         if (n > c.power_rpm) return tp * std::max(0.05, 1 - 1.5 * (n / c.power_rpm - 1)) * c.power_rpm / n;
         if (n > tr) return std::min(hp / (n * w), c.torque_nm - (c.torque_nm - tp) * (n - tr) * (n - tr) / ((c.power_rpm - tr) * (c.power_rpm - tr)));      // never more than the maker's power on the way there
+        if (c.hollow > 0) return c.torque_nm * std::max(0.1, 1 - c.hollow * (1 - n / tr) * (1 - n / tr));      // a racer with nothing at the bottom
         return c.torque_nm * (1 - 0.55 * (1 - n / tr) * (1 - n / tr));
     }
     // The torque factor over revs that turns the engine's own curve into that one. Below the torque peak half of its own character stays.
@@ -128,7 +130,7 @@ struct Drive {
         for (int k = 0; k < t.n; ++k) {
             double T = wanted(c, t.rpm[k]); if (m.tHi > 0) T = std::min(T, c.torque_nm * std::min(1.0, (1 + s.boostBar * m.spool(t.rpm[k])) / (1 + 0.93 * s.boostBar)));      // without its pressure it cannot pull
             m.gk[k] = full(k, T); m.gw[k] = std::max(1.0, t.gas[k]);
-            if (k < p && !(c.torque_to > 0 && t.rpm[k] > c.torque_rpm / 2) && !(c.cam_rpm > 0 && t.rpm[k] > c.cam_at / 2)) m.gk[k] = std::min(std::sqrt(m.gk[k] * at), full(k, std::min(c.torque_nm, 1.25 * T)));
+            if (k < p && !(c.torque_to > 0 && t.rpm[k] > c.torque_rpm / 2) && !(c.cam_rpm > 0 && t.rpm[k] > c.cam_at / 2) && !(c.hollow > 0)) m.gk[k] = std::min(std::sqrt(m.gk[k] * at), full(k, std::min(c.torque_nm, 1.25 * T)));
         }
         // Where the engine's own torque falls very steeply (42 near the top) the air in its pipes needs a moment to follow the revs. The factor must not be quicker, or each swing of the driveline feeds the next:
         // at 354 km/h it shuddered into the limiter.
@@ -196,7 +198,7 @@ struct Drive {
         const bool creeps = n.box == 2 && !ownFoot && E.gear < 0 && slow && n.gas < 0.04;      // backing up without gas from the button nobody lets the clutch go in one stroke: the foot waits where it bites until the car rolls, and it listens: when the revs sag it goes down again a little
         const bool atLine = n.atLine && !n.smoke && (E.clutchTarget > floor || n.brake > 0.05 || n.gas < 0.02);
         // Paddles: the car works the clutch, so it stays open as long as the car stands or the brake holds it and nobody gives gas, in first and in reverse, and in any gear it was started in. Who brakes to a stand in second or higher still stalls it (rule 38), and with a pedal it is his own foot
-        const bool rests = n.box == 1 && !n.automatic && !n.smoke && (wg < idleW * (E.locked && E.omega > idleW * 1.15 ? 1.1 + n.brake : 1.1) /* the harder he brakes, the sooner: the wheels stop faster than a clutch opens. Not while the engine falls from high up through its idle: then the wheels have to catch it */ || (up < 1 && n.brake > 0.05)) /* braked again while the clutch was still coming in: stop and go */ && n.gas < 0.04 && (n.brake > 0.05 || std::fabs(E.vel) < 0.3) && (E.gear == 1 || E.gear < 0 || up <= 0);
+        const bool rests = n.runs /* a dead engine in gear holds the car on a hill: the clutch is shut */ && n.box == 1 && !n.automatic && !n.smoke && (wg < idleW * (E.locked && E.omega > idleW * 1.15 ? 1.1 + n.brake : 1.1) /* the harder he brakes, the sooner: the wheels stop faster than a clutch opens. Not while the engine falls from high up through its idle: then the wheels have to catch it */ || (up < 1 && n.brake > 0.05)) /* braked again while the clutch was still coming in: stop and go */ && n.gas < 0.04 && (n.brake > 0.05 || std::fabs(E.vel) < 0.3) && (E.gear == 1 || E.gear < 0 || up <= 0);
         if (rests) stood = std::min(1.0, stood + dt); else if (E.gear == 0 || soft <= 0) stood = 0;
         if (E.gear == 0 || n.cranking || rests || atLine || E.launchHold || fromRest || (n.over && slow) || ((n.box == 2 || !n.smoke) && E.clutchTarget > floor && slow)) press();
         else if (up < 1) {
@@ -212,6 +214,7 @@ struct Drive {
         if (up <= 0) soft = n.box != 2 && !(n.strip && n.atLine) ? 2.0 : 0; else if (n.gas > 0.04) soft = std::max(0.0, soft - dt);
         if (soft > 0 && slow && n.gas > 0.04) m.foot *= 1 - std::min(1.0, soft / 0.4) * (1 - smooth01((E.omega / idleW - (stood >= 1 ? 1.0 : 0.62)) / 0.3));      // after standing in gear the engine has settled at its idle, so the foot waits until it has really come up (the triple died at full gas)
         if (n.automatic && slow && n.gas > 0.03) m.foot *= smooth01((E.omega / idleW - 0.72) / 0.25);      // the dirt bike in automatic: here nobody but the simulation works the clutch, so it waits until the engine carries it
+        if (m.biteAt > 0 && n.gas > 0.03 && !E.shifting && (n.box != 2 || !E.locked)) m.foot *= smooth01((E.omega / redW - m.biteAt * (0.55 + 0.45 * n.gas)) / 0.16);      // no torque down there: the rider lets it slip until it sings, with his own hand too: the lever says how much at most, he feels the revs
         if (creeps && up > 0 && up < 1 && !race(sheet[index])) m.foot *= smooth01((E.omega / idleW - 0.62) / 0.3);      // the same for backing up
         if (E.gear != 0 && m.foot > 0.2 && n.gas < 0.02 && E.clutchPedal < 0.5) m.calm = smooth01((E.brake - 0.03) / 0.1);                 // foot on the brake: nobody asks for torque, so the idle control does not push either
         if (m.foot > 0.05) m.sparkMax = m.calm > 0 ? 1.0 : sparkMax;

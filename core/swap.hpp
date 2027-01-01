@@ -19,6 +19,7 @@ struct Swaps {
         const EngineSpec& b = specs[static_cast<size_t>(w.body)]; EngineSpec s = specs[static_cast<size_t>(w.engine)]; s.name = w.name; s.blurb = w.blurb;
         s.exhaust.clear(); for (int k = 0; k < w.pipes; ++k) s.exhaust.push_back(PipeSpec{w.pipe[k][0], w.pipe[k][1], w.pipe[k][2], w.pipe[k][3]});
         if (s.crossAfter >= w.pipes) s.crossAfter = -1;
+        if (w.level != 0) s.exLevel *= std::pow(10, w.level / 20);      // the loudness was set with the pipes the engine had before; short open ones send out more than any ear or phone takes
         s.mass = b.mass + w.kg; s.vmax = b.vmax; s.gears = b.gears; s.spread = b.spread; s.shiftTime = b.shiftTime; s.grip = b.grip; s.squeal = b.squeal; s.pedalTime = b.pedalTime; s.gearWhine = b.gearWhine; s.propeller = false; return s;
     }
     Sheet mix(const Swap& w, const Sheet* sheet) const {

@@ -20,7 +20,7 @@ struct Live {
 // From which speed into the barrier the engine stops, km/h. With an impact switch or airbag computer about 25 (work/driving.md E). Without: fan into radiator, battery and wiring
 // torn loose, an engine off its mounts; estimated, later when the engine is at the back. Motorcycles fall over: fall sensor, or a flooded carburettor.
 inline constexpr double CUTS[] = {25, 40, 25, 25, 25, 30, 50, 35, 40, 25, 25, 40, 8, 8, 8, 45, 40, 40, 20, 25, 8, 25, 50, 40, 35, 25, 40, 35, 45, 45, 35, 40, 40, 25, 25, 30,
-    35, 30, 40, 25, 30, 25, 40, 25, 35, 25, 25, 45, 35, 40, 35, 25, 45, 35, 25, 25, 30, 35, 30, 30, 30, 35, 25};      // 36 on: a 30 is a place without a car
+    35, 30, 40, 25, 30, 25, 40, 25, 35, 25, 25, 45, 35, 40, 35, 25, 45, 35, 25, 25, 30, 35, 30, 30, 30, 35, 25, 8, 8};      // 36 on: a 30 is a place without a car
 inline constexpr Live LIVES[] = {
     {RevKind::Lockout, 1.090, HandKind::Rear, StartIn::Clutch, .11, .48, .19},        // 0  TR6060: 3.28 over 3.01
     {RevKind::Sliding, 1.00, HandKind::LineLock, StartIn::Lurch, 0, .50, .22},        // 1
@@ -78,6 +78,8 @@ inline constexpr Live LIVES[] = {
     {RevKind::Sliding, 1.018, HandKind::Rear, StartIn::Lurch, .13, .46, .20},         // 60 3.382 over 3.321, behind fifth; Japan 1991: the clutch switch became the rule there only in July 1999 (as with 25)
     {RevKind::Sliding, .939, HandKind::Rear, StartIn::Lurch, 0, .58, .22},           // 61 3.83 over 4.08; 59 % in front, empty (363 of 615 kg)
     {RevKind::Lockout, 1.027, HandKind::Rear, StartIn::Clutch, .14, .61, .20},         // 62
+    {RevKind::None, 0, HandKind::FrontBrake, StartIn::Lurch, .20, .52, .43},          // 63
+    {RevKind::None, 0, HandKind::FrontBrake, StartIn::Lurch, 0, .53, .39},            // 64 no lamps on a racer
 };
 inline const Live& live(int i) { return LIVES[i >= 0 && i < static_cast<int>(sizeof(LIVES) / sizeof(LIVES[0])) ? i : 0]; }
 inline constexpr const char* HAND_NAMES[] = {"hand", "linelock", "front", "spring", "chocks"};

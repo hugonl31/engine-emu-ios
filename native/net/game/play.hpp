@@ -17,6 +17,7 @@ public:
     std::function<void(const News&)> onNews;            // on the thread of frame()
     Net* get() { return net.get(); }                    // for everything else, with its lock held
     struct Other { bool there = false; double pos = 0, v = 0, rpm = 0, gas = 0; int phase = 0; double quiet = 0; } other;      // the other car as it is in the picture asked for last; quiet: ms since the last word
+    double clock = 0;      // the time both have, ms, at the picture asked for last
     double drift = 0, driftMost = 0; int moved = 0, missed = 0;     // ms the own green was off its moment, now and at most, how often it was put right, and how often the lights came too late for us and were set anew: for the log
 private:
     audio::Host& host; std::unique_ptr<Net> net; std::shared_ptr<void> near;      /* the iPhone's Bonjour, near.mm */ Tel tel; std::function<void(int, double, double)> before; struct Ev { int k; double a, b, rt; }; std::vector<Ev> evs; std::vector<float> x; std::vector<News> told; std::vector<Order> todo;

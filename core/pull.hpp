@@ -10,7 +10,7 @@
 struct PowerRun {
     enum { IDLE, UP, SETTLE, PULL, COAST, STOP, REST };
     static constexpr double PULL_S = 12, TOP_KMH = 250;
-    int phase = IDLE, gear = 1; double t = 0, held = 0, dragK = 0, clutch = 0; bool pulling = false, tied = false;
+    int phase = IDLE, gear = 1; double t = 0, held = 0, dragK = 0, clutch = 0, biteAt = 0; bool pulling = false, tied = false;
 
     static int gearOf(const Engine& E) {
         const int n = E.spec.gears; int g = n >= 5 ? n - 1 : n;
@@ -20,7 +20,7 @@ struct PowerRun {
     static double low(const Engine& E) { return std::max(1.55 * E.spec.idle, 0.27 * E.spec.redline); }
     void reset() { phase = IDLE; t = 0; clutch = 0; }
     // gives back the wind when nobody pulls any more
-    void free(Engine& E) { if (pulling) { E.mod.dragK = dragK; pulling = false; } if (tied) { E.mod.norm = 1; tied = false; } clutch = 0; }
+    void free(Engine& E) { if (pulling) { E.mod.dragK = dragK; E.mod.biteAt = biteAt; pulling = false; } if (tied) { E.mod.norm = 1; tied = false; } clutch = 0; }
     // What the brake makes the car weigh during the pull; to be called after the tank has set the real weight. On the way up only the rollers have to be brought to speed, not a loaded lorry.
     void weigh(Engine& E, double peakNm) {
         if (phase < UP || phase > PULL || !E.gear) { if (tied) { E.mod.norm = 1; tied = false; } return; }
@@ -44,7 +44,7 @@ struct PowerRun {
                 break; }
             case SETTLE: {                                                                                          // steady at low revs, foot light
                 const double want = low(E); gas = clampd(0.16 + (want - tm.rpm) / red * 3, 0, 0.4); held = std::fabs(tm.rpm - want) < 0.05 * red ? held + dt : 0;
-                if (held > 0.9 || t > 7) { go(PULL); dragK = E.mod.dragK; pulling = true; E.mod.dragK = 1e-6; }
+                if (held > 0.9 || t > 7) { go(PULL); dragK = E.mod.dragK; pulling = true; E.mod.dragK = 1e-6; biteAt = E.mod.biteAt; E.mod.biteAt = 0; }      // and no clutch slipping under an engine without torque down there: the sheet wants all of it
                 break; }
             case PULL:
                 gas = smooth01(t / 0.35);

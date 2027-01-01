@@ -30,6 +30,7 @@ public:
     std::function<double()> dice;      // for tests: the same luck every time
     Far far; Result result[2]; Verdict verdict; bool judged = false;
     double quiet(double now) const { return now - meet.peer.heard; } int lane() const { return meet.peer.isHost() ? 0 : 1; } bool isAway() const { return theirAway; }
+    std::deque<Bytes> road; bool onRoad = false; void toRoad(bool on) { onRoad = on; far.clear(); if (on) { fresh = false; meet.peer.own.clear(); } }      // a road race: what the two say to each other is made in web/js/heat/link.js and only carried here
     enum Lights { DARK, ASKED, LIVE } lights = DARK; int id = 0; double green[2] = {}, amber = 0; bool proof = false;      // green, amber: common clock, [0] the host's lane; amber: the first lamp of all. proof: seen that the same lights run over there
 private:
     Meet& meet; State me; bool fresh = false, was = false, gone = false, theirAway = false, iAway = false, assumed = false, over = false; std::deque<Order> orders; std::deque<News> news; double stateT = 0, redoAt = 0, backAt = 0, clockNow = 0, cardAt = 0;

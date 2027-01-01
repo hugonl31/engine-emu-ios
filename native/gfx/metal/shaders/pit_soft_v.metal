@@ -17,6 +17,8 @@ struct Given
     float4 lamp;
     float4 lampsAt[4];
     float4 lampsTo[4];
+    float4 streetAt[20];
+    float4 streetCol[20];
     float4 glow;
     float4 frosty;
     float4 sunTo3;
@@ -24,10 +26,11 @@ struct Given
     packed_float3 at;
     float lampsOn;
     packed_float3 sunY;
-    float time;
+    float streets;
     packed_float3 eye;
+    float time;
+    packed_float3 lampAt;
     float wet;
-    float3 lampAt;
     float3 lampTo;
     float3 flood;
     float3 lush;
@@ -60,10 +63,10 @@ struct pit_soft_v_in
     float4 b3 [[attribute(6)]];
 };
 
-vertex pit_soft_v_out pit_soft_v(pit_soft_v_in in [[stage_in]], constant Given& _22 [[buffer(0)]])
+vertex pit_soft_v_out pit_soft_v(pit_soft_v_in in [[stage_in]], constant Given& _25 [[buffer(0)]])
 {
     pit_soft_v_out out = {};
-    float3 q = in.pos + float3(_22.at);
+    float3 q = in.pos + float3(_25.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -78,7 +81,7 @@ vertex pit_soft_v_out pit_soft_v(pit_soft_v_in in [[stage_in]], constant Given& 
     out.A1 = in.b1;
     out.A2 = in.b2;
     out.A3 = in.b3;
-    out.gl_Position = _22.view * float4(q, 1.0);
+    out.gl_Position = _25.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

@@ -38,21 +38,23 @@ int Peer::take(const u8* p, size_t n, double now, bool knocks) {
 static void nonceOf(u8 from, u32 nr, u8* o) { std::memset(o, 0, 12); o[0] = from; for (int i = 0; i < 4; ++i) o[4 + i] = u8(nr >> (8 * i)); }
 Bytes Peer::pack(double now, u8 f, bool full) {
     if (nr == 0xFFFFFFFFu) return {}; Out h, b; h.n8(FIRST); h.n8(SEALED); h.n8(host ? 0 : 1); h.n8(0); h.n32(++nr);
-    b.n64(stamp(now)); b.n32(u32(theirRaw)); b.n32(echo ? u32(std::fmin(4e9, (now - theirAt) * 1000)) : 0xFFFFFFFFu); b.n16(inNr); b.n8(f); const size_t at = b.b.size(); b.n8(0); b.n8(0); int s = 0, m = 0;
+    b.n64(stamp(now)); b.n32(u32(theirRaw)); b.n32(echo ? u32(std::fmin(4e9, (now - theirAt) * 1000)) : 0xFFFFFFFFu); b.n16(inNr); b.n8(f); const size_t at = b.b.size(); b.n8(0); b.n8(0); b.n8(0); int s = 0, m = 0, k = 0;
     if (full) { for (auto& q : own) if (s < 5) { put(b, q); ++s; }
-        for (auto& l : line) { if (HEAD + SEAL + b.b.size() + 5 + l.m.body.size() > MOST) break; if (l.m.body.size() > 60 && now - l.at < 100) continue; l.at = now; b.n16(l.nr); b.n8(l.m.kind); b.n16(u32(l.m.body.size())); b.raw(l.m.body.data(), l.m.body.size()); if (++m > 30) break; } }
-    b.b[at] = u8(s); b.b[at + 1] = u8(m); Bytes o = h.b; o.resize(HEAD + b.b.size() + SEAL); u8 nonce[12]; nonceOf(host ? 0 : 1, nr, nonce); if (!seal_shut(kOut, nonce, h.b.data(), int(HEAD), b.b.data(), int(b.b.size()), o.data() + HEAD)) return {}; ++sent; return o; }
+        Out c; for (int i = 0; i < SLOTS; ++i) if (due[i] && HEAD + SEAL + b.b.size() + c.b.size() + 5 + cars[i].b.size() <= MOST) { c.n8(u32(i)); c.n16(cars[i].nr); c.n16(u32(cars[i].b.size())); c.raw(cars[i].b.data(), cars[i].b.size()); due[i] = false; ++k; }
+        for (auto& l : line) { if (HEAD + SEAL + b.b.size() + c.b.size() + 5 + l.m.body.size() > MOST) break; if (l.m.body.size() > 60 && now - l.at < 100) continue; l.at = now; b.n16(l.nr); b.n8(l.m.kind); b.n16(u32(l.m.body.size())); b.raw(l.m.body.data(), l.m.body.size()); if (++m > 30) break; } b.raw(c.b.data(), c.b.size()); }
+    b.b[at] = u8(s); b.b[at + 1] = u8(m); b.b[at + 2] = u8(k); Bytes o = h.b; o.resize(HEAD + b.b.size() + SEAL); u8 nonce[12]; nonceOf(host ? 0 : 1, nr, nonce); if (!seal_shut(kOut, nonce, h.b.data(), int(HEAD), b.b.data(), int(b.b.size()), o.data() + HEAD)) return {}; ++sent; return o; }
 
 int Peer::sealed(const u8* p, size_t n, double now) {
     if (stage != P_OPEN) return 0; if (n < HEAD + SEAL || n > MOST || p[2] != (host ? 1 : 0) || p[3]) { ++bad; return 0; } In h(p + 4, 4); const u32 k = h.n32(); if (k == 0 || (k <= top && (top - k >= 64 || (seen >> (top - k) & 1)))) { ++old; return 0; }      // seen: bit j is packet top - j
     u8 plain[MOST], nonce[12]; nonceOf(host ? 1 : 0, k, nonce); if (!seal_open(kIn, nonce, p, int(HEAD), p + HEAD, int(n - HEAD), plain)) { ++bad; return 0; }
     const bool newest = k > top; if (newest) { const u32 d = k - top; if (top) lost += d - 1; seen = d >= 64 ? 0 : seen << d; seen |= 1; top = k; } else { seen |= u64(1) << (top - k); if (lost) --lost; } ++got; heard = now;
-    In i(plain, n - HEAD - SEAL); const u64 raw = i.n64(); const u32 back = i.n32(), hold = i.n32(); const u16 ack = u16(i.n16()); const u8 f = u8(i.n8()); const int s = int(i.n8()), m = int(i.n8()); if (!i.ok || s > 5 || m > 31) return 2;
+    In i(plain, n - HEAD - SEAL); const u64 raw = i.n64(); const u32 back = i.n32(), hold = i.n32(); const u16 ack = u16(i.n16()); const u8 f = u8(i.n8()); const int s = int(i.n8()), m = int(i.n8()), blocks = int(i.n8()); if (!i.ok || s > 5 || m > 31 || blocks > SLOTS) return 2;
     if (newest) { theirRaw = raw; theirAt = now; echo = true; theirFlags = f; }
     if (hold != 0xFFFFFFFFu) { const double trip = double(u32(u32(stamp(now)) - back)) / 1000 - hold / 1000.0; if (trip > -1 && trip < 5000) look(now, std::fmax(0, trip), double(raw) / 1000 + std::fmax(0, trip) / 2 - now); }
     while (!line.empty() && int16_t(u16(ack - line.front().nr)) >= 0) line.pop_front();      // ack: everything up to here has come
     for (int q = 0; q < s; ++q) { State x; if (!get(i, x)) return 2; if (!sane(x)) continue; const double c = common(now); if (timed() && (x.t > c + 500 || x.t < c - 10000)) continue; if (!has[x.car] || x.t > last[x.car].t || x.t < last[x.car].t - 5000) { last[x.car] = x; lastAt[x.car] = now; has[x.car] = true; } }
     for (int q = 0; q < m; ++q) { const u16 w = u16(i.n16()); Msg x; x.kind = u8(i.n8()); const size_t len = i.n16(); if (len > BODY) return 2; const u8* d = i.raw(len); if (!i.ok) return 2; if (w != u16(inNr + 1) || x.kind == 0 || x.kind >= M_LAST) { if (w == u16(inNr + 1)) ++inNr; continue; } if (in.size() > 200) return 2; ++inNr; x.body.assign(d, d + len); in.push_back(std::move(x)); soon = true; }
+    for (int q = 0; q < blocks; ++q) { const u8 w = u8(i.n8()); const u16 no = u16(i.n16()); const size_t len = i.n16(); if (len > CASTS) return 2; const u8* d = i.raw(len); if (!i.ok || w >= SLOTS) return 2; if (anyOf[w] && int16_t(u16(no - topOf[w])) <= 0) continue; anyOf[w] = true; topOf[w] = no; if (told.size() > 32) told.pop_front(); told.push_back({w, no, Bytes(d, d + len)}); }
     return 2; }
 
 bool Peer::post(u8 kind, const Bytes& body) { if (body.size() > BODY || line.size() >= 100 || stage != P_OPEN) return false; line.push_back({++lineNr, {kind, body}, -1e18}); soon = true; return true; }

@@ -17,13 +17,16 @@ struct Given
     float4 lamp;
     float4 lampsAt[4];
     float4 lampsTo[4];
+    float4 streetAt[20];
+    float4 streetCol[20];
     float4 glow;
     float4 frosty;
     packed_float3 at;
     float lampsOn;
     packed_float3 sunY;
+    float streets;
+    packed_float3 eye;
     float time;
-    float3 eye;
     float3 lampAt;
     float3 lampTo;
     float3 flood;
@@ -42,7 +45,7 @@ struct glow_soft_f_in
     float3 P [[user(locn2)]];
 };
 
-fragment glow_soft_f_out glow_soft_f(glow_soft_f_in in [[stage_in]], constant Given& _71 [[buffer(0)]])
+fragment glow_soft_f_out glow_soft_f(glow_soft_f_in in [[stage_in]], constant Given& _74 [[buffer(0)]])
 {
     glow_soft_f_out out = {};
     float onBody = 0.0;
@@ -59,7 +62,7 @@ fragment glow_soft_f_out glow_soft_f(glow_soft_f_in in [[stage_in]], constant Gi
     }
     float a = _23;
     float d = length(in.P.xz);
-    a *= exp(((-1.2000000476837158203125) * d) / _71.haze.w);
+    a *= exp(((-1.2000000476837158203125) * d) / _74.haze.w);
     out.O = float4(in.C.xyz * a, 0.0);
     return out;
 }

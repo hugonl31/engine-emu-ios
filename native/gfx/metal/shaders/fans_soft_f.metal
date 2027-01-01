@@ -19,6 +19,8 @@ struct Given
     float4 lamp;
     float4 lampsAt[4];
     float4 lampsTo[4];
+    float4 streetAt[20];
+    float4 streetCol[20];
     float4 glow;
     float4 frosty;
     packed_float3 at;
@@ -27,7 +29,8 @@ struct Given
     float cheer;
     packed_float3 eye;
     float lampsOn;
-    float3 lampAt;
+    packed_float3 lampAt;
+    float streets;
     float3 lampTo;
     float3 flood;
     float3 lush;
@@ -45,9 +48,9 @@ struct fans_soft_f_in
 };
 
 static inline __attribute__((always_inline))
-float3 day(thread const float3& c, constant Given& _55)
+float3 day(thread const float3& c, constant Given& _61)
 {
-    return (_55.lit * float4(c, 1.0)).xyz;
+    return (_61.lit * float4(c, 1.0)).xyz;
 }
 
 static inline __attribute__((always_inline))
@@ -68,7 +71,7 @@ float dipped(thread const float3& q, thread const float3& to, thread const float
 }
 
 static inline __attribute__((always_inline))
-float high(thread const float3& q, thread const float3& to, thread const float& gap, constant Given& _55)
+float high(thread const float3& q, thread const float3& to, thread const float& gap, constant Given& _61)
 {
     float a = dot(q.xz, to.xz);
     if ((a < 2.0) || (a > 600.0))
@@ -79,65 +82,94 @@ float high(thread const float3& q, thread const float3& to, thread const float& 
     float w = (gap + 0.89999997615814208984375) + (0.100000001490116119384765625 * a);
     float k = (gap + 3.0) + (0.5 * a);
     float v = fast::max(0.0, q.y - (a * (to.y + 0.0350000001490116119384765625)));
-    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / (95.0 * fast::max(1.0, _55.lamp.y)))) * (exp(((-b) * b) / (w * w)) + (0.37999999523162841796875 * exp(((-b) * b) / (k * k))))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
+    return ((smoothstep(2.0, 34.0, a) * exp((-fast::max(0.0, a - 34.0)) / (95.0 * fast::max(1.0, _61.lamp.y)))) * (exp(((-b) * b) / (w * w)) + (0.37999999523162841796875 * exp(((-b) * b) / (k * k))))) * exp(((-v) * v) / (0.300000011920928955078125 + ((0.001599999959580600261688232421875 * a) * a)));
 }
 
 static inline __attribute__((always_inline))
-float beam(thread const float3& p, constant Given& _55)
+float beam(thread const float3& p, constant Given& _61)
 {
     float e = 0.0;
-    if ((_55.lamp.x + _55.lamp.y) > 0.00999999977648258209228515625)
+    if ((_61.lamp.x + _61.lamp.y) > 0.00999999977648258209228515625)
     {
-        float3 q = p - _55.lampAt;
-        if (_55.lamp.x > 0.00999999977648258209228515625)
+        float3 q = p - float3(_61.lampAt);
+        if (_61.lamp.x > 0.00999999977648258209228515625)
         {
             float3 param = q;
-            float3 param_1 = _55.lampTo;
-            float param_2 = _55.lamp.w;
-            e = (1.7999999523162841796875 * _55.lamp.x) * dipped(param, param_1, param_2);
+            float3 param_1 = _61.lampTo;
+            float param_2 = _61.lamp.w;
+            e = (1.7999999523162841796875 * _61.lamp.x) * dipped(param, param_1, param_2);
         }
-        if (_55.lamp.y > 0.00999999977648258209228515625)
+        if (_61.lamp.y > 0.00999999977648258209228515625)
         {
             float3 param_3 = q;
-            float3 param_4 = _55.lampTo;
-            float param_5 = _55.lamp.w;
-            e += ((1.39999997615814208984375 * fast::min(1.0, _55.lamp.y)) * high(param_3, param_4, param_5, _55));
+            float3 param_4 = _61.lampTo;
+            float param_5 = _61.lamp.w;
+            e += ((1.39999997615814208984375 * fast::min(1.0, _61.lamp.y)) * high(param_3, param_4, param_5, _61));
         }
     }
     for (int i = 0; i < 4; i++)
     {
-        if (float(i) >= _55.lampsOn)
+        if (float(i) >= _61.lampsOn)
         {
             break;
         }
-        float3 q_1 = p - _55.lampsAt[i].xyz;
-        float a = dot(q_1.xz, _55.lampsTo[i].xz);
+        float3 q_1 = p - _61.lampsAt[i].xyz;
+        float a = dot(q_1.xz, _61.lampsTo[i].xz);
         if ((a > 0.100000001490116119384765625) && (a < 60.0))
         {
             float3 param_6 = q_1;
-            float3 param_7 = _55.lampsTo[i].xyz;
-            float param_8 = _55.lampsAt[i].w;
-            e += ((((1.39999997615814208984375 * _55.lampsTo[i].w) * dipped(param_6, param_7, param_8)) * (1.0 - smoothstep(6.0, 60.0, a))) * (1.0 - (0.4000000059604644775390625 * smoothstep(6.0, 34.0, a))));
+            float3 param_7 = _61.lampsTo[i].xyz;
+            float param_8 = _61.lampsAt[i].w;
+            e += ((((1.39999997615814208984375 * _61.lampsTo[i].w) * dipped(param_6, param_7, param_8)) * (1.0 - smoothstep(6.0, 60.0, a))) * (1.0 - (0.4000000059604644775390625 * smoothstep(6.0, 34.0, a))));
         }
     }
     return e;
 }
 
 static inline __attribute__((always_inline))
-float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thread float& gShade, constant Given& _55)
+float3 streetOn(thread const float3& p, constant Given& _61)
+{
+    float3 s = float3(0.0);
+    for (int i = 0; i < 20; i++)
+    {
+        if (float(i) >= _61.streets)
+        {
+            break;
+        }
+        float3 q = p - _61.streetAt[i].xyz;
+        float r = dot(q, q);
+        if (r < 3600.0)
+        {
+            float h = _61.streetCol[i].w;
+            float k = h / fast::max(r, 0.800000011920928955078125 * h);
+            k = (k * sqrt(k)) * (1.0 - (r / 3600.0));
+            s += (_61.streetCol[i].xyz * ((_61.streetAt[i].w * k) * smoothstep(0.4000000059604644775390625, -1.2000000476837158203125, q.y)));
+        }
+    }
+    return s;
+}
+
+static inline __attribute__((always_inline))
+float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thread float& gShade, constant Given& _61)
 {
     c = mix(c, float3(0.046999998390674591064453125, 0.06800000369548797607421875, 0.104999996721744537353515625), float3(gShade));
     float3 param = p;
-    float e = beam(param, _55) * _55.lamp.z;
-    if (_55.flood.x > 0.00999999977648258209228515625)
+    float e = beam(param, _61) * _61.lamp.z;
+    if (_61.flood.x > 0.00999999977648258209228515625)
     {
-        float3 q = p - _55.lampAt;
-        float a = dot(q.xz, _55.lampTo.xz);
-        float b = length(q.xz - (_55.lampTo.xz * a));
-        e += (((_55.flood.x * (1.0 - smoothstep(9.0, 26.0, b))) * smoothstep(_55.flood.y - 60.0, _55.flood.y, a)) * (1.0 - smoothstep(_55.flood.z, _55.flood.z + 60.0, a)));
+        float3 q = p - float3(_61.lampAt);
+        float a = dot(q.xz, _61.lampTo.xz);
+        float b = length(q.xz - (_61.lampTo.xz * a));
+        e += (((_61.flood.x * (1.0 - smoothstep(9.0, 26.0, b))) * smoothstep(_61.flood.y - 60.0, _61.flood.y, a)) * (1.0 - smoothstep(_61.flood.z, _61.flood.z + 60.0, a)));
     }
     raw *= (1.0 - (0.3400000035762786865234375 * smoothstep(0.3499999940395355224609375, 0.85000002384185791015625, dot(raw, float3(0.3300000131130218505859375)))));
-    return c + (((raw * float3(1.0, 0.930000007152557373046875, 0.800000011920928955078125)) * e) * (float3(1.0) - (c * 0.75)));
+    float3 l = float3(1.0, 0.930000007152557373046875, 0.800000011920928955078125) * e;
+    if (_61.streets > 0.5)
+    {
+        float3 param_1 = p;
+        l += streetOn(param_1, _61);
+    }
+    return c + ((raw * l) * (float3(1.0) - (c * 0.75)));
 }
 
 static inline __attribute__((always_inline))
@@ -148,17 +180,17 @@ float3 grain(thread const float3& c, thread float4& gl_FragCoord)
 }
 
 static inline __attribute__((always_inline))
-float3 air(thread const float3& c, thread const float3& p, constant Given& _55, thread float4& gl_FragCoord)
+float3 air(thread const float3& c, thread const float3& p, constant Given& _61, thread float4& gl_FragCoord)
 {
     float d = length(p.xz);
-    float h = 1.0 - exp(((-3.9119999408721923828125) * d) / _55.haze.w);
+    float h = 1.0 - exp(((-3.9119999408721923828125) * d) / _61.haze.w);
     h *= 0.9700000286102294921875;
-    float3 q = mix(_55.haze.xyz, _55.haze2.xyz, float3(_55.haze2.w * powr(fast::max(0.0, dot(fast::normalize(p.xz + float2(9.9999997473787516355514526367188e-05)), _55.glow.xy)), 6.0)));
+    float3 q = mix(_61.haze.xyz, _61.haze2.xyz, float3(_61.haze2.w * powr(fast::max(0.0, dot(fast::normalize(p.xz + float2(9.9999997473787516355514526367188e-05)), _61.glow.xy)), 6.0)));
     float3 param = mix(c, q, float3(fast::clamp(h, 0.0, 1.0)));
     return grain(param, gl_FragCoord);
 }
 
-fragment fans_soft_f_out fans_soft_f(fans_soft_f_in in [[stage_in]], constant Given& _55 [[buffer(0)]], texture2d<float> s [[texture(3)]], sampler sSmplr [[sampler(3)]], float4 gl_FragCoord [[position]])
+fragment fans_soft_f_out fans_soft_f(fans_soft_f_in in [[stage_in]], constant Given& _61 [[buffer(0)]], texture2d<float> s [[texture(3)]], sampler sSmplr [[sampler(3)]], float4 gl_FragCoord [[position]])
 {
     fans_soft_f_out out = {};
     float onBody = 0.0;
@@ -172,13 +204,13 @@ fragment fans_soft_f_out fans_soft_f(fans_soft_f_in in [[stage_in]], constant Gi
     float3 c = q.xyz / float3(q.w);
     float3 param = c;
     float3 param_1 = c * 0.800000011920928955078125;
-    float3 param_2 = day(param, _55);
+    float3 param_2 = day(param, _61);
     float3 param_3 = in.P;
-    float3 _697 = lampOn(param_1, param_2, param_3, gShade, _55);
-    c = _697;
+    float3 _793 = lampOn(param_1, param_2, param_3, gShade, _61);
+    c = _793;
     float3 param_4 = c;
     float3 param_5 = in.P;
-    out.O = float4(air(param_4, param_5, _55, gl_FragCoord), 1.0);
+    out.O = float4(air(param_4, param_5, _61, gl_FragCoord), 1.0);
     return out;
 }
 

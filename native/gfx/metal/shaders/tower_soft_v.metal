@@ -17,15 +17,18 @@ struct Given
     float4 lamp;
     float4 lampsAt[4];
     float4 lampsTo[4];
+    float4 streetAt[20];
+    float4 streetCol[20];
     float4 glow;
     float4 frosty;
     packed_float3 at;
     float lampsOn;
     packed_float3 sunY;
-    float time;
+    float streets;
     packed_float3 eye;
+    float time;
+    packed_float3 lampAt;
     float part;
-    float3 lampAt;
     float3 lampTo;
     float3 flood;
     float3 lush;
@@ -45,10 +48,10 @@ struct tower_soft_v_in
     float2 ex [[attribute(2)]];
 };
 
-vertex tower_soft_v_out tower_soft_v(tower_soft_v_in in [[stage_in]], constant Given& _21 [[buffer(0)]])
+vertex tower_soft_v_out tower_soft_v(tower_soft_v_in in [[stage_in]], constant Given& _24 [[buffer(0)]])
 {
     tower_soft_v_out out = {};
-    float3 q = in.pos + float3(_21.at);
+    float3 q = in.pos + float3(_24.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -59,13 +62,13 @@ vertex tower_soft_v_out tower_soft_v(tower_soft_v_in in [[stage_in]], constant G
     if (in.ex.x != 0.0)
     {
         float2 e = fast::normalize(q.xz + float2(9.9999997473787516355514526367188e-05));
-        float3 _90 = q;
-        float2 _92 = _90.xz + (float2(-e.y, e.x) * in.ex.x);
-        q.x = _92.x;
-        q.z = _92.y;
+        float3 _93 = q;
+        float2 _95 = _93.xz + (float2(-e.y, e.x) * in.ex.x);
+        q.x = _95.x;
+        q.z = _95.y;
         out.P = q;
     }
-    out.gl_Position = _21.view * float4(q, 1.0);
+    out.gl_Position = _24.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

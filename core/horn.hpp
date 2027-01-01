@@ -16,7 +16,7 @@ struct HornModel {
 struct HornNote { int tone; double at, len; };
 
 struct Horns {
-    static constexpr int TN = 2048, VOICES = 7, CARS = 63; static constexpr double C = 343;
+    static constexpr int TN = 2048, VOICES = 7, CARS = 65; static constexpr double C = 343;
     static const HornModel* model(int n) {
         using K = HornKind;
         static const HornModel M[] = {
@@ -51,8 +51,8 @@ struct Horns {
         };
         for (const auto& m : M) if (m.n == n) return &m; return nullptr;
     }
-    // what the maker fitted, cars 0 to 62. Racing cars and the dirt bike left the works without one; to be allowed on a road they get one small disc (rule 487). 0: no horn
-    static int fitted(int car) { static const int F[CARS] = {3, 3, 8, 8, 8, 5, 2, 4, 1, 4, 4, 4, 7, 6, 6, 9, 13, 13, 14, 1, 6, 2, 5, 5, 3, 4, 2, 20, 24, 8, 5, 1, 2, 2, 4, 4, 3, 8, 4, 4, 1, 8, 2, 4, 5, 4, 8, 1, 2, 5, 5, 8, 20, 8, 4, 4, 4, 1, 24, 3, 4, 5, 4}; return car >= 0 && car < CARS ? F[car] : 1; }
+    // what the maker fitted, cars 0 to 64. Racing cars and the dirt bike left the works without one; to be allowed on a road they get one small disc (rule 487). 0: no horn
+    static int fitted(int car) { static const int F[CARS] = {3, 3, 8, 8, 8, 5, 2, 4, 1, 4, 4, 4, 7, 6, 6, 9, 13, 13, 14, 1, 6, 2, 5, 5, 3, 4, 2, 20, 24, 8, 5, 1, 2, 2, 4, 4, 3, 8, 4, 4, 1, 8, 2, 4, 5, 4, 8, 1, 2, 5, 5, 8, 20, 8, 4, 4, 4, 1, 24, 3, 4, 5, 4, 6, 6}; return car >= 0 && car < CARS ? F[car] : 1; }
 
     // ---- one period of each horn, once bright and once as it sounds with little pressure -------------------
     struct Wave { std::vector<float> full, soft; } waves[H_PRINTS];

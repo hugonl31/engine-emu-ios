@@ -8,7 +8,7 @@
 
 namespace net {
 using u8 = uint8_t; using u16 = uint16_t; using u32 = uint32_t; using u64 = uint64_t; using Bytes = std::vector<u8>;
-constexpr u8 WIRE = 1;                 // the protocol: other numbers are refused, there is no half compatibility
+constexpr u8 WIRE = 2;                 // the protocol: other numbers are refused, there is no half compatibility
 constexpr size_t MOST = 512;           // bytes of a packet of ours, seal included; the relay carries no more
 constexpr size_t SEAL = 16;
 
@@ -51,7 +51,12 @@ inline bool get(In& i, State& s) {
 // nothing a car cannot do gets in, whoever sent it
 inline bool sane(const State& s) { return s.pos >= -100 && s.pos <= 2e6 && std::fabs(s.v) <= 200 && std::fabs(s.wheel) <= 325 && std::fabs(s.a) <= 100 && s.rpm <= 25000 && s.gear >= -1 && s.gear <= 12 && s.phase <= 5 && s.amber <= 4 && s.car < 8; }
 
-enum Kind : u8 { M_ADDR = 1, M_LAN, M_HELLO, M_YES, M_NO, M_SETUP, M_CAR, M_READY, M_TREE, M_SURE, M_OFF, M_EVENT, M_RESULT, M_AGAIN, M_AWAY, M_BACK, M_BYE, M_HIT, M_LAST };
+enum Kind : u8 { M_ADDR = 1, M_LAN, M_HELLO, M_YES, M_NO, M_SETUP, M_CAR, M_READY, M_TREE, M_SURE, M_OFF, M_EVENT, M_RESULT, M_AGAIN, M_AWAY, M_BACK, M_BYE, M_HIT, M_ROAD, M_LAST };
 struct Msg { u8 kind = 0; Bytes body; };
 constexpr size_t BODY = 260;           // a message is never longer
+struct Block { u8 slot = 0; u16 nr = 0; Bytes b; };      // of these only the newest of each slot counts; lost ones are not sent again (Race: where the cars are)
+constexpr int SLOTS = 4; constexpr size_t CASTS = 400;
+// whole numbers, small ones short: what web/js/heat/link.js says to the other phone
+inline void pack(Bytes& b, double v) { const double w = std::fabs(v) < 4e15 ? std::round(v) : 0; u64 z = w < 0 ? u64(-w) * 2 - 1 : u64(w) * 2; while (z > 127) { b.push_back(u8(z | 128)); z >>= 7; } b.push_back(u8(z)); }
+inline bool unpack(const Bytes& b, std::vector<double>& out) { for (size_t i = 0; i < b.size();) { u64 z = 0; int k = 0; for (;; ++i, ++k) { if (i >= b.size() || k > 8) return false; z |= u64(b[i] & 127) << (7 * k); if (!(b[i] & 128)) { ++i; break; } } out.push_back(z & 1 ? -double((z + 1) / 2) : double(z / 2)); } return true; }
 }

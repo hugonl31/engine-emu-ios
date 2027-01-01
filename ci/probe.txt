@@ -305,6 +305,8 @@ mark 34_settings_on_the_way
 tap [data-p=open][data-v="tour.weather"]
 wait 500
 mark 35_weather_on_the_way
+tap [data-p=band][data-v=Rain]
+wait 400
 tap [data-p="tour.weather"][data-v="6"]
 wait 1500
 get app.tour.set.weather

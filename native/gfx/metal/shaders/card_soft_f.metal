@@ -11,6 +11,7 @@ struct Given
     float4 gale;
     float4 wave;
     float4 runs;
+    float4 heel;
     float4x4 view;
     float4 sunA;
     float4 sunB;
@@ -29,10 +30,11 @@ struct Given
     float4 how;
     packed_float3 stand;
     float time;
-    packed_float3 at;
+    packed_float3 heelOf;
     float lampsOn;
-    packed_float3 sunY;
+    packed_float3 at;
     float streets;
+    float3 sunY;
     float3 eye;
     float3 lampAt;
     float3 lampTo;
@@ -246,77 +248,77 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     }
     float4 q = s.sample(sSmplr, T);
     float d = length(in.P.xz);
-    float _1012;
+    float _1013;
     if (mode > 2.5)
     {
-        _1012 = 1.0 - smoothstep(60.0, 150.0, d);
+        _1013 = 1.0 - smoothstep(60.0, 150.0, d);
     }
     else
     {
-        _1012 = 0.0;
+        _1013 = 0.0;
     }
-    float own = _1012;
+    float own = _1013;
     float rim = ((q.w - 0.5) / fast::max(fwidth(q.w), 0.0199999995529651641845703125)) + 0.5;
     float a = ((q.w * in.Near) * (1.0 - smoothstep(_66.how.z * 0.819999992847442626953125, _66.how.z, d))) * smoothstep((_66.how.y > 0.5) ? 0.699999988079071044921875 : 1.2000000476837158203125, (_66.how.y > 0.5) ? 1.10000002384185791015625 : 3.400000095367431640625, d);
-    bool _1067 = a < ((mode > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
-    bool _1082;
-    if (!_1067)
+    bool _1068 = a < ((mode > 0.5) ? 0.0040000001899898052215576171875 : 0.02999999932944774627685546875);
+    bool _1083;
+    if (!_1068)
     {
-        bool _1075 = (mode > 1.5) && (mode < 2.5);
-        bool _1081;
-        if (_1075)
+        bool _1076 = (mode > 1.5) && (mode < 2.5);
+        bool _1082;
+        if (_1076)
         {
-            _1081 = q.w >= 0.5;
+            _1082 = q.w >= 0.5;
         }
         else
         {
-            _1081 = _1075;
+            _1082 = _1076;
         }
-        _1082 = _1081;
+        _1083 = _1082;
     }
     else
     {
-        _1082 = _1067;
+        _1083 = _1068;
     }
-    bool _1094;
-    if (!_1082)
+    bool _1095;
+    if (!_1083)
     {
-        bool _1087 = mode == 1.0;
-        bool _1093;
-        if (_1087)
+        bool _1088 = mode == 1.0;
+        bool _1094;
+        if (_1088)
         {
-            _1093 = q.w < 0.5;
+            _1094 = q.w < 0.5;
         }
         else
         {
-            _1093 = _1087;
+            _1094 = _1088;
         }
-        _1094 = _1093;
+        _1095 = _1094;
     }
     else
     {
-        _1094 = _1082;
+        _1095 = _1083;
     }
-    bool _1107;
-    if (!_1094)
+    bool _1108;
+    if (!_1095)
     {
-        bool _1099 = mode == 3.0;
-        bool _1106;
-        if (_1099)
+        bool _1100 = mode == 3.0;
+        bool _1107;
+        if (_1100)
         {
-            _1106 = rim < (0.3499999940395355224609375 * own);
+            _1107 = rim < (0.3499999940395355224609375 * own);
         }
         else
         {
-            _1106 = _1099;
+            _1107 = _1100;
         }
-        _1107 = _1106;
+        _1108 = _1107;
     }
     else
     {
-        _1107 = _1094;
+        _1108 = _1095;
     }
-    if (_1107)
+    if (_1108)
     {
         discard_fragment();
     }
@@ -338,17 +340,17 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
         c *= ((1.0 + ((_66.how.x - 1.0) * (0.23999999463558197021484375 - (0.62000000476837158203125 * fract(T.y * 8.0))))) * (1.0 + (((_66.how.x - 1.0) * 0.5) * (fract(sin(dot(floor(T * 8.0), float2(12.98980045318603515625, 78.233001708984375))) * 43758.546875) - 0.5))));
     }
     float snow = 0.0;
-    bool _1186 = _66.how.y > 0.100000001490116119384765625;
-    bool _1192;
-    if (_1186)
+    bool _1187 = _66.how.y > 0.100000001490116119384765625;
+    bool _1193;
+    if (_1187)
     {
-        _1192 = _66.how.y < 0.4000000059604644775390625;
+        _1193 = _66.how.y < 0.4000000059604644775390625;
     }
     else
     {
-        _1192 = _1186;
+        _1193 = _1187;
     }
-    if (_1192)
+    if (_1193)
     {
         c *= (float3(1.0) + (float3(0.0949999988079071044921875, 0.0599999986588954925537109375, -0.0199999995529651641845703125) * in.Die));
         c *= (1.0 + ((0.319999992847442626953125 * (1.0 - smoothstep(0.14000000059604644775390625, 0.3400000035762786865234375, dot(c, float3(0.33329999446868896484375))))) * (1.0 - (0.800000011920928955078125 * fract(T.y * 8.0)))));
@@ -386,8 +388,8 @@ fragment card_soft_f_out card_soft_f(card_soft_f_in in [[stage_in]], constant Gi
     float3 param_3 = raw * 0.800000011920928955078125;
     float3 param_4 = c;
     float3 param_5 = in.P;
-    float3 _1354 = lampOn(param_3, param_4, param_5, gShade, _66);
-    c = _1354;
+    float3 _1355 = lampOn(param_3, param_4, param_5, gShade, _66);
+    c = _1355;
     float3 param_6 = c;
     float3 param_7 = in.P;
     out.O = float4(air(param_6, param_7, _66, gl_FragCoord), 1.0) * a;

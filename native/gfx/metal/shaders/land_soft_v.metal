@@ -1,4 +1,6 @@
 // made by tools/shaders.mjs with glslang and SPIRV-Cross from the shaders of the web version. Do not change by hand.
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
 #include <metal_stdlib>
 #include <simd/simd.h>
 
@@ -6,6 +8,7 @@ using namespace metal;
 
 struct Given
 {
+    float4 heel;
     float4x4 view;
     float4 sunA;
     float4 sunB;
@@ -22,18 +25,19 @@ struct Given
     float4 glow;
     float4 frosty;
     float4 loft;
-    packed_float3 at;
+    packed_float3 heelOf;
     float lampsOn;
-    packed_float3 sunY;
+    packed_float3 at;
     float streets;
-    packed_float3 eye;
+    packed_float3 sunY;
     float time;
-    packed_float3 lampAt;
+    packed_float3 eye;
     float bare;
-    packed_float3 lampTo;
+    packed_float3 lampAt;
     float part;
-    packed_float3 flood;
+    packed_float3 lampTo;
     float lampDay;
+    float3 flood;
     float3 lush;
     float3 sky;
     float3 top;
@@ -60,10 +64,25 @@ struct land_soft_v_in
     float4 two [[attribute(3)]];
 };
 
-vertex land_soft_v_out land_soft_v(land_soft_v_in in [[stage_in]], constant Given& _24 [[buffer(0)]])
+static inline __attribute__((always_inline))
+void lie(thread float3& q, thread const float& most, thread const float& wide, constant Given& _32)
+{
+    float2 d = q.xz - _32.heel.xy;
+    float a = dot(d, _32.heel.zw);
+    float b = (abs(dot(d, float2(-_32.heel.w, _32.heel.z))) - _32.heelOf[1u]) - wide;
+    float h = q.y - _32.heelOf[2u];
+    float k = (((smoothstep((-_32.heelOf[0u]) - 2.400000095367431640625, (-_32.heelOf[0u]) - 0.4000000059604644775390625, a) * (1.0 - smoothstep(_32.heelOf[0u], _32.heelOf[0u] + 0.300000011920928955078125, a))) * (1.0 - smoothstep(0.0, 0.25, b))) * smoothstep(0.1599999964237213134765625, 0.2599999904632568359375, h)) * (1.0 - smoothstep(most, most + 0.5, h));
+    q.y -= ((0.930000007152557373046875 * h) * k);
+    float3 _134 = q;
+    float2 _136 = _134.xz + (_32.heel.zw * ((0.699999988079071044921875 * h) * k));
+    q.x = _136.x;
+    q.z = _136.y;
+}
+
+vertex land_soft_v_out land_soft_v(land_soft_v_in in [[stage_in]], constant Given& _32 [[buffer(0)]])
 {
     land_soft_v_out out = {};
-    float3 q = in.pos + float3(_24.at);
+    float3 q = in.pos + float3(_32.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -73,7 +92,20 @@ vertex land_soft_v_out land_soft_v(land_soft_v_in in [[stage_in]], constant Give
     out.C = in.col;
     out.W = in.w;
     out.D = in.two;
-    out.gl_Position = _24.view * float4(q, 1.0);
+    if (_32.heelOf[0u] > 0.0)
+    {
+        float kind = floor((in.col.w * 255.0) + 0.5);
+        if (((kind == 2.0) || (kind == 3.0)) || (kind == 19.0))
+        {
+            float3 param = q;
+            float param_1 = 2.599999904632568359375;
+            float param_2 = 0.0500000007450580596923828125;
+            lie(param, param_1, param_2, _32);
+            q = param;
+            out.P = q;
+        }
+    }
+    out.gl_Position = _32.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

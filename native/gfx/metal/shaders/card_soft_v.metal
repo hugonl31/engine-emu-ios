@@ -18,6 +18,7 @@ struct Given
     float4 gale;
     float4 wave;
     float4 runs;
+    float4 heel;
     float4x4 view;
     float4 sunA;
     float4 sunB;
@@ -36,10 +37,11 @@ struct Given
     float4 how;
     packed_float3 stand;
     float time;
-    packed_float3 at;
+    packed_float3 heelOf;
     float lampsOn;
-    packed_float3 sunY;
+    packed_float3 at;
     float streets;
+    float3 sunY;
     float3 eye;
     float3 lampAt;
     float3 lampTo;
@@ -67,16 +69,31 @@ struct card_soft_v_in
 };
 
 static inline __attribute__((always_inline))
-float gustAt(thread const float2& p, thread const float2& w, constant Given& _29)
+float gustAt(thread const float2& p, thread const float2& w, constant Given& _36)
 {
-    float x = (dot(p, _29.gale.xy) + (13.0 * sin((w.x * 0.02099999971687793731689453125) + (w.y * 0.0130000002682209014892578125)))) + (7.0 * sin((w.x * 0.0170000009238719940185546875) - (w.y * 0.034000001847743988037109375)));
-    return (_29.wave.z * sin(_29.wave.x - (x * _29.runs.x))) + (_29.wave.w * sin(_29.wave.y - (x * _29.runs.y)));
+    float x = (dot(p, _36.gale.xy) + (13.0 * sin((w.x * 0.02099999971687793731689453125) + (w.y * 0.0130000002682209014892578125)))) + (7.0 * sin((w.x * 0.0170000009238719940185546875) - (w.y * 0.034000001847743988037109375)));
+    return (_36.wave.z * sin(_36.wave.x - (x * _36.runs.x))) + (_36.wave.w * sin(_36.wave.y - (x * _36.runs.y)));
 }
 
-vertex card_soft_v_out card_soft_v(card_soft_v_in in [[stage_in]], constant Given& _29 [[buffer(0)]])
+static inline __attribute__((always_inline))
+void lie(thread float3& q, thread const float& most, thread const float& wide, constant Given& _36)
+{
+    float2 d = q.xz - _36.heel.xy;
+    float a = dot(d, _36.heel.zw);
+    float b = (abs(dot(d, float2(-_36.heel.w, _36.heel.z))) - _36.heelOf[1u]) - wide;
+    float h = q.y - _36.heelOf[2u];
+    float k = (((smoothstep((-_36.heelOf[0u]) - 2.400000095367431640625, (-_36.heelOf[0u]) - 0.4000000059604644775390625, a) * (1.0 - smoothstep(_36.heelOf[0u], _36.heelOf[0u] + 0.300000011920928955078125, a))) * (1.0 - smoothstep(0.0, 0.25, b))) * smoothstep(0.1599999964237213134765625, 0.2599999904632568359375, h)) * (1.0 - smoothstep(most, most + 0.5, h));
+    q.y -= ((0.930000007152557373046875 * h) * k);
+    float3 _199 = q;
+    float2 _201 = _199.xz + (_36.heel.zw * ((0.699999988079071044921875 * h) * k));
+    q.x = _201.x;
+    q.z = _201.y;
+}
+
+vertex card_soft_v_out card_soft_v(card_soft_v_in in [[stage_in]], constant Given& _36 [[buffer(0)]])
 {
     card_soft_v_out out = {};
-    float3 q = in.pos + float3(_29.at);
+    float3 q = in.pos + float3(_36.at);
     float far = smoothstep(4200.0, 6600.0, length(q.xz));
     if (far > 0.0)
     {
@@ -102,102 +119,111 @@ vertex card_soft_v_out card_soft_v(card_soft_v_in in [[stage_in]], constant Give
         }
         out.P = q;
     }
-    bool _193 = _29.face.x != 0.0;
-    bool _200;
-    if (!_193)
+    bool _299 = _36.face.x != 0.0;
+    bool _306;
+    if (!_299)
     {
-        _200 = _29.face.y != 0.0;
+        _306 = _36.face.y != 0.0;
     }
     else
     {
-        _200 = _193;
+        _306 = _299;
     }
-    if (_200)
+    if (_306)
     {
-        float3 _211 = q;
-        float2 _213 = _211.xz + ((_29.face - float2(1.0, 0.0)) * in.pos.x);
-        q.x = _213.x;
-        q.z = _213.y;
+        float3 _317 = q;
+        float2 _319 = _317.xz + ((_36.face - float2(1.0, 0.0)) * in.pos.x);
+        q.x = _319.x;
+        q.z = _319.y;
         out.P = q;
     }
-    float2 at_ = q.xz + float2(_29.stand[0], _29.stand[2]);
+    float2 at_ = q.xz + float2(_36.stand[0], _36.stand[2]);
     out.Die = (0.60000002384185791015625 * sin((at_.x * 0.23000000417232513427734375) + (at_.y * 0.17000000178813934326171875))) + (0.4000000059604644775390625 * sin(((at_.x * 0.0610000006854534149169921875) - (at_.y * 0.09700000286102294921875)) + 1.7000000476837158203125));
-    bool _256 = code > 0.5;
-    bool _263;
-    if (_256)
+    bool _361 = code > 0.5;
+    bool _367;
+    if (_361)
     {
-        _263 = _29.gale.z > 0.300000011920928955078125;
+        _367 = _36.gale.z > 0.300000011920928955078125;
     }
     else
     {
-        _263 = _256;
+        _367 = _361;
     }
-    if (_263)
+    if (_367)
     {
         float kind = mod(floor(code * 0.5), 4.0);
         float W = 1.2000000476837158203125 * powr(1.12999999523162841796875, floor(code / 8.0));
         float h = 1.0 - fract(T.y * 8.0);
         float2 param = q.xz;
         float2 param_1 = at_;
-        float u = _29.gale.z * (1.0 + (_29.gale.w * gustAt(param, param_1, _29)));
-        float _308;
+        float u = _36.gale.z * (1.0 + (_36.gale.w * gustAt(param, param_1, _36)));
+        float _412;
         if (kind < 0.5)
         {
-            _308 = 0.60000002384185791015625;
+            _412 = 0.60000002384185791015625;
         }
         else
         {
-            float _314;
+            float _418;
             if (kind < 1.5)
             {
-                _314 = 1.0;
+                _418 = 1.0;
             }
             else
             {
-                _314 = (kind < 2.5) ? 1.35000002384185791015625 : 0.75;
+                _418 = (kind < 2.5) ? 1.35000002384185791015625 : 0.75;
             }
-            _308 = _314;
+            _412 = _418;
         }
-        float l = ((0.0004499999922700226306915283203125 * u) * u) * _308;
+        float l = ((0.0004499999922700226306915283203125 * u) * u) * _412;
         l /= (1.0 + (3.599999904632568359375 * l));
-        float t = ((_29.time * (0.86000001430511474609375 + (0.0089999996125698089599609375 * dice))) * 7.19999980926513671875) / sqrt(W);
+        float t = ((_36.time * (0.86000001430511474609375 + (0.0089999996125698089599609375 * dice))) * 7.19999980926513671875) / sqrt(W);
         float a = l * (1.0 + ((0.4199999868869781494140625 - (0.60000002384185791015625 * l)) * sin(t + (dice * 2.400000095367431640625))));
         float b = (l * 0.4199999868869781494140625) * sin((t * 0.829999983310699462890625) + (dice * 5.099999904632568359375));
-        float sd = dot(_29.gale.xy, _29.runs.zw);
+        float sd = dot(_36.gale.xy, _36.runs.zw);
         float see = (1.60000002384185791015625 * sd) / sqrt(((1.559999942779541015625 * sd) * sd) + 0.3499999940395355224609375);
-        float2 D = (_29.runs.zw * ((see * a) + b)) + (((float2(_29.runs.w, -_29.runs.z) * dot(_29.gale.xy, float2(_29.runs.w, -_29.runs.z))) * 0.300000011920928955078125) * a);
+        float2 D = (_36.runs.zw * ((see * a) + b)) + (((float2(_36.runs.w, -_36.runs.z) * dot(_36.gale.xy, float2(_36.runs.w, -_36.runs.z))) * 0.300000011920928955078125) * a);
         float turn = (mod(code, 2.0) > 0.5) ? (-1.0) : 1.0;
         float d = length(q.xz);
-        float lat = dot(D, _29.runs.zw) * turn;
+        float lat = dot(D, _36.runs.zw) * turn;
         D *= (W * fast::max(0.0, h - 0.039999999105930328369140625));
-        float3 _454 = q;
-        float2 _456 = _454.xz + D;
-        q.x = _456.x;
-        q.z = _456.y;
+        float3 _557 = q;
+        float2 _559 = _557.xz + D;
+        q.x = _559.x;
+        q.z = _559.y;
         q.y -= ((((0.5 * l) * l) * W) * h);
         out.P = q;
-        float _483;
+        float _586;
         if ((kind > 1.5) && (kind < 2.5))
         {
-            _483 = ((((see * turn) < 0.0) ? (-1.0) : 1.0) * fast::min(0.75, 4.19999980926513671875 * a)) * (0.300000011920928955078125 + (0.699999988079071044921875 * fast::min(1.0, abs(see))));
+            _586 = ((((see * turn) < 0.0) ? (-1.0) : 1.0) * fast::min(0.75, 4.19999980926513671875 * a)) * (0.300000011920928955078125 + (0.699999988079071044921875 * fast::min(1.0, abs(see))));
         }
         else
         {
-            _483 = 0.0;
+            _586 = 0.0;
         }
-        float _507;
+        float _609;
         if (kind < 0.5)
         {
-            _507 = 0.0089999996125698089599609375;
+            _609 = 0.0089999996125698089599609375;
         }
         else
         {
-            _507 = (kind < 1.5) ? 0.02999999932944774627685546875 : 0.00999999977648258209228515625;
+            _609 = (kind < 1.5) ? 0.02999999932944774627685546875 : 0.00999999977648258209228515625;
         }
-        out.Sway = float4(fast::clamp(lat, -0.20000000298023223876953125, 0.20000000298023223876953125), _483, (_507 * (1.0 - smoothstep(90.0, 240.0, d))) * fast::min(1.0, l * 15.0), 1.0 + dice);
+        out.Sway = float4(fast::clamp(lat, -0.20000000298023223876953125, 0.20000000298023223876953125), _586, (_609 * (1.0 - smoothstep(90.0, 240.0, d))) * fast::min(1.0, l * 15.0), 1.0 + dice);
+    }
+    if ((_36.heelOf[0u] > 0.0) && (code > 0.5))
+    {
+        float3 param_2 = q;
+        float param_3 = 2.599999904632568359375;
+        float param_4 = 0.89999997615814208984375;
+        lie(param_2, param_3, param_4, _36);
+        q = param_2;
+        out.P = q;
     }
     out.T0 = T;
-    out.gl_Position = _29.view * float4(q, 1.0);
+    out.gl_Position = _36.view * float4(q, 1.0);
     out.gl_Position.z = (out.gl_Position.z + out.gl_Position.w) * 0.5;       // Adjust clip-space for Metal
     out.gl_Position.y = -(out.gl_Position.y);    // Invert Y-axis for Metal
     return out;

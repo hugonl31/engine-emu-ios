@@ -7,35 +7,44 @@ flat 41635 15 1 5 4 5 4 4 9 0 2
 flat_whole 0 15 1 5 4 5 4 4 9 0 2
 flat 41635 7 1 5 4 5 4 4 9 0 2
 flat 0 0 1 5 4 5 4 4 9 0 2
-calm 0 15 2 0 1 1 4
-throwL 0 15 3 4 1 4 6 9 4 9
-throwS 0 15 3 4 1 3 6 4 8
-throwC 0 15 3 4 1 3 6 8 6
-throwT 0 15 3 4 1 3 6 4 9
-sky 0 15 1 5 4 1 4
-cloud 8355 15 1 5 4 1 4
-hills 8355 15 1 5 4 1 4
+flat 0 15 1 5 4 5 4 4 9 0 2
+land_soft 0 15 1 5 4 4 6 9 4 9
 land_soft_whole 0 15 1 5 4 4 6 9 4 9
+land_soft_whole 41635 15 1 5 4 4 6 9 4 9
+road_soft 0 15 1 5 4 8 6 4 8 8 8 9 9 9
 road_soft_whole 0 15 1 5 4 8 6 4 8 8 8 9 9 9
 mend_soft 8273 15 1 5 4 3 6 6 9
+card_soft 41635 7 1 5 4 2 6 4
+card_soft 41635 15 1 5 4 2 6 4
 house_soft 0 15 1 5 4 5 6 4 9 9 9
 house_soft 0 0 1 5 4 5 6 4 9 9 9
 house_soft 41635 15 1 5 4 5 6 4 9 9 9
-soft_soft 41635 15 1 5 4 3 6 4 8
+tuft_soft 41635 15 1 5 4 3 6 4 9
+fans_soft 41635 15 1 5 4 3 6 4 9
+throwS 0 15 3 4 1 3 6 4 8
+throwL 0 15 3 4 1 4 6 9 4 9
+throwC 0 15 3 4 1 3 6 8 6
+throwT 0 15 3 4 1 3 6 4 9
+throwP 0 15 3 4 1 8 6 4 8 8 8 9 9 9
+throwP 0 15 3 4 1 5 6 4 9 9 9
+mark 0 8 1 5 4 1 4
+blur 0 15 1 0 1 1 4
+car_soft 41635 15 1 5 4 3 6 8 6
+car_soft 0 8 1 5 4 3 6 8 6
+glow_soft 25187 15 1 5 4 3 6 4 8
 pool_soft 41635 15 1 5 4 7 6 4 8 8 8 8 8
 pit_soft 8273 15 1 5 4 7 6 4 8 8 8 8 8
-car_soft 41635 15 1 5 4 3 6 8 6
-card_soft 41635 7 1 5 4 2 6 4
-card_soft 41635 15 1 5 4 2 6 4
-tuft_soft 41635 15 1 5 4 3 6 4 9
-mark 0 8 1 5 4 1 4
-car_soft 0 8 1 5 4 3 6 8 6
-blur 0 15 1 0 1 1 4
-glow_soft 25187 15 1 5 4 3 6 4 8
-throwP 0 15 3 4 1 8 6 4 8 8 8 9 9 9
-land_soft 0 15 1 5 4 4 6 9 4 9
-road_soft 0 15 1 5 4 8 6 4 8 8 8 9 9 9
-throwP 0 15 3 4 1 5 6 4 9 9 9
-land_soft_whole 41635 15 1 5 4 4 6 9 4 9
-fans_soft 41635 15 1 5 4 3 6 4 9
-flat 0 15 1 5 4 5 4 4 9 0 2
+soft_soft 41635 15 1 5 4 3 6 4 8
+calm 0 15 2 0 1 1 4
+cloud 8355 15 1 5 4 1 4
+hills 8355 15 1 5 4 1 4
+sky 0 15 1 5 4 1 4
+flat 41121 15 1 5 4 5 4 4 9 0 2
+flat 25187 15 1 5 4 5 4 4 9 0 2
+flat 44205 15 1 5 4 5 4 4 9 0 2
+flat 25187 7 1 5 4 5 4 4 9 0 2
+blur 0 15 1 5 4 1 4
+flat 45233 15 1 5 4 5 4 4 9 0 2
+drop_soft 41635 15 1 5 4 2 6 4
+flat 8739 15 1 5 4 5 4 4 9 0 2
+drip 41635 15 1 5 4 3 4 4 8

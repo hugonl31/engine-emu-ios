@@ -415,7 +415,7 @@ private:
     // gearbox and clutch
     int    gear = 0, shiftFrom = 0, shiftTo = 0, queued = 0;
     bool   shifting = false, swapped = false, quick = false, locked = false, automatic = false, launchHold = false;
-    double shiftT = 0, bite = 1, twist = 0, shaftT = 0, autoWait = 0, userHold = 0, matchedT = 0, raceHold = 0;
+    double shiftT = 0, bite = 1, twist = 0, shaftT = 0, autoWait = 0, userHold = 0, matchedT = 0, raceHold = 0, stood = 0, capT = 0;
     // car
     double vel = 0, accel = 0, wheel = 0, slip = 0, tyreF = 0, gTop = 1, tcCut = 0, tcHeld = 0, showT = 0;
     bool   tcOn = true;
@@ -637,13 +637,14 @@ private:
         want *= 1 - (legs ? 0.15 + 0.75 * smooth01((rpm() / spec.redline - (spec.blown == Blown::Turbo ? 0.68 : 0.55)) / 0.25) : fromIdle ? 0.25 : mod.hill ? 0.8 + 0.18 * smooth01((vel - 3) / 9) : 0.8 * std::max(smooth01((rpm() / spec.idle - 1.6) / 1.6), smooth01((pedal - 0.94) / 0.05))) * tcCut;
         if (mod.vlim > 0) want *= 1 - smooth01((vel - mod.vlim + 0.6) / 0.9);
     }
-    double handOver(int g) const { const double b = g > 0 && g < 12 ? mod.best[g] : 0; return b > 0 ? std::min(b, spec.redline * 0.985) : spec.redline * 0.97; }
+    double cap() const { return mod.hill && mod.limiter < 1 ? spec.redline * mod.limiter * 0.965 : 1e9; }      // a limiter set below the red line: up before it
+    double handOver(int g) const { const double b = g > 0 && g < 12 ? mod.best[g] : 0; return std::min(cap(), b > 0 ? std::min(b, spec.redline * 0.985) : spec.redline * 0.97); }
     void raceShifts() {
         const double red = spec.redline, r = rpm(), low = gear > 1 ? gearRpm(gear - 1) : 1e9, step = gear > 1 ? ratio(gear - 1) / ratio(gear) : 1;
         raceHold = mod.side > 0.06 || brake > 0.05 ? 0.7 : std::max(0.0, raceHold - DT);
         if (gear < spec.gears && locked && std::fabs(slip) < 0.25 && pedal > 0.02) {
-            const double full = handOver(gear), up = raceHold > 0 ? red * 0.985 : full * (0.80 + 0.20 * smooth01((pedal - 0.3) / 0.5));
-            if ((raceHold > 0 ? vel * ratio(gear) * 30 / PI /* spinning wheels in a bend are no reason */ : r) > up && !(mod.hill && r < red * 0.96 && accel < -0.03)) { shift(+1); return; }
+            const double full = handOver(gear), up = std::min(cap(), raceHold > 0 ? red * 0.985 : full * (0.80 + 0.20 * smooth01((pedal - 0.3) / 0.5)));
+            if ((raceHold > 0 ? std::min(r, vel * ratio(gear) * 30 / PI * 1.05) /* spinning wheels in a bend are no reason, the usual few per cent of slip are none to wait */ : r) > up && !(mod.hill && r < red * 0.96 && accel < -0.03)) { shift(+1); return; }
         }
         if (gear > 1 && locked) {
             const double to = handOver(gear - 1), least = std::min(0.84 * to, std::max(0.78 * red, 0.56 * red * step));
@@ -651,6 +652,9 @@ private:
         }
     }
     void automaticShifts() {
+        capT = limiting ? 0.3 : std::max(0.0, capT - DT);
+        stood = capT > 0 && rpm() > 0.85 * spec.redline * mod.limiter && mod.hill && locked && !launchHold && !mod.lineLock && !mod.held && gear > 0 && gear < spec.gears && pedal > 0.6 && brake < 0.05 && vel * ratio(gear) * 30 / PI > 0.7 * spec.redline * mod.limiter ? stood + DT : 0;
+        if (stood > 0.22) { stood = 0; shift(+1); return; }
         if (autoWait > 0) { autoWait -= DT; flatT = flatR = 0; return; }
         const double red = spec.redline, r = rpm();
         if (!ignition || r < spec.idle * 0.7) return;
@@ -659,7 +663,7 @@ private:
         if (mod.temper > 1) { raceShifts(); return; }
         bool flat = false;
         if ((flatT += DT) > 0.7) { flat = locked && pedal > 0.6 && r > red * 0.85 && r < flatR * 1.0008 && r > flatR * 0.98; flatT = 0; flatR = r; }
-        const double up = flat ? 0 : mod.temper > 0 ? std::max(spec.idle * 1.8, red * (0.52 + 0.455 * pedal)) : mod.temper < 0 && pedal < 0.92 ? std::max(spec.idle * 1.5, red * (0.24 + 0.46 * pedal)) : std::max(spec.idle * 1.8, red * (0.29 + 0.685 * pedal));
+        const double up = flat || r > cap() ? 0 : mod.temper > 0 ? std::max(spec.idle * 1.8, red * (0.52 + 0.455 * pedal)) : mod.temper < 0 && pedal < 0.92 ? std::max(spec.idle * 1.5, red * (0.24 + 0.46 * pedal)) : std::max(spec.idle * 1.8, red * (0.29 + 0.685 * pedal));
         const double down = red * std::max(mod.temper > 0 ? 0.34 + 0.40 * pedal : mod.temper < 0 && pedal < 0.92 ? 0.14 + 0.30 * pedal : 0.17 + 0.55 * pedal, brake > 0.1 ? (mod.temper > 0 ? 0.42 : mod.temper < 0 ? 0.26 : 0.32) + 0.34 * brake + (mod.hill ? 2.5 * clampd(-mod.slope / 9.81 - 0.03, 0, 0.08) : 0) : 0.62 * mod.hold);
         // Driving calmly on the open road: up as long as the next gear keeps a fifth of the pull in reserve and does not lug; a foot or a cruise control gives the little gas it takes.
         const double load = spec.diesel ? std::min(1.0, thr) : clampd((pPlenum / PATM - 0.25) / (0.75 + 0.6 * spec.boostBar), 0, 1);

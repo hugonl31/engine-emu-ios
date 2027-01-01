@@ -127,12 +127,22 @@ wait 500
 tap [data-go=race]
 wait 700
 get Net_.on
-tap [data-p=rival][data-v=wifi]
+tap [data-p=open][data-v=rival]
+wait 500
+tap .dd [data-v=wifi]
 wait 3000
 get Net_.on
 get Net_.barred
 mark 09_wifi
-tap [data-p=rival][data-v=bot]
+tap [data-p=open][data-v=rival]
+wait 500
+tap .dd [data-v=code]
+wait 7000
+get Net_.place
+mark 09a_code
+tap [data-p=open][data-v=rival]
+wait 500
+tap .dd [data-v=bot]
 wait 500
 get Net_.on
 tap [data-p=start]

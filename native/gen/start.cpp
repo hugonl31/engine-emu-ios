@@ -19735,7 +19735,7 @@ static const Fixed TEXTS[] = {
 {"Reset to ", nullptr, 9},
 {"Reset this page", nullptr, 15},
 {"#land,#car,#lanes", nullptr, 17},
-{"#sheet,#bar button", nullptr, 18},
+{"#sheet,#hello,#bar button", nullptr, 25},
 {"button,.pedal", nullptr, 13},
 {"#bar button,#sheet button", nullptr, 25},
 {"sky.", nullptr, 4},

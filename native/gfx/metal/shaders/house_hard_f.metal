@@ -251,7 +251,9 @@ float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thre
     if (_204.streets > 0.5)
     {
         float3 param_1 = p;
-        l += streetOn(param_1, _204);
+        float3 s = streetOn(param_1, _204);
+        l = s + (l / float3(1.0 + (2.400000095367431640625 * dot(s, float3(0.3300000131130218505859375)))));
+        l /= float3(fast::max(1.0, 0.5 + (0.5 * l.y)));
     }
     return c + ((raw * l) * (float3(1.0) - (c * 0.75)));
 }
@@ -281,16 +283,16 @@ fragment house_hard_f_out house_hard_f(house_hard_f_in in [[stage_in]], constant
     float gShade = 0.0;
     float d = length(in.P.xz);
     float a = 1.0 - smoothstep(_204.seen * 0.819999992847442626953125, _204.seen, d);
-    bool _1093;
+    bool _1110;
     if (_204.dim > 0.5)
     {
-        _1093 = (a >= 1.0) || (a < 0.00999999977648258209228515625);
+        _1110 = (a >= 1.0) || (a < 0.00999999977648258209228515625);
     }
     else
     {
-        _1093 = a < 1.0;
+        _1110 = a < 1.0;
     }
-    if (_1093)
+    if (_1110)
     {
         discard_fragment();
     }
@@ -318,19 +320,19 @@ fragment house_hard_f_out house_hard_f(house_hard_f_in in [[stage_in]], constant
             float3 param = float3(0.2599999904632568359375, 0.319999992847442626953125, 0.36000001430511474609375);
             float3 pane = day(param, _204);
             float2 param_1 = i + float2(in.G.w * 91.0);
-            float _1286 = hash(param_1);
-            float n = _1286;
+            float _1303 = hash(param_1);
+            float n = _1303;
             float m = floor(n * 6.0);
-            float _1294;
+            float _1311;
             if (m < 3.0)
             {
-                _1294 = _204.late[int(m)];
+                _1311 = _204.late[int(m)];
             }
             else
             {
-                _1294 = _204.late2[int(m) - 3];
+                _1311 = _204.late2[int(m) - 3];
             }
-            float on = _1294;
+            float on = _1311;
             on = mix(on, dot(_204.late + _204.late2, float3(0.16666667163372039794921875)), far);
             own = (on * e) * (1.0 - ((0.699999988079071044921875 * bar) * (1.0 - far)));
             pane = mix(pane, float3(1.0, 0.7799999713897705078125, 0.4900000095367431640625), float3(on * 0.920000016689300537109375));
@@ -344,8 +346,8 @@ fragment house_hard_f_out house_hard_f(house_hard_f_in in [[stage_in]], constant
                 float w_1 = fast::max(fwidth(in.T.y), 9.9999997473787516355514526367188e-05);
                 float f_1 = fract(in.T.y / 0.4199999868869781494140625);
                 float2 param_3 = floor(float2(in.T.x / 0.89999997615814208984375, in.T.y / 0.4199999868869781494140625));
-                float _1398 = hash(param_3);
-                c *= ((1.0 - ((0.12999999523162841796875 * (1.0 - smoothstep(0.1599999964237213134765625, 0.300000011920928955078125, f_1))) * (1.0 - smoothstep(0.07999999821186065673828125, 0.2199999988079071044921875, w_1)))) - ((0.0500000007450580596923828125 * (_1398 - 0.5)) * (1.0 - smoothstep(0.0599999986588954925537109375, 0.20000000298023223876953125, w_1))));
+                float _1415 = hash(param_3);
+                c *= ((1.0 - ((0.12999999523162841796875 * (1.0 - smoothstep(0.1599999964237213134765625, 0.300000011920928955078125, f_1))) * (1.0 - smoothstep(0.07999999821186065673828125, 0.2199999988079071044921875, w_1)))) - ((0.0500000007450580596923828125 * (_1415 - 0.5)) * (1.0 - smoothstep(0.0599999986588954925537109375, 0.20000000298023223876953125, w_1))));
             }
         }
     }
@@ -363,8 +365,8 @@ fragment house_hard_f_out house_hard_f(house_hard_f_in in [[stage_in]], constant
     float3 param_6 = (fast::clamp(raw, float3(0.0), float3(1.0)) * (1.0 - own)) * 0.800000011920928955078125;
     float3 param_7 = c;
     float3 param_8 = in.P;
-    float3 _1514 = lampOn(param_6, param_7, param_8, gShade, _204);
-    c = _1514;
+    float3 _1531 = lampOn(param_6, param_7, param_8, gShade, _204);
+    c = _1531;
     float3 param_9 = c;
     float3 param_10 = in.P;
     out.O = float4(air(param_9, param_10, _204, gl_FragCoord), 1.0);

@@ -179,7 +179,9 @@ float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thre
     if (_66.streets > 0.5)
     {
         float3 param_1 = p;
-        l += streetOn(param_1, _66);
+        float3 s = streetOn(param_1, _66);
+        l = s + (l / float3(1.0 + (2.400000095367431640625 * dot(s, float3(0.3300000131130218505859375)))));
+        l /= float3(fast::max(1.0, 0.5 + (0.5 * l.y)));
     }
     return c + ((raw * l) * (float3(1.0) - (c * 0.75)));
 }
@@ -228,8 +230,8 @@ fragment tuft_soft_f_out tuft_soft_f(tuft_soft_f_in in [[stage_in]], constant Gi
     float3 param_3 = c * 0.89999997615814208984375;
     float3 param_4 = e;
     float3 param_5 = in.P;
-    float3 _902 = lampOn(param_3, param_4, param_5, gShade, _66);
-    c = _902;
+    float3 _919 = lampOn(param_3, param_4, param_5, gShade, _66);
+    c = _919;
     float3 param_6 = c;
     float3 param_7 = in.P;
     out.O = float4(air(param_6, param_7, _66, gl_FragCoord), 1.0) * a;

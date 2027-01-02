@@ -139,7 +139,7 @@ struct Sim {
     std::string text;
 
     // what the player does
-    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, lifted = 9, aim = 0, rest = 0, felt = 0, spun = 0, lid = 1, held = 1, fed = 0, kept = 0, keptI = 0 /* Cruise on the brake, downhill */, /* the automatic's */ temper = 0, floating = 0, wetGrip = 1; double nosKit = 0;
+    double gas = 0, brk = 0, clt = 0; int box = 0; bool tc = true, demo = false, burnout = false, revved = false, nosOn = false, freed = false /* the speed limit of the factory is taken out (rule 651) */; OpenRoad road; TyreSet set4; Sky sky; Trip trip; double cruise = 0, cruiseI = 0, lifted = 9, aim = 0, rest = 0, felt = 0, spun = 0, lid = 1, held = 1, fed = 0, kept = 0, keptI = 0 /* Cruise on the brake, downhill */, /* the automatic's */ temper = 0, floating = 0, wetGrip = 1; double nosKit = 0;
     // how hard the rules are: 0 nothing breaks, 1 like the real thing. hurtE engine and turbo, hurtB gearbox, shaft and clutch, hurtT tyres
     double hurtE = 1, hurtB = 1, hurtT = 1, ownVol = 1, bangVol = 1; int warmth = 2; bool endless = false, proTree = false, listen = false;      // warmth: 0 always warm, 1 short warm-up, 2 real
 
@@ -689,6 +689,7 @@ struct Sim {
         limiterT = E.limiting ? 0.12 : std::max(0.0, limiterT - dt);
 
         // nitrous: only flows with the foot flat down, and the bottle lasts six seconds
+        if (freed) m.vlim = 0;
         const bool spray = nosOn && nosKit > 0 && bottle > 0 && E.pedal > 0.85 && E.ignition && !m.dead && !E.launchHold && !m.lineLock;
         if (spray && nosNow < 0.02) event(E_NOS);
         nosNow += ((spray ? 1 : 0) - nosNow) * dt * (spray ? 14 : 25); if (nosNow < 0.001) nosNow = 0;
@@ -1083,6 +1084,7 @@ API void  fo_set(int what, double v) {
         case 10: S->brakeBase = v; break;
         case 11: S->nosOn = v > 0; break;
         case 12: S->nosKit = clampd(v, 0, 1); break;
+        case 159: if (S->freed != (v > 0)) { S->freed = v > 0; const Sheet* c = S->drive.of(S->index); if (!S->freed && S->e && c && c->limit_kmh > 0) S->e->mod.vlim = c->limit_kmh / 3.6; } break;      // the factory's speed limit taken out, or back in
         case 13: S->fuelSet = std::max(0.05, v); if (S->phase == READY) S->refuel(); break;
         case 14: S->abs = v > 0; break;
         case 15: S->rival.volume = clampd(v, 0, 2); break;

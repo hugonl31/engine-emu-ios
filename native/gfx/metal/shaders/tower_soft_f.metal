@@ -161,7 +161,9 @@ float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thre
     if (_99.streets > 0.5)
     {
         float3 param_1 = p;
-        l += streetOn(param_1, _99);
+        float3 s = streetOn(param_1, _99);
+        l = s + (l / float3(1.0 + (2.400000095367431640625 * dot(s, float3(0.3300000131130218505859375)))));
+        l /= float3(fast::max(1.0, 0.5 + (0.5 * l.y)));
     }
     return c + ((raw * l) * (float3(1.0) - (c * 0.75)));
 }
@@ -200,8 +202,8 @@ fragment tower_soft_f_out tower_soft_f(tower_soft_f_in in [[stage_in]], constant
     float3 param = c * 0.800000011920928955078125;
     float3 param_1 = c;
     float3 param_2 = in.P;
-    float3 _786 = lampOn(param, param_1, param_2, gShade, _99);
-    c = _786;
+    float3 _803 = lampOn(param, param_1, param_2, gShade, _99);
+    c = _803;
     float3 param_3 = c;
     float3 param_4 = in.P;
     out.O = float4(air(param_3, param_4, gl_FragCoord, _99), 1.0) * a;

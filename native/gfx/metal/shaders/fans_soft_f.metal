@@ -167,7 +167,9 @@ float3 lampOn(thread float3& raw, thread float3& c, thread const float3& p, thre
     if (_61.streets > 0.5)
     {
         float3 param_1 = p;
-        l += streetOn(param_1, _61);
+        float3 s = streetOn(param_1, _61);
+        l = s + (l / float3(1.0 + (2.400000095367431640625 * dot(s, float3(0.3300000131130218505859375)))));
+        l /= float3(fast::max(1.0, 0.5 + (0.5 * l.y)));
     }
     return c + ((raw * l) * (float3(1.0) - (c * 0.75)));
 }
@@ -206,8 +208,8 @@ fragment fans_soft_f_out fans_soft_f(fans_soft_f_in in [[stage_in]], constant Gi
     float3 param_1 = c * 0.800000011920928955078125;
     float3 param_2 = day(param, _61);
     float3 param_3 = in.P;
-    float3 _793 = lampOn(param_1, param_2, param_3, gShade, _61);
-    c = _793;
+    float3 _810 = lampOn(param_1, param_2, param_3, gShade, _61);
+    c = _810;
     float3 param_4 = c;
     float3 param_5 = in.P;
     out.O = float4(air(param_4, param_5, _61, gl_FragCoord), 1.0);
